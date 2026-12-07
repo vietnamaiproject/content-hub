@@ -1,5 +1,8 @@
 # Phase 3 · Format Strategy Outline · Nghĩ Chậm
 
+> **Cập nhật 07/12/2026:** outline này đã được triển khai thành bộ tài liệu [phase-3/](phase-3/07-phase-3-final-audit.md) (chờ chủ dự án review). Giữ lại làm lịch sử.
+
+
 **Đây là outline để chuẩn bị Phase 3, chưa phải playbook hoàn chỉnh.** Chưa có script, lịch đăng hay sản xuất. Mọi đề xuất bên dưới là **đề xuất chờ duyệt**; các thông số nền tảng đánh dấu *cần xác minh* sẽ được kiểm tra khi viết playbook, vì thay đổi nhanh. Đầu vào: [atomic-habits-campaign.md](atomic-habits-campaign.md), [phase-2-final-audit.md](phase-2-final-audit.md), [priority-content-concepts.md](priority-content-concepts.md), [content-testing-plan.md](content-testing-plan.md).
 
 ## Nguyên tắc xuyên suốt (rút ra từ audit)

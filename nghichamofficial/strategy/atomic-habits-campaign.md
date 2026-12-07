@@ -8,12 +8,12 @@ Bản lưu từ Doc ngày 07/12/2026. Bản gốc (luôn mới nhất): https://
 | --- | --- | --- |
 | 1. Nghiên cứu | **Hoàn thành về mặt tài liệu** (đã audit 07/12) | File này (Task 1.1–1.3), [phase-1-audit.md](phase-1-audit.md) |
 | 2. Chiến lược | **Hoàn thành về mặt tài liệu** (đã final audit 07/12); chờ bạn duyệt các thay đổi của final audit | [phase-2-final-audit.md](phase-2-final-audit.md), [content-angle-library.md](content-angle-library.md), [content-pillars.md](content-pillars.md), [content-prioritization.md](content-prioritization.md), [priority-content-concepts.md](priority-content-concepts.md), [content-testing-plan.md](content-testing-plan.md) |
-| 3. Định dạng | **Bước tiếp theo.** Mới có outline, chưa viết playbook | [phase-3-format-strategy-outline.md](phase-3-format-strategy-outline.md) |
+| 3. Định dạng | **Đã viết đủ bộ tài liệu, chờ bạn review** (chưa được duyệt) | [phase-3/07-phase-3-final-audit.md](phase-3/07-phase-3-final-audit.md) (mục lục các file 00–06) |
 | 4. Lịch đăng | Chưa bắt đầu | |
 | 5. Sản xuất | Chưa bắt đầu. Video #01 (thư mục 2026-12-08-atomic-habits) vẫn là bản nháp cũ dùng hook "37 lần", chưa có giọng đọc, **chưa đăng**; làm lại ở Phase 5 | |
 | 6. Review | Chưa bắt đầu | |
 
-**Quyết định đang chờ bạn:** xem mục "Quyết định cần bạn xác nhận" cuối [phase-3-format-strategy-outline.md](phase-3-format-strategy-outline.md).
+**Quyết định đang chờ bạn:** xem mục 5 của [phase-3/07-phase-3-final-audit.md](phase-3/07-phase-3-final-audit.md) (Pending Owner Approval).
 
 ## Phase 1: Nghiên cứu
 
@@ -253,4 +253,4 @@ Quy tắc: mỗi video một ý; mỗi đề xuất luôn kèm **title** và **h
 
 Thân video dùng ví dụ đời thường (gym, học tiếng Anh, dậy sớm). TikTok không có ô title, title làm dòng đầu caption. Huyền thoại 21 ngày để dành video riêng: title "21 ngày để tạo thói quen? Sai rồi", hook "21 ngày để có thói quen mới? Nghiên cứu nói khác hẳn."
 
-**Bước tiếp theo:** Phase 3 (định dạng). Video #01 làm lại ở Phase 5. Xem Project Status ở đầu file.
+**Bước tiếp theo:** chờ review Phase 3; sau đó Phase 4. Video #01 làm lại ở Phase 5. Xem Project Status ở đầu file.
