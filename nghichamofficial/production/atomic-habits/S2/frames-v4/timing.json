@@ -1,0 +1,93 @@
+[
+ [
+  "01",
+  0,
+  1.8,
+  5,
+  "Bạn có thật sự lười?"
+ ],
+ [
+  "02",
+  1.8,
+  6.0,
+  12,
+  "Không hẳn. Đôi khi, bạn chỉ ngại làm việc quá nặng thôi."
+ ],
+ [
+  "03",
+  6.0,
+  11.8,
+  19,
+  "Bạn lười tập thể dục, vì bạn nghĩ tập thể dục là phải dành một tiếng ở phòng gym."
+ ],
+ [
+  "04",
+  11.8,
+  17.4,
+  18,
+  "Bạn lười học kỹ năng mới, vì bạn nghĩ học là phải theo hết một khóa ba tháng."
+ ],
+ [
+  "05",
+  17.4,
+  22.1,
+  15,
+  "Bạn lười dọn nhà, vì bạn nghĩ dọn nhà là phải dọn cả căn nhà."
+ ],
+ [
+  "06",
+  22.1,
+  26.4,
+  13,
+  "Việc to quá thì mình né thôi. Đó không hẳn là lười đâu."
+ ],
+ [
+  "07",
+  26.4,
+  32.3,
+  20,
+  "Tất cả những gì bạn cần là dành hai phút làm một điều thật nhỏ liên quan tới việc đó."
+ ],
+ [
+  "07b",
+  32.3,
+  38.7,
+  21,
+  "Đây là một trong những mẹo hình thành thói quen của James Clear, tác giả cuốn Atomic Habits."
+ ],
+ [
+  "08",
+  38.7,
+  42.5,
+  11,
+  "Muốn tập chạy? Hôm nay chỉ cần vài bước đi bộ."
+ ],
+ [
+  "09",
+  42.5,
+  46.8,
+  13,
+  "Muốn học điều mới? Hôm nay chỉ cần nghe một phần bài học."
+ ],
+ [
+  "10",
+  46.8,
+  50.8,
+  12,
+  "Muốn dọn nhà? Hãy bắt đầu từ việc lau một chiếc bàn."
+ ],
+ [
+  "11",
+  50.8,
+  55.4,
+  14,
+  "Bạn không lười đâu. Chỉ cần bắt đầu bằng một việc đủ nhỏ thôi."
+ ],
+ [
+  "12",
+  55.4,
+  59.2,
+  11,
+  "Bước hai phút của bạn là gì? Kể mình nghe nhé."
+ ]
+]

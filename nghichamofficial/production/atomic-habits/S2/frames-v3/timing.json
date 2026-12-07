@@ -1,0 +1,86 @@
+[
+ [
+  "01",
+  0,
+  1.8,
+  5,
+  "Bạn có thật sự lười?"
+ ],
+ [
+  "02",
+  1.8,
+  4.4,
+  8,
+  "Hay chỉ là bước đầu tiên quá nặng?"
+ ],
+ [
+  "03",
+  4.4,
+  9.3,
+  15,
+  "Lười tập thể dục? Vì cứ nghĩ tập là phải một tiếng ở phòng gym."
+ ],
+ [
+  "04",
+  9.3,
+  14.2,
+  15,
+  "Lười học kỹ năng mới? Vì nghĩ học là phải theo hết khóa ba tháng."
+ ],
+ [
+  "05",
+  14.2,
+  17.9,
+  11,
+  "Lười dọn nhà? Vì nhìn đâu cũng thấy cả căn nhà."
+ ],
+ [
+  "06",
+  17.9,
+  22.2,
+  13,
+  "Việc to quá thì mình né thôi. Đó không hẳn là lười đâu."
+ ],
+ [
+  "07",
+  22.2,
+  29.8,
+  24,
+  "Trong sách Atomic Habits, James Clear gợi ý quy tắc hai phút: thu bước đầu lại, làm được trong hai phút."
+ ],
+ [
+  "08",
+  29.8,
+  33.3,
+  10,
+  "Muốn tập? Hôm nay chỉ cần mặc đồ tập vào."
+ ],
+ [
+  "09",
+  33.3,
+  36.9,
+  10,
+  "Muốn học? Mở bài đầu tiên, học hai phút thôi."
+ ],
+ [
+  "10",
+  36.9,
+  39.8,
+  8,
+  "Muốn dọn? Dọn đúng một mặt bàn nhé."
+ ],
+ [
+  "11",
+  39.8,
+  43.6,
+  11,
+  "Bạn không lười đâu. Chỉ cần một bước đủ thấp thôi."
+ ],
+ [
+  "12",
+  43.6,
+  47.3,
+  11,
+  "Bước hai phút của bạn là gì? Kể mình nghe nhé."
+ ]
+]
