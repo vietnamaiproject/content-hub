@@ -2,6 +2,15 @@
 
 Bản lưu từ Doc ngày 07/12/2026. Bản gốc (luôn mới nhất): https://claude.ai/artifact/8iRxL33bj6yTtYRxFpdFnb
 
+## Tài liệu Phase 2 (07/12/2026)
+
+- [phase-1-audit.md](phase-1-audit.md): audit Phase 1, phân loại fact/interpretation/hypothesis, kiểm tra kiến thức sách, mức tin cậy
+- [content-angle-library.md](content-angle-library.md): 36 góc nội dung
+- [content-pillars.md](content-pillars.md): 5 pillar
+- [content-prioritization.md](content-prioritization.md): ma trận chấm điểm và tier
+- [priority-content-concepts.md](priority-content-concepts.md): 15 angle tốt nhất, 5 short, 3 carousel, 3 video dài
+- [content-testing-plan.md](content-testing-plan.md): kế hoạch thử nghiệm 30 ngày
+
 ## Phase 1: Nghiên cứu
 
 Phase 1 đã xong cả 3 task (1.1, 1.2, 1.3), kèm flow đề xuất ở cuối file. Atomic Habits có nền tảng đã kiểm chứng: 20 chương xoay quanh Bốn quy luật. Dữ liệu 40 video đối thủ cho thấy đề tài có nhiều người xem nếu nội dung bắt đầu từ vấn đề của người xem, còn short tiếng Việt có tên sách thường ít view, dù chưa tách được ảnh hưởng của quy mô kênh (xem mục Audit Phase 1). Phase 1 đang chờ duyệt trước khi sang Phase 2.
