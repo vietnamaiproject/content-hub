@@ -1,17 +1,17 @@
 # Phase 5 · 02 · Production workflow status
 
-Cập nhật 07/12/2026. **Không cổng nào được đánh dấu Owner Approved.** Phase 4 Approved (07/12/2026). Phase 3 Group B vẫn Pending, giải quyết qua G0/G3.
+Cập nhật 07/12/2026. **S2 đã được chủ dự án duyệt (07/12/2026; G1, G2, G3, G4, G5 đánh dấu theo lời chủ dự án). C1 và G0 chưa duyệt.** Phase 4 Approved (07/12/2026). Phase 3 Group B vẫn Pending, giải quyết qua G0/G3.
 
 ## 1. Trạng thái cổng
 
 | Cổng | Phạm vi | Trạng thái |
 | --- | --- | --- |
 | G0 | Creative + production direction | **Awaiting Owner Review** ([01](01-g0-creative-direction.md)) |
-| G1 | S2 concept + hai hook · C1 concept | **Awaiting Owner Review** |
-| G2 | S2 script · C1 nội dung 7 slide | **Awaiting Owner Review** |
-| G3 | Chọn TTS, thử giọng, storyboard | **Blocked**: không tạo được audio TTS trong phiên (mục 3); storyboard S2 ở Draft |
-| G4 | S2 bản thành phẩm thử | **Not Started** (chưa có giọng; hai video hiện là bản thử hình ảnh) · C1: **Awaiting Owner Review** |
-| G5 | Duyệt đăng | **Not Started** · không có `post.json` |
+| G1 | S2 concept (một hook chung) · C1 concept | S2: **Owner Approved** · C1: **Awaiting Owner Review** |
+| G2 | S2 script (bản v4) · C1 nội dung 7 slide | S2: **Owner Approved** · C1: **Awaiting Owner Review** |
+| G3 | Chọn TTS, thử giọng, storyboard | S2: **Owner Approved** (VieNeu, giọng Duyên Hà My, nhạc Poor, But Happy) |
+| G4 | S2 bản thành phẩm · C1 bộ PNG | S2: **Owner Approved** · C1: **Awaiting Owner Review** |
+| G5 | Duyệt đăng | S2: **Owner Approved**, đã lên lịch 08/12/2026 21:30 (GMT+7) · C1: Not Started |
 
 ## 2. Hiệu chỉnh claim Lally 2010 (đã làm)
 

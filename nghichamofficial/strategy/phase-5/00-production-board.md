@@ -7,16 +7,16 @@
 | Chỉ số | Giá trị |
 | --- | --- |
 | Nội dung 30 ngày | 6 short · 3 carousel · 1 long-form có điều kiện |
-| Bản dựng short | 8 (S2, S5 mỗi video 2 bản hook) |
+| Bản dựng short | 7 (một bản cho mọi nền tảng) |
 | Slide carousel | 22 |
 | Lượt phân phối mặc định | 21 (+1 L1 nếu GO) |
-| Trạng thái hiện tại | Awaiting Owner Review: 2 · Not Started: 7 · Conditional / Not Started: 1 |
+| Trạng thái hiện tại | Owner Approved: 1 · Awaiting Owner Review: 1 · Not Started: 7 · Conditional / Not Started: 1 |
 
 ## Danh mục
 
 | ID | Pillar | Angle | Tiêu đề | Lời hứa | Format | Lịch | Nền tảng | Kiểu kể | Hiện tại |
 |---|---|---|---|---|---|---|---|---|---|
-| S2 | P1 | A01 | Bạn không lười, bạn chỉ đang bắt đầu quá to | Biết cách bắt đầu một việc trong 2 phút | Short | Day 1 | TikTok · YouTube Shorts · Facebook Reels | Reframe | Awaiting Owner Review |
+| S2 | P1 | A01 | Bạn không lười, bạn chỉ đang bắt đầu quá to | Biết cách bắt đầu một việc trong 2 phút | Short | Day 1 | TikTok · YouTube Shorts · Facebook Reels | Reframe | Owner Approved |
 | C1 | P3 | A18 | Lỡ một ngày rồi? Làm 4 việc này | Kế hoạch quay lại sau khi lỡ ngày | Carousel | Day 3 | Instagram | Công cụ/checklist | Awaiting Owner Review |
 | S5 | P1 | A08 | Mua khóa học không làm bạn giỏi lên | Phân biệt “chuẩn bị” và “làm” | Short | Day 5 | TikTok · YouTube Shorts · Facebook Reels | Thí nghiệm 2 phút | Not Started |
 | S1 | P3 | A16 | Vì sao lần nào bạn cũng bỏ cuộc sau 3 ngày? | Hiểu vì sao bỏ cuộc giữa chừng và có cách lên kế hoạch khó bỏ hơn | Short | Day 8 | TikTok · YouTube Shorts · Facebook Reels | Problem–Solution | Not Started |
@@ -31,7 +31,7 @@
 
 | ID | G1 Concept | G2 Script | Research/Claim | Storyboard | Visual direction | Visual assets | Voice/TTS | Subtitle | Edit/Build | Technical QC | Content QC | G4 Prototype | G5 Publish |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| S2 | Awaiting Owner Review | Awaiting Owner Review | Awaiting Owner Review | Draft | Awaiting Owner Review | Draft | Blocked | Draft | In Production | Blocked | Draft | Not Started | Not Started |
+| S2 | Owner Approved | Owner Approved | Owner Approved | Owner Approved | Awaiting Owner Review | Owner Approved | Owner Approved | Owner Approved | QC Passed | QC Passed | Owner Approved | Owner Approved | Owner Approved |
 | C1 | Awaiting Owner Review | Awaiting Owner Review | Awaiting Owner Review | Awaiting Owner Review | Awaiting Owner Review | Awaiting Owner Review | N/A | N/A | Awaiting Owner Review | QC Passed | Draft | Awaiting Owner Review | Not Started |
 | S5 | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started |
 | S1 | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started |
@@ -46,9 +46,9 @@
 
 | ID | Blockers | Cần chủ dự án quyết | Link | Thời gian thực tế | Ghi chú |
 |---|---|---|---|---|---|
-| S2 | Chưa có TTS (G3): video hiện là bản thử hình ảnh, âm thanh im lặng, QC âm thanh FAIL | G1: duyệt hook X/Y (rủi ro 'laptop' của Y) · G2: script, dòng claim K4 · G0: chuyển cảnh | [Brief](https://github.com/vietnamaiproject/content-hub/blob/main/nghichamofficial/production/atomic-habits/S2/01-g1-concept-brief.md) · [Script](https://github.com/vietnamaiproject/content-hub/blob/main/nghichamofficial/production/atomic-habits/S2/02-g2-script.md) · [Storyboard](https://github.com/vietnamaiproject/content-hub/blob/main/nghichamofficial/production/atomic-habits/S2/03-storyboard.md) · [Preview](https://github.com/vietnamaiproject/content-hub/tree/main/nghichamofficial/production/atomic-habits/S2/preview) · [QC](https://github.com/vietnamaiproject/content-hub/blob/main/nghichamofficial/production/atomic-habits/S2/05-qc-report.md) | ~14 phút (Claude, đến bản thử hình ảnh); duyệt chưa đo | Pilot short #1 · H1a: TikTok hook X, Shorts hook Y |
+| S2 | — | Đã duyệt (chủ dự án, 07/12/2026). Đã lên lịch 08/12/2026 21:30 (GMT+7): YouTube Shorts + TikTok qua Buffer; Facebook Reels + Instagram Reels qua post.json | [Thư mục đăng](https://github.com/vietnamaiproject/content-hub/tree/main/nghichamofficial/contents/2026-12-08-s2-quy-tac-2-phut) · [Caption](https://github.com/vietnamaiproject/content-hub/blob/main/nghichamofficial/contents/2026-12-08-s2-quy-tac-2-phut/caption.md) · [Script giọng](https://github.com/vietnamaiproject/content-hub/blob/main/nghichamofficial/contents/2026-12-08-s2-quy-tac-2-phut/voice-script.txt) · [Khung hình v4](https://github.com/vietnamaiproject/content-hub/tree/main/nghichamofficial/production/atomic-habits/S2/frames-v4) | Chưa đo | Pilot short #1 · một hook, một bản video cho mọi nền tảng · giọng Duyên Hà My (VieNeu) + nhạc Poor, But Happy (CC0) · 64,3 s · G0 (chuyển cảnh) vẫn chờ duyệt |
 | C1 | — | G1: gộp 2 việc/slide, thêm hình slide 1? · G2: 7 slide + caption · G4: bộ PNG | [Brief](https://github.com/vietnamaiproject/content-hub/blob/main/nghichamofficial/production/atomic-habits/C1/01-g1-concept-brief.md) · [7 slide](https://github.com/vietnamaiproject/content-hub/blob/main/nghichamofficial/production/atomic-habits/C1/02-g2-slide-content.md) · [PNG](https://github.com/vietnamaiproject/content-hub/tree/main/nghichamofficial/production/atomic-habits/C1/slides) · [Caption](https://github.com/vietnamaiproject/content-hub/blob/main/nghichamofficial/production/atomic-habits/C1/03-caption-instagram.md) · [QC](https://github.com/vietnamaiproject/content-hub/blob/main/nghichamofficial/production/atomic-habits/C1/04-qc-report.md) | ~9 phút (Claude, đến bản thử); duyệt chưa đo | Pilot carousel #1 · claim Lally đã hiệu chỉnh, không dùng 66 ngày |
-| S5 | Chờ pilot S2 + G0 | — | — | — | H1a: TikTok hook Y, Shorts hook X · chờ S2 qua G4 |
+| S5 | Chờ pilot S2 + G0 | — | — | — | Một hook cho mọi nền tảng (H1a bỏ) · S2 đã qua G4 |
 | S1 | Chờ pilot S2 + G0 | — | — | — | Một CTA gắn nội dung (H6 hoãn) · hook cần rút gọn ở G1 |
 | C2 | Chờ pilot C1 + G0 | — | — | — | — |
 | S3 | Chờ pilot S2 + G0 | — | — | — | Một CTA gắn nội dung (H6 hoãn) · ghi đúng Duhigg/Clear |
@@ -63,7 +63,7 @@
 |---|---|---|---|
 | B-TTS | S2 (và mọi short) | Chưa có công cụ TTS; không tạo được audio trong phiên | Chủ dự án: cho phép dùng thử miễn phí 2–3 công cụ ở G3, gửi MP3 |
 | B-G0 | Mọi nội dung | G0 chưa duyệt (màu, art direction, chuyển cảnh) | Chủ dự án duyệt G0 |
-| B-PILOT | S5, S1, S3, T1, S4, C2, C3 | Pilot-first: chờ S2 và C1 được duyệt | Duyệt G1/G2/G4 của S2, C1 |
+| B-PILOT | S5, S1, S3, T1, S4, C2, C3 | Pilot-first: S2 đã duyệt, còn chờ C1 | Duyệt C1 |
 | B-POST | Đường đăng | Buffer và Meta API chưa chạy thử (carousel 4:5, Reels) | Thử trước Day 1 (R0) |
 
 ## Backlog (không tính vào sản lượng 30 ngày)
