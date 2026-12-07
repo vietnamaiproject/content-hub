@@ -1,0 +1,183 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="freeform">
+<style>
+.ncb{font-family:var(--font-anthropic-sans);color:var(--color-fg)}
+.ncb h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0}
+.ncb h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:var(--cds-gap-xl) 0 var(--cds-gap-sm)}
+.ncb .lead{color:var(--color-fg-muted);margin:var(--cds-gap-xs) 0 0}
+.ncb .muted{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.ncb .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--cds-gap-md);margin-top:var(--cds-gap-lg)}
+.ncb .card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg)}
+.ncb .big{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);font-variant-numeric:tabular-nums;line-height:1.1}
+.ncb .lbl{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-top:var(--cds-gap-xs)}
+.ncb .pilots{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:var(--cds-gap-md)}
+.ncb .kv{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center;margin-top:var(--cds-gap-sm)}
+.ncb .kv dt{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.ncb .kv dd{margin:0}
+.ncb .grp{font-size:var(--cds-font-size-caption);font-weight:var(--cds-font-weight-medium);margin-top:var(--cds-gap-md);text-transform:uppercase;letter-spacing:.06em;color:var(--color-fg-muted)}
+.ncb .chip{display:inline-block;padding:2px 8px;border-radius:999px;font-size:var(--cds-font-size-caption);white-space:nowrap;border:1px solid var(--color-border-line);color:var(--color-fg-muted)}
+.ncb .chip.s-bad{border-color:var(--color-bad);color:var(--color-bad)}
+.ncb .chip.s-warn{border-color:var(--color-warn);color:var(--color-warn)}
+.ncb .chip.s-ok{border-color:var(--color-ok);color:var(--color-ok)}
+.ncb .chip.s-work{border-color:var(--color-fg);color:var(--color-fg)}
+.ncb .wrap{overflow-x:auto;border:1px solid var(--color-border-line);border-radius:var(--cds-radius)}
+.ncb table{border-collapse:collapse;width:100%;font-size:var(--cds-font-size-caption)}
+.ncb th,.ncb td{padding:6px 8px;border-bottom:1px solid var(--color-border-line);text-align:left;vertical-align:top}
+.ncb th{font-weight:var(--cds-font-weight-medium);background:var(--color-panel);position:sticky;top:0}
+.ncb th.vis{box-shadow:inset 0 3px 0 var(--cds-chart-reference)}
+.ncb tbody tr{cursor:pointer}
+.ncb tbody tr.sel{background:var(--color-panel)}
+.ncb .bar{display:flex;gap:var(--cds-gap-sm);align-items:center;flex-wrap:wrap;margin-bottom:var(--cds-gap-sm)}
+.ncb .statuses{display:flex;flex-wrap:wrap;gap:var(--cds-gap-sm)}
+.ncb .detail a{color:var(--color-fg)}
+.ncb .detail p{margin:4px 0}
+</style>
+<div class="ncb">
+  <h1 id="top">Content Production Board · Atomic Habits</h1>
+  <p class="lead">Phase 5, pilot-first. Nguồn chính thức: <code>nghichamofficial/strategy/phase-5/00-production-board.md</code> trên GitHub. Không mục nào ở trạng thái Owner Approved.</p>
+
+  <div class="tiles" id="totals">
+    <div class="card"><div class="big dash-skeleton" data-draw="t-shorts" data-source="totals" data-field="shorts" data-row="0">—</div><div class="lbl">short</div></div>
+    <div class="card"><div class="big dash-skeleton" data-draw="t-carousels" data-source="totals" data-field="carousels" data-row="0">—</div><div class="lbl">carousel</div></div>
+    <div class="card"><div class="big dash-skeleton" data-draw="t-long" data-source="totals" data-field="longform" data-row="0">—</div><div class="lbl">long-form có điều kiện (L1)</div></div>
+    <div class="card"><div class="big dash-skeleton" data-draw="t-builds" data-source="totals" data-field="builds" data-row="0">—</div><div class="lbl">bản dựng short (S2, S5 mỗi video 2 bản hook)</div></div>
+    <div class="card"><div class="big dash-skeleton" data-draw="t-slides" data-source="totals" data-field="slides" data-row="0">—</div><div class="lbl">slide carousel</div></div>
+    <div class="card"><div class="big dash-skeleton" data-draw="t-dist" data-source="totals" data-field="dist" data-row="0">—</div><div class="lbl">lượt phân phối mặc định (+1 L1 nếu GO)</div></div>
+  </div>
+
+  <h2 id="status-h">Trạng thái hiện tại</h2>
+  <div class="statuses" id="status-counts" data-draw="counts" data-source="status_counts"></div>
+
+  <h2 id="pilots-h">Hai prototype đầu tiên</h2>
+  <div class="pilots">
+    <div class="card" id="pilot-s2"><b>S2 · Video #01</b> <span class="muted">Short · Day 1 · H1a</span><div data-draw="pilot-S2"></div></div>
+    <div class="card" id="pilot-c1"><b>C1 · Carousel</b> <span class="muted">Instagram · Day 3</span><div data-draw="pilot-C1"></div></div>
+  </div>
+
+  <h2 id="grid-h">Danh mục và trạng thái sản xuất</h2>
+  <div class="bar">
+    <label class="muted" for="fmt">Định dạng</label>
+    <select class="dash-select" id="fmt" aria-label="Lọc định dạng">
+      <option value="">Tất cả</option><option value="Short">Short</option><option value="Carousel">Carousel</option><option value="Long-form">Long-form</option>
+    </select>
+    <span class="muted">Cột có vạch trên là trạng thái hình ảnh, tách khỏi trạng thái nội dung. Bấm một dòng để xem chi tiết.</span>
+  </div>
+  <div class="wrap">
+    <table id="grid" data-source="items" data-row-key="id">
+      <thead><tr>
+        <th data-field="id">ID</th><th data-field="day">Lịch</th><th data-field="format">Format</th><th data-field="title">Tiêu đề</th>
+        <th data-field="g1">G1 Concept</th><th data-field="g2">G2 Script</th><th data-field="claim">Claim</th><th data-field="content_qc">Content QC</th>
+        <th class="vis" data-field="storyboard">Storyboard</th><th class="vis" data-field="visual_dir">Visual dir.</th><th class="vis" data-field="visual_assets">Assets</th>
+        <th class="vis" data-field="voice">Voice/TTS</th><th class="vis" data-field="subtitle">Subtitle</th><th class="vis" data-field="build">Build</th><th class="vis" data-field="tech_qc">Tech QC</th>
+        <th data-field="g4">G4</th><th data-field="g5">G5</th><th data-field="current">Hiện tại</th>
+      </tr></thead>
+      <tbody data-draw="grid"></tbody>
+    </table>
+  </div>
+
+  <h2 id="detail-h">Chi tiết</h2>
+  <div class="card detail" id="detail" data-draw="detail" data-source="items">—</div>
+
+  <h2 id="blockers-h">Đang chặn sản xuất</h2>
+  <div class="wrap">
+    <table id="blockers" data-source="blockers" data-row-key="id">
+      <thead><tr><th data-field="id">ID</th><th data-field="item">Ảnh hưởng</th><th data-field="blocker">Vấn đề</th><th data-field="needs">Cần</th></tr></thead>
+      <tbody data-draw="blockers"></tbody>
+    </table>
+  </div>
+
+  <h2 id="backlog-h">Backlog (không tính vào sản lượng 30 ngày)</h2>
+  <div class="wrap">
+    <table id="backlog" data-source="backlog" data-row-key="id">
+      <thead><tr><th data-field="id">ID</th><th data-field="pillar">Pillar</th><th data-field="angle">Angle</th><th data-field="title">Nội dung</th><th data-field="status">Trạng thái</th><th data-field="note">Ghi chú</th></tr></thead>
+      <tbody data-draw="backlog"></tbody>
+    </table>
+  </div>
+  <p class="muted">Trạng thái: Not Started · Draft · In Production · Blocked · Awaiting Owner Review · QC Passed · Owner Approved · Deferred (N/A = không áp dụng cho định dạng).</p>
+</div>
+<script>
+window.NCB = window.NCB || {sel: 'S2', fmt: ''};
+dash.calc('totals', {
+  inputs: ['items'], title: 'Tổng sản lượng', description: 'Đếm và cộng từ danh mục nội dung.',
+  fn: (items) => [{
+    shorts: items.filter((r) => r.format === 'Short').length,
+    carousels: items.filter((r) => r.format === 'Carousel').length,
+    longform: items.filter((r) => r.format === 'Long-form').length,
+    builds: d3.sum(items, (r) => +r.builds),
+    slides: d3.sum(items, (r) => +r.slides),
+    dist: d3.sum(items, (r) => +r.distributions)
+  }]
+});
+dash.calc('status_counts', {
+  inputs: ['items'], title: 'Số nội dung theo trạng thái hiện tại', description: 'Đếm theo cột "current".',
+  fn: (items) => d3.rollups(items, (v) => v.length, (r) => r.current).map(([status, n]) => ({status, n}))
+});
+</script>
+<script>
+const CLS = (s) => s === 'Blocked' ? 's-bad' : s === 'Awaiting Owner Review' ? 's-warn' : (s === 'QC Passed' || s === 'Owner Approved') ? 's-ok' : (s === 'Draft' || s === 'In Production') ? 's-work' : '';
+const chip = (s) => { const e = document.createElement('span'); e.className = 'chip ' + CLS(s); e.textContent = s; return e; };
+window.NCB.chip = chip;
+const tile = (name, field) => dash.draw(name, (el) => {
+  const t = dash.data('totals');
+  if (t.status !== 'loading') el.classList.remove('dash-skeleton');
+  el.textContent = t.status === 'ok' && t.data[0] ? String(t.data[0][field]) : '—';
+});
+[['t-shorts','shorts'],['t-carousels','carousels'],['t-long','longform'],['t-builds','builds'],['t-slides','slides'],['t-dist','dist']].forEach(([n,f]) => tile(n,f));
+dash.draw('counts', (el) => {
+  const c = dash.data('status_counts');
+  el.replaceChildren();
+  if (c.status !== 'ok') { el.textContent = c.status === 'error' ? 'Không tải được dữ liệu.' : '—'; return; }
+  c.data.forEach((r) => { const w = document.createElement('div'); w.className = 'card';
+    const b = document.createElement('div'); b.className = 'big'; b.textContent = r.n;
+    b.setAttribute('data-source', 'status_counts'); b.setAttribute('data-field', 'n'); b.setAttribute('data-where', 'status=' + encodeURIComponent(r.status));
+    const l = document.createElement('div'); l.className = 'lbl'; l.appendChild(chip(r.status)); w.append(b, l); el.appendChild(w); });
+});
+const CONTENT = [['g1','G1 Concept'],['g2','G2 Script'],['claim','Research/Claim'],['content_qc','Content QC']];
+const VISUAL = [['storyboard','Storyboard'],['visual_dir','Visual direction'],['visual_assets','Visual assets'],['voice','Voice/TTS'],['subtitle','Subtitle'],['build','Edit/Build'],['tech_qc','Technical QC']];
+const GATES = [['g4','G4 Prototype'],['g5','G5 Publish']];
+const kv = (row, pairs) => { const dl = document.createElement('dl'); dl.className = 'kv';
+  pairs.forEach(([k, lab]) => { const dt = document.createElement('dt'); dt.textContent = lab; const dd = document.createElement('dd');
+    const c = chip(row[k]); c.setAttribute('data-source','items'); c.setAttribute('data-field',k); c.setAttribute('data-where','id=' + row.id); dd.appendChild(c); dl.append(dt, dd); });
+  return dl; };
+const grp = (t) => { const g = document.createElement('div'); g.className = 'grp'; g.textContent = t; return g; };
+['S2','C1'].forEach((id) => dash.draw('pilot-' + id, (el) => {
+  const d = dash.data('items'); el.replaceChildren();
+  if (d.status !== 'ok') { el.textContent = '—'; return; }
+  const r = d.data.find((x) => x.id === id); if (!r) { el.textContent = '—'; return; }
+  el.append(grp('Nội dung'), kv(r, CONTENT), grp('Hình ảnh và dựng'), kv(r, VISUAL), grp('Cổng'), kv(r, GATES));
+  const b = document.createElement('p'); b.className = 'muted'; b.textContent = r.blockers ? 'Blocker: ' + r.blockers : ''; el.appendChild(b);
+  const t = document.createElement('p'); t.className = 'muted'; t.textContent = 'Thời gian thực tế: ' + (r.time || 'chưa đo'); el.appendChild(t);
+}));
+const COLS = ['id','day','format','title','g1','g2','claim','content_qc','storyboard','visual_dir','visual_assets','voice','subtitle','build','tech_qc','g4','g5','current'];
+const TEXT = new Set(['id','day','format','title']);
+dash.draw('grid', (tb) => {
+  const d = dash.data('items'); tb.replaceChildren();
+  if (d.status !== 'ok') { if (d.status === 'error') { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = COLS.length; td.textContent = 'Không tải được danh mục.'; } return; }
+  d.data.filter((r) => !window.NCB.fmt || r.format === window.NCB.fmt).forEach((r) => {
+    const tr = tb.insertRow(); tr.setAttribute('data-key', r.id); if (r.id === window.NCB.sel) tr.classList.add('sel');
+    COLS.forEach((c) => { const td = tr.insertCell(); if (TEXT.has(c)) td.textContent = r[c]; else td.appendChild(chip(r[c])); });
+    tr.addEventListener('click', () => { window.NCB.sel = r.id; dash.draw('grid'); dash.draw('detail'); });
+  });
+});
+const linkify = (p, s) => { const re = /\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g; let last = 0, m;
+  while ((m = re.exec(s))) { p.append(s.slice(last, m.index)); const a = document.createElement('a'); a.href = m[2]; a.target = '_blank'; a.rel = 'noopener'; a.textContent = m[1]; p.append(a); last = re.lastIndex; }
+  p.append(s.slice(last)); };
+dash.draw('detail', (el) => {
+  const d = dash.data('items'); el.replaceChildren();
+  if (d.status !== 'ok') { el.textContent = '—'; return; }
+  const r = d.data.find((x) => x.id === window.NCB.sel) || d.data[0];
+  const h = document.createElement('p'); const b = document.createElement('b'); b.textContent = r.id + ' · ' + r.title; h.appendChild(b); el.appendChild(h);
+  [['Pillar / Angle', r.pillar + ' · ' + r.angle], ['Lời hứa', r.promise], ['Format', r.format], ['Lịch', r.day], ['Nền tảng', r.platforms], ['Kiểu kể', r.style],
+   ['Hiện tại', r.current], ['Blockers', r.blockers || '—'], ['Cần chủ dự án quyết', r.decisions || '—'], ['Thời gian thực tế', r.time || 'chưa đo'], ['Ghi chú', r.note || '—']]
+   .forEach(([k, v]) => { const p = document.createElement('p'); const s = document.createElement('span'); s.className = 'muted'; s.textContent = k + ': '; p.append(s, v); el.appendChild(p); });
+  const p = document.createElement('p'); const s = document.createElement('span'); s.className = 'muted'; s.textContent = 'Link (GitHub, repo private): '; p.appendChild(s);
+  if (r.links) linkify(p, r.links); else p.append('—'); el.appendChild(p);
+});
+const simple = (name, src, cols) => dash.draw(name, (tb) => {
+  const d = dash.data(src); tb.replaceChildren(); if (d.status !== 'ok') return;
+  d.data.forEach((r) => { const tr = tb.insertRow(); tr.setAttribute('data-key', r.id); cols.forEach((c) => { const td = tr.insertCell(); if (c === 'status') td.appendChild(chip(r[c])); else td.textContent = r[c]; }); });
+});
+simple('blockers', 'blockers', ['id','item','blocker','needs']);
+simple('backlog', 'backlog', ['id','pillar','angle','title','status','note']);
+document.querySelectorAll('#fmt').forEach((s) => s.addEventListener('change', () => { window.NCB.fmt = s.value; dash.draw('grid'); }));
+</script>

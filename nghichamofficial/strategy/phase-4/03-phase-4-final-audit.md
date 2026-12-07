@@ -1,6 +1,6 @@
 # Phase 4 · 03 · Tự kiểm tra cuối (audit) · Nghĩ Chậm
 
-**Trạng thái: Phương án B theo phản hồi chủ dự án; Pending Owner Approval.** Phase 4 chưa được đánh dấu Approved. Không tự chuyển sang Phase 5 hoặc 6. Tài liệu: [00](00-phase-4-calendar-strategy.md) · [01](01-30-day-content-calendar.md) · [02](02-experiment-and-measurement-schedule.md).
+**Trạng thái: Approved — Owner Approval, 07/12/2026 (Phương án B).** Chủ dự án đã cho phép bắt đầu Phase 5 — Production (pilot-first; mọi cổng G0–G5 vẫn chờ chủ dự án duyệt). Nội dung lịch dưới đây không đổi.  Tài liệu: [00](00-phase-4-calendar-strategy.md) · [01](01-30-day-content-calendar.md) · [02](02-experiment-and-measurement-schedule.md).
 
 ## 1. Tiêu chuẩn nghiệm thu (mục 9 của chỉ đạo Phase 4)
 
@@ -102,4 +102,4 @@ Số liệu Phương án B: **6 short, 3 carousel, L1 có điều kiện; 21 lư
 
 ## 7. Kết luận
 
-Bộ tài liệu Phase 4 (Phương án B) **đủ điều kiện để chủ dự án review lại**. Phase 4 **chưa Approved**. Tôi chưa bắt đầu Phase 5, chưa sửa Phase 2 và chưa viết script, media, bài đăng hay `post.json`.
+Bộ tài liệu Phase 4 (Phương án B) **đã được chủ dự án duyệt ngày 07/12/2026**. Phase 5 bắt đầu theo chỉ đạo riêng; hiệu chỉnh claim Lally ở Phase 1/2 đã thực hiện trong Phase 5 (xem [phase-5/02-production-workflow-status.md](../phase-5/02-production-workflow-status.md)). Tôi chưa bắt đầu Phase 5, chưa sửa Phase 2 và chưa viết script, media, bài đăng hay `post.json`.

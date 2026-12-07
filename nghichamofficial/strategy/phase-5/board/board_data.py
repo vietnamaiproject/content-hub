@@ -1,0 +1,78 @@
+"""Single source for the Production Board: writes board.json (Artifact data) and ../00-production-board.md.
+Run: python3 nghichamofficial/strategy/phase-5/board/board_data.py"""
+import json, pathlib
+HERE = pathlib.Path(__file__).resolve().parent
+GH = "https://github.com/vietnamaiproject/content-hub/blob/main/nghichamofficial/"
+GT = "https://github.com/vietnamaiproject/content-hub/tree/main/nghichamofficial/"
+UPDATED = "2026-12-07"
+F = ["g1","g2","claim","storyboard","visual_dir","visual_assets","voice","subtitle","build","tech_qc","content_qc","g4","g5"]
+LAB = {"g1":"G1 Concept","g2":"G2 Script","claim":"Research/Claim","storyboard":"Storyboard","visual_dir":"Visual direction","visual_assets":"Visual assets","voice":"Voice/TTS","subtitle":"Subtitle","build":"Edit/Build","tech_qc":"Technical QC","content_qc":"Content QC","g4":"G4 Prototype","g5":"G5 Publish"}
+NS = {k: "Not Started" for k in F}
+def item(i, pillar, angle, title, promise, fmt, day, plats, style, **kw):
+    d = dict(id=i, pillar=pillar, angle=angle, title=title, promise=promise, format=fmt, day=day, platforms=plats, style=style,
+             builds=kw.pop("builds", 1 if fmt == "Short" else 0), slides=kw.pop("slides", 0),
+             distributions=kw.pop("distributions", 3 if fmt == "Short" else 1), current="Not Started", blockers="", decisions="",
+             links="", time="", note="", **NS)
+    d.update(kw); return d
+SH = "TikTok · YouTube Shorts · Facebook Reels"
+VD = "Awaiting Owner Review"  # G0 shared visual direction
+ITEMS = [
+ item("S2","P1","A01","Bạn không lười, bạn chỉ đang bắt đầu quá to","Biết cách bắt đầu một việc trong 2 phút","Short","Day 1",SH,"Reframe",builds=2,
+   g1="Awaiting Owner Review", g2="Awaiting Owner Review", claim="Awaiting Owner Review", storyboard="Draft", visual_dir=VD, visual_assets="Draft",
+   voice="Blocked", subtitle="Draft", build="In Production", tech_qc="Blocked", content_qc="Draft", current="Awaiting Owner Review",
+   blockers="Chưa có TTS (G3): video hiện là bản thử hình ảnh, âm thanh im lặng, QC âm thanh FAIL",
+   decisions="G1: duyệt hook X/Y (rủi ro 'laptop' của Y) · G2: script, dòng claim K4 · G0: chuyển cảnh",
+   links=" · ".join([f"[Brief]({GH}production/atomic-habits/S2/01-g1-concept-brief.md)", f"[Script]({GH}production/atomic-habits/S2/02-g2-script.md)",
+     f"[Storyboard]({GH}production/atomic-habits/S2/03-storyboard.md)", f"[Preview]({GT}production/atomic-habits/S2/preview)", f"[QC]({GH}production/atomic-habits/S2/05-qc-report.md)"]),
+   time="~14 phút (Claude, đến bản thử hình ảnh); duyệt chưa đo", note="Pilot short #1 · H1a: TikTok hook X, Shorts hook Y"),
+ item("C1","P3","A18","Lỡ một ngày rồi? Làm 4 việc này","Kế hoạch quay lại sau khi lỡ ngày","Carousel","Day 3","Instagram","Công cụ/checklist",slides=7,
+   g1="Awaiting Owner Review", g2="Awaiting Owner Review", claim="Awaiting Owner Review", storyboard="Awaiting Owner Review", visual_dir=VD, visual_assets="Awaiting Owner Review",
+   voice="N/A", subtitle="N/A", build="Awaiting Owner Review", tech_qc="QC Passed", content_qc="Draft", g4="Awaiting Owner Review", current="Awaiting Owner Review",
+   decisions="G1: gộp 2 việc/slide, thêm hình slide 1? · G2: 7 slide + caption · G4: bộ PNG",
+   links=" · ".join([f"[Brief]({GH}production/atomic-habits/C1/01-g1-concept-brief.md)", f"[7 slide]({GH}production/atomic-habits/C1/02-g2-slide-content.md)",
+     f"[PNG]({GT}production/atomic-habits/C1/slides)", f"[Caption]({GH}production/atomic-habits/C1/03-caption-instagram.md)", f"[QC]({GH}production/atomic-habits/C1/04-qc-report.md)"]),
+   time="~9 phút (Claude, đến bản thử); duyệt chưa đo", note="Pilot carousel #1 · claim Lally đã hiệu chỉnh, không dùng 66 ngày"),
+ item("S5","P1","A08","Mua khóa học không làm bạn giỏi lên","Phân biệt “chuẩn bị” và “làm”","Short","Day 5",SH,"Thí nghiệm 2 phút",builds=2, note="H1a: TikTok hook Y, Shorts hook X · chờ S2 qua G4", blockers="Chờ pilot S2 + G0"),
+ item("S1","P3","A16","Vì sao lần nào bạn cũng bỏ cuộc sau 3 ngày?","Hiểu vì sao bỏ cuộc giữa chừng và có cách lên kế hoạch khó bỏ hơn","Short","Day 8",SH,"Problem–Solution", note="Một CTA gắn nội dung (H6 hoãn) · hook cần rút gọn ở G1", blockers="Chờ pilot S2 + G0"),
+ item("C2","P2","A10+A12","Phòng ngủ ít điện thoại hơn: 6 thay đổi nhỏ","Sắp xếp lại phòng ngủ để ít lướt điện thoại hơn, không cần ý chí","Carousel","Day 10","Instagram","Công cụ/checklist",slides=8, blockers="Chờ pilot C1 + G0"),
+ item("S3","P2","A09","Bạn vừa mở điện thoại. Bạn có nhớ vì sao không?","Nhận ra vòng lặp khiến bạn cầm máy","Short","Day 12",SH,"Giải thích hành vi", note="Một CTA gắn nội dung (H6 hoãn) · ghi đúng Duhigg/Clear", blockers="Chờ pilot S2 + G0"),
+ item("T1","P5","A31","1%: đúng toán, sai đời","Hiểu ý “1% mỗi ngày” đúng ở đâu và giới hạn ở đâu","Short","Day 16",SH,"Review công bằng", note="H4: tín hiệu quan sát, không kết luận P5", blockers="Chờ pilot S2 + G0"),
+ item("S4","P3","A17","21 ngày để tạo thói quen? Sai rồi","Biết sự thật về thời gian tạo thói quen","Short","Day 19",SH,"Myth check", claim="Draft", note="Sổ claim Lally đã hiệu chỉnh: trung vị 66 ngày ở nhóm 39 người", blockers="Chờ pilot S2 + G0"),
+ item("C3","P1","A04","Một câu biến “để mai” thành kế hoạch thật","Công thức một câu để viết kế hoạch có giờ và địa điểm","Carousel","Day 21","Instagram","Công cụ/checklist",slides=7, note="Không dùng 91%/35%", blockers="Chờ pilot C1 + G0"),
+ item("L1","P1","A02+A08+A01+A04","Vì sao bạn biết hết mà vẫn không làm?","Hiểu 4 lý do thường gặp khiến ta hoãn và có kế hoạch bắt đầu 7 ngày","Long-form","Day 27 (có điều kiện)","YouTube","Dòng thời gian ngôi “bạn”",distributions=0,
+   current="Conditional / Not Started", note="Cổng ngày 14 (4 điều kiện) · sản xuất cần chỉ đạo riêng · +1 lượt nếu GO", blockers="Chưa qua cổng Day 14"),
+]
+BACKLOG = [dict(id="T2", pillar="P4", angle="A26", title="Đổi thói quen, có khi phải đổi nhóm chat", status="Deferred", note="Hoãn sau Day 30 (Phương án B); không tính vào sản lượng"),
+           dict(id="H6", pillar="—", angle="—", title="Thử nghiệm CTA (S1, S3)", status="Deferred", note="Hoãn, không phải đã có kết quả")]
+BLOCKERS = [dict(id="B-TTS", item="S2 (và mọi short)", blocker="Chưa có công cụ TTS; không tạo được audio trong phiên", needs="Chủ dự án: cho phép dùng thử miễn phí 2–3 công cụ ở G3, gửi MP3"),
+            dict(id="B-G0", item="Mọi nội dung", blocker="G0 chưa duyệt (màu, art direction, chuyển cảnh)", needs="Chủ dự án duyệt G0"),
+            dict(id="B-PILOT", item="S5, S1, S3, T1, S4, C2, C3", blocker="Pilot-first: chờ S2 và C1 được duyệt", needs="Duyệt G1/G2/G4 của S2, C1"),
+            dict(id="B-POST", item="Đường đăng", blocker="Buffer và Meta API chưa chạy thử (carousel 4:5, Reels)", needs="Thử trước Day 1 (R0)")]
+if __name__ == "__main__":
+    (HERE / "board.json").write_text(json.dumps({"updated": UPDATED, "items": ITEMS, "backlog": BACKLOG, "blockers": BLOCKERS}, ensure_ascii=False, indent=1))
+    for name, rows in (("items", ITEMS), ("backlog", BACKLOG), ("blockers", BLOCKERS)):
+        (HERE / f"{name}.json").write_text(json.dumps(rows, ensure_ascii=False))
+    L = [f"# Phase 5 · 00 · Content Production Board · Atomic Habits",
+         "", f"**Nguồn dữ liệu quản lý chính thức.** Cập nhật {UPDATED}. Sinh từ [board/board_data.py](board/board_data.py); Claude Artifact là giao diện xem: https://claude.ai/artifact/9h2cvfLtMiBRRf5fkTomA1 (dữ liệu cập nhật tay từ file này). **Không mục nào Owner Approved.**",
+         "", "## Tổng quan", "",
+         "| Chỉ số | Giá trị |", "| --- | --- |",
+         f"| Nội dung 30 ngày | {sum(i['format']=='Short' for i in ITEMS)} short · {sum(i['format']=='Carousel' for i in ITEMS)} carousel · {sum(i['format']=='Long-form' for i in ITEMS)} long-form có điều kiện |",
+         f"| Bản dựng short | {sum(i['builds'] for i in ITEMS)} (S2, S5 mỗi video 2 bản hook) |",
+         f"| Slide carousel | {sum(i['slides'] for i in ITEMS)} |",
+         f"| Lượt phân phối mặc định | {sum(i['distributions'] for i in ITEMS)} (+1 L1 nếu GO) |"]
+    from collections import Counter
+    c = Counter(i["current"] for i in ITEMS)
+    L += [f"| Trạng thái hiện tại | " + " · ".join(f"{k}: {v}" for k, v in c.items()) + " |", "", "## Danh mục", "",
+          "| ID | Pillar | Angle | Tiêu đề | Lời hứa | Format | Lịch | Nền tảng | Kiểu kể | Hiện tại |", "|---|---|---|---|---|---|---|---|---|---|"]
+    L += [f"| {i['id']} | {i['pillar']} | {i['angle']} | {i['title']} | {i['promise']} | {i['format']} | {i['day']} | {i['platforms']} | {i['style']} | {i['current']} |" for i in ITEMS]
+    L += ["", "## Trạng thái sản xuất (nội dung tách khỏi hình ảnh)", "", "| ID | " + " | ".join(LAB[k] for k in F) + " |", "|---|" + "---|" * len(F)]
+    L += [f"| {i['id']} | " + " | ".join(i[k] for k in F) + " |" for i in ITEMS]
+    L += ["", "## Quản lý", "", "| ID | Blockers | Cần chủ dự án quyết | Link | Thời gian thực tế | Ghi chú |", "|---|---|---|---|---|---|"]
+    L += [f"| {i['id']} | {i['blockers'] or '—'} | {i['decisions'] or '—'} | {i['links'] or '—'} | {i['time'] or '—'} | {i['note'] or '—'} |" for i in ITEMS]
+    L += ["", "## Đang chặn sản xuất", "", "| ID | Ảnh hưởng | Vấn đề | Cần |", "|---|---|---|---|"]
+    L += [f"| {b['id']} | {b['item']} | {b['blocker']} | {b['needs']} |" for b in BLOCKERS]
+    L += ["", "## Backlog (không tính vào sản lượng 30 ngày)", "", "| ID | Pillar | Angle | Nội dung | Trạng thái | Ghi chú |", "|---|---|---|---|---|---|"]
+    L += [f"| {b['id']} | {b['pillar']} | {b['angle']} | {b['title']} | {b['status']} | {b['note']} |" for b in BACKLOG]
+    L += ["", "Trạng thái dùng: Not Started · Draft · In Production · Blocked · Awaiting Owner Review · QC Passed · Owner Approved · Deferred (N/A = không áp dụng cho định dạng)."]
+    (HERE.parent / "00-production-board.md").write_text("\n".join(L) + "\n")
+    print(sum(i['builds'] for i in ITEMS), sum(i['slides'] for i in ITEMS), sum(i['distributions'] for i in ITEMS))

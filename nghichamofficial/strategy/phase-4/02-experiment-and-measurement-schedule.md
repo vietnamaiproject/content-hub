@@ -1,6 +1,6 @@
 # Phase 4 · 02 · Lịch thử nghiệm và đo lường · Nghĩ Chậm
 
-Nguồn: [content-testing-plan.md](../content-testing-plan.md) (bản sửa sau final audit), [phase-3/07-phase-3-final-audit.md](../phase-3/07-phase-3-final-audit.md) (giới hạn H1a), [phase-3/06-production-workflow-qc.md](../phase-3/06-production-workflow-qc.md). **Phương án B (giảm vừa) theo phản hồi chủ dự án; chưa Approved.** Phase 4 chỉ **lập lịch** thu số liệu; không có kết quả nào ở đây. Ngày theo lịch [01](01-30-day-content-calendar.md).
+Nguồn: [content-testing-plan.md](../content-testing-plan.md) (bản sửa sau final audit), [phase-3/07-phase-3-final-audit.md](../phase-3/07-phase-3-final-audit.md) (giới hạn H1a), [phase-3/06-production-workflow-qc.md](../phase-3/06-production-workflow-qc.md). **Trạng thái: Approved — Owner Approval, 07/12/2026 (Phương án B).** Chủ dự án đã cho phép bắt đầu Phase 5 — Production (pilot-first; mọi cổng G0–G5 vẫn chờ chủ dự án duyệt). Nội dung lịch dưới đây không đổi. Phase 4 chỉ **lập lịch** thu số liệu; không có kết quả nào ở đây. Ngày theo lịch [01](01-30-day-content-calendar.md).
 
 ## 1. Nguyên tắc đọc (nhắc lại, không nới)
 

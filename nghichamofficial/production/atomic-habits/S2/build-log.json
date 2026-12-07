@@ -1,0 +1,44 @@
+{
+ "render_s": 2.7,
+ "hookX": {
+  "file": "S2-hookX-tiktok-fbreels-VISUAL-PROTOTYPE-no-voice.mp4",
+  "duration_s": 44.17,
+  "encode_s": 25.8,
+  "scene_durations": [
+   2.82,
+   4.03,
+   3.33,
+   3.76,
+   2.22,
+   3.61,
+   3.88,
+   4.59,
+   3.33,
+   4.31,
+   3.93,
+   2.07,
+   2.04
+  ]
+ },
+ "hookY": {
+  "file": "S2-hookY-shorts-VISUAL-PROTOTYPE-no-voice.mp4",
+  "duration_s": 43.72,
+  "encode_s": 25.9,
+  "scene_durations": [
+   2.37,
+   4.03,
+   3.33,
+   3.76,
+   2.22,
+   3.61,
+   3.88,
+   4.59,
+   3.33,
+   4.31,
+   3.93,
+   2.07,
+   2.04
+  ]
+ },
+ "total_s": 54.3
+}

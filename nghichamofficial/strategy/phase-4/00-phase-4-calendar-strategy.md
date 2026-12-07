@@ -1,6 +1,6 @@
 # Phase 4 · 00 · Chiến lược lịch nội dung · Nghĩ Chậm (Atomic Habits)
 
-**Trạng thái: Phương án B (giảm vừa) theo phản hồi chủ dự án; chưa Approved.** Phase 4 chỉ **lập lịch**. Không script, không media, không bài đăng, không `post.json`. Ranh giới giai đoạn giữ nguyên: Phase 4 = Content Calendar; Phase 5 = Production; Phase 6 = Performance Review.
+**Trạng thái: Approved — Owner Approval, 07/12/2026 (Phương án B).** Chủ dự án đã cho phép bắt đầu Phase 5 — Production (pilot-first; mọi cổng G0–G5 vẫn chờ chủ dự án duyệt). Nội dung lịch dưới đây không đổi. Phase 4 chỉ **lập lịch**. Không script, không media, không bài đăng, không `post.json`. Ranh giới giai đoạn giữ nguyên: Phase 4 = Content Calendar; Phase 5 = Production; Phase 6 = Performance Review.
 
 Tài liệu đi kèm: [01 lịch 30 ngày](01-30-day-content-calendar.md) · [02 thử nghiệm và đo lường](02-experiment-and-measurement-schedule.md) · [03 audit](03-phase-4-final-audit.md).
 

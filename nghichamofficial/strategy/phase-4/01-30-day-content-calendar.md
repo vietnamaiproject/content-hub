@@ -1,6 +1,6 @@
 # Phase 4 · 01 · Lịch nội dung 30 ngày · Nghĩ Chậm (Atomic Habits)
 
-**Trạng thái: Phương án B (giảm vừa) theo phản hồi chủ dự án; chưa Approved.** Đây là lịch, không phải sản xuất: chưa có script, media, carousel thành phẩm hay bài đăng; không `post.json`. Cơ sở: [00-phase-4-calendar-strategy.md](00-phase-4-calendar-strategy.md) (giả định, công suất), [02-experiment-and-measurement-schedule.md](02-experiment-and-measurement-schedule.md) (thử nghiệm, mốc đo), [priority-content-concepts.md](../priority-content-concepts.md), [content-testing-plan.md](../content-testing-plan.md), Phase 3.
+**Trạng thái: Approved — Owner Approval, 07/12/2026 (Phương án B).** Chủ dự án đã cho phép bắt đầu Phase 5 — Production (pilot-first; mọi cổng G0–G5 vẫn chờ chủ dự án duyệt). Nội dung lịch dưới đây không đổi. Đây là lịch, không phải sản xuất: chưa có script, media, carousel thành phẩm hay bài đăng; không `post.json`. Cơ sở: [00-phase-4-calendar-strategy.md](00-phase-4-calendar-strategy.md) (giả định, công suất), [02-experiment-and-measurement-schedule.md](02-experiment-and-measurement-schedule.md) (thử nghiệm, mốc đo), [priority-content-concepts.md](../priority-content-concepts.md), [content-testing-plan.md](../content-testing-plan.md), Phase 3.
 
 **Day 1 là ngày đăng bài đầu tiên** (chưa có ngày thực tế; không dùng ngày hiện tại). Lịch không gán thứ trong tuần. Mọi giờ theo **Asia/Ho_Chi_Minh** và là **giả định vận hành, không phải kết luận từ dữ liệu** (kênh chưa có analytics).
 

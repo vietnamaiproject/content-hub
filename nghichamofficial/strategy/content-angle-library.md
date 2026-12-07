@@ -187,18 +187,18 @@
 
 **A17 · 21 ngày để tạo thói quen? Sai rồi**
 - Vấn đề: tin rằng 21 ngày là đủ, rồi thất vọng.
-- Insight: con số 21 ngày bị trích sai; nghiên cứu cho thấy trung bình khoảng 66 ngày, dao động rất rộng.
+- Insight: con số 21 ngày bị trích sai; trong một nghiên cứu nhỏ (Lally 2010), trung vị là 66 ngày ở nhóm 39 người khớp mô hình tốt, và mỗi người một khác rất nhiều (hiệu chỉnh 07/12/2026).
 - Concept: Lặp lại quan trọng hơn thời gian (ch.11); nghiên cứu Lally 2010.
 - Hook/title: "21 ngày để có thói quen mới? Nghiên cứu nói khác hẳn."
 - Vì sao quan tâm: phá huyền thoại, dễ chia sẻ.
 - Khác biệt: chưa thấy trong mẫu 40 video (mẫu không tìm riêng chủ đề này, chưa kiểm tra có video riêng hay chưa).
 - Format: S, C. Mở rộng: L3.
-- Tin cậy: H. Rủi ro: nói "cần 66 ngày" là sai; phải nói "trung bình, dao động 18 đến ước tính 254 ngày".
-- Giới hạn nguồn (audit final): Lally 2010 theo 96 người tự chọn một hành vi hằng ngày trong 12 tuần; hành vi đơn giản (uống nước) nhanh hơn hành vi phức tạp (nhóm chọn tập luyện cần khoảng 1,5 lần thời gian của nhóm ăn uống, theo BPS Research Digest). Không dùng 66 ngày cho thói quen phức tạp như tập gym hay học ngoại ngữ.
+- Tin cậy: H. Rủi ro: nói "cần 66 ngày" là sai; phải nói "trung vị ở một nhóm nhỏ, ước tính của mô hình từ 18 đến 254 ngày"; không gọi 66 là "trung bình".
+- Giới hạn nguồn (audit final): Lally 2010 theo 96 người tự chọn một hành vi hằng ngày trong 12 tuần; trung vị theo loại hành vi ở nhóm khớp tốt: ăn 65, uống 59, vận động 91 ngày, nhưng khác biệt **không có ý nghĩa thống kê** (p = 0,328) và nghiên cứu không đủ cỡ mẫu cho phân tích nhóm con; không dùng con số "tập luyện lâu hơn khoảng 1,5 lần" (BPS) như kết quả (hiệu chỉnh 07/12/2026). Không dùng 66 ngày cho thói quen phức tạp như tập gym hay học ngoại ngữ.
 
 **A18 · Lỡ một ngày không sao, quan trọng là quay lại ngay**
 - Vấn đề: lỡ một buổi là bỏ luôn.
-- Insight: hoàn hảo không cần thiết, quan trọng là quay lại nhanh. Lally 2010: lỡ một lần không ảnh hưởng đáng kể đến quá trình hình thành thói quen; người lỡ rất thường xuyên thì không hình thành được, và chưa biết ngưỡng.
+- Insight: hoàn hảo không cần thiết, quan trọng là quay lại nhanh. Lally 2010: trong nghiên cứu này, bỏ lỡ một lần "không ảnh hưởng đáng kể" tới quá trình hình thành thói quen (hành vi đơn giản, tự chọn); ý "người lỡ rất thường xuyên thì không hình thành được" và "chưa biết ngưỡng" đến từ nguồn thứ cấp (UCL), **chưa đối chiếu với bài gốc** (hiệu chỉnh 07/12/2026).
 - Concept: "Never miss twice" (ch.16).
 - Hook/title: "Bạn bỏ cuộc không phải vì lỡ một ngày, mà vì ngày hôm sau."
 - Vì sao quan tâm: giảm cảm giác tội lỗi, áp dụng ngay.
