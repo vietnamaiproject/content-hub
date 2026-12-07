@@ -2,18 +2,22 @@
 
 Bản lưu từ Doc ngày 07/12/2026. Bản gốc (luôn mới nhất): https://claude.ai/artifact/8iRxL33bj6yTtYRxFpdFnb
 
-## Tài liệu Phase 2 (07/12/2026)
+## Project Status (07/12/2026)
 
-- [phase-1-audit.md](phase-1-audit.md): audit Phase 1, phân loại fact/interpretation/hypothesis, kiểm tra kiến thức sách, mức tin cậy
-- [content-angle-library.md](content-angle-library.md): 36 góc nội dung
-- [content-pillars.md](content-pillars.md): 5 pillar
-- [content-prioritization.md](content-prioritization.md): ma trận chấm điểm và tier
-- [priority-content-concepts.md](priority-content-concepts.md): 15 angle tốt nhất, 5 short, 3 carousel, 3 video dài
-- [content-testing-plan.md](content-testing-plan.md): kế hoạch thử nghiệm 30 ngày
+| Phase | Trạng thái | Deliverables |
+| --- | --- | --- |
+| 1. Nghiên cứu | **Hoàn thành về mặt tài liệu** (đã audit 07/12) | File này (Task 1.1–1.3), [phase-1-audit.md](phase-1-audit.md) |
+| 2. Chiến lược | **Hoàn thành về mặt tài liệu** (đã final audit 07/12); chờ bạn duyệt các thay đổi của final audit | [phase-2-final-audit.md](phase-2-final-audit.md), [content-angle-library.md](content-angle-library.md), [content-pillars.md](content-pillars.md), [content-prioritization.md](content-prioritization.md), [priority-content-concepts.md](priority-content-concepts.md), [content-testing-plan.md](content-testing-plan.md) |
+| 3. Định dạng | **Bước tiếp theo.** Mới có outline, chưa viết playbook | [phase-3-format-strategy-outline.md](phase-3-format-strategy-outline.md) |
+| 4. Lịch đăng | Chưa bắt đầu | |
+| 5. Sản xuất | Chưa bắt đầu. Video #01 (thư mục 2026-12-08-atomic-habits) vẫn là bản nháp cũ dùng hook "37 lần", chưa có giọng đọc, **chưa đăng**; làm lại ở Phase 5 | |
+| 6. Review | Chưa bắt đầu | |
+
+**Quyết định đang chờ bạn:** xem mục "Quyết định cần bạn xác nhận" cuối [phase-3-format-strategy-outline.md](phase-3-format-strategy-outline.md).
 
 ## Phase 1: Nghiên cứu
 
-Phase 1 đã xong cả 3 task (1.1, 1.2, 1.3), kèm flow đề xuất ở cuối file. Atomic Habits có nền tảng đã kiểm chứng: 20 chương xoay quanh Bốn quy luật. Dữ liệu 40 video đối thủ cho thấy đề tài có nhiều người xem nếu nội dung bắt đầu từ vấn đề của người xem, còn short tiếng Việt có tên sách thường ít view, dù chưa tách được ảnh hưởng của quy mô kênh (xem mục Audit Phase 1). Phase 1 đang chờ duyệt trước khi sang Phase 2.
+Phase 1 đã xong cả 3 task (1.1, 1.2, 1.3), kèm flow đề xuất ở cuối file. Atomic Habits có nền tảng đã kiểm chứng: 20 chương xoay quanh Bốn quy luật. Dữ liệu 40 video đối thủ cho thấy đề tài có nhiều người xem nếu nội dung bắt đầu từ vấn đề của người xem, còn short tiếng Việt có tên sách thường ít view, dù chưa tách được ảnh hưởng của quy mô kênh (xem mục Audit Phase 1). Phase 1 đã hoàn thành và đã chuyển sang Phase 2.
 
 ## Task 1.1 · Nền tảng nghiên cứu về sách
 
@@ -38,7 +42,7 @@ Nguồn về cấu trúc: [lịch đọc theo chương của LeanBook.Club](http
 
 | # | Khái niệm | Tác giả nói (chương) | Cách hiểu phổ biến hoặc hiểu sai | Tin cậy |
 | --- | --- | --- | --- | --- |
-| 1 | Cải thiện 1% | Tốt hơn 1% mỗi ngày trong một năm thì tốt hơn khoảng 37 lần, tệ đi 1% thì gần về 0 (ch.1) | Hay bị hiểu theo nghĩa đen. Đây là phép ẩn dụ về lãi kép; giới phê bình gọi phép tính này là "đúng toán, sai thực tế" ([phân tích](https://onde-anima.pages.dev/articoli/atomic-habits-james-clear-review)) | Cao |
+| 1 | Cải thiện 1% | Tốt hơn 1% mỗi ngày trong một năm thì tốt hơn khoảng 37 lần, tệ đi 1% thì gần về 0 (ch.1) | Hay bị hiểu theo nghĩa đen. Đây là phép ẩn dụ về lãi kép; giới phê bình gọi phép tính này là "đúng toán, sai thực tế" ([phân tích](https://onde-anima.pages.dev/articoli/atomic-habits-james-clear-review); nguồn thứ cấp chất lượng thấp, xem [phase-2-final-audit.md](phase-2-final-audit.md)) | Cao |
 | 2 | Hệ thống thắng mục tiêu | Mục tiêu là kết quả, hệ thống là quy trình tạo ra kết quả (ch.1) | Bị rút gọn thành "đừng đặt mục tiêu". Mục tiêu dùng để định hướng, hệ thống mới tạo ra tiến bộ | Cao |
 | 3 | Thói quen dựa trên danh tính | Mỗi hành động là một lá phiếu cho con người bạn muốn trở thành (ch.2) | Dễ bị biến thành "tin là sẽ thành". Ý gốc là chứng minh bằng chiến thắng nhỏ, lặp lại | Cao |
 | 4 | Ba lớp thay đổi | Kết quả, quy trình và danh tính, đổi từ trong ra ngoài (ch.2) | Ít được nói đến trong nội dung Việt Nam | Trung bình |
@@ -47,7 +51,7 @@ Nguồn về cấu trúc: [lịch đọc theo chương của LeanBook.Club](http
 | 7 | Quy tắc 2 phút | Thu nhỏ thói quen mới về mức làm được trong dưới 2 phút (ch.13) | Bị hiểu là "chỉ cần làm 2 phút". Mục đích là làm chủ việc *bắt đầu* | Trung bình |
 | 8 | Xếp chồng thói quen | "Sau khi [thói quen đang có], tôi sẽ [thói quen mới]" (ch.5) | Ít bị hiểu sai; rất dễ ứng dụng ngay | Trung bình |
 | 9 | Thiết kế môi trường | Động lực bị đánh giá quá cao, môi trường thường quan trọng hơn (ch.6). Người "có kỷ luật" né cám dỗ giỏi hơn (ch.7) | Ngược với niềm tin "cứ có ý chí là được", hợp làm góc nhìn trái chiều | Cao (tên chương) |
-| 10 | Lặp lại thắng thời gian | Số lần lặp lại quan trọng hơn số ngày (ch.11) | Huyền thoại "21 ngày" từ bác sĩ Maxwell Maltz (1950s). Nghiên cứu Lally (2010), 96 người: trung bình 66 ngày, dao động 18–254 ngày ([James Clear](https://jamesclear.com/new-habit), [UCL](https://blogs.ucl.ac.uk/bsh/2012/06/29/busting-the-21-days-habit-formation-myth/)) | Cao |
+| 10 | Lặp lại thắng thời gian | Số lần lặp lại quan trọng hơn số ngày (ch.11) | Huyền thoại "21 ngày" từ bác sĩ Maxwell Maltz (1950s). Nghiên cứu Lally (2010), 96 người: trung bình 66 ngày, dao động 18 đến ước tính 254 ngày; trung bình tính trên nhóm khớp mô hình, hành vi tự chọn là đơn giản ([James Clear](https://jamesclear.com/new-habit), [UCL](https://blogs.ucl.ac.uk/bsh/2012/06/29/busting-the-21-days-habit-formation-myth/)) | Cao |
 | 11 | Bỏ thói quen xấu | Đảo ngược 4 quy luật, giảm tiếp xúc với tín hiệu, tăng ma sát (ch.7, 10, 14, 17) | Rất hợp với nỗi đau "nghiện điện thoại" của người 18–35 | Cao |
 | 12 | Theo dõi và phản hồi | Theo dõi thói quen, "không bỏ lỡ hai lần liên tiếp" (ch.16) | Bị đẩy thành áp lực giữ chuỗi hoàn hảo. Ý gốc là được lỡ một lần nhưng quay lại ngay | Trung bình |
 | 13 | Quy tắc Goldilocks | Động lực cao nhất khi việc khó vừa chạm mép năng lực (ch.19) | Gần như chưa có trong nội dung Việt Nam | Cao (tên chương) |
@@ -131,7 +135,7 @@ Bản tiếng Ả Rập và Hindi cũng đạt hàng triệu view ([Dupamicaffei
 Dữ liệu cho thấy một xu hướng, chưa đủ để kết luận chắc chắn. Video mở đầu bằng vấn đề của người xem chiếm đa số trong nhóm nhiều view. Tuy vậy, tiêu đề có tên sách vẫn đạt hàng triệu view khi nằm trên kênh lớn. Nội dung khai thác các vấn đề cụ thể bằng ý tưởng từ Atomic Habits còn ít, nhưng bản thân các chủ đề đó có cạnh tranh cao.
 
 1. **Tiêu đề bán kết quả hoặc vấn đề giữ hai vị trí dẫn đầu, nhưng tiêu đề có tên sách cũng thắng.** Trong nhóm video tiếng Anh về đúng Atomic Habits, top 1 (Escaping Ordinary, 22,4 triệu) dùng lời hứa kết quả; FightMediocrity (4,3 triệu) nêu vấn đề trước. Ngược lại, Antidote (2,9 triệu), Ali Abdaal (3,3 triệu), After Skool và One Percent Better (mỗi kênh 1,6 triệu) đều có tên sách trong tiêu đề; Diary Of A CEO (4,7 triệu) có tên sách ngay đầu tiêu đề. Ở Việt Nam, top AH là "Vận may của bạn ẩn chứa trong thói quen" (1,84 triệu): vế đầu bán lợi ích, tên sách đặt phía sau. Kết luận: Giả thuyết A *phù hợp* với dữ liệu nhưng chưa được chứng minh; bằng chứng mạnh hơn nằm ở hook mở đầu (Task 1.3) so với tiêu đề.
-2. **Short tiếng Việt có tên sách: đa số ít view, nhưng kênh nhỏ là biến gây nhiễu.** YouTube Shorts có tên sách trong mẫu: 6–985 view, tất cả từ kênh nhỏ, đăng trong 10 tháng, nên chưa tách được ảnh hưởng của tên sách với quy mô kênh. TikTok có tên sách: 28–75.200 view (kể cả 21K của @sarah.ngyn và 13,2K của @sachhay_chondoc). Bản trước ghi "100–13.000" là sai. Video cao nhất là dạng người thật giới thiệu sách, không phải tóm tắt faceless. Hook "37 lần" đang được nhiều kênh nhỏ dùng (274 và 100 view): cho thấy hook đã bão hòa, chưa cho thấy hook kém. TikTok "trì hoãn" không nêu tên sách: 8.000–65.000 view, mẫu xếp theo mức liên quan và không cân kênh, nên chỉ là tín hiệu. Hệ quả giữ nguyên: Video #01 làm lại với hook problem-first, và đưa Giả thuyết A vào thử nghiệm có đối chứng trong 30 ngày đầu.
+2. **Short tiếng Việt có tên sách: đa số ít view, nhưng kênh nhỏ là biến gây nhiễu.** YouTube Shorts có tên sách trong mẫu: 6–985 view, tất cả từ kênh nhỏ, đăng trong 10 tháng, nên chưa tách được ảnh hưởng của tên sách với quy mô kênh. TikTok có tên sách: 28–75.200 view (kể cả 21K của @sarah.ngyn và 13,2K của @sachhay_chondoc). Bản trước ghi "100–13.000" là sai. Video cao nhất là dạng người thật giới thiệu sách, không phải tóm tắt faceless. Hook "37 lần" đang được nhiều kênh nhỏ dùng (274 và 100 view): cho thấy hook đã bão hòa, chưa cho thấy hook kém. TikTok "trì hoãn" không nêu tên sách: 8.000–65.000 view, mẫu xếp theo mức liên quan và không cân kênh, nên chỉ là tín hiệu. Hệ quả giữ nguyên: Video #01 làm lại với hook problem-first, và đưa Giả thuyết A vào thử nghiệm theo [content-testing-plan.md](content-testing-plan.md) (đọc hướng, không kết luận nhân quả).
 3. **Hai cách thắng ở video dài:** tóm tắt toàn bộ thật tốt (Escaping Ordinary, Antidote, Better Version) hoặc đào sâu một vấn đề (Psyphoria, Nguyễn Hữu Trí). Ở Việt Nam, tóm tắt toàn bộ đã có người làm tốt (Better Version 1,84 triệu).
 4. **Góc nhìn trái chiều về Atomic Habits là giả thuyết, chưa phải phát hiện.** "Sách self-help bị chửi" (1,42 triệu) nói về nhiều sách, không riêng AH. Review ưu nhược điểm AH tiếng Việt chỉ 10.000–27.600 view: có thể là khoảng trống, cũng có thể là nhu cầu thấp; cần thử.
 5. **Mẫu hook lặp lại:** lời hứa có con số; "lừa não"; phủ định niềm tin kèm bỏ lửng; gói bài học; gói thời lượng. Trong mẫu tiếng Việt, 3/5 video trên 1 triệu view dùng mẫu phủ định kèm bỏ lửng.
@@ -245,8 +249,8 @@ Quy tắc: mỗi video một ý; mỗi đề xuất luôn kèm **title** và **h
 | --- | --- | --- | --- | --- |
 | A (đề xuất) | Bạn không lười, bạn chỉ đang bắt đầu quá to | "Bạn không lười. Bạn chỉ đang bắt đầu quá to." | BẠN KHÔNG LƯỜI | Phủ định niềm tin |
 | B | Vì sao lần nào bạn cũng bỏ cuộc sau 3 ngày? | "Hừng hực ba ngày, rồi bỏ. Lỗi không nằm ở ý chí của bạn." | 3 NGÀY RỒI BỎ? | Cảnh quen thuộc + phủ định |
-| C | Mục tiêu càng to, bạn càng dễ bỏ cuộc | "Đặt mục tiêu càng to, bạn càng dễ bỏ cuộc. Và đây là lý do." | MỤC TIÊU TO = DỄ BỎ | Trái chiều + mở vòng |
+| C (đã loại sau final audit: không có căn cứ trong sách) | Mục tiêu càng to, bạn càng dễ bỏ cuộc | "Đặt mục tiêu càng to, bạn càng dễ bỏ cuộc. Và đây là lý do." | MỤC TIÊU TO = DỄ BỎ | Trái chiều + mở vòng |
 
 Thân video dùng ví dụ đời thường (gym, học tiếng Anh, dậy sớm). TikTok không có ô title, title làm dòng đầu caption. Huyền thoại 21 ngày để dành video riêng: title "21 ngày để tạo thói quen? Sai rồi", hook "21 ngày để có thói quen mới? Nghiên cứu nói khác hẳn."
 
-**Bước tiếp theo:** khi duyệt Phase 1 và flow, vào Phase 2 (thư viện góc nội dung, 4–6 pillar, ma trận chấm điểm). Video #01 làm lại ở Phase 5.
+**Bước tiếp theo:** Phase 3 (định dạng). Video #01 làm lại ở Phase 5. Xem Project Status ở đầu file.
