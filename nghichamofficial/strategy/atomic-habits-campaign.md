@@ -4,7 +4,7 @@ Bản lưu từ Doc ngày 07/12/2026. Bản gốc (luôn mới nhất): https://
 
 ## Phase 1: Nghiên cứu
 
-Phase 1 đã xong cả 3 task (1.1, 1.2, 1.3), kèm flow đề xuất ở cuối file. Atomic Habits có nền tảng đã kiểm chứng: 20 chương xoay quanh Bốn quy luật. Dữ liệu 40 video đối thủ cho thấy đề tài có nhiều người xem nếu nội dung bắt đầu từ vấn đề của người xem, còn kiểu tóm tắt có tên sách ở dạng ngắn tiếng Việt thì gần như không có view. Phase 1 đang chờ duyệt trước khi sang Phase 2.
+Phase 1 đã xong cả 3 task (1.1, 1.2, 1.3), kèm flow đề xuất ở cuối file. Atomic Habits có nền tảng đã kiểm chứng: 20 chương xoay quanh Bốn quy luật. Dữ liệu 40 video đối thủ cho thấy đề tài có nhiều người xem nếu nội dung bắt đầu từ vấn đề của người xem, còn short tiếng Việt có tên sách thường ít view, dù chưa tách được ảnh hưởng của quy mô kênh (xem mục Audit Phase 1). Phase 1 đang chờ duyệt trước khi sang Phase 2.
 
 ## Task 1.1 · Nền tảng nghiên cứu về sách
 
@@ -117,25 +117,43 @@ Bản tiếng Ả Rập và Hindi cũng đạt hàng triệu view ([Dupamicaffei
 
 ## Phát hiện chính từ đối thủ
 
-Thị trường Việt Nam đã thừa bản tóm tắt Atomic Habits, nhưng còn thiếu nội dung giải quyết vấn đề cụ thể lấy ý tưởng từ sách.
+*Đã audit ngày 07/12/2026: các kết luận đã được đối chiếu lại với bảng dữ liệu và sửa chỗ sai. Nhật ký sửa ở mục "Audit Phase 1".*
 
-1. **Bán kết quả hoặc vấn đề, không bán tên sách.** Bốn video tiếng Anh nhiều view nhất đều không mở bằng tên sách. Ở Việt Nam, video về trì hoãn và kỷ luật không nêu tên sách vẫn trên 1 triệu view. Ủng hộ Giả thuyết A (problem-first).
-2. **Short gắn tên sách ở Việt Nam gần như không có view** (6–985 view YouTube, 100–13.000 TikTok). Hook "37 lần" đã bị dùng nhiều (274 và 100 view). TikTok "trì hoãn" thường 10.000–65.000 view.
-3. **Hai cách thắng ở video dài:** tóm tắt toàn bộ thật tốt (đã có người làm ở Việt Nam), hoặc đào sâu một vấn đề (còn ít người làm).
-4. **Góc nhìn trái chiều có chỗ đứng:** "Sách self-help bị chửi" 1,42 triệu, phỏng vấn "mục tiêu đang hạn chế bạn" 4,7 triệu; review ưu nhược điểm AH tiếng Việt chỉ 10.000–27.000.
-5. **Mẫu hook lặp lại:** lời hứa có con số, "lừa não", phủ định niềm tin + bỏ lửng, gói bài học, gói thời lượng. Phủ định + bỏ lửng đang thắng ở Việt Nam.
+Dữ liệu cho thấy một xu hướng, chưa đủ để kết luận chắc chắn. Video mở đầu bằng vấn đề của người xem chiếm đa số trong nhóm nhiều view. Tuy vậy, tiêu đề có tên sách vẫn đạt hàng triệu view khi nằm trên kênh lớn. Nội dung khai thác các vấn đề cụ thể bằng ý tưởng từ Atomic Habits còn ít, nhưng bản thân các chủ đề đó có cạnh tranh cao.
+
+1. **Tiêu đề bán kết quả hoặc vấn đề giữ hai vị trí dẫn đầu, nhưng tiêu đề có tên sách cũng thắng.** Trong nhóm video tiếng Anh về đúng Atomic Habits, top 1 (Escaping Ordinary, 22,4 triệu) dùng lời hứa kết quả; FightMediocrity (4,3 triệu) nêu vấn đề trước. Ngược lại, Antidote (2,9 triệu), Ali Abdaal (3,3 triệu), After Skool và One Percent Better (mỗi kênh 1,6 triệu) đều có tên sách trong tiêu đề; Diary Of A CEO (4,7 triệu) có tên sách ngay đầu tiêu đề. Ở Việt Nam, top AH là "Vận may của bạn ẩn chứa trong thói quen" (1,84 triệu): vế đầu bán lợi ích, tên sách đặt phía sau. Kết luận: Giả thuyết A *phù hợp* với dữ liệu nhưng chưa được chứng minh; bằng chứng mạnh hơn nằm ở hook mở đầu (Task 1.3) so với tiêu đề.
+2. **Short tiếng Việt có tên sách: đa số ít view, nhưng kênh nhỏ là biến gây nhiễu.** YouTube Shorts có tên sách trong mẫu: 6–985 view, tất cả từ kênh nhỏ, đăng trong 10 tháng, nên chưa tách được ảnh hưởng của tên sách với quy mô kênh. TikTok có tên sách: 28–75.200 view (kể cả 21K của @sarah.ngyn và 13,2K của @sachhay_chondoc). Bản trước ghi "100–13.000" là sai. Video cao nhất là dạng người thật giới thiệu sách, không phải tóm tắt faceless. Hook "37 lần" đang được nhiều kênh nhỏ dùng (274 và 100 view): cho thấy hook đã bão hòa, chưa cho thấy hook kém. TikTok "trì hoãn" không nêu tên sách: 8.000–65.000 view, mẫu xếp theo mức liên quan và không cân kênh, nên chỉ là tín hiệu. Hệ quả giữ nguyên: Video #01 làm lại với hook problem-first, và đưa Giả thuyết A vào thử nghiệm có đối chứng trong 30 ngày đầu.
+3. **Hai cách thắng ở video dài:** tóm tắt toàn bộ thật tốt (Escaping Ordinary, Antidote, Better Version) hoặc đào sâu một vấn đề (Psyphoria, Nguyễn Hữu Trí). Ở Việt Nam, tóm tắt toàn bộ đã có người làm tốt (Better Version 1,84 triệu).
+4. **Góc nhìn trái chiều về Atomic Habits là giả thuyết, chưa phải phát hiện.** "Sách self-help bị chửi" (1,42 triệu) nói về nhiều sách, không riêng AH. Review ưu nhược điểm AH tiếng Việt chỉ 10.000–27.600 view: có thể là khoảng trống, cũng có thể là nhu cầu thấp; cần thử.
+5. **Mẫu hook lặp lại:** lời hứa có con số; "lừa não"; phủ định niềm tin kèm bỏ lửng; gói bài học; gói thời lượng. Trong mẫu tiếng Việt, 3/5 video trên 1 triệu view dùng mẫu phủ định kèm bỏ lửng.
 
 ### Chủ đề còn bỏ ngỏ ở Việt Nam
 
-| Chủ đề | Tín hiệu nhu cầu | Cạnh tranh AH tiếng Việt | Khái niệm trong sách |
+| Chủ đề | Tín hiệu nhu cầu (có trong mẫu) | Cạnh tranh chung của chủ đề | Nội dung AH tiếng Việt về chủ đề này | Khái niệm trong sách | Mức tự tin |
+| --- | --- | --- | --- | --- | --- |
+| Trì hoãn, khó bắt đầu | 1,43 triệu và 954K (YouTube); 8K–65K (TikTok) | Cao | Ít | Quy tắc 2 phút, luật ít nỗ lực nhất | Trung bình |
+| Nghiện điện thoại, lướt mạng | 924K, 754K, 479K (YouTube); 55,6K (TikTok) | Cao | Ít | Đảo ngược 4 quy luật, thiết kế môi trường | Trung bình |
+| Kỷ luật không cần ý chí | 1,07 triệu, 1,75 triệu (YouTube); 5,9 triệu (tiếng Anh) | Cao | Ít | Thiết kế môi trường, "Bí mật của tự chủ" | Trung bình |
+| Áp dụng cụ thể (học tiếng Anh, tập thể dục) | 62,6K (1 video) | Chưa đo | Có một số | Xếp chồng thói quen, quy tắc 2 phút | Thấp |
+| Bỏ cuộc sau vài ngày | Chưa có dữ liệu | Chưa đo | Chưa thấy | Goldilocks, "không bỏ lỡ hai lần" | Thấp |
+| Huyền thoại 21 ngày | Chưa có dữ liệu | Chưa đo | Chưa thấy | Lặp lại > thời gian, nghiên cứu Lally | Thấp |
+| Danh tính ("tôi là người…") | Chưa có dữ liệu | Chưa đo | Chưa thấy | Thói quen dựa trên danh tính | Thấp |
+
+Ba chủ đề đầu có nhu cầu rõ nhưng cạnh tranh chung cao (Thai Pham, Nguyễn Hữu Trí, Better Version, TIM VU, Tri Kỷ Cảm Xúc); khoảng trống chỉ nằm ở *cách tiếp cận* bằng cơ chế Atomic Habits. Bốn chủ đề sau chưa có dữ liệu nhu cầu: là ứng viên để thử, chưa phải khoảng trống đã chứng minh.
+
+## Audit Phase 1
+
+| # | Kết luận cũ | Vấn đề khi đối chiếu bảng | Kết luận đã sửa |
 | --- | --- | --- | --- |
-| Nghiện điện thoại, lướt mạng | 924K (YouTube); 55,6K (TikTok) | Thấp | Đảo ngược 4 quy luật, thiết kế môi trường |
-| Trì hoãn, khó bắt đầu | 1,43 triệu (YouTube), 10K–65K (TikTok) | Thấp | Quy tắc 2 phút, luật ít nỗ lực nhất |
-| Kỷ luật không cần ý chí | 1,07 triệu; 5,9 triệu (tiếng Anh) | Thấp | Thiết kế môi trường, "Bí mật của tự chủ" |
-| Bỏ cuộc sau vài ngày, cả thèm chóng chán | Chưa đo riêng | Thấp | Goldilocks, "không bỏ lỡ hai lần" |
-| Huyền thoại 21 ngày | Chưa đo riêng | Rất thấp | Lặp lại > thời gian, nghiên cứu Lally |
-| Áp dụng cụ thể (tiếng Anh, tập thể dục…) | 62,6K | Trung bình | Xếp chồng thói quen, quy tắc 2 phút |
-| Danh tính ("tôi là người…") | Chưa đo riêng | Thấp | Thói quen dựa trên danh tính |
+| 1 | Bốn video tiếng Anh nhiều view nhất không mở bằng tên sách | Top 4 gồm 2 video không về AH (TED, Psyphoria); Diary Of A CEO có tên sách trong tiêu đề; Antidote, Ali Abdaal, After Skool có tên sách vẫn 1,6–3,3 triệu | Tiêu đề outcome/problem-first giữ top 1 và top 3 trong nhóm AH; book-first cũng thắng trên kênh lớn |
+| 2 | Short tiếng Việt có tên sách "gần như không có view"; TikTok 100–13.000 | Bảng có TikTok 21K, bản quét có 75,2K; Shorts YouTube đều từ kênh nhỏ | YouTube Shorts 6–985, TikTok 28–75K; kênh nhỏ là biến gây nhiễu |
+| 3 | 11/12 video mở đầu bằng tình huống | Better Version nêu tên sách ngay sau lời chào | 10/12 |
+| 4 | Trì hoãn, điện thoại, kỷ luật: "cạnh tranh thấp" | Mới đo cạnh tranh của nội dung AH, chưa đo chủ đề; database có nhiều video >1 triệu về các chủ đề này | Cạnh tranh chủ đề cao; khoảng trống ở cách tiếp cận bằng AH |
+| 5 | Bốn chủ đề "bỏ ngỏ" | Không có dữ liệu nhu cầu | Ứng viên để thử, tự tin thấp |
+| 6 | Góc trái chiều "có chỗ đứng" | Video 1,42 triệu nói nhiều sách; review AH 10–27K | Hạ thành giả thuyết |
+| 7 | Giả thuyết A "được ủng hộ" | Chưa đối chứng quy mô kênh, tuổi video, nền tảng | "Phù hợp với dữ liệu", cần thử A/B |
+
+**Chỗ dữ liệu chưa đủ để kết luận chung:** không có số liệu giữ chân, share, save; view bị chi phối bởi quy mô kênh và tuổi video; mẫu TikTok khoảng 20 video, xếp theo mức liên quan; chưa có Facebook và Instagram; phân tích mở đầu chỉ dựa trên transcript, chưa xem hình.
 
 ## Giới hạn dữ liệu và quyết định
 
@@ -148,7 +166,7 @@ Thị trường Việt Nam đã thừa bản tóm tắt Atomic Habits, nhưng c�
 
 ## Task 1.3 · Phân tích ngược 12 video mạnh nhất
 
-11/12 video mở đầu bằng tình huống hoặc niềm tin của người xem; ngoại lệ là short của Ali Abdaal (đã có thương hiệu cá nhân lớn). Tên sách chỉ xuất hiện sau giây 10–30, làm nguồn uy tín. Phân tích dựa trên transcript 55 giây đầu, đoạn giữa và 30 giây cuối, đọc ngày 07/12/2026.
+10/12 video mở đầu bằng tình huống hoặc niềm tin của người xem; ngoại lệ là short của Ali Abdaal (đã có thương hiệu cá nhân lớn) và Better Version (chào kênh rồi nêu tên sách ngay). Ở 10 video còn lại, tên sách xuất hiện sau giây 10–40, làm nguồn uy tín. Phân tích dựa trên transcript 55 giây đầu, đoạn giữa và 30 giây cuối, đọc ngày 07/12/2026.
 
 | Video | Hook mở đầu | Lời hứa | Cấu trúc | Cơ chế giữ chân | CTA |
 | --- | --- | --- | --- | --- | --- |
