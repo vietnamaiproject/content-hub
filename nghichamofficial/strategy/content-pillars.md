@@ -33,7 +33,7 @@ Tỷ trọng là đề xuất ban đầu, điều chỉnh sau 30 ngày theo [con
 - **Mục tiêu trong hệ thống:** kéo người xem mới. Đây là nỗi đau phổ biến nhất, phù hợp hook "phủ định niềm tin".
 - **Khán giả chính:** người mới bắt đầu tự cải thiện (Segment A), người trẻ quá tải (Segment C).
 - **Vấn đề giải quyết:** trì hoãn, kế hoạch mơ hồ, chuẩn bị mãi không làm, thiếu kỷ luật.
-- **Angle tiêu biểu:** A01, A02, A03, A04, A05, A06, A07, A08.
+- **Angle tiêu biểu:** A01, A02, A03, A04, A06, A07, A08.
 - **Khái niệm sách:** quy tắc 2 phút, luật ít nỗ lực nhất, ý định thực hiện, khoảnh khắc quyết định, gộp cám dỗ, cam kết trước, chuyển động và hành động.
 - **Mở rộng sang sách khác:** *The Now Habit*, *Eat That Frog*, *Willpower* (Baumeister), *Getting Things Done*.
 - **Định dạng:** short là chính; carousel cho công cụ (A04); video dài L1.
