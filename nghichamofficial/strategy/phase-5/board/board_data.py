@@ -49,8 +49,6 @@ BLOCKERS = [dict(id="B-TTS", item="S2 (và mọi short)", blocker="Chưa có cô
             dict(id="B-POST", item="Đường đăng", blocker="Buffer và Meta API chưa chạy thử (carousel 4:5, Reels)", needs="Thử trước Day 1 (R0)")]
 if __name__ == "__main__":
     (HERE / "board.json").write_text(json.dumps({"updated": UPDATED, "items": ITEMS, "backlog": BACKLOG, "blockers": BLOCKERS}, ensure_ascii=False, indent=1))
-    for name, rows in (("items", ITEMS), ("backlog", BACKLOG), ("blockers", BLOCKERS)):
-        (HERE / f"{name}.json").write_text(json.dumps(rows, ensure_ascii=False))
     L = [f"# Phase 5 · 00 · Content Production Board · Atomic Habits",
          "", f"**Nguồn dữ liệu quản lý chính thức.** Cập nhật {UPDATED}. Sinh từ [board/board_data.py](board/board_data.py); Claude Artifact là giao diện xem: https://claude.ai/artifact/9h2cvfLtMiBRRf5fkTomA1 (dữ liệu cập nhật tay từ file này). **Không mục nào Owner Approved.**",
          "", "## Tổng quan", "",
