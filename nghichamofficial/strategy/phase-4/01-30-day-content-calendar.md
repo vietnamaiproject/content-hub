@@ -1,0 +1,134 @@
+# Phase 4 · 01 · Lịch nội dung 30 ngày · Nghĩ Chậm (Atomic Habits)
+
+**Trạng thái: bản đề xuất để chủ dự án review.** Đây là lịch, không phải sản xuất: chưa có script, media, carousel thành phẩm hay bài đăng; không `post.json`. Cơ sở: [00-phase-4-calendar-strategy.md](00-phase-4-calendar-strategy.md) (giả định, công suất), [02-experiment-and-measurement-schedule.md](02-experiment-and-measurement-schedule.md) (thử nghiệm, mốc đo), [priority-content-concepts.md](../priority-content-concepts.md), [content-testing-plan.md](../content-testing-plan.md), Phase 3.
+
+**Day 1 là ngày đăng bài đầu tiên** (chưa có ngày thực tế; không dùng ngày hiện tại). Lịch không gán thứ trong tuần. Mọi giờ theo **Asia/Ho_Chi_Minh** và là **giả định vận hành, không phải kết luận từ dữ liệu** (kênh chưa có analytics).
+
+## 1. Tóm tắt
+
+| Mục | Số |
+| --- | --- |
+| Nội dung | 7 short (S1–S5, T1, T2) + 3 carousel (C1–C3) + 1 video dài có điều kiện (L1) |
+| Lượt phân phối | TikTok 7 · YouTube Shorts 7 · Facebook Reels 7 · Instagram 3 (carousel) · YouTube 1 (L1, có điều kiện) = **24 lượt mặc định + L1** |
+| Ngày đăng | 10 ngày chắc chắn (Day 1, 3, 5, 8, 10, 12, 16, 19, 21, 23) + L1 ở Day 27 nếu qua cổng |
+| Nhịp theo tuần | Tuần 1: 3 · Tuần 2: 3 · Tuần 3: 3 · Tuần 4: 1 (+L1 có điều kiện) · Tuần 5 (Day 29–30): không đăng, chỉ tổng kết |
+| Nhịp giữa hai lần đăng | 2–4 ngày; không có ngày nào đăng hai nội dung |
+| Thử nghiệm | H1a (S2, S5) · H6 (S1, S3), hai cặp tách rời |
+| Bản dựng ước tính | 11 bản short (S2, S5, S1, S3 mỗi video 2 bản; S4, T1, T2 một bản) + 22 slide carousel + L1; chưa đo thời gian dựng thực tế |
+
+## 2. Danh mục nội dung (truy ngược về angle và pillar)
+
+| ID | Pillar | Angle | Tiêu đề làm việc | Kiểu | Ngày | Kiểu kể (Phase 3) |
+|---|---|---|---|---|---|---|
+| S2 | P1 | A01 | Bạn không lười, bạn chỉ đang bắt đầu quá to | Short | 1 | Reframe |
+| C1 | P3 | A18 | Lỡ một ngày rồi? Làm 4 việc này | Carousel | 3 | Công cụ/checklist |
+| S5 | P1 | A08 | Mua khóa học không làm bạn giỏi lên | Short | 5 | Thí nghiệm 2 phút |
+| S1 | P3 | A16 | Vì sao lần nào bạn cũng bỏ cuộc sau 3 ngày? | Short | 8 | Problem–Solution |
+| C2 | P2 | A10+A12 | Phòng ngủ ít điện thoại hơn: 6 thay đổi nhỏ | Carousel | 10 | Công cụ/checklist |
+| S3 | P2 | A09 | Bạn vừa mở điện thoại. Bạn có nhớ vì sao không? | Short | 12 | Giải thích hành vi |
+| T1 | P5 | A31 | 1%: đúng toán, sai đời | Short | 16 | Review công bằng |
+| S4 | P3 | A17 | 21 ngày để tạo thói quen? Sai rồi | Short | 19 | Myth check |
+| C3 | P1 | A04 | Một câu biến “để mai” thành kế hoạch thật | Carousel | 21 | Công cụ/checklist |
+| T2 | P4 | A26 | Đổi thói quen, có khi phải đổi nhóm chat | Short | 23 | Vi mô truyện |
+| L1 | P1 | A02+A08+A01+A04 | Vì sao bạn biết hết mà vẫn không làm? | Long-form | 27 | Người xem là nhân vật chính, dòng thời gian |
+
+Tiêu đề lấy từ [priority-content-concepts.md](../priority-content-concepts.md); T1 và T2 theo danh sách 15 angle. Lời hứa của T1, T2 do Phase 4 diễn đạt từ mô tả kiểu kể ở Phase 3 (Phase 2 chưa viết bảng lời hứa cho hai nội dung này). **Hook của S1–S4 chưa được rút gọn và duyệt (cổng G1)**; lịch không công bố hook cuối.
+
+## 3. Lịch theo ngày (Day 1–30)
+
+| Day | Wk | Đăng (20:00 TikTok/Shorts/Instagram/YouTube; 21:30 Facebook Reels) | Ghi số liệu trong ngày | Mốc |
+|---|---|---|---|---|
+| 1 | 1 | S2 (Short) | — |  |
+| 2 | 1 | — | S2 24 giờ |  |
+| 3 | 1 | C1 (Carousel) | — |  |
+| 4 | 1 | — | C1 24 giờ |  |
+| 5 | 1 | S5 (Short) | — |  |
+| 6 | 1 | — | S5 24 giờ |  |
+| 7 | 1 | — | — | Hết tuần 1 |
+| 8 | 2 | S1 (Short) | S2 7 ngày |  |
+| 9 | 2 | — | S1 24 giờ |  |
+| 10 | 2 | C2 (Carousel) | C1 7 ngày |  |
+| 11 | 2 | — | C2 24 giờ |  |
+| 12 | 2 | S3 (Short) | S5 7 ngày |  |
+| 13 | 2 | — | S3 24 giờ |  |
+| 14 | 2 | — | — | **Checkpoint ngày 14** (quyết định L1) |
+| 15 | 3 | — | S1 7 ngày |  |
+| 16 | 3 | T1 (Short) | — |  |
+| 17 | 3 | — | C2 7 ngày, T1 24 giờ |  |
+| 18 | 3 | — | — |  |
+| 19 | 3 | S4 (Short) | S3 7 ngày |  |
+| 20 | 3 | — | S4 24 giờ |  |
+| 21 | 3 | C3 (Carousel) | — | **Mốc 21** (đọc H6, kiểm tra sản xuất L1) |
+| 22 | 4 | — | C3 24 giờ |  |
+| 23 | 4 | T2 (Short) | T1 7 ngày |  |
+| 24 | 4 | — | T2 24 giờ |  |
+| 25 | 4 | — | — |  |
+| 26 | 4 | — | S4 7 ngày |  |
+| 27 | 4 | L1 (Long-form) · **có điều kiện** | — |  |
+| 28 | 4 | — | C3 7 ngày, L1 24 giờ |  |
+| 29 | 5 | — | — |  |
+| 30 | 5 | — | T2 7 ngày | **Checkpoint ngày 30** (tổng kết, chuẩn bị Phase 6) |
+
+## 4. Lịch phân phối đa nền tảng (24 lượt + L1)
+
+Chú giải: **Variant**: bản hook (H1a) hoặc bản CTA (H6); Facebook Reels luôn dùng **bản TikTok** (master của kênh, không watermark) với caption riêng và **không dùng để đọc H1a/H6**. **Metrics**: M1 short, M1+ short có nhấn mạnh giữ chân (H1a), M4 short có đếm bình luận theo CTA (H6), M2 carousel, M3 video dài; định nghĩa ở [02](02-experiment-and-measurement-schedule.md) mục 6. **Gate / Dependency**: G1–G5 là cổng của Phase 3 ([06](../phase-3/06-production-workflow-qc.md)); mỗi nội dung phải qua G5 **muộn nhất 24 giờ trước giờ đăng** (giả định vận hành); R0 = điều kiện khởi động Day 1 ([00](00-phase-4-calendar-strategy.md) mục 6); PRO = bản thử trước theo quy tắc pilot-first; X1 = hook H1a qua G1; X2 = văn bản CTA chung (đề xuất ở [00](00-phase-4-calendar-strategy.md) mục 3) qua G1; LAL = **claim Lally** (xem mục 7); ATT = nêu đúng nguồn Duhigg (vòng 3 bước) và Clear (4 giai đoạn); L1G = cổng L1 ([02](02-experiment-and-measurement-schedule.md) mục 8); BUF = đường đăng qua Buffer chưa chạy thử; META = đường đăng qua GitHub Actions + Meta API chưa chạy thử (≤ 90 giây cho Reels; carousel 4:5 chưa thử).
+
+| Day | Wk | ID | Pillar | Angle | Tiêu đề làm việc | Lời hứa | Format | Platform | Experiment | Variant | Giờ (ICT) | CTA type | Metrics | Gate / Dependency |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 1 | S2 | P1 | A01 | Bạn không lười, bạn chỉ đang bắt đầu quá to | Biết cách bắt đầu một việc trong 2 phút | Short | TikTok | H1a | Hook X (phủ định) | 20:00 | gắn nội dung: Việc 2 phút của bạn là gì? | M1+ | G1–G5; R0; X1 (hook Y của S2 chưa có, hook X 10 từ: định ở G1); PRO; BUF |
+| 1 | 1 | S2 | P1 | A01 | Bạn không lười, bạn chỉ đang bắt đầu quá to | Biết cách bắt đầu một việc trong 2 phút | Short | YouTube Shorts | H1a | Hook Y (cảnh) | 20:00 | gắn nội dung: Việc 2 phút của bạn là gì? | M1+ | G1–G5; R0; X1 (hook Y của S2 chưa có, hook X 10 từ: định ở G1); PRO; BUF |
+| 1 | 1 | S2 | P1 | A01 | Bạn không lười, bạn chỉ đang bắt đầu quá to | Biết cách bắt đầu một việc trong 2 phút | Short | Facebook Reels | quan sát (ngoài H1a) | Bản TikTok (Hook X) | 21:30 | gắn nội dung: Việc 2 phút của bạn là gì? | M1 | G1–G5; R0; X1 (hook Y của S2 chưa có, hook X 10 từ: định ở G1); PRO; META≤90s |
+| 3 | 1 | C1 | P3 | A18 | Lỡ một ngày rồi? Làm 4 việc này | Kế hoạch quay lại sau khi lỡ ngày | Carousel | Instagram | quan sát (H3 mặc định, Loại 2) | một bản | 20:00 | Lưu lại + “Việc đầu tiên bạn sẽ làm sau khi lỡ một ngày?” | M2 | G1–G5; PRO (bản thử carousel); LAL; đường đăng 4:5 chưa thử; META 4:5 |
+| 5 | 1 | S5 | P1 | A08 | Mua khóa học không làm bạn giỏi lên | Phân biệt “chuẩn bị” và “làm” | Short | TikTok | H1a | Hook Y (tình huống) | 20:00 | gắn nội dung: Xong rồi thì viết ba câu của bạn vào bình luận. | M1+ | G1–G5; S2 qua G4 trước khi dựng S5; X1 (hook Y nghe thử ở G3); BUF |
+| 5 | 1 | S5 | P1 | A08 | Mua khóa học không làm bạn giỏi lên | Phân biệt “chuẩn bị” và “làm” | Short | YouTube Shorts | H1a | Hook X (phủ định) | 20:00 | gắn nội dung: Xong rồi thì viết ba câu của bạn vào bình luận. | M1+ | G1–G5; S2 qua G4 trước khi dựng S5; X1 (hook Y nghe thử ở G3); BUF |
+| 5 | 1 | S5 | P1 | A08 | Mua khóa học không làm bạn giỏi lên | Phân biệt “chuẩn bị” và “làm” | Short | Facebook Reels | quan sát (ngoài H1a) | Bản TikTok (Hook Y) | 21:30 | gắn nội dung: Xong rồi thì viết ba câu của bạn vào bình luận. | M1 | G1–G5; S2 qua G4 trước khi dựng S5; X1 (hook Y nghe thử ở G3); META≤90s |
+| 8 | 2 | S1 | P3 | A16 | Vì sao lần nào bạn cũng bỏ cuộc sau 3 ngày? | Hiểu vì sao bỏ cuộc giữa chừng và có cách lên kế hoạch khó bỏ hơn | Short | TikTok | H6 | CTA gắn nội dung | 20:00 | gắn nội dung: Bản tối thiểu của bạn là gì? | M4 | G1–G5; X2 (CTA chung qua G1); rút gọn hook ở G1; BUF |
+| 8 | 2 | S1 | P3 | A16 | Vì sao lần nào bạn cũng bỏ cuộc sau 3 ngày? | Hiểu vì sao bỏ cuộc giữa chừng và có cách lên kế hoạch khó bỏ hơn | Short | YouTube Shorts | H6 | CTA chung | 20:00 | chung: Bạn đang kẹt ở đâu? Viết một dòng bên dưới. | M4 | G1–G5; X2 (CTA chung qua G1); rút gọn hook ở G1; BUF |
+| 8 | 2 | S1 | P3 | A16 | Vì sao lần nào bạn cũng bỏ cuộc sau 3 ngày? | Hiểu vì sao bỏ cuộc giữa chừng và có cách lên kế hoạch khó bỏ hơn | Short | Facebook Reels | quan sát (ngoài H6) | Bản TikTok (CTA gắn nội dung) | 21:30 | gắn nội dung: Bản tối thiểu của bạn là gì? | M1 | G1–G5; X2 (CTA chung qua G1); rút gọn hook ở G1; META≤90s |
+| 10 | 2 | C2 | P2 | A10+A12 | Phòng ngủ ít điện thoại hơn: 6 thay đổi nhỏ | Sắp xếp lại phòng ngủ để ít lướt điện thoại hơn, không cần ý chí | Carousel | Instagram | quan sát (H3 mặc định, Loại 2) | một bản | 20:00 | Lưu lại + một câu hỏi cụ thể (soạn ở Phase 5) | M2 | G1–G5; giữ kiểu checklist (A4); META 4:5 |
+| 12 | 2 | S3 | P2 | A09 | Bạn vừa mở điện thoại. Bạn có nhớ vì sao không? | Nhận ra vòng lặp khiến bạn cầm máy | Short | TikTok | H6 | CTA chung | 20:00 | chung: Bạn đang kẹt ở đâu? Viết một dòng bên dưới. | M4 | G1–G5; X2; ATT; không dùng “nghiện”, dopamine; BUF |
+| 12 | 2 | S3 | P2 | A09 | Bạn vừa mở điện thoại. Bạn có nhớ vì sao không? | Nhận ra vòng lặp khiến bạn cầm máy | Short | YouTube Shorts | H6 | CTA gắn nội dung | 20:00 | gắn nội dung: Thời điểm bạn cầm máy nhiều nhất? | M4 | G1–G5; X2; ATT; không dùng “nghiện”, dopamine; BUF |
+| 12 | 2 | S3 | P2 | A09 | Bạn vừa mở điện thoại. Bạn có nhớ vì sao không? | Nhận ra vòng lặp khiến bạn cầm máy | Short | Facebook Reels | quan sát (ngoài H6) | Bản TikTok (CTA chung) | 21:30 | chung: Bạn đang kẹt ở đâu? Viết một dòng bên dưới. | M1 | G1–G5; X2; ATT; không dùng “nghiện”, dopamine; META≤90s |
+| 16 | 3 | T1 | P5 | A31 | 1%: đúng toán, sai đời | Hiểu ý “1% mỗi ngày” đúng ở đâu và giới hạn ở đâu (diễn đạt của Phase 4 từ Phase 3 mục 3.7) | Short | TikTok | quan sát (H4 Loại 2) | một bản | 20:00 | gắn nội dung: Bạn đồng ý hay không? Viết lý do. | M1 | G1–G5; 1,01^365 = minh họa của Clear; nguồn phê bình thứ cấp = suy luận; BUF |
+| 16 | 3 | T1 | P5 | A31 | 1%: đúng toán, sai đời | Hiểu ý “1% mỗi ngày” đúng ở đâu và giới hạn ở đâu (diễn đạt của Phase 4 từ Phase 3 mục 3.7) | Short | YouTube Shorts | quan sát (H4 Loại 2) | một bản | 20:00 | gắn nội dung: Bạn đồng ý hay không? Viết lý do. | M1 | G1–G5; 1,01^365 = minh họa của Clear; nguồn phê bình thứ cấp = suy luận; BUF |
+| 16 | 3 | T1 | P5 | A31 | 1%: đúng toán, sai đời | Hiểu ý “1% mỗi ngày” đúng ở đâu và giới hạn ở đâu (diễn đạt của Phase 4 từ Phase 3 mục 3.7) | Short | Facebook Reels | quan sát (H4 Loại 2) | Bản TikTok | 21:30 | gắn nội dung: Bạn đồng ý hay không? Viết lý do. | M1 | G1–G5; 1,01^365 = minh họa của Clear; nguồn phê bình thứ cấp = suy luận; META≤90s |
+| 19 | 3 | S4 | P3 | A17 | 21 ngày để tạo thói quen? Sai rồi | Biết sự thật về thời gian tạo thói quen | Short | TikTok | quan sát (so concept với S1, H2 Loại 2) | một bản | 20:00 | gắn nội dung: Thói quen bạn đang xây là gì? | M1 | G1–G5; LAL; rút gọn hook ở G1; BUF |
+| 19 | 3 | S4 | P3 | A17 | 21 ngày để tạo thói quen? Sai rồi | Biết sự thật về thời gian tạo thói quen | Short | YouTube Shorts | quan sát (so concept với S1, H2 Loại 2) | một bản | 20:00 | gắn nội dung: Thói quen bạn đang xây là gì? | M1 | G1–G5; LAL; rút gọn hook ở G1; BUF |
+| 19 | 3 | S4 | P3 | A17 | 21 ngày để tạo thói quen? Sai rồi | Biết sự thật về thời gian tạo thói quen | Short | Facebook Reels | quan sát (so concept với S1, H2 Loại 2) | Bản TikTok | 21:30 | gắn nội dung: Thói quen bạn đang xây là gì? | M1 | G1–G5; LAL; rút gọn hook ở G1; META≤90s |
+| 21 | 3 | C3 | P1 | A04 | Một câu biến “để mai” thành kế hoạch thật | Công thức một câu để viết kế hoạch có giờ và địa điểm | Carousel | Instagram | quan sát (H3 mặc định, Loại 2) | một bản | 20:00 | Lưu lại + một câu hỏi cụ thể (soạn ở Phase 5) | M2 | G1–G5; không dùng 91% / 35%; META 4:5 |
+| 23 | 4 | T2 | P4 | A26 | Đổi thói quen, có khi phải đổi nhóm chat | Nhận ra vai trò của nhóm xã hội và thử một thay đổi nhỏ trong một tuần (diễn đạt của Phase 4 từ Phase 3 mục 3.6) | Short | TikTok | quan sát (Loại 3) | một bản | 20:00 | gắn nội dung: Một câu hỏi gắn nội dung (chữ chưa định ở Phase 3) | M1 | G1–G5; nhân vật hư cấu ghi rõ; không kết luận “người xung quanh độc hại”; BUF |
+| 23 | 4 | T2 | P4 | A26 | Đổi thói quen, có khi phải đổi nhóm chat | Nhận ra vai trò của nhóm xã hội và thử một thay đổi nhỏ trong một tuần (diễn đạt của Phase 4 từ Phase 3 mục 3.6) | Short | YouTube Shorts | quan sát (Loại 3) | một bản | 20:00 | gắn nội dung: Một câu hỏi gắn nội dung (chữ chưa định ở Phase 3) | M1 | G1–G5; nhân vật hư cấu ghi rõ; không kết luận “người xung quanh độc hại”; BUF |
+| 23 | 4 | T2 | P4 | A26 | Đổi thói quen, có khi phải đổi nhóm chat | Nhận ra vai trò của nhóm xã hội và thử một thay đổi nhỏ trong một tuần (diễn đạt của Phase 4 từ Phase 3 mục 3.6) | Short | Facebook Reels | quan sát (Loại 3) | Bản TikTok | 21:30 | gắn nội dung: Một câu hỏi gắn nội dung (chữ chưa định ở Phase 3) | M1 | G1–G5; nhân vật hư cấu ghi rõ; không kết luận “người xung quanh độc hại”; META≤90s |
+| 27 | 4 | L1 | P1 | A02+A08+A01+A04 | Vì sao bạn biết hết mà vẫn không làm? | Hiểu 4 lý do thường gặp khiến ta hoãn và có kế hoạch bắt đầu 7 ngày | Long-form | YouTube | quan sát (không thử nghiệm) | một bản | 20:00 | Một CTA (soạn ở Phase 5) | M3 | G1–G5; L1G (cổng ngày 14) + mốc 21; có thể không đăng; BUF/YT |
+
+**Tên hook, CTA là văn bản tham khảo từ Phase 3, không phải script.** Hook của H1a: S5 hook X "Mua khóa tiếng Anh chưa chắc tiến bộ." và hook Y "Ba khóa tiếng Anh. Lần cuối bạn nói?" ([01](../phase-3/01-short-form-playbook.md) mục 3.5). S2: hook X là hook Phase 2 ("Bạn không lười. Bạn chỉ đang bắt đầu quá to.", 10 từ, vượt giới hạn 8 từ của Phase 3, rút gọn ở G1); **hook Y của S2 chưa được định nghĩa ở Phase 3** (chỉ ghi "một hook cảnh"), phải viết và duyệt ở G1 trước khi chốt ngày đăng S2.
+
+## 5. Kiểm tra khác biệt giữa các short liên tiếp (bảy trục)
+
+Thứ tự đăng short: S2 → S5 → S1 → S3 → T1 → S4 → T2. Thẻ trục dưới đây là **đề xuất lập kế hoạch**, kiểm lại ở bước storyboard (công đoạn 5 của [06](../phase-3/06-production-workflow-qc.md)). Hook S2 và S5 khác nhau giữa TikTok và Shorts theo thiết kế H1a, nên đã kiểm hai dòng nền tảng riêng.
+
+| ID | Kiểu kể | Hook TikTok / Shorts | Dạng hình ảnh | Nhịp | Bối cảnh | Cách kết | Độ dài |
+|---|---|---|---|---|---|---|---|
+| S2 | Reframe | phủ định / cảnh | hai nửa đối xứng | chậm, 4–5 cảnh | một người, hai cách giải thích | câu hỏi | 35–45s |
+| S5 | Thí nghiệm 2 phút | cảnh / phủ định | cảnh đối lập + thẻ tạm dừng tĩnh | 3–4 cảnh, có điểm dừng | học tiếng Anh | thẻ giao việc | 35–45s |
+| S1 | Problem–Solution | tình huống đời | chữ + chuyển động | 5–8 cảnh, nhanh dần | kế hoạch ngày 1/3/4 | việc làm | 35–45s |
+| S3 | Giải thích hành vi | câu hỏi khoảnh khắc | sơ đồ vòng lặp trên cảnh điện thoại | mỗi bước một cảnh | điện thoại, ngôi thứ nhất | câu hỏi | 30–40s |
+| T1 | Review công bằng | đối lập | hai cột đúng/giới hạn | lặp cấu trúc cột | phép tính và đời sống | câu hỏi | 35–45s |
+| S4 | Myth check | con số bị hiểu sai | infographic lịch/số | một con số mỗi lúc | nguồn gốc và nghiên cứu | việc làm | 30–40s |
+| T2 | Vi mô truyện | mở truyện | minh họa nhân vật hư cấu | chậm, nhiều khoảng lặng | nhóm chat (hư cấu) | khoảng lặng | 35–45s |
+
+Kết quả (đã chạy bằng script, chi tiết ở [03](03-phase-4-final-audit.md)): hai short liên tiếp khác 6–7 trên 7 trục ở cả hai dòng nền tảng; kiểu kể khác nhau ở mọi cặp liên tiếp; không có hai short liên tiếp trùng loại hook, dạng hình ảnh hay cách kết; không dùng cùng một CTA hai lần liền trên một dòng nền tảng. Bảy kiểu kể đều khác nhau nên không có chuỗi lặp một khuôn kể. Lưu ý: carousel và L1 nằm xen giữa nên không ảnh hưởng quy tắc "short liên tiếp".
+
+## 6. Quy tắc vận hành lịch
+
+1. **Không đăng sớm hơn hoặc dồn bù.** Nội dung chưa qua G5 đúng hạn thì ô đó **trượt**, các ô sau giữ khoảng cách ≥ 2 ngày; không đăng vội để đủ số.
+2. **Cặp H1a/H6 phải đăng đủ cả hai nền tảng cùng ngày, cùng giờ.** Nếu một nền tảng lỗi đăng: ghi lỗi vào nhật ký yếu tố ngoài kiểm soát, đăng bù trong cùng ngày; nếu không bù được trong 24 giờ, **không đọc cặp đó** (vẫn giữ bài đã đăng).
+3. **Nếu một video của cặp H1a/H6 chưa sẵn sàng, hoãn cả cặp** (không đăng một nửa rồi đợi nửa còn lại).
+4. **Không đổi thứ tự** nếu không kiểm lại quy tắc khác biệt ≥ 3 trục.
+5. Ngày 14 là điểm dừng: chỉ quyết định L1, **không đổi chiến lược** ([content-testing-plan.md](../content-testing-plan.md): ngày 1–14 thu dữ liệu).
+
+## 7. Điều kiện cần giải quyết trước khi viết script (không tự sửa Phase 1/2)
+
+- **Claim Lally 2010 (S4, C1; L3 không nằm trong lịch):** Phase 3 phát hiện sổ claim Phase 2 còn ghi "trung bình 66 ngày". Lịch và mô tả nội dung **không sao chép** cách nói này (S4 chỉ ghi "kể sự thật về thời gian tạo thói quen"). **Trước khi viết script S4, C1 hoặc nội dung khác dùng claim Lally: hoàn tất hiệu chỉnh sổ claim ở Phase 2 và đối chiếu nguồn gốc** (ở Phase 3 DOI và trang Wiley chưa mở được; số liệu dựa vào Crossref và bản CORE). Việc này thuộc chủ dự án, ngoài phạm vi Phase 4. **Lưu ý thứ tự:** C1 đăng ở Day 3 (bản thử carousel), nên claim Lally phải xong **trước khi viết script C1**, tức trước R0; nếu chưa kịp, có thể hoán C1 và C3 (C3 không dùng Lally) — đây là lựa chọn chờ chủ dự án, lịch này chưa áp dụng.
+- **Hook S1–S4** rút gọn và duyệt ở G1; bảng trên chỉ có tiêu đề làm việc.
+- **B1–B8 (TTS, art direction, mã màu, chuyển động, nhạc/footage, quy trình G0/G3/G4/G5): vẫn Pending Owner Approval**, không bị chốt bởi lịch.
