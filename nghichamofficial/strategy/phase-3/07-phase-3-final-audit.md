@@ -1,6 +1,6 @@
 # Phase 3 · 07 · Final Audit · Nghĩ Chậm
 
-**Trạng thái: chờ chủ dự án review. Phase 3 chưa được duyệt.** Tài liệu này trình bày kết quả tự kiểm; không có nội dung nào ở đây thay thế quyết định của chủ dự án. Không đổi quyết định chiến lược, pillar hay điểm của Phase 2; không ghi đè tài liệu Phase 1 và Phase 2.
+**Trạng thái: Pending Owner Approval. Phase 3 chưa được duyệt** (đã qua một vòng chỉnh sửa cuối theo review, xem mục 8). Tài liệu này trình bày kết quả tự kiểm; không có nội dung nào ở đây thay thế quyết định của chủ dự án. Không đổi quyết định chiến lược, pillar hay điểm của Phase 2; không ghi đè tài liệu Phase 1 và Phase 2.
 
 ## Bộ tài liệu Phase 3
 
@@ -49,8 +49,8 @@ Kết luận: **các playbook đủ làm tiêu chuẩn viết script (Phase 5) v
 2. **Nhịp đọc 3,6 âm tiết/giây** (từ `build.py`) và mọi mốc giây của beat sheet.
 3. **Cỡ chữ tối thiểu 42 px, ≤ 36 ký tự mỗi dòng phụ đề, ≤ 6 từ thumbnail, ≤ 8 từ hook:** chưa thử đọc trên điện thoại.
 4. **Nhịp thị giác 8–15 giây** cho video dài: giả thuyết.
-5. Chuyển động (`xfade`, `zoompan`): bộ lọc có mặt, **chưa chứng minh cho kết quả đạt chuẩn**.
-6. Đăng carousel 4:5 và video 90 giây qua GitHub Actions/Meta API và Buffer: chưa kiểm thử.
+5. Chuyển động (`xfade`, `zoompan`): đã chạy thử kỹ thuật (07/12/2026) nhưng **chưa xem chất lượng, chưa dùng trong quy trình**; `drawtext`/`subtitles` chưa chạy.
+6. Đăng carousel 4:5 và video 90 giây qua GitHub Actions/Meta API và Buffer: **chưa chạy** (có trong tài liệu dự án, không đủ để coi là đã kiểm chứng).
 7. Facebook hữu cơ: carousel, lượt lưu hiển thị; Buffer: giới hạn; TikTok: vùng an toàn, caption, 3-second retention: **chưa xác minh**.
 8. Giọng AI/TTS trong kênh kiếm tiền: chỉ có một câu trả lời cộng đồng, **không phải tài liệu chính sách**; điều khoản công cụ cụ thể chưa đọc.
 9. Giấy phép nhạc/footage/công cụ AI: chưa chọn, chưa đọc điều khoản.
@@ -78,37 +78,72 @@ Giữ nguyên nguyên tắc: **dữ liệu 30 ngày đầu chỉ là tín hiệu
 | Chi phí | Trung bình | Quy trình HTML+ffmpeg; không nhạc/footage trả phí ở bản thử | TTS và công cụ hình ảnh chưa chọn (giữ chi phí thấp là ưu tiên của chủ dự án) |
 | Kết luận quá mức từ dữ liệu nhỏ | Trung bình | Low confidence mặc định; quy tắc ≥3 bài mỗi pillar; không đổi chiến lược trước ngày 14 | Cám dỗ đọc quá nhiều khi có một video viral |
 
-## 5. Quyết định cần chủ dự án duyệt trước khi sang Phase 4 (đều **Pending Owner Approval**)
+## 5. Quyết định chờ chủ dự án duyệt (tất cả **Pending Owner Approval**)
 
-Không có quyết định nào ở đây đã bị khóa. Cột cuối là **giả định tạm** để viết tiếp Phase 3 mà không bị chặn.
+Chia theo **thời điểm cần quyết**. Nhóm A ảnh hưởng việc đặt nội dung vào lịch nên cần trước Phase 4. Nhóm B là công cụ và vận hành sản xuất: **không chặn Phase 4**, quyết ở G0/G3/Phase 5. Không có quyết định nào đã bị khóa; cột cuối là **giả định tạm** để làm tiếp mà không bị chặn.
+
+### Nhóm A: cần trước Phase 4 (Content Calendar)
 
 | # | Quyết định | Đề xuất | Lập luận | Phương án khác | Giả định tạm |
 | --- | --- | --- | --- | --- | --- |
-| 1 | **Instagram Reels** | **Hoãn** đến sau cổng ngày 30; Instagram chỉ carousel | Giữ Instagram là phép thử sạch cho carousel; master có thể đăng được về mặt kỹ thuật ([00](00-platform-specifications.md): 9:16, 3 giây–15 phút qua API) nên chi phí thêm thấp; lý do hoãn là tránh pha loãng phân tích và tránh thêm một biến khi công suất đã căng | Làm ngay với cùng master (chi phí thấp, thêm dữ liệu) | Instagram chỉ carousel |
-| 2 | **H1b (hook có tên sách)** | **Không chạy** trong 30 ngày đầu | Cần thêm ít nhất hai video, sẽ làm loãng H1a vốn đã yếu về cỡ mẫu; khi đó "problem-first" vẫn là *giả định thương hiệu* được ghi rõ | Chạy sau cổng ngày 30 với một cặp riêng | Không chạy; hook không có tên sách |
-| 3 | **Giọng đọc** (vùng miền, công cụ TTS) | Giọng phổ thông, ít phương ngữ, nhịp chậm; so sánh **2–3 công cụ** trên cùng một đoạn 20 giây rồi chọn ở G3 theo: dấu thanh, nhịp, chi phí mỗi phút, điều khoản dùng thương mại cho kênh kiếm tiền | Chủ dự án muốn chi phí thấp nhất; chưa đọc điều khoản của công cụ nào, và nguồn chính sách cho giọng AI mới chỉ là một câu trả lời cộng đồng | Giọng người thật (tốn công, vẫn faceless) | Chưa chọn; kịch bản viết trung tính vùng miền; mốc giây tính lại ở G3 |
-| 4 | **Art direction** | "Giấy kem, mực xanh, một chấm vàng" với mã màu của `brand-guideline` | Tương phản đã đo ([04](04-visual-identity-production-system.md)): rừng/kem 10,93; chấm vàng trên rừng 5,25; chấm vàng giữ vai trò dấu ấn thay vì chữ | (b) giữ nền xanh chủ đạo như NC01; (c) minh họa ấm, nhiều màu hơn | Dùng đề xuất để thiết kế bản thử |
-| 5 | **Nhạc và footage** | **Không dùng** trong bản thử: chỉ giọng + âm chuyển cảnh tự tạo, minh họa tự dựng | Không rủi ro giấy phép, chi phí bằng 0, đủ để kiểm tra quy trình | Thư viện miễn phí/trả phí sau khi đọc điều khoản (chưa xác minh điều khoản của bất kỳ nguồn nào trong phiên này) | Không nhạc, không footage |
-| 6 | **Thứ tự bản thử** | Xem mục 6 | | | Theo mục 6 |
-| 7 | **Mã màu chuẩn** (brand-guideline hay NC01) | brand-guideline | Là tài liệu thương hiệu; NC01 chưa đăng | Cập nhật brand-guideline theo NC01 | brand-guideline |
-| 8 | **C2 theo kiểu Khung** (đa dạng kiểu carousel) | Có | Thêm một kiểu mà không đổi angle | Giữ checklist; chấp nhận không thử hai kiểu còn lại | Giữ checklist cho đến khi duyệt |
-| 9 | **Gán kiểu kể** cho 7 nội dung đầu ([01](01-short-form-playbook.md) mục 3) | Như đề xuất | Phủ đủ 7 kiểu | Chọn lại | Như đề xuất |
+| A1 | **Instagram Reels** | **Hoãn** đến sau cổng ngày 30; Instagram chỉ carousel | Giữ Instagram là phép thử sạch cho carousel; về kỹ thuật master đăng được ([00](00-platform-specifications.md)) nên chi phí thêm thấp, lý do hoãn là tránh pha loãng phân tích và thêm biến khi công suất đã căng | Làm ngay với cùng master | Instagram chỉ carousel; lịch không có ô Reels |
+| A2 | **H1b (hook có tên sách)** | **Không chạy** trong 30 ngày đầu | Cần thêm ít nhất hai video, làm loãng H1a vốn đã yếu về cỡ mẫu; "problem-first" vẫn được ghi là giả định thương hiệu | Chạy sau cổng ngày 30 với một cặp riêng | Không chạy; lịch không có cặp H1b |
+| A3 | **Gán kiểu kể** cho 7 nội dung đầu ([01](01-short-form-playbook.md) mục 3) | S1 Problem–Solution · S2 Reframe · S3 Giải thích hành vi · S4 Myth check · S5 Thí nghiệm 2 phút · T1 Review công bằng · T2 Vi mô truyện | Phủ đủ 7 kiểu; S5 "gương soi" của Phase 2 không thuộc 7 kiểu nên đưa về kiểu gần nhất | Gán lại | Như đề xuất |
+| A4 | **Kiểu carousel của C2** | Kiểu *Khung/sơ đồ* (angle A10+A12 giữ nguyên) | Ba carousel Phase 2 đều là checklist, hai kiểu còn lại chưa được thử | Giữ checklist | Giữ checklist cho đến khi duyệt |
+| A5 | **Nguyên tắc bố trí trong lịch** (chỉ là nguyên tắc, chưa phải lịch) | (i) cặp H1a = S2 và S5, đăng **cùng khung giờ trên TikTok và Shorts**, hoán đổi bản hook; (ii) H6 dùng cặp khác (ví dụ S1 và S3), không trùng cặp H1a; (iii) video dài L1 **không sớm hơn cổng ngày 14**, L3 chỉ sau T1 và S4; (iv) hai nội dung liên tiếp đạt quy tắc khác biệt ≥ 3 trục; (v) Facebook Reels dùng master TikTok, đăng so le không cùng phút; (vi) tổng 30 ngày theo Phase 2: 5 short + 2 short thử, 3 carousel, tối đa 1 video dài | Khớp [content-testing-plan.md](../content-testing-plan.md) và quy tắc cổng; số bài mỗi tuần và ngày cụ thể do Phase 4 đề xuất | Cho phép đăng cặp H1a lệch giờ (làm yếu thêm H1a) | Áp dụng (i)–(vi) khi lập lịch |
+
+**Điều kiện sang Phase 4:** chủ dự án duyệt Phase 3 và quyết A1–A5 (hoặc xác nhận dùng giả định tạm). Nhóm B **không** là điều kiện.
+
+### Nhóm B: cần trước G0, G3 và Phase 5 (không chặn Phase 4)
+
+| # | Quyết định | Quyết ở | Đề xuất | Lập luận | Giả định tạm |
+| --- | --- | --- | --- | --- | --- |
+| B1 | **Hướng giọng đọc** (không phải công cụ) | **G0** | Nữ ~28–32 (đã chọn), giọng phổ thông ít phương ngữ, nhịp chậm | Khớp quyết định đã chốt; vùng miền cụ thể là chi tiết thương hiệu | Kịch bản viết trung tính vùng miền |
+| B2 | **Công cụ TTS** | **G3** | Nghe thử **2–3 công cụ** trên cùng một đoạn ~20 giây rồi chọn **một công cụ cụ thể** theo: dấu thanh, nhịp, chi phí mỗi phút, điều khoản dùng thương mại cho kênh kiếm tiền (chưa công cụ nào được đọc điều khoản) | Chi phí thấp nhất là ưu tiên của chủ dự án; chính sách giọng AI mới có một câu trả lời cộng đồng, chưa có tài liệu chính sách | **Chưa chọn công cụ nào**; mốc giây tính lại ở G3 |
+| B3 | **Art direction** | G0 | "Giấy kem, mực xanh, một chấm vàng" | Tương phản đã đo ([04](04-visual-identity-production-system.md)); chấm vàng làm dấu ấn thay vì chữ | Dùng đề xuất cho bản thử |
+| B4 | **Mã màu chuẩn** | G0 | `brand-guideline` (kem `#F2F0EB`, vàng `#CBA258`) thay vì NC01 | Là tài liệu thương hiệu; NC01 chưa đăng | `brand-guideline` |
+| B5 | **Âm thanh: nhạc và footage** | G0/G3 | Bản thử **không** dùng nhạc/footage; chỉ giọng và âm chuyển cảnh tự tạo | Không rủi ro giấy phép, chi phí bằng 0; chưa đọc điều khoản của nguồn nào | Không nhạc, không footage |
+| B6 | **Thứ tự prototype** | G0 | Mục 6 | Khớp quy tắc một bản thử mỗi định dạng | Mục 6 |
+| B7 | **Cách làm chuyển động** (`xfade`/`zoompan` hay cách khác) | Prototype | Thử `xfade` + `zoompan` trên S2 rồi duyệt bằng mắt | Đã chạy kỹ thuật, chưa xem chất lượng | Chưa chọn |
+| B8 | **Vận hành sản xuất**: ai duyệt thay ở các cổng nếu vắng; cách ghi số liệu mốc 24 giờ/7 ngày/14/21/30 | Trước Phase 5 | Chủ dự án duyệt G1, G2, G5; phần QC kỹ thuật chạy bằng script; số liệu ghi tay | Công suất chưa đo | Chủ dự án tự duyệt mọi cổng |
+
+Nếu Nhóm B đổi, chỉ điều chỉnh ngày sản xuất và duyệt ở Phase 5, **không đổi cấu trúc lịch** của Phase 4.
 
 ## 6. Đề xuất thứ tự và phạm vi công việc tiếp theo
 
-**Thứ tự bản thử (Pending):**
-1. **G0:** chốt mục 5 (#4, #5, #7) và xem lại thông số ở [00](00-platform-specifications.md).
-2. **Bản thử short = S2/Video #01** (đã có `build.py`; nằm trong H1a): làm bản **hai hook** (phủ định và cảnh), thay đúng 3 giây đầu. Bản thử phải đo: thời gian dựng, những bước tay, chuyển động bằng `xfade`/`zoompan` có đạt chuẩn không, giọng.
-3. **G3** (giọng + xem vùng an toàn trên tài khoản thật).
+**Thứ tự prototype (B6, Pending):**
+1. **G0:** duyệt hướng giọng (B1), art direction (B3), mã màu (B4), âm thanh bản thử (B5).
+2. **Bản thử short = S2/Video #01** (đã có `build.py`, nằm trong H1a): làm bản **hai hook** (phủ định và cảnh), thay đúng 3 giây đầu. Đo: thời gian dựng, các bước tay, chuyển động có đạt không.
+3. **G3:** nghe thử 2–3 công cụ TTS và chọn công cụ (B2); xem vùng an toàn trên tài khoản thật.
 4. **S5** (cặp hoán đổi của S2).
-5. **Bản thử carousel = C1** (kiểu công cụ), thử đăng 4:5 qua đường tự động (Instagram) và một bài nhiều ảnh (Facebook).
+5. **Bản thử carousel = C1**; thử đăng 4:5 qua đường tự động (Instagram) và một bài nhiều ảnh (Facebook).
 6. Các nội dung còn lại theo quy tắc khác biệt.
 7. **L1 chỉ sau cổng ngày 14.**
 
-**Phạm vi Phase 4 (lịch):** lịch 30 ngày cho 7 short + 3 carousel + tối đa 1 video dài, giờ đăng của các cặp hoán đổi, mốc ghi số liệu. **Phase 5:** script theo beat sheet cho bản thử trước, sản xuất theo G1–G5. Không bắt đầu Phase 4 hoặc 5 khi chưa có chỉ đạo.
+**Phạm vi Phase 4 (Content Calendar):** lịch 30 ngày theo nguyên tắc A5; giờ đăng cho các cặp hoán đổi; mốc ghi số liệu. **Phase 5 (Production):** script theo beat sheet cho bản thử trước, sản xuất theo G1–G5. **Phase 6 (Performance Review):** đọc số liệu theo testing plan. Không bắt đầu Phase 4, 5, 6 khi chưa có chỉ đạo.
 
 ## 7. Sai sót tự phát hiện khi viết Phase 3 (đã sửa)
 
 - Ban đầu giả định đã biết quy chuẩn thumbnail YouTube 1280×720: **chính thức là 3840×2160 khuyến nghị**, giới hạn dung lượng không thống nhất giữa các bản trang; dùng quy ước 1920×1080 JPG dưới 2 MB (suy luận, ghi rõ).
 - Thông số Instagram và Facebook có nhiều nguồn mâu thuẫn: không chọn một nguồn thuận tiện mà ghi cả hai và dùng giá trị chặt nhất.
 - Outline Phase 3 viết như thể đã có "ngôn ngữ chuyển động" và "bộ âm": kiểm tra mã `build.py` cho thấy chưa có (ảnh tĩnh + âm im lặng).
+
+## 8. Vòng chỉnh sửa cuối (07/12/2026)
+
+**Đã sửa (theo review):**
+
+| File | Sửa gì |
+| --- | --- |
+| [01-short-form-playbook.md](01-short-form-playbook.md) | **S5/A08:** khóa lại hook (X đúng như Phase 2, Y mới), tình huống, cơ chế (khung "chuyển động và hành động" của Clear, không phải nghiên cứu), hành động 2 phút (nói/viết ba câu tiếng Anh, không mở bài học) đều nằm trong học tiếng Anh; thêm bài kiểm tra "thay chủ đề" để không thành nội dung trì hoãn chung; tách "2 phút" của S5 khỏi quy tắc 2 phút. **Attribution:** thêm nguyên tắc 6 (Duhigg 3 bước; Clear 4 giai đoạn, thêm "thèm muốn"; cách nói đúng và các câu cấm); sửa mục 3.4 (S3) cho đúng nguồn; sửa ví dụ hook Y |
+| [00-platform-specifications.md](00-platform-specifications.md) | Mọi nguồn có **URL đầy đủ** (22 URL); ghi cách đã xác minh (từ kết quả tìm kiếm, chưa mở lại từng trang); giữ riêng ứng dụng/sản phẩm và API; không đổi trạng thái của thông số chưa xác minh |
+| [06-production-workflow-qc.md](06-production-workflow-qc.md) | **G0** chỉ duyệt hướng giọng; **G3** nghe thử 2–3 công cụ và chọn công cụ; định nghĩa lại ✔ (chỉ khi đã chạy trong phiên); **đã chạy lại** `build.py`, `qc_media.py`, `xfade`, `zoompan` và ghi kết quả; hạ các mục chưa chạy xuống ◐ |
+| [04-visual-identity-production-system.md](04-visual-identity-production-system.md) | Ghi kết quả chạy thử `xfade`/`zoompan`; thêm tham chiếu ghi nguồn cho khuôn vòng lặp |
+| 07 (file này) | Tách mục 5 thành Nhóm A (trước Phase 4) và Nhóm B (trước G0/G3/Phase 5); cập nhật giả định chưa kiểm chứng; mục 8 |
+
+**Không sửa:** mọi file Phase 1 và Phase 2, kể cả `phase-3-format-strategy-outline.md`; không tạo lịch, script hoàn chỉnh, sản phẩm hay bài đăng.
+
+**Vẫn Pending Owner Approval:** toàn bộ Phase 3; A1–A5; B1–B8; mọi phần [ĐỀ XUẤT] ở [04](04-visual-identity-production-system.md); ba ứng viên khung L1–L3.
+
+**Vẫn chưa xác minh:** vùng an toàn; caption/tiêu đề từng nền tảng; Buffer; carousel hữu cơ Facebook; chỉ số giữ chân 3 giây; điều khoản nhạc, footage, công cụ TTS; chất lượng chuyển động; đường đăng tự động cho 4:5 và 90 giây.
+
+**Sẵn sàng sang Phase 4 chưa?** Bộ tài liệu đủ để bạn **review và duyệt Phase 3**; để lập lịch Phase 4 chỉ cần bạn quyết **Nhóm A (A1–A5)** hoặc xác nhận giả định tạm. Nhóm B không chặn Phase 4. Phase 3 vẫn **chưa được đánh dấu Approved**.

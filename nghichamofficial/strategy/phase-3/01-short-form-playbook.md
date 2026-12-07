@@ -11,6 +11,7 @@ Mốc thời gian trong beat sheet là **khoảng điểm xuất phát**, tính 
 3. **Ba lớp trong mọi video:** *Clear nói gì* → *nghiên cứu nói gì* (chỉ khi sổ claim có dòng ✔/◐) → *Nghĩ Chậm diễn giải* (nói rõ đây là cách hiểu của kênh). Khi nói một con số hoặc tên nghiên cứu, ghi **ID dòng sổ claim** trong brief (xem [06](06-production-workflow-qc.md)).
 4. Dòng sổ ✘ (dopamine, thói quen dựa trên danh tính như dự báo, con số 91%/35%) **không được thành khẳng định**; dòng ◐ chỉ dùng đúng cách nói đã ghi ở cột "cách nói".
 5. Bảy kiểu kể là **bộ beat tham khảo, không phải khuôn cứng**: mỗi kiểu có phần *cố định* (để người xem nhận ra kiểu) và phần *biến thể* (để các video không giống nhau).
+6. **Ghi đúng nguồn mô hình vòng lặp thói quen.** *Vòng 3 bước* (tín hiệu – thói quen – phần thưởng) là mô hình của **Charles Duhigg**. *Vòng 4 giai đoạn* (tín hiệu, thèm muốn, phản hồi, phần thưởng; *Atomic Habits* ch.3) là cách **James Clear** trình bày, thêm bước "thèm muốn" so với mô hình 3 bước (sổ claim, dòng "Vòng lặp 4 bước" ✔ từ Phase 1; xem [atomic-habits-campaign.md](../atomic-habits-campaign.md)). Cách nói đúng: *"Charles Duhigg mô tả vòng ba bước; James Clear trình bày thành bốn giai đoạn."* **Không** nói "mô hình 4 bước của Duhigg", **không** nói Clear là người nghĩ ra vòng lặp, **không** gắn bốn giai đoạn với một nghiên cứu. Hình vòng lặp trên màn hình là *cách trình bày của Nghĩ Chậm*. Mô tả video nêu cả hai nguồn khi dùng vòng lặp. Thuật ngữ tiếng Việt "thèm muốn" theo bảng Phase 1; chưa đối chiếu với bản dịch tiếng Việt của sách.
 
 ## 2. Khung nền (mặc định, điều chỉnh theo kiểu kể)
 
@@ -78,23 +79,37 @@ Như vậy 7 nội dung phủ đủ 7 kiểu, đúng với yêu cầu thử nhi�
 - **Mục đích:** tháo một vòng lặp quen thuộc thành các bước.
 - **Dùng khi:** hành vi hằng ngày dễ nhận ra. P2.
 - **Không dùng khi:** cần nói chuyện thần kinh học (dopamine ✘).
-- **Beat:** 0–3 câu hỏi về khoảnh khắc · 3–8 cảnh · 8–28 từng bước (tín hiệu → thôi thúc → hành động → thưởng) trên đúng cảnh đó · 28–38 một thay đổi nhỏ · 38–45 khép.
-- **Ví dụ (S3):** "Bạn vừa cầm điện thoại lên. Bạn có định làm vậy không?" Việc làm: đặt điện thoại ngoài tầm tay trong một khung giờ. Vòng 4 bước ghi **"mở rộng từ mô hình của Duhigg"**.
+- **Beat:** 0–3 câu hỏi về khoảnh khắc · 3–8 cảnh · 8–28 từng giai đoạn của vòng 4 giai đoạn của **Clear** (tín hiệu → thèm muốn → phản hồi → phần thưởng) trên đúng cảnh đó; nếu nhắc vòng 3 bước thì nêu rõ đó là của **Duhigg** · 28–38 một thay đổi nhỏ · 38–45 khép.
+- **Ví dụ (S3):** "Bạn vừa cầm điện thoại lên. Bạn có định làm vậy không?" Việc làm: đặt điện thoại ngoài tầm tay trong một khung giờ. Ghi nguồn theo nguyên tắc 6 mục 1: vòng 3 bước là của Duhigg, bốn giai đoạn là cách trình bày của Clear (thêm bước thèm muốn).
 - **Nhịp:** mỗi bước một cảnh, cùng một góc nhìn để người xem thấy cấu trúc; chấm vàng ở bước người xem "thấy mình".
 - **CTA:** "Thời điểm bạn cầm máy nhiều nhất?"
 - **Biến thể:** góc nhìn thứ nhất hay nhân vật; theo thứ tự thời gian hay bắt đầu từ kết quả.
-- **Lỗi:** gọi là "nghiện"; nói tác động sinh học; dạy cách xóa app (A12 mới là ma sát).
+- **Lỗi:** gọi là "nghiện"; nói tác động sinh học; dạy cách xóa app (A12 mới là ma sát); gán bốn giai đoạn cho Duhigg hoặc cho một nghiên cứu.
 
-### 3.5 Thí nghiệm 2 phút
-- **Mục đích:** người xem **làm** một việc trong video.
-- **Dùng khi:** công cụ làm được ngay, không cần chuẩn bị. P1, P2.
-- **Không dùng khi:** hứa kết quả; việc làm đòi hỏi đồ vật.
-- **Beat:** 0–3 hook · 3–8 luật chơi một câu · 8–35 đồng hồ chạy trên màn hình, người xem làm cùng (lời đọc ngắt nhịp) · 35–45 phản tư một câu, không hứa hẹn.
-- **Ví dụ (S5):** hook cảnh "Bạn có 7 khóa học trong tài khoản. Đã học xong mấy?"; luật: viết bước đầu của việc đang chuẩn bị và làm trong 2 phút.
-- **Nhịp:** đồng hồ là trục; ít cảnh (3–4), nhiều khoảng lặng có chủ ý.
-- **CTA:** "Bạn đã làm được gì trong 2 phút?"
-- **Biến thể:** giọng tự giễu có chừng mực hoặc giọng trung tính.
-- **Lỗi:** chữ chạy quá nhanh để làm theo; hứa "sẽ thay đổi".
+### 3.5 Thí nghiệm 2 phút (S5 · A08)
+- **Mục đích:** người xem **tạo ra một sản phẩm nhỏ của chính việc họ đang "chuẩn bị"** ngay trong video, thay vì chuẩn bị thêm.
+- **Dùng khi:** angle phân biệt *chuẩn bị* và *hành động*; việc làm không cần đồ vật.
+- **Không dùng khi:** hứa kết quả; nói về trì hoãn nói chung; nói khóa học vô ích.
+- **Khóa nhất quán cho S5** (đều lấy từ angle A08 và S5 của Phase 2; không thay đổi chiến lược):
+
+| Thành phần | Nội dung |
+| --- | --- |
+| Angle | Mua khóa học tiếng Anh không đồng nghĩa với giỏi tiếng Anh; chuẩn bị cho **cảm giác** tiến bộ |
+| Hook X (phủ định; đúng như Phase 2) | "Mua khóa học tiếng Anh không làm bạn giỏi tiếng Anh. Nhưng nó cho bạn cảm giác đó." |
+| Hook Y (cảnh, cho H1a; ví dụ minh họa) | "Bạn có ba khóa tiếng Anh trong tài khoản. Lần cuối bạn nói một câu tiếng Anh là khi nào?" |
+| Tình huống | Mua hoặc lưu khóa học → có cảm giác "mình đang tiến bộ" → xem tiếp hoặc mua thêm, chưa nói/viết tiếng Anh |
+| Cơ chế | Khung của **James Clear**: *chuyển động* (lên kế hoạch, tìm hiểu, mua) khác *hành động* (việc tạo ra kết quả); chuẩn bị cho cảm giác tiến bộ mà chưa có kết quả. Đây là **khung của Clear, không phải kết quả nghiên cứu**; nói "nhiều khi", không "luôn luôn". Khóa học hữu ích khi được dùng; video không nói khóa học vô ích |
+| Hành động 2 phút | Đặt đồng hồ 2 phút, **không mở bài học**, nói to hoặc viết ba câu tiếng Anh về hôm nay, không tra từ điển. Đây là "bản thô đầu tiên" (khớp "việc làm ngay" của Phase 2) |
+| Giọng | Tự giễu có chừng mực ("tôi cũng từng vậy"), không chê người xem |
+| CTA | "Ba câu tiếng Anh hôm nay của bạn là gì? Viết vào bình luận." |
+
+- **Phân biệt với A01/A02/S1/S2:** S5 không nói "bắt đầu quá to", ma sát hay làm nhỏ việc. Mọi cảnh nằm trong học tiếng Anh; việc làm là **tạo ra tiếng Anh**, không phải **thu nhỏ việc**. **Kiểm tra thay chủ đề:** nếu thay "tiếng Anh" bằng "tập gym" mà video vẫn nguyên vẹn, video đã thành nội dung trì hoãn chung và phải viết lại.
+- **"2 phút" ở đây** là khung thời gian của một lần thử, **không** phải "chỉ cần 2 phút mỗi ngày là đủ" và **không** gọi là quy tắc 2 phút (tránh nhầm với quy tắc của David Allen và với quy tắc của Clear ở S2).
+- **Beat:** 0–3 hook · 3–8 tình huống (cảm giác tiến bộ khi mua/lưu khóa) · 8–18 hai cảnh đối lập: *mở khóa học* và *nói ra một câu* · 18–38 đồng hồ chạy, người xem làm cùng · 38–45 phản tư một câu, CTA.
+- **Nhịp hình ảnh:** đồng hồ là trục; 3–4 cảnh; có khoảng lặng cho người xem nói.
+- **Biến thể:** hook X hay Y (H1a); giọng tự giễu hay trung tính; cảnh màn hình khóa học giả (không dùng giao diện app có thật).
+- **Lỗi thường gặp:** chê người xem; kết luận khóa học vô ích; thành bài về trì hoãn chung; chữ chạy quá nhanh; hứa "sẽ giỏi lên"; nói "nghiên cứu cho thấy học bằng cách nói hiệu quả hơn" (chưa có dòng sổ claim).
+- **Claim:** không dùng con số; "chuyển động và hành động" là khung của Clear (không có dòng nghiên cứu đi kèm).
 
 ### 3.6 Vi mô truyện (vignette)
 - **Mục đích:** cảm xúc và nhận diện ở chủ đề đời sống (P4).
@@ -123,7 +138,7 @@ Mọi dòng dưới đây là **ví dụ minh họa**. Hook phải qua **bài ki
 | Loại | Công thức mở | Ví dụ | Hợp kiểu | Ghi chú |
 | --- | --- | --- | --- | --- |
 | Phủ định niềm tin | "Bạn không … " | "Bạn không lười." | Reframe | Hook X của H1a; cần hedge ở thân |
-| Cảnh | Một khoảnh khắc quen thuộc | "Bạn có 7 khóa học trong tài khoản. Đã học xong mấy?" | Thí nghiệm, Giải thích hành vi | Hook Y của H1a |
+| Cảnh | Một khoảnh khắc quen thuộc | "Bạn có ba khóa tiếng Anh trong tài khoản. Lần cuối bạn nói một câu tiếng Anh là khi nào?" | Thí nghiệm, Giải thích hành vi | Hook Y của H1a (S5) |
 | Câu hỏi khoảnh khắc | Hỏi về một hành động vừa xảy ra | "Bạn vừa mở điện thoại. Có định làm vậy không?" | Giải thích hành vi | |
 | Con số bị hiểu sai | Con số + nghi vấn | "21 ngày để có thói quen? Nghiên cứu nói khác." | Myth check | Chỉ khi nguồn ✔ |
 | Thách nhỏ | Một việc làm ngay | "Đặt đồng hồ 2 phút. Làm bước đầu tiên." | Thí nghiệm | Không hứa kết quả |
@@ -136,7 +151,7 @@ Mọi dòng dưới đây là **ví dụ minh họa**. Hook phải qua **bài ki
 ## 5. Phụ đề, giọng, âm thanh, CTA (chuẩn vận hành)
 
 - **Phụ đề:** một kiểu; ≤ 2 dòng; ≤ ~36 ký tự mỗi dòng (**đề xuất**, cần thử đọc trên điện thoại); đặt trong vùng an toàn quy ước ở [00](00-platform-specifications.md). `build.py` hiện **vẽ phụ đề thẳng vào khung hình** (không có file phụ đề rời), nên phụ đề không bật/tắt được và không tự canh theo giọng.
-- **Giọng:** nữ ~28–32 tuổi (đã chọn). Vùng miền và công cụ: **Pending Owner Approval** ([07](07-phase-3-final-audit.md)). Giọng nhân bản của một người có thật: **không dùng**.
+- **Giọng:** nữ ~28–32 tuổi (đã chọn). **G0 chỉ duyệt hướng giọng** (nữ ~28–32, phổ thông, nhịp chậm); **công cụ TTS chọn ở G3** sau khi nghe thử 2–3 công cụ ([06](06-production-workflow-qc.md)). Cả hai đều **Pending Owner Approval** ([07](07-phase-3-final-audit.md)). Giọng nhân bản của một người có thật: **không dùng**.
 - **Âm thanh:** NC01 hiện chỉ có rãnh âm thanh im lặng. Nhạc/footage: chỉ dùng nguồn đã đọc điều khoản (Pending). Trước khi có nguồn, bản thử dùng **giọng + âm chuyển cảnh tự tạo, không nhạc nền**.
 - **CTA:** đúng một câu hỏi gắn nội dung ở 5 giây cuối; không "like, share, subscribe".
 
@@ -160,4 +175,4 @@ Dùng cùng quy tắc ở [05](05-repurposing-system.md) mục 3. Tóm tắt: sh
 
 ## 8. Liên hệ với testing plan (H1a)
 
-H1a dùng S2 (Reframe, hook phủ định) và S5 (Thí nghiệm 2 phút, hook cảnh) hoán đổi giữa TikTok và Shorts. **Hai video khác kiểu kể, chủ đề và CTA**; phương pháp hoán đổi chỉ triệt tiêu hiệu ứng nền tảng *nếu hiệu ứng nhân*, không triệt tiêu tương tác hook × chủ đề × kiểu kể. Vì vậy **không kết luận nhân quả** và không viết "hook phủ định tốt hơn"; chỉ viết "hướng quan sát, mức tin cậy Low". Sản xuất mỗi video hai bản hook thay đúng 3 giây đầu và chữ đầu; thân, độ dài, âm thanh, giờ đăng giữ nguyên.
+H1a dùng S2 (Reframe, hook phủ định) và S5 (Thí nghiệm 2 phút, hook cảnh) hoán đổi giữa TikTok và Shorts. **Hai video khác kiểu kể, chủ đề và CTA**; phương pháp hoán đổi chỉ triệt tiêu hiệu ứng nền tảng *nếu hiệu ứng nhân*, không triệt tiêu tương tác hook × chủ đề × kiểu kể. Vì vậy **không kết luận nhân quả** và không viết "hook phủ định tốt hơn"; chỉ viết "hướng quan sát, mức tin cậy Low". Sản xuất mỗi video hai bản hook thay đúng 3 giây đầu và chữ đầu (S5: hook X và Y ở mục 3.5; S2: hook phủ định đúng như Phase 2 và một hook cảnh); thân, độ dài, âm thanh, giờ đăng giữ nguyên.

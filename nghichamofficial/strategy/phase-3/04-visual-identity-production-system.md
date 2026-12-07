@@ -74,7 +74,7 @@ Dãn dòng ≥ 1,2 (dấu tiếng Việt chồng). Chữ thường cho thương 
 
 Nguyên tắc: vào chậm, dừng rõ, một thứ chuyển động mỗi lúc; không rung, không nháy, không hiệu ứng chói.
 
-| Thành phần | Quy tắc | Cách làm ứng viên (**chưa kiểm chứng**, `ffmpeg` có các bộ lọc `xfade`, `zoompan`, `drawtext`, `subtitles` [ĐÃ ĐO]) |
+| Thành phần | Quy tắc | Cách làm ứng viên (`ffmpeg` có các bộ lọc `xfade`, `zoompan`, `drawtext`, `subtitles` [ĐÃ ĐO]; ngày 07/12/2026 đã chạy thử kỹ thuật `xfade`: hai khung → video 3,53 giây, và `zoompan`: một khung → 60 khung 1080×1920; **chưa xem chất lượng chuyển động, chưa dùng trong quy trình**; `drawtext`/`subtitles` chưa chạy) |
 | --- | --- | --- |
 | Chữ vào | mờ dần + trượt 24–40 px, 400–500 ms | Dựng 2–3 khung trung gian rồi `xfade` |
 | Đẩy chậm | zoom nhẹ ≤ 5% trong cảnh | `zoompan` |
@@ -88,7 +88,7 @@ Phương án nặng hơn (chụp từng khung từ HTML động bằng Playwrigh
 
 - **Minh họa [ĐỀ XUẤT]:** nét đơn giản hai màu (rừng + xanh chủ đạo, một chấm vàng), cảnh Việt Nam đời thường (phòng trọ, bàn học, quán cà phê, xe máy, nhóm chat). Thư viện **12 "mảnh cảnh"** dùng lại và ghép khác nhau (để đa dạng mà không tốn công vẽ mới mỗi lần). Không dùng giao diện app có thật (nhãn hiệu); dùng giao diện giả.
 - **Ẩn dụ hình ảnh [ĐỀ XUẤT]** (do Nghĩ Chậm tạo, không mượn của sách): ma sát = bậc cửa; quy tắc 2 phút = cánh cửa nhỏ; môi trường = căn phòng cắt lớp; vòng lặp = vòng tròn có chấm vàng chạy; đường cong thói quen = đường mờ có biên độ rộng.
-- **Infographic: 5 khuôn [ĐỀ XUẤT]:** vòng lặp · thang bậc · đường cong · ma trận 2×2 · checklist. Mọi con số trong khuôn có ID sổ claim; số ◐/✘ không đưa vào khuôn.
+- **Infographic: 5 khuôn [ĐỀ XUẤT]:** vòng lặp · thang bậc · đường cong · ma trận 2×2 · checklist. Khuôn vòng lặp khi dùng cho vòng thói quen phải theo quy tắc ghi nguồn ở [01](01-short-form-playbook.md) mục 1 (nguyên tắc 6: Duhigg 3 bước, Clear 4 giai đoạn). Mọi con số trong khuôn có ID sổ claim; số ◐/✘ không đưa vào khuôn.
 - **Footage:** mặc định **không dùng** trong bản thử; thêm chỉ khi có nguồn đã đọc điều khoản và đã ghi giấy phép vào nhật ký (mục 10). Không dùng ảnh/footage người thật làm "nhân chứng".
 - **Tài sản AI:** (a) chỉ dùng phong cách minh họa **phi chân thực**; (b) **không** tạo cảnh/người trông chân thực; (c) **không** nhân bản giọng người thật; (d) nếu vi phạm (a)-(c) hoặc nghi ngờ, **công bố AI khi tải lên YouTube** ([00](00-platform-specifications.md): bắt buộc cho nội dung chân thực); (e) ghi công cụ và ngày tạo trong nhật ký tài sản. Công cụ tạo ảnh/giọng: Pending, chưa chọn.
 - **Âm thanh:** bộ âm chuyển cảnh/nhấn tự tạo (không nhạc); nhạc nền chỉ khi có nguồn đã duyệt. Mức âm lượng giọng: chuẩn hóa một mức duy nhất (giá trị cụ thể chốt ở G3).

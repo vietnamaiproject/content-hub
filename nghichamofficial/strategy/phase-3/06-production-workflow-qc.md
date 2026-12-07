@@ -1,21 +1,22 @@
 # Phase 3 · 06 · Production Workflow & Quality Control · Nghĩ Chậm
 
 Giữ nguyên cổng **G0–G5** và quy tắc **một bản thử mỗi định dạng trước khi mở rộng** (đã chốt trong outline).
-Cột "Tự động hóa" dùng ba mức: **✔ đã kiểm chứng** (đã chạy được trong phiên làm việc hoặc có sẵn trong repo) · **◐ chưa kiểm chứng** (có công cụ nhưng chưa chạy cho việc này) · **✘ thủ công/chưa có công cụ**. Không công đoạn nào được coi là tự động nếu không phải ✔.
+Cột "Tự động hóa" dùng ba mức: **✔ đã kiểm chứng** = **tôi đã thực sự chạy trong phiên Phase 3 (07/12/2026) và ghi kết quả bên dưới**; có sẵn trong repo hoặc được tài liệu dự án nói là có thì **không** đủ · **◐ chưa kiểm chứng** = có công cụ nhưng chưa chạy cho việc này · **✘ thủ công hoặc chưa có công cụ**. Một ✔ chỉ nói về *việc kỹ thuật chạy được*, **không** nói chất lượng đầu ra đã được duyệt.
 
 ## 1. Năng lực công cụ hiện có (đã kiểm tra 07/12/2026)
 
 | Năng lực | Trạng thái | Căn cứ |
 | --- | --- | --- |
-| Dựng cảnh HTML → PNG (video 1080×1920, carousel 1080×1350) | ✔ | `build.py` NC01 (Playwright + font Montserrat nhúng) |
-| Ghép ảnh thành MP4 H.264 30 fps | ✔ | `ffmpeg concat` trong `build.py`; thông số khớp [00](00-platform-specifications.md) |
-| Chuyển cảnh, zoom, `drawtext`, `subtitles` | ◐ | `ffmpeg` có các bộ lọc `xfade`, `zoompan`, `drawtext`, `subtitles`; **chưa dùng** trong quy trình |
+| Dựng cảnh HTML → PNG (video 1080×1920, carousel 1080×1350) | ✔ | **Đã chạy lại `build.py` trong thư mục tạm (không sửa repo)**: 14,5 giây, tạo 17 khung video + 8 slide + MP4 38,8 giây, tệp MP4 cùng dung lượng với bản trong repo (518.515 byte). Nội dung của NC01 vẫn là bản cũ "37 lần" |
+| Ghép ảnh thành MP4 H.264 30 fps | ✔ | Cùng lần chạy trên; `qc_media.py` xác nhận 1080×1920, 30 fps, h264, yuv420p, aac |
+| Chuyển cảnh `xfade`, đẩy chậm `zoompan` | ✔ về kỹ thuật, **chưa duyệt chất lượng** | Đã chạy thử: `xfade` hai khung → video 3,53 giây; `zoompan` một khung → 60 khung 1080×1920 (lần đầu cấu hình sai và ra 3000 khung, đã chạy lại đúng). Chưa xem bằng mắt, chưa dùng trong quy trình dựng |
+| `drawtext`, `subtitles` | ◐ | Bộ lọc có trong `ffmpeg` nhưng **chưa chạy** |
 | Chuyển động từ HTML động | ✘ | Chưa thử |
 | Giọng đọc (TTS) | ✘ | Môi trường dựng không có TTS; NC01 chỉ có rãnh âm im lặng (`anullsrc`) |
 | Phụ đề rời (SRT) và canh theo giọng | ✘ | Phụ đề đang vẽ trong ảnh, khoảng thời gian gõ tay |
-| QC kỹ thuật (kích thước, fps, codec, độ dài, âm thanh, số slide) | ✔ | `tools/qc_media.py`, đã chạy thử trên NC01: **phát hiện đúng lỗi âm thanh im lặng** (−91 dB) |
-| Đăng Facebook/Instagram qua GitHub Actions + Meta API | ◐ | Có trong repo (theo tài liệu dự án); **chưa kiểm thử với carousel 4:5 hay video 90 giây** |
-| Đăng YouTube/TikTok qua Buffer | ◐ | Giới hạn của Buffer chưa xác minh |
+| QC kỹ thuật (kích thước, fps, codec, độ dài, âm thanh, số slide) | ✔ | `tools/qc_media.py` đã chạy trên NC01 hai lần (bản trong repo và bản dựng lại): **phát hiện đúng lỗi âm thanh im lặng** (−91 dB), các mục kỹ thuật khác PASS |
+| Đăng Facebook/Instagram qua GitHub Actions + Meta API | ◐ | Có trong tài liệu dự án; **chưa chạy trong phiên Phase 3**; chưa thử carousel 4:5 hay video 90 giây |
+| Đăng YouTube/TikTok qua Buffer | ◐ | Chưa chạy; giới hạn của Buffer chưa xác minh |
 | Thu số liệu hiệu suất tự động | ✘ | Chưa dựng; ghi tay ở mốc 24 giờ, 7 ngày, 14, 21, 30 |
 
 ## 2. Các công đoạn
@@ -28,8 +29,8 @@ Cột "Tự động hóa" dùng ba mức: **✔ đã kiểm chứng** (đã ch�
 | 4 | Script | Brief | Kịch bản theo beat sheet + bảng "claim → ID sổ" | Beat sheet ở [01](01-short-form-playbook.md)/[03](03-youtube-long-form-playbook.md) | ◐ | **G2**: duyệt script | G2 qua | Mọi con số/nghiên cứu có ID sổ; hedge đủ; hook trung thực; không dòng ✘ |
 | 5 | Storyboard | Script | Bảng cảnh: module, ẩn dụ, mảnh minh họa, giây | [04](04-visual-identity-production-system.md) | ◐ | Người duyệt xem lướt | Không trùng 3 nội dung gần nhất (≥3 trục khác) | Kiểm tra "bảy trục khác biệt" |
 | 6 | Asset | Storyboard | Hình/cảnh/sơ đồ HTML | Thư viện mảnh minh họa; tạo mới khi cần | ◐ | Kiểm mọi tài sản ngoài trong `assets-log.md` | Mọi tài sản có nguồn + giấy phép | Không giao diện app thật; không ảnh người thật; AI phi chân thực (hoặc đã đánh dấu công bố) |
-| 7 | Voice-over | Script đã duyệt | Bản giọng thử rồi bản chính | **Chưa có công cụ** (Pending) | ✘ | **G3**: nghe bản thử | G3 qua | Dấu thanh đúng; nhịp chậm; không nhân bản người thật; mức âm lượng chuẩn |
-| 8 | Dựng | Ảnh cảnh + giọng + phụ đề | `master.mp4` / `slides/*.png` | `build.py` (đã tách module) + `ffmpeg` | ✔ cho ghép ảnh→MP4; ◐ cho chuyển động; ✘ cho canh phụ đề theo giọng | **G4**: xem bản thử trên điện thoại | G4 qua | Xem mục 4 |
+| 7 | Voice-over | Script đã duyệt + **hướng giọng đã duyệt ở G0** | 2–3 bản thử cùng một đoạn ~20 giây (mỗi công cụ một bản) → **chọn một công cụ ở G3** → bản chính | **Chưa có công cụ nào được chọn** (Pending) | ✘ | **G3**: nghe thử và chọn công cụ | G3 qua (đã chọn công cụ cụ thể) | Dấu thanh đúng; nhịp chậm; khớp hướng giọng đã duyệt ở G0; không nhân bản người thật; điều khoản dùng thương mại cho kênh kiếm tiền đã đọc; chi phí mỗi phút; mức âm lượng chuẩn |
+| 8 | Dựng | Ảnh cảnh + giọng + phụ đề | `master.mp4` / `slides/*.png` | `build.py` (đã tách module) + `ffmpeg` | ✔ ghép ảnh→MP4 (đã chạy lại); ✔ về kỹ thuật `xfade`/`zoompan` nhưng chưa là một phần quy trình; ✘ canh phụ đề theo giọng; ✘ trộn giọng (chưa có giọng) | **G4**: xem bản thử trên điện thoại | G4 qua | Xem mục 4 |
 | 9 | QC | `master.mp4`/PNG | `qc.md` | `tools/qc_media.py` + checklist tay (mục 4) | ✔ phần kỹ thuật | Chủ dự án hoặc người được ủy quyền cho phần nội dung | 0 FAIL kỹ thuật; checklist tay đạt | Mục 4 |
 | 10 | Đăng | Bản đã qua QC | `post.json` (chỉ sau G5), bài đăng | Workflow hiện có; Buffer cho YouTube/TikTok | ◐ | **G5**: chủ dự án duyệt đăng | G5 qua | Tiêu đề, caption, giờ, cặp thử nghiệm đúng; cặp H1a cùng khung giờ |
 | 11 | Review hiệu suất | Số liệu nền tảng | Bảng theo mốc 24 giờ, 7 ngày, 14, 21, 30 | Ghi tay vào bảng theo testing plan | ✘ | Chủ dự án đọc | Đã ghi yếu tố ngoài kiểm soát | Chỉ kết luận theo hạn chế ở [content-testing-plan.md](../content-testing-plan.md); Low confidence mặc định |
@@ -38,10 +39,10 @@ Cột "Tự động hóa" dùng ba mức: **✔ đã kiểm chứng** (đã ch�
 
 | Cổng | Nội dung duyệt | Khi nào | Ai |
 | --- | --- | --- | --- |
-| **G0** | Bảng màu (chọn một bộ hex), art direction, giọng, khuôn, ngôn ngữ chuyển động | Một lần, **trước** mọi sản xuất hàng loạt | Chủ dự án |
+| **G0** | Duyệt **hướng giọng** (nữ ~28–32, giọng phổ thông, nhịp chậm; *không chọn công cụ TTS*), art direction, mã màu chuẩn, khuôn, ngôn ngữ chuyển động | Một lần, **trước** mọi sản xuất hàng loạt | Chủ dự án |
 | **G1** | Concept: angle, tiêu đề, hook 0–3 giây (lời + chữ) | Mỗi nội dung | Chủ dự án |
 | **G2** | Script + bảng claim | Mỗi nội dung | Chủ dự án |
-| **G3** | Bản thử giọng + storyboard + xem thử vùng an toàn trên tài khoản thật | Một lần trước khi làm hàng loạt (lặp lại nếu đổi công cụ giọng) | Chủ dự án |
+| **G3** | **Nghe thử 2–3 công cụ TTS trên cùng một đoạn và chọn công cụ cụ thể**; duyệt storyboard; xem thử vùng an toàn trên tài khoản thật | Một lần trước khi làm hàng loạt (lặp lại nếu đổi công cụ giọng) | Chủ dự án |
 | **G4** | Bản thử đã dựng | Mỗi nội dung ở giai đoạn thử; sau đó theo mẫu đã ổn định | Chủ dự án |
 | **G5** | Duyệt đăng (tạo `post.json`) | Mỗi nội dung | Chủ dự án |
 
@@ -62,4 +63,4 @@ Cột "Tự động hóa" dùng ba mức: **✔ đã kiểm chứng** (đã ch�
 
 ## 5. Thứ tự sản xuất bản thử
 
-**Pending Owner Approval**; đề xuất ở [07](07-phase-3-final-audit.md) mục 5.
+**Pending Owner Approval**, thuộc **Nhóm B** (cần trước G0/G3/Phase 5, không chặn Phase 4); đề xuất ở [07](07-phase-3-final-audit.md) mục 5.
