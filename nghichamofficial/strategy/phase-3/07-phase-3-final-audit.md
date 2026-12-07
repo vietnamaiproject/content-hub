@@ -1,6 +1,6 @@
 # Phase 3 · 07 · Final Audit · Nghĩ Chậm
 
-**Trạng thái: Pending Owner Approval. Phase 3 chưa được duyệt** (đã qua một vòng chỉnh sửa cuối theo review, xem mục 8). Tài liệu này trình bày kết quả tự kiểm; không có nội dung nào ở đây thay thế quyết định của chủ dự án. Không đổi quyết định chiến lược, pillar hay điểm của Phase 2; không ghi đè tài liệu Phase 1 và Phase 2.
+**Trạng thái: Pending Owner Approval. Phase 3 chưa được duyệt** (đã qua hai vòng chỉnh sửa theo review, xem mục 8 và 9). Tài liệu này trình bày kết quả tự kiểm; không có nội dung nào ở đây thay thế quyết định của chủ dự án. Không đổi quyết định chiến lược, pillar hay điểm của Phase 2; không ghi đè tài liệu Phase 1 và Phase 2.
 
 ## Bộ tài liệu Phase 3
 
@@ -134,7 +134,7 @@ Nếu Nhóm B đổi, chỉ điều chỉnh ngày sản xuất và duyệt ở P
 
 | File | Sửa gì |
 | --- | --- |
-| [01-short-form-playbook.md](01-short-form-playbook.md) | **S5/A08:** khóa lại hook (X đúng như Phase 2, Y mới), tình huống, cơ chế (khung "chuyển động và hành động" của Clear, không phải nghiên cứu), hành động 2 phút (nói/viết ba câu tiếng Anh, không mở bài học) đều nằm trong học tiếng Anh; thêm bài kiểm tra "thay chủ đề" để không thành nội dung trì hoãn chung; tách "2 phút" của S5 khỏi quy tắc 2 phút. **Attribution:** thêm nguyên tắc 6 (Duhigg 3 bước; Clear 4 giai đoạn, thêm "thèm muốn"; cách nói đúng và các câu cấm); sửa mục 3.4 (S3) cho đúng nguồn; sửa ví dụ hook Y |
+| [01-short-form-playbook.md](01-short-form-playbook.md) | **S5/A08:** khóa lại hook (đã rút gọn tiếp ở mục 9), tình huống, cơ chế (khung "chuyển động và hành động" của Clear, không phải nghiên cứu), hành động 2 phút (nói/viết ba câu tiếng Anh, không mở bài học) đều nằm trong học tiếng Anh; thêm bài kiểm tra "thay chủ đề" để không thành nội dung trì hoãn chung; tách "2 phút" của S5 khỏi quy tắc 2 phút. **Attribution:** thêm nguyên tắc 6 (Duhigg 3 bước; Clear 4 giai đoạn, thêm "thèm muốn"; cách nói đúng và các câu cấm); sửa mục 3.4 (S3) cho đúng nguồn; sửa ví dụ hook Y |
 | [00-platform-specifications.md](00-platform-specifications.md) | Mọi nguồn có **URL đầy đủ** (22 URL); ghi cách đã xác minh (từ kết quả tìm kiếm, chưa mở lại từng trang); giữ riêng ứng dụng/sản phẩm và API; không đổi trạng thái của thông số chưa xác minh |
 | [06-production-workflow-qc.md](06-production-workflow-qc.md) | **G0** chỉ duyệt hướng giọng; **G3** nghe thử 2–3 công cụ và chọn công cụ; định nghĩa lại ✔ (chỉ khi đã chạy trong phiên); **đã chạy lại** `build.py`, `qc_media.py`, `xfade`, `zoompan` và ghi kết quả; hạ các mục chưa chạy xuống ◐ |
 | [04-visual-identity-production-system.md](04-visual-identity-production-system.md) | Ghi kết quả chạy thử `xfade`/`zoompan`; thêm tham chiếu ghi nguồn cho khuôn vòng lặp |
@@ -147,3 +147,59 @@ Nếu Nhóm B đổi, chỉ điều chỉnh ngày sản xuất và duyệt ở P
 **Vẫn chưa xác minh:** vùng an toàn; caption/tiêu đề từng nền tảng; Buffer; carousel hữu cơ Facebook; chỉ số giữ chân 3 giây; điều khoản nhạc, footage, công cụ TTS; chất lượng chuyển động; đường đăng tự động cho 4:5 và 90 giây.
 
 **Sẵn sàng sang Phase 4 chưa?** Bộ tài liệu đủ để bạn **review và duyệt Phase 3**; để lập lịch Phase 4 chỉ cần bạn quyết **Nhóm A (A1–A5)** hoặc xác nhận giả định tạm. Nhóm B không chặn Phase 4. Phase 3 vẫn **chưa được đánh dấu Approved**.
+
+## 9. Vòng chỉnh sửa cuối thứ hai (07/12/2026)
+
+Phạm vi hẹp, sửa trực tiếp file gốc trước, audit sau. Không sửa Phase 1, Phase 2 và `phase-3-format-strategy-outline.md`; không đổi pillar, angle, điểm; không tạo lịch, script hoàn chỉnh, sản phẩm hay bài đăng.
+
+**Đã sửa:**
+
+| File | Sửa gì |
+| --- | --- |
+| [01-short-form-playbook.md](01-short-form-playbook.md) | **S5, hook:** X = "Mua khóa tiếng Anh chưa chắc tiến bộ." (8 từ); Y = "Ba khóa tiếng Anh. Lần cuối bạn nói?" (8 từ); lời đọc trùng chữ hiển thị; ghi rõ đây là cách diễn đạt của Phase 3, bản gốc Phase 2 giữ nguyên; câu "nhưng nó cho bạn cảm giác đó" chuyển xuống beat 3–10 để không mất ý gốc. **S5, thí nghiệm 2 phút:** video chỉ giao việc, người xem tạm dừng hoặc xem hết rồi dành riêng 2 phút; bỏ đồng hồ đếm ngược trong video, thay bằng một thẻ tạm dừng tĩnh; thêm cảnh báo không tạo cảm giác làm xong trong 20 giây, không hứa cải thiện tiếng Anh. **S4/Lally:** viết lại cho đúng bài gốc (xem dưới). Thêm ghi chú rằng các hook gốc Phase 2 khác cũng dài hơn 8 từ |
+| [02-carousel-playbook.md](02-carousel-playbook.md) | Bỏ tham chiếu tới một script riêng tên `qc_carousel` (không tồn tại); thay bằng `qc_media.py ... carousel` với hai lệnh theo thư mục làm việc; làm rõ Lally ở phần claim của C1 |
+| [03-youtube-long-form-playbook.md](03-youtube-long-form-playbook.md) | Làm rõ Lally ở ví dụ L3 |
+| [00-platform-specifications.md](00-platform-specifications.md) | **Thumbnail YouTube:** tách kích thước và dung lượng; dung lượng ghi theo từng bản trang (50 MB / 2 MB / 50 MB iPhone), trạng thái ◐ vì mâu thuẫn; URL đầy đủ; ngày truy cập; giữ 1920×1080 JPG dưới 2 MB làm **tiêu chuẩn nội bộ** |
+| [04-visual-identity-production-system.md](04-visual-identity-production-system.md) | Bỏ "đồng hồ số đổi mỗi giây", thay bằng thẻ tạm dừng tĩnh |
+| [05](05-repurposing-system.md), [06](06-production-workflow-qc.md) | Đường dẫn script rõ theo thư mục làm việc |
+
+**Đã chạy thật:** cả hai lệnh `python3 -I nghichamofficial/tools/qc_media.py carousel <thư mục>` (từ repository root) và `python3 -I tools/qc_media.py carousel <thư mục>` (từ `nghichamofficial/`) trên 8 slide NC01: đều PASS, thoát bình thường.
+
+**Lally 2010: đối chiếu và kết quả.** Không mở được trang DOI và trang Wiley; đối chiếu qua phần tóm tắt trong cơ sở dữ liệu Crossref và toàn văn bản lưu trên CORE (`https://core.ac.uk/download/70653523.pdf`). Ghi nhận:
+- 96 tình nguyện viên; 82 đủ dữ liệu; mô hình khớp 62, trong đó 39 khớp tốt.
+- **66 ngày là trung vị**, tính cho **nhóm 39 người khớp tốt** (không phải 62 người), nên không được viết "trung bình". Phần thảo luận của chính bài viết cũng gọi nó là "average", mâu thuẫn với phần kết quả; Phase 3 dùng "trung vị" theo phần kết quả và bảng.
+- 18–254 ngày là thời gian ước tính đạt 95% mức tự động hóa tiệm cận **trong nhóm 39 người này**, không phải khoảng thời gian ai cũng cần.
+- Trung vị theo loại hành vi: ăn 65, uống 59, vận động 91 ngày; kiểm định không cho khác biệt có ý nghĩa thống kê (p = 0,328); câu "gấp rưỡi" nằm ở phần thảo luận, nên Phase 3 **không** dùng "vận động chậm gấp rưỡi" như một kết luận.
+- Bỏ lỡ một lần: bài ghi "không ảnh hưởng đáng kể".
+- Phạm vi: hành vi tự chọn, đơn giản, một lần mỗi ngày; không áp cho mọi thói quen.
+- Cách nói của người dịch tóm tắt bằng công cụ có thể sai: các con số trên **nên được chủ dự án hoặc người kiểm tra đối chiếu lại với PDF gốc** trước khi dùng trong script (Phase 5).
+
+**Sai lệch ở Phase 2 (không sửa, đề nghị chủ dự án quyết):** dòng sổ claim "Thời gian hình thành thói quen" trong `phase-2-final-audit.md` (và dòng trong `atomic-habits-campaign.md`) viết "trung bình 66 ngày ở nhóm khớp mô hình" và "đến ước tính 254". Theo đối chiếu trên, cần đổi thành "**trung vị** 66 ngày ở **nhóm 39 người khớp tốt**; 18–254 ngày là ước tính đạt 95% mức tiệm cận trong nhóm đó". Phase 3 đã dùng cách nói đúng; Phase 2 **giữ nguyên chờ quyết định**.
+
+**Đã kiểm tra, giữ nguyên:**
+- Hook Y bỏ chữ "tiếng Anh" ở câu thứ hai ("Lần cuối bạn nói?"): giữ, vì câu đầu đã nêu và để đạt 8 từ; cần nghe thử ở G3.
+- Quy tắc ≤ 8 từ hiển thị: giữ.
+- Tiêu chuẩn nội bộ thumbnail 1920×1080 JPG dưới 2 MB: giữ (an toàn trước mọi bản trang).
+- Không tạo script QC mới.
+- Mọi quyết định Pending (A1–A5, B1–B8) giữ nguyên trạng thái.
+
+**Vấn đề mở mới phát hiện:** hook gốc Phase 2 của S1 (≈ 14 từ), S2 (10), S3 (13), S4 (10) cũng vượt 8 từ hiển thị, còn S5 gốc dài hơn nữa. Vòng này chỉ rút gọn S5 theo yêu cầu; việc rút gọn các hook còn lại là việc của cổng G1 (cần chủ dự án duyệt), **không tự ý sửa Phase 2**.
+
+**Kiểm tra chéo cả 8 file:** xem kết quả ở mục 10.
+
+## 10. Kiểm tra chéo cuối cùng (8 file, 07/12/2026)
+
+| Kiểm tra | Kết quả |
+| --- | --- |
+| Đường dẫn script/tài liệu không tồn tại | Quét liên kết nội bộ và đường dẫn `tools/…`: **không còn**; `qc_media.py` tồn tại, hai lệnh đã chạy |
+| Hook, beat, thời lượng, CTA của S5 | Nhất quán: hook 8 từ, beat 35–45 giây, CTA "xong rồi thì viết ba câu vào bình luận", 2 phút thực hiện **sau** video, không đồng hồ đếm ngược trong video (đã sửa cả mục 04) |
+| Ví dụ hook trong thư viện (mục 4 của 01) | Rút các ví dụ minh họa về ≤ 8 từ cho khớp quy tắc; các hook gốc Phase 2 của S1–S4 vẫn dài hơn (ghi ở mục 9, chờ G1) |
+| Thông số nền tảng | Tách ✔ (chính thức), ◐ (mâu thuẫn hoặc cũ), ✘ (không xác minh), quy ước nội bộ (vùng an toàn, thumbnail 1920×1080 < 2 MB); thumbnail YouTube dung lượng ghi ◐ |
+| Claim khoa học | Lally đã chỉnh theo bài gốc (trung vị, 96/82/62/39, 18–254 ước tính trong nhóm 39); "chuyển động và hành động", Duhigg/Clear ghi rõ nguồn; dòng ✘ không dùng; nguyên văn con số còn cần đối chiếu PDF gốc trước khi vào script |
+| Quyết định Pending | A1–A5 và B1–B8 **không đổi trạng thái**; không có mục nào bị khóa |
+| Trạng thái Phase 3 | **Pending Owner Approval**; không có chỗ nào tuyên bố đã duyệt |
+| Phạm vi | Không sửa Phase 1, Phase 2, outline; không lịch, script, sản phẩm, bài đăng |
+
+**Chưa thể xác minh:** mở trực tiếp DOI và trang Wiley của Lally (trang trả lỗi; đã dùng Crossref và bản CORE); đọc thành tiếng thật hai hook S5 (chỉ đếm âm tiết, nghe thử ở G3); giới hạn dung lượng thumbnail YouTube thực tế (các bản trang mâu thuẫn); và các mục đã liệt kê ở mục 3 và mục 8.
+
+**Còn chờ chủ dự án:** Nhóm A (A1–A5) trước Phase 4, Nhóm B (B1–B8) trước G0/G3/Phase 5 (mục 5); quyết định có sửa dòng Lally ở Phase 2 hay không; cách rút gọn hook S1–S4 ở G1.

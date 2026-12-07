@@ -1,6 +1,6 @@
 # Phase 3 · 00 · Thông số nền tảng · Nghĩ Chậm
 
-Ngày truy cập tất cả nguồn: **07/12/2026**. Ưu tiên trang chính thức của nền tảng (help center, tài liệu API, trang creator).
+Ngày truy cập tất cả nguồn: **07/12/2026** (riêng trang thumbnail YouTube: bản lưu truy xuất 06/12/2026 23:33 UTC, cùng các bản trong kết quả tìm kiếm 07/12/2026). Ưu tiên trang chính thức của nền tảng (help center, tài liệu API, trang creator).
 **Cách đã xác minh:** nội dung đối chiếu với kết quả tìm kiếm ngày 07/12/2026 trên các trang chính thức; URL ghi nguyên văn từ kết quả; các trang **chưa được mở lại từng trang bằng trình duyệt**. Thông số **ứng dụng/sản phẩm** và **API** luôn ghi riêng; thông số API chỉ áp cho đường đăng tự động.
 Trạng thái: **✔** trang chính thức, rõ ràng · **◐** chính thức nhưng cũ, mâu thuẫn với trang khác, hoặc chỉ áp cho API/quảng cáo · **✘** không xác minh được, **không dùng làm căn cứ**.
 Thông số thay đổi nhanh: kiểm tra lại trước mỗi đợt sản xuất (cổng G0 và G3).
@@ -41,8 +41,10 @@ Giới hạn 90 giây lấy theo API Facebook vì quy trình đăng Facebook dù
 
 | Thông số | Giá trị | Nguồn | TT |
 | --- | --- | --- | --- |
-| Thumbnail video | 16:9; độ phân giải khuyến nghị 3840×2160 (tối thiểu rộng 640 px); JPG/PNG; giới hạn dung lượng: bản chính ghi tải từ điện thoại 2 MB, máy tính 50 MB; bản dành cho iPhone cũ ghi 50 MB | https://support.google.com/youtube/answer/72431?hl=en&rd=1 | ◐ (các bản trang không khớp về giới hạn điện thoại) |
-| Thumbnail video, **quy ước nội bộ** | Xuất **1920×1080 JPG dưới 2 MB** để thỏa mọi bản; đây là suy ra, không phải thông số chính thức | — | suy luận |
+| Thumbnail video: kích thước | 16:9; **3840×2160** khuyến nghị, tối thiểu rộng 640 px; JPG hoặc PNG | https://support.google.com/youtube/answer/72431 | ✔ |
+| Thumbnail Shorts: kích thước | 9:16; **2160×3840** khuyến nghị, tối thiểu cao 640 px; chỉ thêm được trong YouTube Studio trên máy tính; tài khoản phải xác minh | https://support.google.com/youtube/answer/72431 | ✔ |
+| Thumbnail video: **dung lượng tối đa** | **Các bản trang chính thức không thống nhất.** (a) Bản đọc 07/12/2026 qua WebFetch (bản lưu truy xuất 06/12/2026 23:33 UTC): video **50 MB** cả điện thoại lẫn máy tính; podcast 10 MB trên điện thoại; Shorts chỉ ghi 50 MB trên máy tính. (b) Bản `?hl=en&rd=1` trong kết quả tìm kiếm cùng ngày: điện thoại **2 MB** cho thumbnail video (10 MB podcast), máy tính 50 MB. (c) Bản `hl=en_ID` và bản Android trong kết quả tìm kiếm cũng ghi **2 MB** cho điện thoại; bản iPhone (`hl=en-BR`) ghi **50 MB** cho điện thoại | https://support.google.com/youtube/answer/72431 · https://support.google.com/youtube/answer/72431?hl=en&rd=1 · https://support.google.com/youtube/answer/72431?hl=en_ID · https://support.google.com/youtube/answer/72431?hl=en-BR&co=GENIE.Platform%3DiOS | ◐ (mâu thuẫn giữa các phiên bản; không kết luận chung 2 MB hay 50 MB) |
+| Thumbnail video, **tiêu chuẩn nội bộ** của Nghĩ Chậm | Xuất **1920×1080 JPG dưới 2 MB** (nhỏ hơn mọi giới hạn nêu ở trên; đủ lớn hơn mức tối thiểu 640 px). **Đây là quy ước nội bộ, không phải giới hạn chính thức chung**; có thể nâng khi xác nhận được giới hạn thật trong YouTube Studio | — | quy ước nội bộ |
 | Video dọc/vuông ≤ 3 phút | Được phân loại là Short; video dài ngang luôn là video thường | https://support.google.com/youtube/answer/15424877?hl=en | ✔ |
 | Chương (timestamp), mid-roll, độ dài tối thiểu để chèn quảng cáo giữa video | Chưa kiểm tra trong phiên này | — | ✘ |
 

@@ -50,7 +50,7 @@ Cột "Tự động hóa" dùng ba mức: **✔ đã kiểm chứng** = **tôi �
 
 ## 4. Danh sách QC
 
-**A. Kỹ thuật (chạy `python3 -I tools/qc_media.py`):** 1080×1920 hoặc 1080×1350; fps 30–60; H.264, yuv420p; độ dài ≤ 90 giây (video ngắn); < 300 MB; có âm thanh và **không im lặng**; carousel 2–10 slide.
+**A. Kỹ thuật** (từ repository root: `python3 -I nghichamofficial/tools/qc_media.py video|carousel <đường_dẫn>`; từ thư mục `nghichamofficial/`: `python3 -I tools/qc_media.py ...`): 1080×1920 hoặc 1080×1350; fps 30–60; H.264, yuv420p; độ dài ≤ 90 giây (video ngắn); < 300 MB; có âm thanh và **không im lặng**; carousel 2–10 slide.
 **B. Claim:** mọi con số/nghiên cứu có ID sổ ✔/◐; cách nói đúng cột "cách nói"; không dòng ✘; số khớp giữa định dạng; câu "Clear nói" khác câu "nghiên cứu nói" khác câu "Nghĩ Chậm hiểu".
 **C. Hook:** 0–3 giây, lời và chữ trùng; không chào, không logo, không tên sách làm hook; trả lời đúng điều đã hứa; chữ ≤ 8 từ.
 **D. Khác biệt:** so với 3 nội dung gần nhất, khác ≥ 3 trục (kiểu kể hoặc loại hook trong số đó); không quá 2 liên tiếp cùng module hình ảnh/cùng CTA.

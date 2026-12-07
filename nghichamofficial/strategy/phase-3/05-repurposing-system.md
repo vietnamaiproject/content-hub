@@ -67,7 +67,7 @@ Trong mỗi thư mục:
 | `brief.md` | topic spine rút gọn + ID sổ claim |
 | `script.md` | kịch bản (từ Phase 5) |
 | `assets-log.md` | nguồn, giấy phép, công cụ AI (có thể trống) |
-| `qc.md` | kết quả `tools/qc_media.py` + checklist tay |
+| `qc.md` | kết quả `nghichamofficial/tools/qc_media.py` (đường dẫn tính từ repository root) + checklist tay |
 
 Thẻ cho Loại 3 (observational) của testing plan: `pillar`, `angle`, `kiểu kể`, `loại hook`, `module hình ảnh`, `độ dài`, `nền tảng`, `giờ đăng`, `cặp thử nghiệm` (nếu có), `số bản hook`.
 

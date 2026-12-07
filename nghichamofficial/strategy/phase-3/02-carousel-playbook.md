@@ -24,7 +24,7 @@ Cấm: dùng khung hình video làm slide; chép lời thoại video; cùng bố
 - **Quy tắc thiết kế:** một ý mỗi slide; dùng số thứ tự cho mục; checkbox hình vuông, chấm vàng chỉ đánh dấu **mục quan trọng nhất** (không đánh mọi mục).
 - **Giá trị độc lập:** slide 6 dùng được không cần slide khác.
 - **Áp cho:** C1 (A18: bốn việc khi lỡ một ngày), C3 (A04: mẫu "khi … tôi sẽ … ở …").
-- **Claim:** "lỡ một lần không làm hỏng quá trình" có nguồn Lally 2010 (dòng sổ ✔); "không lỡ hai lần" là *quy tắc kinh nghiệm của Clear*. Mẫu ý định thực hiện: nói "một nghiên cứu cho thấy ý định thực hiện có thể giúp", **không dùng 91%/35%** (dòng ◐).
+- **Claim:** "lỡ một lần không làm hỏng quá trình" có nguồn Lally 2010 (dòng sổ ✔; trong nghiên cứu này, một lần bỏ lỡ "không ảnh hưởng đáng kể" tới quá trình, với hành vi đơn giản người tham gia tự chọn; không áp cho mọi thói quen); "không lỡ hai lần" là *quy tắc kinh nghiệm của Clear*. Mẫu ý định thực hiện: nói "một nghiên cứu cho thấy ý định thực hiện có thể giúp", **không dùng 91%/35%** (dòng ◐).
 
 ### 3.2 Khung / sơ đồ
 - **Khi dùng:** vấn đề là mối quan hệ giữa các thứ (vòng lặp, thang bậc, vùng, đường cong).
@@ -69,7 +69,7 @@ Giả thuyết "kiểu nào được lưu nhiều hơn" **không thể kiểm tr
 1. Từ trang topic spine chọn kiểu và công cụ (05).
 2. Viết slide theo cấu trúc (tay hoặc mô hình nhẹ, kiểm claim).
 3. Dựng bằng HTML → PNG (cùng cơ chế `build.py`: **đã chạy được**, 8 slide NC01).
-4. QC (06): kiểm tra ba câu giá trị độc lập; số, kích thước; kiểm tra bằng script `tools/qc_carousel`.
+4. QC (06): kiểm tra ba câu giá trị độc lập; số, kích thước; kiểm tra kỹ thuật bằng `qc_media.py` (đã có `qc_carousel()`, subcommand `carousel`; không có script riêng `qc_carousel`): từ **repository root** `python3 -I nghichamofficial/tools/qc_media.py carousel <thư_mục_png>`; từ thư mục **`nghichamofficial/`** `python3 -I tools/qc_media.py carousel <thư_mục_png>`. Script chỉ kiểm số slide 2–10 và kích thước 1080×1350.
 5. G4 bản thử → G5 duyệt đăng.
 
 ## 8. Lỗi thường gặp

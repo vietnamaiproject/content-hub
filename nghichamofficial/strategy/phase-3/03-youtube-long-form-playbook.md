@@ -69,7 +69,7 @@ Khung phải phục vụ video, không thêm cho có; nếu không đủ giá tr
 
 ## 7. Chương "khi nào lời khuyên này sai" (bắt buộc)
 
-Có ít nhất một phần chỉ ra: (a) điều kiện lời khuyên không hợp; (b) nơi bằng chứng yếu hoặc mới đo một nhóm nhất định; (c) khi nên tìm người chuyên môn thay vì tự áp dụng (ví dụ nếu khó khăn kéo dài ảnh hưởng sinh hoạt hay sức khỏe tinh thần: đây là giới hạn chung của lời khuyên thói quen, không phải chẩn đoán); (d) một chỗ Nghĩ Chậm **không đồng ý hoặc đơn giản hóa** ý phổ biến. Ví dụ L3: Lally 2010 đo 96 người và một hành vi tự chọn; giới hạn về người, hành vi.
+Có ít nhất một phần chỉ ra: (a) điều kiện lời khuyên không hợp; (b) nơi bằng chứng yếu hoặc mới đo một nhóm nhất định; (c) khi nên tìm người chuyên môn thay vì tự áp dụng (ví dụ nếu khó khăn kéo dài ảnh hưởng sinh hoạt hay sức khỏe tinh thần: đây là giới hạn chung của lời khuyên thói quen, không phải chẩn đoán); (d) một chỗ Nghĩ Chậm **không đồng ý hoặc đơn giản hóa** ý phổ biến. Ví dụ L3: Lally 2010: 96 tình nguyện viên đăng ký, 82 người đủ dữ liệu, mô hình khớp 62 người (39 khớp tốt), mỗi người một hành vi đơn giản tự chọn; trung vị 66 ngày chỉ nói về nhóm 39 người, khoảng 18–254 ngày là ước tính trong nhóm đó; giới hạn về người và hành vi.
 
 ## 8. Nhịp hình ảnh và giữ chân
 

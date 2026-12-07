@@ -80,7 +80,7 @@ Nguyên tắc: vào chậm, dừng rõ, một thứ chuyển động mỗi lúc;
 | Đẩy chậm | zoom nhẹ ≤ 5% trong cảnh | `zoompan` |
 | Chuyển cảnh | cắt thẳng hoặc mờ 250 ms | `xfade` |
 | Chấm vàng | xuất hiện 300 ms rồi giữ | Chồng lớp ở khung riêng |
-| Đồng hồ (kiểu "Thí nghiệm 2 phút") | số đổi mỗi giây | Chụp từng giây hoặc `drawtext` |
+| Thẻ tạm dừng (kiểu "Thí nghiệm 2 phút") | một thẻ **tĩnh** "2 phút", không đếm ngược trong video | Một khung tĩnh 3–4 giây |
 
 Phương án nặng hơn (chụp từng khung từ HTML động bằng Playwright) chậm và chưa thử: chỉ cân nhắc nếu `xfade`/`zoompan` không đủ. **Bản thử đầu tiên (S2) phải kiểm xem cách nào cho kết quả chấp nhận được và đo thời gian dựng.**
 
