@@ -73,3 +73,4 @@ Nhật ký các quyết định quan trọng và cách làm. Thêm một dòng m
 - S5 (08/12/2026) đã duyệt video + caption; lên lịch 09/12 21:00: YouTube Shorts + TikTok (Buffer), Facebook Reels (post.json), có thêm Instagram Reels (post.json) theo quyết định đổi A1. Thư mục đặt theo NGÀY ĐĂNG (`2026-12-09-s5-ba-khoa-tieng-anh`).
 - Caption short: dòng đầu là hook IN HOA, ngắn và catchy hơn lời đọc (vd. "MUA 3 KHÓA HỌC, SAO VẪN CHƯA GIỎI", không dấu hỏi), rồi mới tới thân caption.
 - Còn tồn: tài liệu S2 cũ (`01` đến `06`) vẫn mô tả bản v1; các file Phase 4 vẫn nhắc hook H1a; Artifact bảng sản xuất chưa cập nhật; C1 chờ chủ dự án duyệt.
+- ChatGPT Project (08/12/2026): gộp master prompt vẽ ảnh và bài học render vào `chatgpt-project/00-project-instructions.md`, xóa `image-master-prompt.md`; chỉ còn MỘT file cho ChatGPT (đổi thì dán lại tay vào ô Project Instructions).
