@@ -1,0 +1,32 @@
+{
+ "collected_at": "2026-12-08T07:48:56+07:00",
+ "token_scopes": [
+  "read_insights",
+  "pages_show_list",
+  "business_management",
+  "instagram_basic",
+  "instagram_manage_insights",
+  "instagram_content_publish",
+  "pages_read_engagement",
+  "pages_manage_posts",
+  "public_profile"
+ ],
+ "facebook": {
+  "page": {
+   "id": "1512567828603978",
+   "name": "Nghĩ Chậm",
+   "followers_count": 0,
+   "fan_count": 0
+  },
+  "posts": []
+ },
+ "instagram": {
+  "account": {
+   "id": "17841411439927116",
+   "followers_count": 1,
+   "media_count": 0,
+   "username": "nghichamofficial"
+  },
+  "posts": []
+ }
+}
