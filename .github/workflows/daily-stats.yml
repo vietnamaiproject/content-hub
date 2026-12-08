@@ -2,7 +2,7 @@ name: Daily stats + dashboard (chỉ đọc)
 
 on:
   schedule:
-    - cron: "0 1 * * *"   # 08:00 GMT+7 hằng ngày (GitHub có thể trễ vài phút)
+    - cron: "0 1,8,13 * * *"   # 08:00, 15:00, 20:00 GMT+7 (GitHub có thể trễ vài phút)
   workflow_dispatch:
 
 permissions:
@@ -18,6 +18,10 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - name: Lấy số FB / IG từ Meta (chỉ đọc)
+        env:
+          META_STATS_TOKEN: ${{ secrets.META_STATS_TOKEN }}
+        run: python3 scripts/collect_stats.py
       - name: Lấy số YouTube / TikTok từ Buffer
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
