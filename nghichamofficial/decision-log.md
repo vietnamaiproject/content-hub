@@ -32,6 +32,9 @@ Nhật ký các quyết định quan trọng và cách làm. Thêm một dòng m
 ### 08/12/2026
 - G0 (hướng sáng tạo chung) được chủ dự án duyệt, cập nhật theo S2: màu brand, Montserrat, màn hình đầu xanh lá chữ trắng, zoom 3% + mờ chéo 0,2 giây, giọng VieNeu Duyên Hà My, nhạc Poor, But Happy ~18%. File: `strategy/phase-5/01-g0-creative-direction.md`.
 - Quy tắc mới: slide 1 của carousel luôn nền xanh lá, chữ trắng (như màn hình đầu của short). Không dùng nhãn chữ hoa nhỏ kiểu "CHECKLIST · LƯU LẠI" (nhìn giống AI).
+- Caption carousel: không liệt kê nội dung các slide (để người xem lướt hết ảnh); không ghi nguồn trong caption. Nguồn nghiên cứu (nếu có) chỉ để dòng nhỏ trên slide.
+- Ảnh/khung hình để duyệt luôn gửi thẳng trong chat, không bắt chủ dự án mở GitHub.
+- C1: G1 duyệt theo bản v5 chủ dự án tự sửa; G2 duyệt (caption v6). Vàng đồng chỉ dùng ở bookmark slide 6.
 - Thứ tự sản xuất tiếp theo: C1 (carousel, Day 3) rồi S5 (short, Day 5).
 
 ## 3. Cách làm một short, từ đầu đến lúc lên lịch
