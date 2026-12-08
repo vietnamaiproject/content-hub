@@ -25,19 +25,19 @@ Nền (màu) phủ kín khung. Quy tắc dưới đây chỉ áp cho vật thể
 
 | Cảnh | Lời đọc | Hình (nền ChatGPT vẽ, không chữ) | File |
 |---|---|---|---|
-| 1 | "Vì sao có lúc bạn bỏ cuộc?" / "Chỉ sau ba ngày?" | Nền xanh lá #00704A. Tờ lịch trong vùng hình chính: 3 ô đầu có dấu tích, các ô sau trống. Chữ trắng do Claude đặt ở vùng tiêu đề: **VÌ SAO CÓ LÚC BẠN BỎ CUỘC?** | s1_01.png |
+| 1 | "Vì sao có lúc bạn bỏ cuộc?" (trong 3 s đầu) / "Chỉ sau ba ngày?" (sau mốc 3 s) | Nền xanh lá #00704A. Tờ lịch trong vùng hình chính: 3 ô đầu có dấu tích, các ô sau trống. Chữ trắng do Claude đặt ở vùng tiêu đề: **VÌ SAO CÓ LÚC BẠN BỎ CUỘC?** | s1_01.png |
 | 2 | Ngày đầu, bạn hứa: năm giờ sáng dậy chạy năm cây số. | Nền kem. Phòng ngủ lúc rạng sáng, đồng hồ báo thức 5:00, đôi giày chạy đặt sẵn cạnh giường | s1_02.png |
 | 3 | Ngày thứ tư: ngủ muộn, trời mưa, việc dồn. Thế là bỏ. | Nền kem. Cửa sổ có mưa, laptop và chồng giấy việc dồn, đôi giày bị đẩy vào góc | s1_03.png |
 | 4 | Nhiều khi, lỗi không nằm ở ý chí. Mà vì kế hoạch chỉ viết cho ngày bạn hăng hái nhất. | Nền xanh rừng #1E3932. **Hai trạng thái của cùng một bàn làm việc, xếp trên dưới:** trên là ngày hăng hái (đèn sáng, pin đầy, người ngồi thẳng, tờ kế hoạch dài nhẹ nhàng nằm trên bàn); dưới là ngày thứ tư (đèn mờ, pin gần cạn, người gục xuống, **cùng tờ kế hoạch ấy** trông to và nặng đè lên bàn). Một **chấm vàng nhỏ** ở đường ngăn giữa hai trạng thái. Người không có mặt chi tiết | s1_04.png |
 | 5 | Hãy viết thêm một phương án dự phòng cho ngày tệ nhất: mệt, bận, chẳng muốn làm gì. Kế hoạch chính vẫn giữ nguyên. | Nền kem. Một tờ kế hoạch chính (to, đặt giữa) và một tờ nhỏ hơn ghim cạnh bên, như bản phụ đính kèm; cây bút. Không có hình hai tờ ngang hàng thay thế nhau | s1_05.png |
 | 6 | Kế hoạch chính: chạy năm cây số. Ngày tệ, phương án dự phòng là đi bộ mười phút. | Nền bạc hà #D4E9E2. Một lối chạy dài nét đậm (kế hoạch chính, 5 km) và một nhánh rẽ ngắn nét đứt (dự phòng, 10 phút đi bộ) bắt đầu từ cùng một điểm xuất phát. Đôi giày chạy ở điểm xuất phát | s1_06.png |
-| 7 | Ngày khỏe, bạn chạy năm cây số, hoặc hơn. Ngày tệ, đi bộ mười phút vẫn giữ chuỗi không đứt. | Nền kem. Hàng ô tích liền mạch: ô cao (ngày khỏe, chạy) xen ô thấp (ngày tệ, đi bộ), tất cả đều có dấu tích, chuỗi không đứt. Cuối hàng có vạch mốc "kế hoạch chính" vẫn là đích | s1_07.png |
+| 7 | Ngày khỏe, bạn chạy năm cây số. Ngày tệ, đi bộ mười phút vẫn giữ chuỗi không đứt. | Nền kem. Hàng ô tích liền mạch: ô cao (ngày khỏe, chạy) xen ô thấp (ngày tệ, đi bộ), tất cả đều có dấu tích, chuỗi không đứt. Cuối hàng có vạch mốc "kế hoạch chính" vẫn là đích | s1_07.png |
 | 8 | Phương án dự phòng cho ngày tệ của bạn là gì? Viết vào bình luận nhé. | Nền xanh lá #00704A. Bong bóng bình luận lớn, nét đơn giản. Logo do Claude đặt | s1_08.png |
 
-Ghi chú cho G4: cảnh 1 có hai câu đọc; tiêu đề trên đầu giữ nguyên suốt cảnh, phụ đề dưới hiện lần lượt từng câu. Câu 1 trùng hoàn toàn hook hiển thị trong 3 giây đầu.
+Ghi chú cho G4: cảnh 1 có hai câu đọc; tiêu đề trên đầu giữ nguyên suốt cảnh, phụ đề dưới hiện lần lượt từng câu. Câu 1 trùng hoàn toàn hook hiển thị trong 3 giây đầu; câu 2 bắt đầu sau mốc 3 s (cập nhật theo G2 v2, 08/12/2026).
 
 ## Khác S2, C1, S5
-- **S2:** thu nhỏ **bước bắt đầu** còn 2 phút. S1: **giữ nguyên kế hoạch chính**, chỉ thêm một phương án dự phòng cho ngày tệ. Cảnh 5–7 không dùng chữ "bắt đầu", không nhắc "2 phút", không nói "thu nhỏ kế hoạch"; phương án dự phòng không thay kế hoạch chính, ngày khỏe vẫn làm đủ hoặc hơn.
+- **S2:** thu nhỏ **bước bắt đầu** còn 2 phút. S1: **giữ nguyên kế hoạch chính**, chỉ thêm một phương án dự phòng cho ngày tệ. Cảnh 5–7 không dùng chữ "bắt đầu", không nhắc "2 phút", không nói "thu nhỏ kế hoạch"; phương án dự phòng không thay kế hoạch chính, ngày khỏe vẫn chạy đủ kế hoạch chính.
 - **C1:** việc làm **sau khi** đã lỡ. S1: chuẩn bị **trước** để khỏi lỡ.
 - **S5:** không dùng ví dụ tiếng Anh hay khóa học. S1 dùng ví dụ chạy bộ.
 

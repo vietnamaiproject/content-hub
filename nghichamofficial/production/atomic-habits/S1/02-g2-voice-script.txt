@@ -1,4 +1,4 @@
-Vì sao có lúc bạn bỏ cuộc? Chỉ sau ba ngày?
+Vì sao có lúc bạn bỏ cuộc? [1] Chỉ sau ba ngày?
 
 Ngày đầu, bạn hứa: năm giờ sáng dậy chạy năm cây số.
 
@@ -10,6 +10,6 @@ Hãy viết thêm một phương án dự phòng cho ngày tệ nhất: mệt, b
 
 Kế hoạch chính: chạy năm cây số. Ngày tệ, phương án dự phòng là đi bộ mười phút.
 
-Ngày khỏe, bạn chạy năm cây số, hoặc hơn. Ngày tệ, đi bộ mười phút vẫn giữ chuỗi không đứt. Khi ổn hơn, bạn quay lại kế hoạch chính.
+Ngày khỏe, bạn chạy năm cây số. Ngày tệ, đi bộ mười phút vẫn giữ chuỗi không đứt. Khi ổn hơn, bạn quay lại kế hoạch chính.
 
 Phương án dự phòng cho ngày tệ của bạn là gì? Viết vào bình luận nhé.
