@@ -38,10 +38,10 @@ ITEMS = [
    links=" · ".join([f"[Thư mục đăng]({GT}contents/2026-12-09-s5-ba-khoa-tieng-anh)", f"[Caption]({GH}contents/2026-12-09-s5-ba-khoa-tieng-anh/caption.md)",
      f"[Script giọng]({GH}contents/2026-12-09-s5-ba-khoa-tieng-anh/voice-script.txt)", f"[Brief]({GH}production/atomic-habits/S5/01-g1-concept-brief.md)"]),
    time="Chưa đo", note="Nền minh họa do ChatGPT vẽ + Claude đặt chữ · giọng Duyên Hà My + nhạc Poor, But Happy · 41,5 s · hook caption in hoa, ngắn"),
- item("S1","P3","A16","Vì sao có lúc bạn bỏ cuộc?","Hiểu vì sao kế hoạch vỡ sau vài ngày; có sẵn phương án dự phòng cho ngày tệ mà không bỏ kế hoạch chính","Short","Day 8 (~15/12, 21:30)",SH,"Problem–Solution",
-   g1="Owner Approved", g2="Owner Approved", visual_dir=VD, current="In Production",
-   decisions="G1 v3 và G2 v2 đã duyệt (chủ dự án, 08/12/2026). Đang G3 (giọng). Phân phối 4 nền tảng, 21:30",
-   links=" · ".join([f"[Brief G1]({GH}production/atomic-habits/S1/01-g1-concept-brief.md)", f"[Script G2]({GH}production/atomic-habits/S1/02-g2-script.md)"]),
+ item("S1","P3","A16","Vì sao có lúc bạn bỏ cuộc?","Hiểu vì sao kế hoạch vỡ sau vài ngày; có sẵn phương án dự phòng cho ngày tệ mà không bỏ kế hoạch chính","Short","11/12, 21:30",SH,"Problem–Solution",
+   g1="Owner Approved", g2="Owner Approved", visual_dir=VD, current="Scheduled",
+   decisions="G1 v3 và G2 v2 đã duyệt (08/12/2026); G2 v3 (7 cảnh) chủ dự án chỉ đạo dựng. Chủ dự án ra lệnh lên lịch 11/12 21:30 trên 4 nền tảng (15:26, 08/12/2026); video bản chưa có nhạc nền, thay được trước giờ đăng",
+   links=" · ".join([f"[Brief G1]({GH}production/atomic-habits/S1/01-g1-concept-brief.md)", f"[Script G2 v3]({GH}production/atomic-habits/S1/02-g2-script.md)", f"[Bài đăng]({GH}contents/2026-12-11-s1-vi-sao-bo-cuoc/caption.md)"]),
    note="Cho người đã bắt đầu rồi bỏ (khác S2) · kế hoạch chính 5 km + phương án dự phòng đi bộ 10 phút cho ngày tệ · CTA: Phương án dự phòng cho ngày tệ của bạn là gì?"),
  item("C2","P2","A10+A12","Phòng ngủ ít điện thoại hơn: 6 thay đổi nhỏ","Sắp xếp lại phòng ngủ để ít lướt điện thoại hơn, không cần ý chí","Carousel","Day 10","Instagram · Facebook · TikTok · YouTube Shorts (slideshow)","Công cụ/checklist",slides=8,distributions=4,
    g1="Owner Approved", g2="Owner Approved", claim="Owner Approved", storyboard="Owner Approved", visual_dir=VD, visual_assets="Owner Approved",
@@ -58,7 +58,7 @@ ITEMS = [
 ]
 BACKLOG = [dict(id="T2", pillar="P4", angle="A26", title="Đổi thói quen, có khi phải đổi nhóm chat", status="Deferred", note="Hoãn sau Day 30 (Phương án B); không tính vào sản lượng"),
            dict(id="H6", pillar="—", angle="—", title="Thử nghiệm CTA (S1, S3)", status="Deferred", note="Hoãn, không phải đã có kết quả")]
-BLOCKERS = [dict(id="B-BUFFER", item="Lịch đăng", blocker="Buffer gói miễn phí tối đa 10 bài hẹn giờ; đang có 8, còn trống 2", needs="Lên lịch S1 sau khi S2 (08/12) đã đăng để giải phóng chỗ")]
+BLOCKERS = [dict(id="B-BUFFER", item="Lịch đăng", blocker="Buffer gói miễn phí tối đa 10 bài hẹn giờ; đang có 10/10 sau khi lên lịch S1 (YouTube và TikTok)", needs="Đã đủ 10; S2 đăng tối 08/12 sẽ giải phóng 2 chỗ")]
 if __name__ == "__main__":
     (HERE / "board.json").write_text(json.dumps({"updated": UPDATED, "items": ITEMS, "backlog": BACKLOG, "blockers": BLOCKERS}, ensure_ascii=False, indent=1))
     L = [f"# Phase 5 · 00 · Content Production Board · Atomic Habits",

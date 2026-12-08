@@ -19,7 +19,7 @@
 Buffer gói miễn phí tối đa 10 bài hẹn giờ. Hiện có 8, còn trống 2.
 
 ## Bài tiếp theo: S1
-- Mã và angle: S1 · A16, hook "VÌ SAO CÓ LÚC BẠN BỎ CUỘC?" (chủ dự án chốt 08/12). Short, Day 8 (khoảng 15/12), đăng **21:30** trên 4 nền tảng (TikTok, YouTube Shorts, Facebook Reels, Instagram Reels).
+- Mã và angle: S1 · A16, hook "VÌ SAO CÓ LÚC BẠN BỎ CUỘC?" (chủ dự án chốt 08/12). Short, đăng **11/12 21:30** (đã lên lịch 08/12) trên 4 nền tảng (TikTok, YouTube Shorts, Facebook Reels, Instagram Reels).
 - Ý chính: 5 km là kế hoạch chính, đi bộ 10 phút là phương án dự phòng cho ngày tệ (không thay kế hoạch chính, không phải "thu nhỏ bước bắt đầu" như S2). CTA: "Phương án dự phòng cho ngày tệ của bạn là gì?"
 - **G1 v3: Owner Approved (08/12/2026).** File: `production/atomic-habits/S1/01-g1-concept-brief.md`.
 - **G2 script v2: Owner Approved (08/12/2026)** (`02-g2-script.md`, `02-g2-voice-script.txt`). Đang G3 (giọng). Ảnh nền chưa tạo.

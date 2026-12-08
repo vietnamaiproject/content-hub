@@ -107,16 +107,16 @@
    "title": "Vì sao có lúc bạn bỏ cuộc?",
    "promise": "Hiểu vì sao kế hoạch vỡ sau vài ngày; có sẵn phương án dự phòng cho ngày tệ mà không bỏ kế hoạch chính",
    "format": "Short",
-   "day": "Day 8 (~15/12, 21:30)",
+   "day": "11/12, 21:30",
    "platforms": "TikTok · YouTube Shorts · Facebook Reels · Instagram Reels",
    "style": "Problem–Solution",
    "builds": 1,
    "slides": 0,
    "distributions": 4,
-   "current": "In Production",
+   "current": "Scheduled",
    "blockers": "",
-   "decisions": "G1 v3 và G2 v2 đã duyệt (chủ dự án, 08/12/2026). Đang G3 (giọng). Phân phối 4 nền tảng, 21:30",
-   "links": "[Brief G1](https://github.com/vietnamaiproject/content-hub/blob/main/nghichamofficial/production/atomic-habits/S1/01-g1-concept-brief.md) · [Script G2](https://github.com/vietnamaiproject/content-hub/blob/main/nghichamofficial/production/atomic-habits/S1/02-g2-script.md)",
+   "decisions": "G1 v3 và G2 v2 đã duyệt (08/12/2026); G2 v3 (7 cảnh) chủ dự án chỉ đạo dựng. Chủ dự án ra lệnh lên lịch 11/12 21:30 trên 4 nền tảng (15:26, 08/12/2026); video bản chưa có nhạc nền, thay được trước giờ đăng",
+   "links": "[Brief G1](https://github.com/vietnamaiproject/content-hub/blob/main/nghichamofficial/production/atomic-habits/S1/01-g1-concept-brief.md) · [Script G2 v3](https://github.com/vietnamaiproject/content-hub/blob/main/nghichamofficial/production/atomic-habits/S1/02-g2-script.md) · [Bài đăng](https://github.com/vietnamaiproject/content-hub/blob/main/nghichamofficial/contents/2026-12-11-s1-vi-sao-bo-cuoc/caption.md)",
    "time": "",
    "note": "Cho người đã bắt đầu rồi bỏ (khác S2) · kế hoạch chính 5 km + phương án dự phòng đi bộ 10 phút cho ngày tệ · CTA: Phương án dự phòng cho ngày tệ của bạn là gì?",
    "g1": "Owner Approved",
@@ -354,8 +354,8 @@
   {
    "id": "B-BUFFER",
    "item": "Lịch đăng",
-   "blocker": "Buffer gói miễn phí tối đa 10 bài hẹn giờ; đang có 8, còn trống 2",
-   "needs": "Lên lịch S1 sau khi S2 (08/12) đã đăng để giải phóng chỗ"
+   "blocker": "Buffer gói miễn phí tối đa 10 bài hẹn giờ; đang có 10/10 sau khi lên lịch S1 (YouTube và TikTok)",
+   "needs": "Đã đủ 10; S2 đăng tối 08/12 sẽ giải phóng 2 chỗ"
   }
  ]
 }
