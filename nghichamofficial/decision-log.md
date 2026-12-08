@@ -44,6 +44,7 @@ Nhật ký các quyết định quan trọng và cách làm. Thêm một dòng m
 - S5 G1 v2: tập trung học tiếng Anh, hook "BA KHÓA TIẾNG ANH. LẦN CUỐI BẠN NÓI?".
 - S5: nền minh họa do ChatGPT vẽ (không chữ), Claude đặt chữ + dựng; giọng VieNeu Duyên Hà My + nhạc Poor, But Happy 17%; voice+nhạc gộp một file `voice-music.mp3`. Phụ đề overlay riêng theo khoảng lặng của giọng (`build_s5_video.py`). Nút Tải xuống của VieNeu có thể treo 1–2 phút, bấm lại là ra file.
 - Thứ tự sản xuất tiếp theo: C1 (carousel, Day 3) rồi S5 (short, Day 5).
+- Giờ đăng short từ 08/12/2026: **21:30** (chủ dự án đổi từ 20:00; áp dụng cho S1 và các short sau, trừ khi chủ dự án đổi).
 - C2: chủ dự án xác nhận phân phối trên cả 4 nền tảng: Instagram carousel, Facebook bài nhiều ảnh, TikTok bài ảnh, YouTube Shorts slideshow (9:16, ~25 s, nhạc piano nhẹ tự tạo).
 - C2: G2 duyệt (v2), G4 duyệt (slides-v1, `production/atomic-habits/C2/build_c2_v1.py`), 08/12/2026. G5: chủ dự án đổi giờ đăng sang **11:30 ngày 10/12/2026** (thay Day 10 20:00), cả 4 nền tảng: Instagram + Facebook qua post.json, TikTok bài ảnh + YouTube Shorts slideshow qua Buffer.
 

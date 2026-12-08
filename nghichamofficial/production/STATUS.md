@@ -20,7 +20,7 @@ Buffer gói miễn phí tối đa 10 bài hẹn giờ. Hiện có 8, còn trốn
 
 ## Bài tiếp theo: S1
 - Mã và angle: S1 · A16, "Vì sao lần nào bạn cũng bỏ cuộc sau 3 ngày?"
-- Kế hoạch: Short, Day 8 theo lịch 30 ngày (khoảng 15/12). Giờ đăng chưa chốt.
+- Kế hoạch: Short, Day 8 theo lịch 30 ngày (khoảng 15/12). Giờ đăng: **21:30** (chủ dự án chốt 08/12).
 - Hook nháp: "Hừng hực ba ngày, rồi bỏ. Lỗi không nằm ở ý chí của bạn." Chưa qua G1.
 - Cần chốt ở G1: hook, và thêm "nhiều khi" thay vì "luôn luôn" trong thân video. S1 phải khác S2 (S2 cho người chưa bắt đầu, S1 cho người đã bắt đầu rồi bỏ).
 - Trạng thái: chưa bắt đầu.
