@@ -1,0 +1,54 @@
+# Decision log · Nghĩ Chậm (@nghichamofficial)
+
+Nhật ký các quyết định quan trọng và cách làm. Thêm một dòng mỗi khi có quyết định mới. Không ghi token, mật khẩu hay thông tin nhạy cảm (repo đang công khai).
+
+## 1. Quy tắc cố định (chủ dự án đã dặn)
+
+- Duyệt từng nội dung một, không dồn nhiều bài cùng lúc.
+- Phải cho chủ dự án xem khung hình đã sửa và script giọng đọc trước khi render video.
+- Màn hình đầu của short luôn nền xanh lá, chữ trắng (kể cả màn hình nhấn mạnh quy tắc 2 phút của James Clear).
+- Script cho giọng nữ: nói tự nhiên, đủ chủ ngữ, không cụt.
+- Short chỉ cần dưới 60 giây (không cần ép dưới 45 giây).
+- Một hook và một bản video cho mọi nền tảng (TikTok, YouTube Shorts, Facebook Reels); không làm hook A/B theo nền tảng.
+- Hook không dựa vào "đọc sách", không dùng "37 lần".
+- Mọi caption có tối thiểu #nghicham và #phattrienbanthan; hashtag còn lại tùy nội dung.
+- Không nhân bản giọng người thật; không chi phí hay gói trả phí khi chưa được đồng ý.
+- Claim khoa học đi qua sổ claim trong `strategy/phase-2-final-audit.md` (đã hiệu chỉnh Lally 2010).
+- Không sửa bản nháp NC01 gốc (`contents/2026-12-08-atomic-habits`).
+
+## 2. Quyết định theo ngày
+
+### 07/12/2026
+- Phase 4 được duyệt theo Phương án B (6 short, H6 và T2 hoãn). Giờ đăng: TikTok, YouTube Shorts, Instagram 20:00; Facebook Reels 21:30 (Asia/Ho_Chi_Minh).
+- Hook S2 viết lại sau góp ý "3 giây đầu bị lãng phí": màn hình đầu là chữ "BẠN CÓ THẬT SỰ LƯỜI?"; ba ví dụ song song (tập thể dục, học kỹ năng mới, dọn nhà), mỗi ví dụ có cách gỡ tương ứng (đi bộ vài bước, nghe một phần bài học, lau một chiếc bàn). Lý do: bản đầu hook yếu, ví dụ rời rạc, các khung hình không nối nhau.
+- Script S2 chốt qua nhiều vòng: câu 2 đổi sang khẳng định ("Không hẳn. Đôi khi, bạn chỉ ngại làm việc quá nặng thôi."); phải nói rõ đây là mẹo của James Clear trong Atomic Habits; câu kết "Bạn không lười đâu. Chỉ cần bắt đầu bằng một việc đủ nhỏ thôi."
+- Chốt một hook và một bản video cho mọi nền tảng (bỏ H1a). Lý do: giảm công sản xuất; chưa đủ lý do để làm hook khác theo nền tảng.
+- Công cụ giọng: VieNeu (miễn phí, giấy phép cho phép dùng thương mại). Giọng chốt: "Duyên Hà My" (nữ, miền Nam), có nhấn nhá bằng dấu câu và thẻ cảm xúc, câu hỏi cuối lên giọng.
+- Nhạc nền: "Poor, But Happy" (CC0, thư viện VieNeu), âm lượng nhạc 18%, tự nhỏ khi có giọng, có fade. Chọn thay "Blue Skies" vì chủ dự án thấy hợp hơn.
+- S2 được chủ dự án duyệt (G1, G2, G3, G4, G5) và lên lịch 21:30 ngày 08/12/2026 trên cả 4 nền tảng (đổi từ 20:00 theo lệnh của chủ dự án).
+- Repo `content-hub` chuyển từ private sang public (chủ dự án tự đổi) để Buffer đọc được video.
+- Dọn thư mục `strategy`: xóa outline Phase 3 cũ và 3 file JSON trùng của bảng sản xuất. Giữ các file audit vì có link tới chúng và chứa sổ claim.
+
+## 3. Cách làm một short, từ đầu đến lúc lên lịch
+
+1. Viết concept và script, chủ dự án duyệt từng bước (G1 concept, G2 script).
+2. Dựng khung hình: `tools/nc_render.py` (HTML sang PNG bằng Playwright, bảng màu thương hiệu). Xem ví dụ ở `production/atomic-habits/S2/build_s2_v4.py` và `frames-v4/`.
+3. Tạo giọng ở VieNeu Studio (https://www.vieneu.io/#/studio), đăng nhập bằng tài khoản dự án:
+   - Chọn giọng ở đầu trang Phòng thu (Duyên Hà My); dán script vào ô văn bản.
+   - Thẻ cảm xúc dùng được: [cười] [thở dài] [hắng giọng] [ừm] [shh] và [1] (ngắt nghỉ). Dấu "..." tạo quãng ngắt.
+   - Gói miễn phí giới hạn khoảng 10.000 token mỗi ngày (một script đầy đủ khoảng 1.900 token), hết thì chờ ngày hôm sau; nên gom hết góp ý rồi mới render lại.
+   - Dán văn bản bằng cách gán giá trị trực tiếp vào ô (gõ phím qua trình duyệt dễ bị nhân đôi chữ).
+4. Chèn nhạc: ở mỗi dòng trong "Bản ghi" bấm biểu tượng nốt nhạc, lọc "Video ngắn · Thư giãn · Chậm", chọn bài CC0, đặt âm lượng nhạc khoảng 18%, giữ "Tự động nhỏ nhạc khi có lời", rồi bấm "Tải xuống". Lưu ý: file có thể xuất hiện chậm hoặc ghi đè lên file cũ cùng tên trong Downloads; kiểm tra thời gian sửa file.
+5. Lấy file vào workspace: cấp quyền thư mục Downloads (cần mở ứng dụng Claude desktop), rồi chuyển file lên.
+6. Dựng video: lấy thời gian từng câu từ khoảng lặng của file giọng (ffmpeg silencedetect), đặt thời lượng khung theo đó, ghép bằng `nc_render.video()` có mờ chéo 0,2 giây. Kiểm tra: `python3 -I tools/qc_media.py video <file>`.
+7. Soạn caption (rule hashtag ở mục 1), tạo thư mục `contents/YYYY-MM-DD-ten-ngan/` chứa video, caption, script và `post.json` (publish_at, video, facebook, instagram).
+8. Đẩy lên GitHub, rồi lên lịch YouTube Shorts và TikTok bằng Buffer (`customScheduled`, giờ GMT+7).
+
+## 4. Lưu ý kỹ thuật
+
+- Đường đăng: Facebook Reels và Instagram Reels qua GitHub (workflow `publish-meta` chạy mỗi giờ, đọc `post.json`, ghi `status.json`); YouTube Shorts và TikTok qua Buffer. Không lên lịch Facebook ở Buffer để tránh đăng trùng.
+- Buffer chỉ nhận link video công khai, nên dùng link raw của GitHub: `https://raw.githubusercontent.com/vietnamaiproject/content-hub/main/<đường dẫn>.mp4`. Vì vậy repo phải để public. Nếu muốn đổi lại private thì phải có chỗ lưu video công khai khác.
+- Workflow Meta: Facebook được lên lịch ở lần chạy hằng giờ kế tiếp; Instagram chỉ đăng khi tới giờ hẹn, có thể trễ vài chục phút.
+- Buffer: gói miễn phí giới hạn 3 kênh (YouTube, TikTok, Facebook) và 10 bài lên lịch.
+- Bảng sản xuất: sửa `strategy/phase-5/board/board_data.py` rồi chạy lại để sinh `board.json` và `00-production-board.md`. Dữ liệu của Claude Artifact (bảng xem) phải cập nhật tay riêng.
+- Còn tồn: tài liệu S2 cũ (`01` đến `06`) vẫn mô tả bản v1; các file Phase 4 vẫn nhắc hook H1a; Artifact bảng sản xuất chưa cập nhật; G0 và C1 chờ chủ dự án duyệt.
