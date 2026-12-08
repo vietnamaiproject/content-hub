@@ -35,6 +35,7 @@ Nhật ký các quyết định quan trọng và cách làm. Thêm một dòng m
 - Caption carousel: không liệt kê nội dung các slide (để người xem lướt hết ảnh); không ghi nguồn trong caption. Nguồn nghiên cứu (nếu có) chỉ để dòng nhỏ trên slide.
 - Ảnh/khung hình để duyệt luôn gửi thẳng trong chat, không bắt chủ dự án mở GitHub.
 - C1: G1 duyệt theo bản v5 chủ dự án tự sửa; G2 duyệt (caption v6). Vàng đồng chỉ dùng ở bookmark slide 6.
+- C1 G4 duyệt: bộ `production/atomic-habits/C1/slides-v6` (chữ rút gọn, "#1–#4" thay "Cách", mỗi ý có icon). Carousel nên ngắn: tiêu đề + 1–2 câu mỗi ý.
 - Thứ tự sản xuất tiếp theo: C1 (carousel, Day 3) rồi S5 (short, Day 5).
 
 ## 3. Cách làm một short, từ đầu đến lúc lên lịch

@@ -6,6 +6,11 @@ sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE.parents[2] / "tools")
 from nc_render import render, GREEN, FOREST, MINT, CREAM, WHITE
 from build_c1_v5 import pg, P, CAL, SHRINK, CAUSES, CHAIN, STAIRS, DOTS, BOOKMARK, BUBBLE
 
+SIGNAL = ('<svg width="180" height="110" viewBox="0 0 120 70" fill="none" stroke="#00704A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">'
+          '<path d="M6 60L34 26"/><rect x="28" y="10" width="16" height="9" rx="3" transform="rotate(-50 36 15)"/>'
+          '<path d="M50 38h14M58 32l6 6-6 6"/>'
+          '<path d="M92 20v42M92 20c-7-5-15-5-21-2v42c6-3 14-3 21 2M92 20c7-5 15-5 21-2v42c-6-3-14-3-21 2"/></svg>')
+
 T = 'font-size:66px;font-weight:700;line-height:1.18;letter-spacing:-.5px'
 
 def way(n, title, body, icon):
@@ -42,8 +47,8 @@ S = {
  "04": f'<div class="f cream"><div style="{P};top:130px">'
        f'<div style="{T}">4 CÁCH TÁI LẬP THÓI&nbsp;QUEN</div>'
        + way(3, "Tìm lý do bỏ lỡ", "Không có giờ cố định? Không có gì nhắc? Hay chuẩn bị quá&nbsp;lâu?", CAUSES)
-       + way(4, "Tạo tín hiệu cho lần sau", "Đánh răng xong → đọc 1 trang. Để sẵn sách ở đầu&nbsp;giường.", "")
-       + f'<div style="margin-top:40px;padding-left:220px">{CHAIN}</div></div>{pg(4)}</div>',
+       + way(4, "Tạo tín hiệu cho lần sau", "Đánh răng xong → đọc 1 trang. Để sẵn sách ở đầu&nbsp;giường.", SIGNAL)
+       + f'</div>{pg(4)}</div>',
  "05": f'<div class="f forest"><div style="{P};top:130px">'
        f'<div style="{T};font-size:72px;color:#fff">3 SUY NGHĨ KHIẾN BẠN BỎ&nbsp;CUỘC</div>'
        + thought("Hỏng chuỗi rồi.", "Những ngày trước vẫn còn đó.")
@@ -57,7 +62,7 @@ S = {
        + f'<div style="font-size:54px;font-weight:600;line-height:1.35;margin-top:90px;color:{GREEN}">Không cần hoàn hảo. Chỉ cần quay&nbsp;lại.</div>'
        f'</div>{pg(6,handle=True)}</div>',
  "07": f'<div class="f green"><div style="{P};top:200px">{BUBBLE}'
-       f'<div class="h2" style="font-size:92px;margin-top:44px">LẦN GẦN NHẤT BẠN QUÊN LÀ THÓI QUEN&nbsp;GÌ?</div>'
+       f'<div class="h2" style="font-size:92px;margin-top:44px">LẦN GẦN NHẤT BẠN QUÊN THÓI QUEN&nbsp;GÌ?</div>'
        f'<div style="font-size:56px;font-weight:600;line-height:1.4;margin-top:60px">Kể Nghĩ Chậm nghe ở bình luận&nbsp;nhé!</div></div>'
        f'<div style="position:absolute;left:90px;bottom:150px" class="logo"><span class="ring"></span><span><b>nghĩ</b> <i>chậm</i></span></div>'
        f'{pg(7,True,handle=True)}</div>',
