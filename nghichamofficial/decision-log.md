@@ -40,6 +40,9 @@ Nhật ký các quyết định quan trọng và cách làm. Thêm một dòng m
 - `scripts/publish_meta.py` thêm hỗ trợ carousel (khóa `images`, JPEG); lỗi một bài không chặn bài khác.
 - Quy tắc carousel gom vào skill content-generation (`lanes/phase-5-production/carousel-rules.md`).
 - YouTube cho carousel: dựng Shorts slideshow (9:16, ~25 s, nhạc `brand-guideline/music/piano-nhe-carousel` tự tạo, không bản quyền) bằng `tools/carousel_to_short.py`, đăng qua Buffer. Áp dụng cho mọi carousel. C1 Shorts lên lịch 09/12/2026 11:30.
+- Phân phối 30 ngày đầu (A1): Instagram chỉ đăng carousel; short đi TikTok, YouTube Shorts, Facebook Reels.
+- S5 G1 v2: tập trung học tiếng Anh, hook "BA KHÓA TIẾNG ANH. LẦN CUỐI BẠN NÓI?".
+- S5: nền minh họa do ChatGPT vẽ (không chữ), Claude đặt chữ + dựng; giọng VieNeu Duyên Hà My + nhạc Poor, But Happy 17%; voice+nhạc gộp một file `voice-music.mp3`. Phụ đề overlay riêng theo khoảng lặng của giọng (`build_s5_video.py`). Nút Tải xuống của VieNeu có thể treo 1–2 phút, bấm lại là ra file.
 - Thứ tự sản xuất tiếp theo: C1 (carousel, Day 3) rồi S5 (short, Day 5).
 
 ## 3. Cách làm một short, từ đầu đến lúc lên lịch
