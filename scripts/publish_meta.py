@@ -117,7 +117,8 @@ def publish_facebook(token, folder, spec, due):
 def publish_instagram(token, folder, spec):
     ig = spec.get("instagram") or {}
     params = {"media_type": "REELS", "caption": ig.get("caption", ""), "access_token": token}
-    video_url = spec.get("video_url")
+    # Default to the public GitHub raw URL: IG resumable upload often fails with ProcessingFailedError
+    video_url = spec.get("video_url") or raw_url(folder, spec["video"])
     if video_url:
         params["video_url"] = video_url
     else:
