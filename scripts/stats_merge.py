@@ -1,0 +1,198 @@
+#!/usr/bin/env python3
+"""Gộp FB/IG (stats/meta/latest.json) + YouTube/TikTok (Buffer list_posts includeMetrics=true, lưu JSON)
+thành snapshot ngày nghichamofficial/stats/daily/YYYY-MM-DD.json, rồi stats_history.py gộp thành history.json.
+
+Gắn bài với tập (thư mục contents/<folder>):
+- FB/IG: theo id trong contents/<folder>/status.json (do publish_meta.py ghi), dự phòng bằng dòng đầu caption.
+- YouTube/TikTok: theo tên thư mục nằm trong link video của bài Buffer, dự phòng bằng dòng đầu caption.
+
+Dùng: stats_merge.py --buffer /tmp/buffer.json [--date YYYY-MM-DD]
+"""
+import argparse, glob, json, os, re, datetime as dt
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+NC = os.path.join(ROOT, "nghichamofficial")
+STATS = os.path.join(NC, "stats")
+VN = dt.timezone(dt.timedelta(hours=7))
+CHANNELS = {
+    "facebook": "https://www.facebook.com/profile.php?id=1512567828603978",
+    "instagram": "https://www.instagram.com/",
+    "youtube": "https://www.youtube.com/channel/",
+    "tiktok": "https://www.tiktok.com/@nghichamofficial",
+}
+BUFFER_SERVICES = ("youtube", "tiktok")
+
+
+def iso_vn(s):
+    if not s:
+        return None
+    s = s.replace("Z", "+00:00")
+    if re.search(r"[+-]\d{4}$", s):
+        s = s[:-2] + ":" + s[-2:]
+    return dt.datetime.fromisoformat(s).astimezone(VN).isoformat(timespec="minutes")
+
+
+def num(v):
+    return v if isinstance(v, (int, float)) and not isinstance(v, bool) else None
+
+
+def first_line(t):
+    return next((l.strip() for l in (t or "").splitlines() if l.strip()), "")
+
+
+def load_cases():
+    """Mỗi thư mục contents/<folder> có post.json là một tập."""
+    cases = []
+    for spec in sorted(glob.glob(os.path.join(NC, "contents", "*", "post.json"))):
+        folder = os.path.basename(os.path.dirname(spec))
+        p = json.load(open(spec, encoding="utf-8"))
+        st_path = os.path.join(os.path.dirname(spec), "status.json")
+        st = json.load(open(st_path, encoding="utf-8")) if os.path.exists(st_path) else {}
+        cap = (p.get("facebook") or p.get("instagram") or {}).get("caption", "")
+        hook = first_line(cap)[:140]
+        cases.append({"case": folder, "label": p.get("title") or (hook[:48] + ("…" if len(hook) > 48 else "")) or folder,
+                      "made": (p.get("publish_at") or "")[:10], "hook": hook,
+                      # khóa để dashboard gắn bài Buffer trực tiếp: dòng hook (bỏ dấu phẩy để là 1 cụm)
+                      "companies": hook.replace(",", " ").strip(),
+                      "fb_id": (st.get("facebook") or {}).get("id"), "ig_id": (st.get("instagram") or {}).get("id"),
+                      "publish_at": p.get("publish_at"), "spec": p})
+    return cases
+
+
+def match_text(text, cases):
+    t = (text or "").upper()
+    for c in cases:
+        if c["hook"] and c["hook"].upper() in t:
+            return c["case"]
+    return None
+
+
+def meta_rows(meta, cases):
+    by_fb = {c["fb_id"]: c["case"] for c in cases if c["fb_id"]}
+    by_ig = {c["ig_id"]: c["case"] for c in cases if c["ig_id"]}
+    rows = []
+    for p in meta.get("facebook", {}).get("posts", []):
+        i = p.get("insights") or {}
+        rows.append({"platform": "facebook", "case": by_fb.get(p["id"]) or match_text(p.get("caption"), cases),
+                     "post_id": p["id"], "published_at": iso_vn(p.get("created_time")), "url": p.get("url"),
+                     "views": num(i.get("fb_reels_total_plays") or i.get("blue_reels_play_count")),
+                     "reach": num(i.get("post_impressions_unique")),
+                     "likes": num(p.get("likes")), "comments": num(p.get("comments")),
+                     "shares": num((i.get("post_video_social_actions") or {}).get("SHARE", 0)) if i else None, "saves": None,
+                     "ret3": num((i.get("post_video_retention_graph") or {}).get("3")),
+                     "avg_watch_s": (i["post_video_avg_time_watched"] / 1000) if num(i.get("post_video_avg_time_watched")) else None,
+                     "watch_min": (i["post_video_view_time"] / 60000) if num(i.get("post_video_view_time")) else None,
+                     "metrics_note": "chưa đọc được insights FB" if p.get("insights_error") else None})
+    for p in meta.get("instagram", {}).get("posts", []):
+        i = p.get("insights") or {}
+        rows.append({"platform": "instagram", "case": by_ig.get(p["id"]) or match_text(p.get("caption"), cases),
+                     "post_id": p["id"], "published_at": iso_vn(p.get("created_time")), "url": p.get("url"),
+                     "views": num(i.get("views")), "reach": num(i.get("reach")),
+                     "likes": num(p.get("likes")), "comments": num(p.get("comments")),
+                     "shares": num(i.get("shares")), "saves": num(i.get("saved")), "ret3": None,
+                     "avg_watch_s": (i["ig_reels_avg_watch_time"] / 1000) if num(i.get("ig_reels_avg_watch_time")) else None,
+                     "watch_min": (i["ig_reels_video_view_total_time"] / 60000) if num(i.get("ig_reels_video_view_total_time")) else None,
+                     "metrics_note": "chưa đọc được insights IG (thiếu instagram_manage_insights?)" if p.get("insights_error") else None})
+    return rows
+
+
+def buffer_nodes(buf):
+    nodes = buf.get("edges", buf) if isinstance(buf, dict) else buf
+    return [n.get("node", n) for n in nodes]
+
+
+def buffer_case(n, cases):
+    srcs = " ".join(a.get("source", "") for a in n.get("assets") or [])
+    for c in cases:
+        if f"/{c['case']}/" in srcs:
+            return c["case"]
+    return match_text(n.get("text"), cases)
+
+
+def buffer_rows(buf, cases):
+    lp = os.path.join(STATS, "links.json")
+    links = json.load(open(lp, encoding="utf-8")) if os.path.exists(lp) else {}
+    rows = []
+    for n in buffer_nodes(buf):
+        plat = n.get("channelService")
+        if plat not in BUFFER_SERVICES or n.get("status") != "sent":
+            continue
+        m = {x["type"]: x.get("value") for x in n.get("metrics") or []}
+        rows.append({"platform": plat, "case": buffer_case(n, cases), "post_id": n["id"],
+                     "published_at": iso_vn(n.get("sentAt") or n.get("dueAt")),
+                     "url": n.get("externalLink") or links.get(n["id"]) or CHANNELS[plat],
+                     "views": num(m.get("views")), "reach": num(m.get("reach")),
+                     "likes": num(m.get("reactions") if m.get("reactions") is not None else m.get("likes")),
+                     "comments": num(m.get("comments")), "shares": num(m.get("shares")), "saves": None, "ret3": None,
+                     "avg_watch_s": num(m.get("averageTimeWatched")), "watch_min": num(m.get("totalTimeWatched")),
+                     "metrics_at": iso_vn(n.get("metricsUpdatedAt")), "metrics_note": None})
+    return rows
+
+
+def schedules(buf, cases, now):
+    out, alerts = [], []
+    for n in buffer_nodes(buf):
+        if n.get("status") == "scheduled" and n.get("channelService") in BUFFER_SERVICES:
+            out.append({"case": buffer_case(n, cases), "platform": n["channelService"], "due": iso_vn(n.get("dueAt")), "via": "Buffer"})
+    for c in cases:
+        if not c["publish_at"]:
+            continue
+        due = dt.datetime.fromisoformat(c["publish_at"])
+        st_ids = {"facebook": c["fb_id"], "instagram": c["ig_id"]}
+        for plat in ("facebook", "instagram"):
+            if plat not in c["spec"] or st_ids[plat]:
+                continue
+            if due < now - dt.timedelta(hours=2):
+                alerts.append(f"{c['label']}: hẹn {plat} lúc {due.astimezone(VN):%H:%M %d/%m} nhưng workflow publish-meta chưa đăng")
+            else:
+                out.append({"case": c["case"], "platform": plat, "due": iso_vn(c["publish_at"]), "via": "API (GitHub)"})
+    return sorted(out, key=lambda r: r["due"] or ""), alerts
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--buffer", required=True)
+    ap.add_argument("--meta", default=os.path.join(STATS, "meta", "latest.json"))
+    ap.add_argument("--date")
+    a = ap.parse_args()
+    now = dt.datetime.now(VN)
+    date = a.date or now.strftime("%Y-%m-%d")
+    cases = load_cases()
+    meta = json.load(open(a.meta, encoding="utf-8")) if os.path.exists(a.meta) else {}
+    buf = json.load(open(a.buffer, encoding="utf-8"))
+    rows = meta_rows(meta, cases) + buffer_rows(buf, cases)
+    rows.sort(key=lambda r: (r["case"] or "zz", r["platform"]))
+    sched, alerts = schedules(buf, cases, now)
+    fb, ig = meta.get("facebook", {}), meta.get("instagram", {})
+    for k, v in (("facebook", fb), ("instagram", ig)):
+        if v.get("error"):
+            alerts.append(f"Lỗi đọc {k}: {v['error']}")
+    if meta.get("collected_at", "")[:10] != date:
+        alerts.append(f"Số FB/IG là của lần chụp {meta.get('collected_at', 'chưa có')}, không phải hôm nay")
+    ig_user = (ig.get("account") or {}).get("username")
+    snap = {
+        "date": date, "collected_at": now.isoformat(timespec="minutes"), "meta_collected_at": meta.get("collected_at"),
+        "channels": {
+            "facebook": {"followers": num((fb.get("page") or {}).get("followers_count")), "url": CHANNELS["facebook"]},
+            "instagram": {"followers": num((ig.get("account") or {}).get("followers_count")),
+                          "url": f"https://www.instagram.com/{ig_user}/" if ig_user else CHANNELS["instagram"]},
+            "youtube": {"followers": None, "url": CHANNELS["youtube"]},
+            "tiktok": {"followers": None, "url": CHANNELS["tiktok"]},
+        },
+        "cases": [{k: c[k] for k in ("case", "label", "made", "hook", "companies")} for c in cases],
+        "posts": rows, "alerts": alerts, "schedule": sched,
+    }
+    d = os.path.join(STATS, "daily")
+    os.makedirs(d, exist_ok=True)
+    path = os.path.join(d, f"{date}.json")
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(snap, f, ensure_ascii=False, indent=1)
+    print(path)
+    for r in rows:
+        print(r["case"], r["platform"], r["published_at"], "views", r["views"], "likes", r["likes"], r["metrics_note"] or "")
+    for x in alerts:
+        print("ALERT", x)
+
+
+if __name__ == "__main__":
+    main()
