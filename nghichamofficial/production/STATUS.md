@@ -22,8 +22,9 @@ Buffer gói miễn phí tối đa 10 bài hẹn giờ. Hiện có 8, còn trốn
 - Mã và angle: S1 · A16, hook "VÌ SAO CÓ LÚC BẠN BỎ CUỘC?" (chủ dự án chốt 08/12). Short, Day 8 (khoảng 15/12), đăng **21:30** trên 4 nền tảng (TikTok, YouTube Shorts, Facebook Reels, Instagram Reels).
 - Ý chính: 5 km là kế hoạch chính, đi bộ 10 phút là phương án dự phòng cho ngày tệ (không thay kế hoạch chính, không phải "thu nhỏ bước bắt đầu" như S2). CTA: "Phương án dự phòng cho ngày tệ của bạn là gì?"
 - **G1 v3: Owner Approved (08/12/2026).** File: `production/atomic-habits/S1/01-g1-concept-brief.md`.
-- **G2 script: đang chờ chủ dự án duyệt** (`02-g2-script.md`, `02-g2-voice-script.txt`). Chưa tạo ảnh, chưa G3.
-- Bước kế: sau khi duyệt G2, Claude xuất danh sách 8 cảnh (đã có trong G1 v3) để chủ dự án đưa ChatGPT vẽ nền theo `chatgpt-project/00-project-instructions.md`; rồi G3 (giọng), G4 (dựng), G5 (đăng).
+- **G2 script v2: Owner Approved (08/12/2026)** (`02-g2-script.md`, `02-g2-voice-script.txt`). Đang G3 (giọng). Ảnh nền chưa tạo.
+- Lưu ý G3: đo giọng thật để xác nhận hook đầu xong và "Chỉ sau ba ngày?" bắt đầu sau mốc 3 s; đo tổng thời lượng (< 60 s); nếu lệch dự kiến thì chỉnh timeline phụ đề theo giọng, không ép giọng.
+- Bước kế: duyệt giọng G3; danh sách 8 cảnh (trong G1 v3) để chủ dự án đưa ChatGPT vẽ nền; rồi G4 (dựng), G5 (đăng).
 - Vùng an toàn hình ảnh (từ S1): y 0–480 tiêu đề · 480–1100 hình chính · 1100–1480 phụ đề · 1480–1920 giao diện nền tảng (xem G0).
 
 ## Quy tắc làm việc
