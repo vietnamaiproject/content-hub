@@ -1,6 +1,6 @@
 {
  "date": "2026-12-08",
- "collected_at": "2026-12-08T08:03+07:00",
+ "collected_at": "2026-12-08T08:19+07:00",
  "meta_collected_at": "2026-12-08T07:48:56+07:00",
  "channels": {
   "facebook": {
@@ -62,6 +62,12 @@
    "platform": "instagram",
    "due": "2026-12-08T21:30+07:00",
    "via": "API (GitHub)"
+  },
+  {
+   "case": "2026-12-09-c1-lo-quen-1-ngay",
+   "platform": "youtube",
+   "due": "2026-12-09T11:30+07:00",
+   "via": "Buffer"
   },
   {
    "case": "2026-12-09-c1-lo-quen-1-ngay",
