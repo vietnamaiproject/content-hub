@@ -40,7 +40,7 @@ Nhật ký các quyết định quan trọng và cách làm. Thêm một dòng m
 - `scripts/publish_meta.py` thêm hỗ trợ carousel (khóa `images`, JPEG); lỗi một bài không chặn bài khác.
 - Quy tắc carousel gom vào skill content-generation (`lanes/phase-5-production/carousel-rules.md`).
 - YouTube cho carousel: dựng Shorts slideshow (9:16, ~25 s, nhạc `brand-guideline/music/piano-nhe-carousel` tự tạo, không bản quyền) bằng `tools/carousel_to_short.py`, đăng qua Buffer. Áp dụng cho mọi carousel. C1 Shorts lên lịch 09/12/2026 11:30.
-- Phân phối 30 ngày đầu (A1): Instagram chỉ đăng carousel; short đi TikTok, YouTube Shorts, Facebook Reels.
+- Phân phối 30 ngày đầu (A1): ĐÃ ĐỔI (08/12/2026): short cũng đăng Instagram Reels, tức đăng cả 4 nền tảng (TikTok, YouTube Shorts, Facebook Reels, Instagram Reels) để thử nghiệm phân phối. Trước đó A1 chỉ cho Instagram đăng carousel.
 - S5 G1 v2: tập trung học tiếng Anh, hook "BA KHÓA TIẾNG ANH. LẦN CUỐI BẠN NÓI?".
 - S5: nền minh họa do ChatGPT vẽ (không chữ), Claude đặt chữ + dựng; giọng VieNeu Duyên Hà My + nhạc Poor, But Happy 17%; voice+nhạc gộp một file `voice-music.mp3`. Phụ đề overlay riêng theo khoảng lặng của giọng (`build_s5_video.py`). Nút Tải xuống của VieNeu có thể treo 1–2 phút, bấm lại là ra file.
 - Thứ tự sản xuất tiếp theo: C1 (carousel, Day 3) rồi S5 (short, Day 5).
@@ -67,6 +67,6 @@ Nhật ký các quyết định quan trọng và cách làm. Thêm một dòng m
 - Workflow Meta: Facebook được lên lịch ở lần chạy hằng giờ kế tiếp; Instagram chỉ đăng khi tới giờ hẹn, có thể trễ vài chục phút.
 - Buffer: gói miễn phí giới hạn 3 kênh (YouTube, TikTok, Facebook) và 10 bài lên lịch.
 - Bảng sản xuất: sửa `strategy/phase-5/board/board_data.py` rồi chạy lại để sinh `board.json` và `00-production-board.md`. Dữ liệu của Claude Artifact (bảng xem) phải cập nhật tay riêng.
-- S5 (08/12/2026) đã duyệt video + caption; lên lịch 09/12 21:00: YouTube Shorts + TikTok (Buffer), Facebook Reels (post.json), không Instagram Reels. Thư mục đặt theo NGÀY ĐĂNG (`2026-12-09-s5-ba-khoa-tieng-anh`).
+- S5 (08/12/2026) đã duyệt video + caption; lên lịch 09/12 21:00: YouTube Shorts + TikTok (Buffer), Facebook Reels (post.json), có thêm Instagram Reels (post.json) theo quyết định đổi A1. Thư mục đặt theo NGÀY ĐĂNG (`2026-12-09-s5-ba-khoa-tieng-anh`).
 - Caption short: dòng đầu là hook IN HOA, ngắn và catchy hơn lời đọc (vd. "MUA 3 KHÓA HỌC, SAO VẪN CHƯA GIỎI", không dấu hỏi), rồi mới tới thân caption.
 - Còn tồn: tài liệu S2 cũ (`01` đến `06`) vẫn mô tả bản v1; các file Phase 4 vẫn nhắc hook H1a; Artifact bảng sản xuất chưa cập nhật; C1 chờ chủ dự án duyệt.
