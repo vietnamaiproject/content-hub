@@ -7,7 +7,7 @@ Cập nhật 08/12/2026. **S2 đã được chủ dự án duyệt (07/12/2026; 
 | Cổng | Phạm vi | Trạng thái |
 | --- | --- | --- |
 | G0 | Creative + production direction | **Owner Approved** (chủ dự án, 08/12/2026) ([01](01-g0-creative-direction.md)) |
-| G1 | S2 concept (một hook chung) · C1 concept | S2: **Owner Approved** · C1: **Awaiting Owner Review** |
+| G1 | S2 concept (một hook chung) · C1 concept | S2: **Owner Approved** · C1: **Owner Approved** (08/12/2026) |
 | G2 | S2 script (bản v4) · C1 nội dung 7 slide | S2: **Owner Approved** · C1: **Awaiting Owner Review** |
 | G3 | Chọn TTS, thử giọng, storyboard | S2: **Owner Approved** (VieNeu, giọng Duyên Hà My, nhạc Poor, But Happy) |
 | G4 | S2 bản thành phẩm · C1 bộ PNG | S2: **Owner Approved** · C1: **Awaiting Owner Review** |

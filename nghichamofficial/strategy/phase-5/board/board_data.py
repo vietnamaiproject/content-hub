@@ -25,7 +25,7 @@ ITEMS = [
      f"[Script giọng]({GH}contents/2026-12-08-s2-quy-tac-2-phut/voice-script.txt)", f"[Khung hình v4]({GT}production/atomic-habits/S2/frames-v4)"]),
    time="Chưa đo", note="Pilot short #1 · một hook, một bản video cho mọi nền tảng · giọng Duyên Hà My (VieNeu) + nhạc Poor, But Happy (CC0) · 64,3 s"),
  item("C1","P3","A18","Lỡ một ngày rồi? Làm 4 việc này","Kế hoạch quay lại sau khi lỡ ngày","Carousel","Day 3","Instagram","Công cụ/checklist",slides=7,
-   g1="Awaiting Owner Review", g2="Awaiting Owner Review", claim="Awaiting Owner Review", storyboard="Awaiting Owner Review", visual_dir=VD, visual_assets="Awaiting Owner Review",
+   g1="Owner Approved", g2="Awaiting Owner Review", claim="Awaiting Owner Review", storyboard="Awaiting Owner Review", visual_dir=VD, visual_assets="Awaiting Owner Review",
    voice="N/A", subtitle="N/A", build="Awaiting Owner Review", tech_qc="QC Passed", content_qc="Draft", g4="Awaiting Owner Review", current="Awaiting Owner Review",
    decisions="G1: gộp 2 việc/slide, thêm hình slide 1? · G2: 7 slide + caption · G4: bộ PNG",
    links=" · ".join([f"[Brief]({GH}production/atomic-habits/C1/01-g1-concept-brief.md)", f"[7 slide]({GH}production/atomic-habits/C1/02-g2-slide-content.md)",

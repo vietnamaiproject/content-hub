@@ -6,7 +6,7 @@ Nhật ký các quyết định quan trọng và cách làm. Thêm một dòng m
 
 - Duyệt từng nội dung một, không dồn nhiều bài cùng lúc.
 - Phải cho chủ dự án xem khung hình đã sửa và script giọng đọc trước khi render video.
-- Màn hình đầu của short luôn nền xanh lá, chữ trắng (kể cả màn hình nhấn mạnh quy tắc 2 phút của James Clear).
+- Màn hình đầu của short và slide 1 của carousel luôn nền xanh lá, chữ trắng (kể cả màn hình nhấn mạnh quy tắc 2 phút của James Clear).
 - Script cho giọng nữ: nói tự nhiên, đủ chủ ngữ, không cụt.
 - Short chỉ cần dưới 60 giây (không cần ép dưới 45 giây).
 - Một hook và một bản video cho mọi nền tảng (TikTok, YouTube Shorts, Facebook Reels); không làm hook A/B theo nền tảng.
@@ -31,6 +31,7 @@ Nhật ký các quyết định quan trọng và cách làm. Thêm một dòng m
 
 ### 08/12/2026
 - G0 (hướng sáng tạo chung) được chủ dự án duyệt, cập nhật theo S2: màu brand, Montserrat, màn hình đầu xanh lá chữ trắng, zoom 3% + mờ chéo 0,2 giây, giọng VieNeu Duyên Hà My, nhạc Poor, But Happy ~18%. File: `strategy/phase-5/01-g0-creative-direction.md`.
+- Quy tắc mới: slide 1 của carousel luôn nền xanh lá, chữ trắng (như màn hình đầu của short). Không dùng nhãn chữ hoa nhỏ kiểu "CHECKLIST · LƯU LẠI" (nhìn giống AI).
 - Thứ tự sản xuất tiếp theo: C1 (carousel, Day 3) rồi S5 (short, Day 5).
 
 ## 3. Cách làm một short, từ đầu đến lúc lên lịch

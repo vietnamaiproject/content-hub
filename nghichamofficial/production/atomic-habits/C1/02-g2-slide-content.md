@@ -1,24 +1,20 @@
-# C1 · G2 Nội dung 7 slide + layout spec
+# C1 · G2 Nội dung 7 slide (v5, bản chủ dự án sửa 08/12/2026)
 
-**Trạng thái G2: Awaiting Owner Review.** PNG: [slides/](slides/). Khung 1080×1350, lề 90 px, chân 60 px (số trang, handle). Thân ≥ 42 px. Màu chính thức. Vàng chỉ **một lần** (chấm cạnh việc quan trọng nhất ở slide 6) + chấm trong logo.
+**Trạng thái G2: Awaiting Owner Review.** Nội dung slide lấy nguyên văn từ bản chủ dự án gửi; Claude chỉ thêm caption và ghi chú QC.
+Quy tắc: slide 1 và 7 nền xanh lá chữ trắng; không nhãn chữ hoa nhỏ; thân ≥ 42 px; vàng đồng dùng một lần.
 
-| Slide | Nền | Nội dung | Layout |
-| --- | --- | --- | --- |
-| [1](slides/C1-01.png) | Kem | Nhãn "checklist · lưu lại". **Lỡ một ngày rồi? Làm 4 việc này.** / "Bạn bỏ cuộc thường không phải vì lỡ một ngày. Mà vì ngày hôm sau." | Tiêu đề 98 px, 2 dòng; câu phụ 54 px. Không logo |
-| [2](slides/C1-02.png) | Rừng | **Lỡ một lần chưa làm hỏng thói quen. Bỏ luôn mới làm.** / "Trong một nghiên cứu, bỏ lỡ một lần không ảnh hưởng đáng kể đến quá trình hình thành thói quen." / Nguồn: "Lally và cộng sự (2010), European Journal of Social Psychology. Người tham gia tự chọn một việc ăn, uống hoặc vận động đơn giản, làm mỗi ngày. Không suy ra rằng lỡ bao nhiêu cũng được." | H2 86 px; thân 48 px bạc hà; nguồn 30 px (nhãn) |
-| [3](slides/C1-03.png) | Kem | Nhãn "hôm nay". **Việc 1 · Quay lại ngay hôm nay.** "Đừng chờ thứ Hai hay đầu tháng. Hôm nay vẫn là một ngày để làm." **Việc 2 · Làm bản nhỏ nhất.** "Không bù gấp đôi cho “đủ”. Định chạy 30 phút thì hôm nay đi bộ 5 phút cũng được." | Nhãn xanh, H2 76 px, thân 48 px |
-| [4](slides/C1-04.png) | Kem | Nhãn "từ mai". **Việc 3 · Tìm đúng lý do lỡ.** "Về muộn? Quên? Quá mệt? Sửa đúng chỗ đó: đổi giờ, để đồ sẵn, hay làm nhẹ hơn." **Việc 4 · Đừng lỡ hai lần liền.** "Đây là quy tắc kinh nghiệm của James Clear, không phải ngưỡng khoa học." | Như slide 3 |
-| [5](slides/C1-05.png) | Rừng | Nhãn "dễ mắc". **3 cách khiến một ngày lỡ dễ thành bỏ luôn**: ✕ Bù gấp đôi cho “đủ” · ✕ Chờ thứ Hai mới làm lại · ✕ Tự nhủ “mình hỏng rồi”. Chú: "Cách nhìn của Nghĩ Chậm, không phải kết quả nghiên cứu." | H2 + danh sách H3 64 px |
-| [6](slides/C1-06.png) | Kem | Nhãn "chụp màn hình · dùng khi lỡ". **Khi lỡ một ngày** ☐ Quay lại ngay hôm nay ● (không chờ thứ Hai) · ☐ Làm bản nhỏ nhất (không bù gấp đôi) · ☐ Tìm đúng lý do lỡ (rồi sửa đúng chỗ đó) · ☐ Đừng lỡ hai lần liền (quy tắc kinh nghiệm). Handle | Ô vuông 58 px; chấm vàng ở mục 1 |
-| [7](slides/C1-07.png) | Xanh | **Việc đầu tiên bạn sẽ làm sau khi lỡ một ngày?** "Viết vào bình luận. Lưu bài này để dùng khi cần." Lưu ý: "nghiên cứu chỉ nói về lỡ **một** lần với thói quen đơn giản. Lỡ nhiều ngày liền thường là dấu hiệu kế hoạch đang quá nặng: hãy thu nhỏ lại." Logo + handle | Lưu ý 42 px bạc hà trên xanh (4,84, vừa đủ) |
+| STT slide | Nội dung | Minh họa ảnh |
+|---|---|---|
+| **1** | **LỠ QUÊN 1 NGÀY? THỬ 4 CÁCH NÀY**<br/><br/>Bạn bỏ thói quen không chỉ do lỡ quên làm 1 ngày, mà vì nghĩ ngày hôm sau cũng sẽ không duy trì được. | Nền xanh lá, chữ trắng. Phía dưới có một hàng 7 chấm tròn tượng trưng cho 7 ngày duy trì thói quen; một chấm để rỗng thể hiện ngày bị bỏ lỡ. Thiết kế tối giản, tiêu đề là điểm nhấn chính. |
+| **2** | **QUÊN 1 NGÀY KHÔNG XÓA CÔNG SỨC CỦA BẠN**<br/><br/>Bạn đã duy trì thói quen 10 ngày, nhưng hôm qua lỡ quên và cảm thấy như mọi thứ trở về số 0?<br/><br/>Không phải vậy. Một nghiên cứu năm 2010 cho thấy việc bỏ lỡ một lần không ảnh hưởng đáng kể đến quá trình hình thành thói quen.<br/><br/><small>Nguồn: Lally et al. (2010).</small> | Minh họa cầu thang đi lên, có một bậc bị khuyết nhưng hành trình vẫn tiếp tục. Không dùng hình ảnh cầu thang sụp đổ hay quay về vạch xuất phát. Nền kem, nét vẽ xanh lá, điểm nhấn vàng đồng. |
+| **3** | **4 CÁCH TÁI LẬP NGAY THÓI QUEN**<br/><br/>**Cách 1 · Quay lại ở cơ hội gần nhất**<br/>Đừng đợi thứ Hai, đầu tháng hay một ngày thật nhiều động lực. Nếu sáng nay bạn lỡ buổi tập, hãy quay lại vào buổi tối hoặc lần tiếp theo phù hợp.<br/><br/>**Cách 2 · Bắt đầu bằng phiên bản nhỏ hơn**<br/>Thay vì chờ đủ 30 phút để đọc sách, hãy đọc 1 trang. Thay vì bỏ luôn buổi tập, hãy vận động 5 phút. Mục tiêu là bắt đầu lại, không phải cố hoàn thành tất cả ngay lập tức. | Chia slide thành hai khu vực rõ ràng cho Cách 1 và Cách 2. Cách 1 minh họa lịch có dấu mốc “Hôm nay”, nhấn mạnh việc không trì hoãn. Cách 2 minh họa hai phiên bản của cùng một hoạt động: 30 phút → 5 phút hoặc một chồng sách → 1 trang sách. Nền kem, chữ xanh lá. |
+| **4** | **4 CÁCH TÁI LẬP NGAY THÓI QUEN**<br/><br/>**Cách 3 · Tìm lý do khiến bạn bỏ lỡ**<br/>Bạn quên vì không có giờ cố định, không có gì nhắc nhớ, hay vì phải chuẩn bị quá nhiều mới bắt đầu được? Xác định đúng nguyên nhân để tìm cách khắc phục.<br/><br/>**Cách 4 · Tạo tín hiệu cho lần tiếp theo**<br/>Gắn thói quen với một việc bạn vốn đã làm. Ví dụ: “Sau khi đánh răng buổi tối, tôi sẽ đọc 1 trang sách.” Bạn cũng có thể đặt sách ở đầu giường hoặc chuẩn bị sẵn đồ tập để dễ bắt đầu hơn. | Cách 3 minh họa một người đang xem xét ba nguyên nhân: thiếu thời gian, thiếu nhắc nhở, bắt đầu quá phức tạp. Cách 4 minh họa chuỗi hành động: đánh răng → nhìn thấy sách → đọc 1 trang. Dùng icon đơn giản, tránh quá nhiều chi tiết. |
+| **5** | **3 SUY NGHĨ DỄ KHIẾN BẠN BỎ CUỘC SAU MỘT LẦN QUÊN**<br/><br/>**“Hỏng chuỗi rồi, làm tiếp cũng vô ích.”**<br/>→ Một ngày bị ngắt không xóa những ngày bạn đã cố gắng.<br/><br/>**“Mai mình bù gấp đôi.”**<br/>→ Không cần bù hay tự phạt. Chỉ cần quay lại với nhịp bình thường.<br/><br/>**“Để tuần sau bắt đầu lại.”**<br/>→ Không cần chờ một mốc mới. Hãy bắt đầu ở cơ hội gần nhất. | Nền xanh đậm, chữ màu kem. Ba bong bóng suy nghĩ, mỗi bong bóng có một câu suy nghĩ và một câu thay thế. Phân biệt hai phần bằng cách dùng kiểu chữ hoặc khung nội dung khác nhau. |
+| **6** | **LƯU LẠI CHO LẦN BẠN LỠ NHỊP**<br/><br/>Khi lỡ một ngày, hãy nhớ:<br/><br/>☐ Quay lại ở cơ hội gần nhất.<br/>☐ Làm phiên bản nhỏ hơn để bắt đầu lại.<br/>☐ Tìm nguyên nhân khiến mình bỏ lỡ.<br/>☐ Tạo tín hiệu cụ thể cho lần tiếp theo.<br/><br/>Bạn không cần một khởi đầu hoàn hảo. Bạn cần một lần quay lại. | Nền kem, bố cục checklist 4 dòng. Mỗi dòng có một icon đơn giản tương ứng với hành động. Dùng vàng đồng làm điểm nhấn cho biểu tượng lưu bài hoặc dấu tick. |
+| **7** | **LẦN GẦN NHẤT BẠN QUÊN LÀ THÓI QUEN GÌ?**<br/><br/>Đọc sách, tập thể dục, học ngoại ngữ hay một thói quen khác?<br/><br/>Kể Nghĩ Chậm nghe ở phần bình luận nhé! | Nền xanh lá, chữ trắng. Biểu tượng bình luận, logo và tên kênh Nghĩ Chậm. Bố cục thoáng, tập trung vào câu hỏi tương tác. |
 
-## Bảng claim
+## Ghi chú QC (chờ chủ dự án chọn)
 
-| Câu | Nguồn | Trạng thái | Giới hạn đã ghi trên slide |
-| --- | --- | --- | --- |
-| Bỏ lỡ một lần không ảnh hưởng đáng kể (slide 2, 7) | Lally và cộng sự 2010, bài gốc (bản CORE), đối chiếu 07/12/2026: "Missing one opportunity to perform the behaviour did not materially affect the habit formation process" | ✔ | "Trong một nghiên cứu"; hành vi đơn giản tự chọn; "không suy ra rằng lỡ bao nhiêu cũng được"; slide 7 nhắc lại "chỉ nói về lỡ một lần" |
-| Đừng lỡ hai lần liền (slide 4, 6) | Clear, "never miss twice": quy tắc kinh nghiệm | ✔ (sổ claim) | Ghi "không phải ngưỡng khoa học" |
-| Việc 1–3, lỗi dễ mắc (slide 3–5) | **Cách nhìn của Nghĩ Chậm** | — | Slide 5 ghi rõ |
-| "Lỡ nhiều ngày liền thường là dấu hiệu kế hoạch quá nặng" (slide 7) | **Diễn giải của Nghĩ Chậm** | — | Dùng "thường là", không khẳng định |
-
-**Không dùng:** 66 ngày, 18–254 ngày, bất kỳ con số nào của Lally; không nói "lỡ một ngày không sao trong mọi trường hợp".
+1. Vàng đồng: G0 cho dùng một lần mỗi carousel; bản này có ở slide 2 (điểm nhấn) và slide 6 (bookmark/tick). Đề xuất giữ ở slide 6, slide 2 dùng nét xanh lá.
+2. Slide 3 và 4 nhiều chữ (~80–90 từ). Ở G4 sẽ thử cỡ 42 px; nếu tràn, đề xuất rút ví dụ phụ (giữ nguyên ý).
+3. Claim: chỉ còn Lally 2010 (lỡ một lần), đúng sổ claim; không còn câu "never miss twice" nên không cần ghi nguồn Clear. Ví dụ "Sau khi..., tôi sẽ..." là gợi ý của Nghĩ Chậm.

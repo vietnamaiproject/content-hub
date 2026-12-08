@@ -26,7 +26,7 @@ Cơ sở: [phase-3/04](../phase-3/04-visual-identity-production-system.md), [bra
 
 ## Quy tắc hình ảnh
 
-- **Màn hình đầu short:** luôn nền xanh lá, chữ trắng.
+- **Màn hình đầu short và slide 1 carousel:** luôn nền xanh lá, chữ trắng. Không dùng nhãn chữ hoa nhỏ đầu slide.
 - **Chữ:** Montserrat; thân ≥ 48 px (video) / ≥ 42 px (carousel); nhãn 30–32 px chữ hoa.
 - **Bố cục video:** lề 90 px; phụ đề cách đáy ~440 px; chừa vùng dưới cho giao diện nền tảng.
 - **Chấm vàng:** một lần mỗi video, ở khoảnh khắc lật niềm tin; carousel đánh dấu đúng một mục quan trọng nhất; ngoài ra chỉ trong logo.

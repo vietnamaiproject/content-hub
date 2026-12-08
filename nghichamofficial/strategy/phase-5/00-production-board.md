@@ -32,7 +32,7 @@
 | ID | G1 Concept | G2 Script | Research/Claim | Storyboard | Visual direction | Visual assets | Voice/TTS | Subtitle | Edit/Build | Technical QC | Content QC | G4 Prototype | G5 Publish |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | S2 | Owner Approved | Owner Approved | Owner Approved | Owner Approved | Owner Approved | Owner Approved | Owner Approved | Owner Approved | QC Passed | QC Passed | Owner Approved | Owner Approved | Owner Approved |
-| C1 | Awaiting Owner Review | Awaiting Owner Review | Awaiting Owner Review | Awaiting Owner Review | Owner Approved | Awaiting Owner Review | N/A | N/A | Awaiting Owner Review | QC Passed | Draft | Awaiting Owner Review | Not Started |
+| C1 | Owner Approved | Awaiting Owner Review | Awaiting Owner Review | Awaiting Owner Review | Owner Approved | Awaiting Owner Review | N/A | N/A | Awaiting Owner Review | QC Passed | Draft | Awaiting Owner Review | Not Started |
 | S5 | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started |
 | S1 | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started |
 | C2 | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started |
