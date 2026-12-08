@@ -4,7 +4,7 @@ import json, pathlib
 HERE = pathlib.Path(__file__).resolve().parent
 GH = "https://github.com/vietnamaiproject/content-hub/blob/main/nghichamofficial/"
 GT = "https://github.com/vietnamaiproject/content-hub/tree/main/nghichamofficial/"
-UPDATED = "2026-12-07"
+UPDATED = "2026-12-08"
 F = ["g1","g2","claim","storyboard","visual_dir","visual_assets","voice","subtitle","build","tech_qc","content_qc","g4","g5"]
 LAB = {"g1":"G1 Concept","g2":"G2 Script","claim":"Research/Claim","storyboard":"Storyboard","visual_dir":"Visual direction","visual_assets":"Visual assets","voice":"Voice/TTS","subtitle":"Subtitle","build":"Edit/Build","tech_qc":"Technical QC","content_qc":"Content QC","g4":"G4 Prototype","g5":"G5 Publish"}
 NS = {k: "Not Started" for k in F}
@@ -31,7 +31,13 @@ ITEMS = [
    links=" · ".join([f"[Brief]({GH}production/atomic-habits/C1/01-g1-concept-brief.md)", f"[7 slide]({GH}production/atomic-habits/C1/02-g2-slide-content.md)",
      f"[PNG]({GT}production/atomic-habits/C1/slides-v6)", f"[Caption]({GH}production/atomic-habits/C1/03-caption-instagram.md)", f"[QC]({GH}production/atomic-habits/C1/04-qc-report.md)"]),
    time="~9 phút (Claude, đến bản thử); duyệt chưa đo", note="Pilot carousel #1 · claim Lally đã hiệu chỉnh, không dùng 66 ngày"),
- item("S5","P1","A08","Mua khóa học không làm bạn giỏi lên","Phân biệt “chuẩn bị” và “làm”","Short","Day 5",SH,"Thí nghiệm 2 phút",builds=2, note="Một hook cho mọi nền tảng (H1a bỏ) · S2 đã qua G4", blockers="Chờ pilot C1"),
+ item("S5","P1","A08","Mua 3 khóa học, sao vẫn chưa giỏi","Phân biệt “chuẩn bị” và “làm”: thực hành tiếng Anh 2 phút","Short","Day 2",SH,"Thí nghiệm 2 phút",builds=1,
+   g1="Owner Approved", g2="Owner Approved", claim="Owner Approved", storyboard="Owner Approved", visual_dir=VD, visual_assets="Owner Approved",
+   voice="Owner Approved", subtitle="Owner Approved", build="QC Passed", tech_qc="QC Passed", content_qc="Owner Approved", g4="Owner Approved", g5="Owner Approved", current="Owner Approved",
+   blockers="", decisions="Đã duyệt video + caption (chủ dự án, 08/12/2026). Lên lịch 09/12/2026 21:00 (GMT+7): YouTube Shorts + TikTok qua Buffer; Facebook Reels qua post.json (không Instagram Reels)",
+   links=" · ".join([f"[Thư mục đăng]({GT}contents/2026-12-09-s5-ba-khoa-tieng-anh)", f"[Caption]({GH}contents/2026-12-09-s5-ba-khoa-tieng-anh/caption.md)",
+     f"[Script giọng]({GH}contents/2026-12-09-s5-ba-khoa-tieng-anh/voice-script.txt)", f"[Brief]({GH}production/atomic-habits/S5/01-g1-concept-brief.md)"]),
+   time="Chưa đo", note="Nền minh họa do ChatGPT vẽ + Claude đặt chữ · giọng Duyên Hà My + nhạc Poor, But Happy · 41,5 s · hook caption in hoa, ngắn"),
  item("S1","P3","A16","Vì sao lần nào bạn cũng bỏ cuộc sau 3 ngày?","Hiểu vì sao bỏ cuộc giữa chừng và có cách lên kế hoạch khó bỏ hơn","Short","Day 8",SH,"Problem–Solution", note="Một CTA gắn nội dung (H6 hoãn) · hook cần rút gọn ở G1", blockers="Chờ pilot C1"),
  item("C2","P2","A10+A12","Phòng ngủ ít điện thoại hơn: 6 thay đổi nhỏ","Sắp xếp lại phòng ngủ để ít lướt điện thoại hơn, không cần ý chí","Carousel","Day 10","Instagram","Công cụ/checklist",slides=8, blockers="Chờ pilot C1"),
  item("S3","P2","A09","Bạn vừa mở điện thoại. Bạn có nhớ vì sao không?","Nhận ra vòng lặp khiến bạn cầm máy","Short","Day 12",SH,"Giải thích hành vi", note="Một CTA gắn nội dung (H6 hoãn) · ghi đúng Duhigg/Clear", blockers="Chờ pilot C1"),

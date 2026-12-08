@@ -67,4 +67,6 @@ Nhật ký các quyết định quan trọng và cách làm. Thêm một dòng m
 - Workflow Meta: Facebook được lên lịch ở lần chạy hằng giờ kế tiếp; Instagram chỉ đăng khi tới giờ hẹn, có thể trễ vài chục phút.
 - Buffer: gói miễn phí giới hạn 3 kênh (YouTube, TikTok, Facebook) và 10 bài lên lịch.
 - Bảng sản xuất: sửa `strategy/phase-5/board/board_data.py` rồi chạy lại để sinh `board.json` và `00-production-board.md`. Dữ liệu của Claude Artifact (bảng xem) phải cập nhật tay riêng.
+- S5 (08/12/2026) đã duyệt video + caption; lên lịch 09/12 21:00: YouTube Shorts + TikTok (Buffer), Facebook Reels (post.json), không Instagram Reels. Thư mục đặt theo NGÀY ĐĂNG (`2026-12-09-s5-ba-khoa-tieng-anh`).
+- Caption short: dòng đầu là hook IN HOA, ngắn và catchy hơn lời đọc (vd. "MUA 3 KHÓA HỌC, SAO VẪN CHƯA GIỎI", không dấu hỏi), rồi mới tới thân caption.
 - Còn tồn: tài liệu S2 cũ (`01` đến `06`) vẫn mô tả bản v1; các file Phase 4 vẫn nhắc hook H1a; Artifact bảng sản xuất chưa cập nhật; C1 chờ chủ dự án duyệt.

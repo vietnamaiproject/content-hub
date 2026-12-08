@@ -1,16 +1,16 @@
 # Phase 5 · 00 · Content Production Board · Atomic Habits
 
-**Nguồn dữ liệu quản lý chính thức.** Cập nhật 2026-12-07. Sinh từ [board/board_data.py](board/board_data.py); Claude Artifact là giao diện xem: https://claude.ai/artifact/9h2cvfLtMiBRRf5fkTomA1 (dữ liệu cập nhật tay từ file này). **Không mục nào Owner Approved.**
+**Nguồn dữ liệu quản lý chính thức.** Cập nhật 2026-12-08. Sinh từ [board/board_data.py](board/board_data.py); Claude Artifact là giao diện xem: https://claude.ai/artifact/9h2cvfLtMiBRRf5fkTomA1 (dữ liệu cập nhật tay từ file này). **Không mục nào Owner Approved.**
 
 ## Tổng quan
 
 | Chỉ số | Giá trị |
 | --- | --- |
 | Nội dung 30 ngày | 6 short · 3 carousel · 1 long-form có điều kiện |
-| Bản dựng short | 7 (một bản cho mọi nền tảng) |
+| Bản dựng short | 6 (một bản cho mọi nền tảng) |
 | Slide carousel | 22 |
 | Lượt phân phối mặc định | 21 (+1 L1 nếu GO) |
-| Trạng thái hiện tại | Owner Approved: 2 · Not Started: 7 · Conditional / Not Started: 1 |
+| Trạng thái hiện tại | Owner Approved: 3 · Not Started: 6 · Conditional / Not Started: 1 |
 
 ## Danh mục
 
@@ -18,7 +18,7 @@
 |---|---|---|---|---|---|---|---|---|---|
 | S2 | P1 | A01 | Bạn không lười, bạn chỉ đang bắt đầu quá to | Biết cách bắt đầu một việc trong 2 phút | Short | Day 1 | TikTok · YouTube Shorts · Facebook Reels | Reframe | Owner Approved |
 | C1 | P3 | A18 | Lỡ quên 1 ngày? Thử 4 cách này | Kế hoạch quay lại sau khi lỡ ngày | Carousel | Day 3 | Instagram | Công cụ/checklist | Owner Approved |
-| S5 | P1 | A08 | Mua khóa học không làm bạn giỏi lên | Phân biệt “chuẩn bị” và “làm” | Short | Day 5 | TikTok · YouTube Shorts · Facebook Reels | Thí nghiệm 2 phút | Not Started |
+| S5 | P1 | A08 | Mua 3 khóa học, sao vẫn chưa giỏi | Phân biệt “chuẩn bị” và “làm”: thực hành tiếng Anh 2 phút | Short | Day 2 | TikTok · YouTube Shorts · Facebook Reels | Thí nghiệm 2 phút | Owner Approved |
 | S1 | P3 | A16 | Vì sao lần nào bạn cũng bỏ cuộc sau 3 ngày? | Hiểu vì sao bỏ cuộc giữa chừng và có cách lên kế hoạch khó bỏ hơn | Short | Day 8 | TikTok · YouTube Shorts · Facebook Reels | Problem–Solution | Not Started |
 | C2 | P2 | A10+A12 | Phòng ngủ ít điện thoại hơn: 6 thay đổi nhỏ | Sắp xếp lại phòng ngủ để ít lướt điện thoại hơn, không cần ý chí | Carousel | Day 10 | Instagram | Công cụ/checklist | Not Started |
 | S3 | P2 | A09 | Bạn vừa mở điện thoại. Bạn có nhớ vì sao không? | Nhận ra vòng lặp khiến bạn cầm máy | Short | Day 12 | TikTok · YouTube Shorts · Facebook Reels | Giải thích hành vi | Not Started |
@@ -33,7 +33,7 @@
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | S2 | Owner Approved | Owner Approved | Owner Approved | Owner Approved | Owner Approved | Owner Approved | Owner Approved | Owner Approved | QC Passed | QC Passed | Owner Approved | Owner Approved | Owner Approved |
 | C1 | Owner Approved | Owner Approved | Owner Approved | Owner Approved | Owner Approved | Owner Approved | N/A | N/A | Owner Approved | QC Passed | Owner Approved | Owner Approved | Not Started |
-| S5 | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started |
+| S5 | Owner Approved | Owner Approved | Owner Approved | Owner Approved | Owner Approved | Owner Approved | Owner Approved | Owner Approved | QC Passed | QC Passed | Owner Approved | Owner Approved | Owner Approved |
 | S1 | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started |
 | C2 | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started |
 | S3 | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started |
@@ -48,7 +48,7 @@
 |---|---|---|---|---|---|
 | S2 | — | Đã duyệt (chủ dự án, 07/12/2026). Đã lên lịch 08/12/2026 21:30 (GMT+7): YouTube Shorts + TikTok qua Buffer; Facebook Reels + Instagram Reels qua post.json | [Thư mục đăng](https://github.com/vietnamaiproject/content-hub/tree/main/nghichamofficial/contents/2026-12-08-s2-quy-tac-2-phut) · [Caption](https://github.com/vietnamaiproject/content-hub/blob/main/nghichamofficial/contents/2026-12-08-s2-quy-tac-2-phut/caption.md) · [Script giọng](https://github.com/vietnamaiproject/content-hub/blob/main/nghichamofficial/contents/2026-12-08-s2-quy-tac-2-phut/voice-script.txt) · [Khung hình v4](https://github.com/vietnamaiproject/content-hub/tree/main/nghichamofficial/production/atomic-habits/S2/frames-v4) | Chưa đo | Pilot short #1 · một hook, một bản video cho mọi nền tảng · giọng Duyên Hà My (VieNeu) + nhạc Poor, But Happy (CC0) · 64,3 s |
 | C1 | — | Đã duyệt G1–G5 (08/12/2026). Lên lịch 09/12/2026 11:30: Instagram carousel + Facebook nhiều ảnh (post.json), TikTok bài ảnh (Buffer) | [Brief](https://github.com/vietnamaiproject/content-hub/blob/main/nghichamofficial/production/atomic-habits/C1/01-g1-concept-brief.md) · [7 slide](https://github.com/vietnamaiproject/content-hub/blob/main/nghichamofficial/production/atomic-habits/C1/02-g2-slide-content.md) · [PNG](https://github.com/vietnamaiproject/content-hub/tree/main/nghichamofficial/production/atomic-habits/C1/slides-v6) · [Caption](https://github.com/vietnamaiproject/content-hub/blob/main/nghichamofficial/production/atomic-habits/C1/03-caption-instagram.md) · [QC](https://github.com/vietnamaiproject/content-hub/blob/main/nghichamofficial/production/atomic-habits/C1/04-qc-report.md) | ~9 phút (Claude, đến bản thử); duyệt chưa đo | Pilot carousel #1 · claim Lally đã hiệu chỉnh, không dùng 66 ngày |
-| S5 | Chờ pilot C1 | — | — | — | Một hook cho mọi nền tảng (H1a bỏ) · S2 đã qua G4 |
+| S5 | — | Đã duyệt video + caption (chủ dự án, 08/12/2026). Lên lịch 09/12/2026 21:00 (GMT+7): YouTube Shorts + TikTok qua Buffer; Facebook Reels qua post.json (không Instagram Reels) | [Thư mục đăng](https://github.com/vietnamaiproject/content-hub/tree/main/nghichamofficial/contents/2026-12-09-s5-ba-khoa-tieng-anh) · [Caption](https://github.com/vietnamaiproject/content-hub/blob/main/nghichamofficial/contents/2026-12-09-s5-ba-khoa-tieng-anh/caption.md) · [Script giọng](https://github.com/vietnamaiproject/content-hub/blob/main/nghichamofficial/contents/2026-12-09-s5-ba-khoa-tieng-anh/voice-script.txt) · [Brief](https://github.com/vietnamaiproject/content-hub/blob/main/nghichamofficial/production/atomic-habits/S5/01-g1-concept-brief.md) | Chưa đo | Nền minh họa do ChatGPT vẽ + Claude đặt chữ · giọng Duyên Hà My + nhạc Poor, But Happy · 41,5 s · hook caption in hoa, ngắn |
 | S1 | Chờ pilot C1 | — | — | — | Một CTA gắn nội dung (H6 hoãn) · hook cần rút gọn ở G1 |
 | C2 | Chờ pilot C1 | — | — | — | — |
 | S3 | Chờ pilot C1 | — | — | — | Một CTA gắn nội dung (H6 hoãn) · ghi đúng Duhigg/Clear |
