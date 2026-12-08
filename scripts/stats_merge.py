@@ -55,6 +55,7 @@ def load_cases():
                       # khóa để dashboard gắn bài Buffer trực tiếp: dòng hook (dashboard tách theo dấu phẩy, mọi cụm đều nằm trong caption)
                       "companies": hook,
                       "fb_id": (st.get("facebook") or {}).get("id"), "ig_id": (st.get("instagram") or {}).get("id"),
+                      "fb_scheduled": (st.get("facebook") or {}).get("state") == "scheduled",
                       "publish_at": p.get("publish_at"), "spec": p})
     return cases
 
@@ -140,9 +141,11 @@ def schedules(buf, cases, now):
         due = dt.datetime.fromisoformat(c["publish_at"])
         st_ids = {"facebook": c["fb_id"], "instagram": c["ig_id"]}
         for plat in ("facebook", "instagram"):
-            if plat not in c["spec"] or st_ids[plat]:
+            if plat not in c["spec"]:
                 continue
-            if due < now - dt.timedelta(hours=2):
+            if st_ids[plat] and not (plat == "facebook" and c["fb_scheduled"] and due > now):
+                continue
+            if due < now - dt.timedelta(hours=2) and not st_ids[plat]:
                 alerts.append(f"{c['label']}: hẹn {plat} lúc {due.astimezone(VN):%H:%M %d/%m} nhưng workflow publish-meta chưa đăng")
             else:
                 out.append({"case": c["case"], "platform": plat, "due": iso_vn(c["publish_at"]), "via": "API (GitHub)"})
