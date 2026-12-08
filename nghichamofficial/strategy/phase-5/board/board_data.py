@@ -39,7 +39,7 @@ ITEMS = [
      f"[Script giọng]({GH}contents/2026-12-09-s5-ba-khoa-tieng-anh/voice-script.txt)", f"[Brief]({GH}production/atomic-habits/S5/01-g1-concept-brief.md)"]),
    time="Chưa đo", note="Nền minh họa do ChatGPT vẽ + Claude đặt chữ · giọng Duyên Hà My + nhạc Poor, But Happy · 41,5 s · hook caption in hoa, ngắn"),
  item("S1","P3","A16","Vì sao lần nào bạn cũng bỏ cuộc sau 3 ngày?","Hiểu vì sao bỏ cuộc giữa chừng và có cách lên kế hoạch khó bỏ hơn","Short","Day 8",SH,"Problem–Solution", note="Một CTA gắn nội dung (H6 hoãn) · hook cần rút gọn ở G1", blockers="Chờ pilot C1"),
- item("C2","P2","A10+A12","Phòng ngủ ít điện thoại hơn: 6 thay đổi nhỏ","Sắp xếp lại phòng ngủ để ít lướt điện thoại hơn, không cần ý chí","Carousel","Day 10","Instagram","Công cụ/checklist",slides=8, blockers="Chờ pilot C1"),
+ item("C2","P2","A10+A12","Phòng ngủ ít điện thoại hơn: 6 thay đổi nhỏ","Sắp xếp lại phòng ngủ để ít lướt điện thoại hơn, không cần ý chí","Carousel","Day 10","Instagram, Facebook, TikTok, YouTube Shorts (slideshow)","Công cụ/checklist",slides=8, blockers=""),
  item("S3","P2","A09","Bạn vừa mở điện thoại. Bạn có nhớ vì sao không?","Nhận ra vòng lặp khiến bạn cầm máy","Short","Day 12",SH,"Giải thích hành vi", note="Một CTA gắn nội dung (H6 hoãn) · ghi đúng Duhigg/Clear", blockers="Chờ pilot C1"),
  item("T1","P5","A31","1%: đúng toán, sai đời","Hiểu ý “1% mỗi ngày” đúng ở đâu và giới hạn ở đâu","Short","Day 16",SH,"Review công bằng", note="H4: tín hiệu quan sát, không kết luận P5", blockers="Chờ pilot C1"),
  item("S4","P3","A17","21 ngày để tạo thói quen? Sai rồi","Biết sự thật về thời gian tạo thói quen","Short","Day 19",SH,"Myth check", claim="Draft", note="Sổ claim Lally đã hiệu chỉnh: trung vị 66 ngày ở nhóm 39 người", blockers="Chờ pilot C1"),
