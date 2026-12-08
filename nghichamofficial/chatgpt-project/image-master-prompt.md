@@ -17,13 +17,10 @@ Kiểm tra từng ảnh trước khi đưa cho chủ dự án:
 - Viền và khoảng cách: không icon hay chi tiết nào chạm hoặc dính sát mép khung; chừa lề đều.
 - Kích thước icon: đủ lớn để hiểu ngay khi lướt, nhưng không chiếm chỗ của chữ và không lấn át chữ.
 - Phân cấp: tiêu đề, nội dung, hình minh họa mỗi thứ một vai rõ ràng; một ý chính mỗi ảnh.
-- Khoảng trống: chừa sẵn vùng đặt chữ từ đầu; không vẽ kín khung rồi mới tìm chỗ nhét chữ. Có khoảng thở, không cố lấp đầy.
+- Khoảng trống: không vẽ kín khung rồi mới tìm chỗ nhét chữ; có khoảng thở, không cố lấp đầy.
 - Nhất quán: cùng một hệ thống thiết kế (màu, nét, kiểu icon), nhưng không cần bố cục giống hệt nhau. Màu nhấn dùng tiết chế.
 - Giá trị riêng: ảnh nào đáng lưu thì phải dùng được độc lập, không chỉ là ảnh tổng kết.
 - Soát từng ảnh một ở mức chi tiết, không nhận xét chung chung. Chỉ kết luận "đạt" khi đã hình dung chữ đặt lên thật (tiêu đề trên, phụ đề dưới).
 
-Cách làm việc:
-- Đọc các file mới nhất trong repo trước khi bắt đầu; không dựa vào trí nhớ.
-- Bám từng cổng G0–G5; carousel sau khi duyệt G2 thì đi thẳng G4 (G3 chỉ dành cho video).
-- Lập danh sách cảnh/slide và tên file trước khi tạo hình.
-- Tự phát hiện lỗi và đánh giá chất lượng trước khi giao, không mặc định ảnh tốt chỉ vì đúng yêu cầu.
+Riêng carousel: sau khi duyệt G2 thì đi thẳng G4, không qua G3 (G3 chỉ dành cho video).
+(Đọc repo mới nhất, bám cổng G0–G5, lập danh sách cảnh trước khi vẽ: đã có trong Project Instructions.)
