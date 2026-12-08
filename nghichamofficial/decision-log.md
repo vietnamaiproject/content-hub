@@ -36,6 +36,9 @@ Nhật ký các quyết định quan trọng và cách làm. Thêm một dòng m
 - Ảnh/khung hình để duyệt luôn gửi thẳng trong chat, không bắt chủ dự án mở GitHub.
 - C1: G1 duyệt theo bản v5 chủ dự án tự sửa; G2 duyệt (caption v6). Vàng đồng chỉ dùng ở bookmark slide 6.
 - C1 G4 duyệt: bộ `production/atomic-habits/C1/slides-v6` (chữ rút gọn, "#1–#4" thay "Cách", mỗi ý có icon). Carousel nên ngắn: tiêu đề + 1–2 câu mỗi ý.
+- C1 G5 duyệt: chủ dự án đổi giờ đăng sang **11:30 ngày 09/12/2026** (thay Day 3 20:00), đăng mọi nền tảng nhận được ảnh: Instagram carousel + Facebook nhiều ảnh (post.json `images`), TikTok bài ảnh (Buffer). YouTube không nhận bài ảnh. Caption v7 có câu "bạn lướt xem 4 cách sau nhé 👉".
+- `scripts/publish_meta.py` thêm hỗ trợ carousel (khóa `images`, JPEG); lỗi một bài không chặn bài khác.
+- Quy tắc carousel gom vào skill content-generation (`lanes/phase-5-production/carousel-rules.md`).
 - Thứ tự sản xuất tiếp theo: C1 (carousel, Day 3) rồi S5 (short, Day 5).
 
 ## 3. Cách làm một short, từ đầu đến lúc lên lịch

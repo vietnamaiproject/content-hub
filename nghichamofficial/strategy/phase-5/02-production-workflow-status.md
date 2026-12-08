@@ -11,7 +11,7 @@ Cập nhật 08/12/2026. **S2 đã được chủ dự án duyệt (07/12/2026; 
 | G2 | S2 script (bản v4) · C1 nội dung 7 slide | S2: **Owner Approved** · C1: **Owner Approved** (08/12/2026) |
 | G3 | Chọn TTS, thử giọng, storyboard | S2: **Owner Approved** (VieNeu, giọng Duyên Hà My, nhạc Poor, But Happy) |
 | G4 | S2 bản thành phẩm · C1 bộ PNG | S2: **Owner Approved** · C1: **Owner Approved** (08/12/2026, bộ PNG `slides-v6`, đã sửa icon slide 4 và tiêu đề slide 7) |
-| G5 | Duyệt đăng | S2: **Owner Approved**, đã lên lịch 08/12/2026 21:30 (GMT+7) · C1: Not Started |
+| G5 | Duyệt đăng | S2: **Owner Approved**, đã lên lịch 08/12/2026 21:30 (GMT+7) · C1: **Owner Approved** (08/12/2026), lên lịch 09/12/2026 11:30 (GMT+7): Instagram + Facebook qua post.json, TikTok qua Buffer |
 
 ## 2. Hiệu chỉnh claim Lally 2010 (đã làm)
 

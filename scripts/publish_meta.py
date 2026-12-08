@@ -25,9 +25,19 @@ MODE = os.environ.get("MODE", "check")
 SECRET = os.environ.get("META_LONG_TOKEN", "").strip()
 
 
+class PublishError(Exception):
+    pass
+
+
 def die(msg):
-    print(f"ERROR: {msg}")
-    sys.exit(1)
+    raise PublishError(msg)
+
+
+RAW = "https://raw.githubusercontent.com/vietnamaiproject/content-hub/main/nghichamofficial/contents"
+
+
+def raw_url(folder, name):
+    return f"{RAW}/{folder.name}/{name}"
 
 
 def graph(method, path, **kw):
@@ -129,6 +139,52 @@ def publish_instagram(token, folder, spec):
     return {"id": pub["id"], "state": "published"}
 
 
+def publish_facebook_album(token, folder, spec, due):
+    """Multi-photo Page post from spec['images'] (public GitHub raw URLs), scheduled when possible."""
+    fb = spec.get("facebook") or {}
+    now = datetime.now(timezone.utc)
+    schedule = due > now + timedelta(minutes=11) and due < now + timedelta(days=29)
+    ids = []
+    for name in spec["images"]:
+        if not (folder / name).exists():
+            die(f"{folder.name}: image {name} not found")
+        data = {"url": raw_url(folder, name), "published": "false", "access_token": token}
+        if schedule:
+            data["temporary"] = "true"
+        ids.append(graph("POST", f"{PAGE_ID}/photos", data=data)["id"])
+    payload = {"message": fb.get("caption", ""), "access_token": token}
+    for i, mid in enumerate(ids):
+        payload[f"attached_media[{i}]"] = json.dumps({"media_fbid": mid})
+    if schedule:
+        payload["published"] = "false"
+        payload["scheduled_publish_time"] = str(int(due.timestamp()))
+    post = graph("POST", f"{PAGE_ID}/feed", data=payload)
+    return {"id": post["id"], "state": "scheduled" if schedule else "published"}
+
+
+def publish_instagram_carousel(token, folder, spec):
+    """Instagram carousel from spec['images'] (JPEG, public GitHub raw URLs)."""
+    ig = spec.get("instagram") or {}
+    children = []
+    for name in spec["images"]:
+        c = graph("POST", f"{IG_ID}/media", data={"image_url": raw_url(folder, name),
+                                                  "is_carousel_item": "true", "access_token": token})
+        children.append(c["id"])
+    cont = graph("POST", f"{IG_ID}/media", data={"media_type": "CAROUSEL", "children": ",".join(children),
+                                                 "caption": ig.get("caption", ""), "access_token": token})
+    for _ in range(30):
+        st = graph("GET", cont["id"], params={"fields": "status_code", "access_token": token})
+        if st.get("status_code") == "FINISHED":
+            break
+        if st.get("status_code") in ("ERROR", "EXPIRED"):
+            die(f"{folder.name}: instagram carousel {st.get('status_code')}")
+        time.sleep(10)
+    else:
+        die(f"{folder.name}: instagram carousel not ready in time")
+    pub = graph("POST", f"{IG_ID}/media_publish", data={"creation_id": cont["id"], "access_token": token})
+    return {"id": pub["id"], "state": "published"}
+
+
 def main():
     if not SECRET:
         die("META_LONG_TOKEN secret is empty")
@@ -151,11 +207,24 @@ def main():
         print(f"- {folder.name}: due {due.isoformat()} todo={todo or 'nothing'}")
         if MODE != "publish":
             continue
+        album = bool(spec.get("images"))
         for platform in todo:
-            status[platform] = publish_facebook(token, folder, spec, due) if platform == "facebook" else publish_instagram(token, folder, spec)
+            try:
+                if platform == "facebook":
+                    res = publish_facebook_album(token, folder, spec, due) if album else publish_facebook(token, folder, spec, due)
+                else:
+                    res = publish_instagram_carousel(token, folder, spec) if album else publish_instagram(token, folder, spec)
+            except PublishError as e:  # one failed post must not block the others or the status commit
+                print(f"  ERROR {platform}: {e}")
+                continue
+            status[platform] = res
             status_file.write_text(json.dumps(status, indent=2, ensure_ascii=False))
             print(f"  {platform}: {status[platform]['state']}")
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except PublishError as e:
+        print(f"ERROR: {e}")
+        sys.exit(1)
