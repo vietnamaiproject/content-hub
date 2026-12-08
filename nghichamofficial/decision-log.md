@@ -29,6 +29,10 @@ Nhật ký các quyết định quan trọng và cách làm. Thêm một dòng m
 - Repo `content-hub` chuyển từ private sang public (chủ dự án tự đổi) để Buffer đọc được video.
 - Dọn thư mục `strategy`: xóa outline Phase 3 cũ và 3 file JSON trùng của bảng sản xuất. Giữ các file audit vì có link tới chúng và chứa sổ claim.
 
+### 08/12/2026
+- G0 (hướng sáng tạo chung) được chủ dự án duyệt, cập nhật theo S2: màu brand, Montserrat, màn hình đầu xanh lá chữ trắng, zoom 3% + mờ chéo 0,2 giây, giọng VieNeu Duyên Hà My, nhạc Poor, But Happy ~18%. File: `strategy/phase-5/01-g0-creative-direction.md`.
+- Thứ tự sản xuất tiếp theo: C1 (carousel, Day 3) rồi S5 (short, Day 5).
+
 ## 3. Cách làm một short, từ đầu đến lúc lên lịch
 
 1. Viết concept và script, chủ dự án duyệt từng bước (G1 concept, G2 script).
@@ -51,4 +55,4 @@ Nhật ký các quyết định quan trọng và cách làm. Thêm một dòng m
 - Workflow Meta: Facebook được lên lịch ở lần chạy hằng giờ kế tiếp; Instagram chỉ đăng khi tới giờ hẹn, có thể trễ vài chục phút.
 - Buffer: gói miễn phí giới hạn 3 kênh (YouTube, TikTok, Facebook) và 10 bài lên lịch.
 - Bảng sản xuất: sửa `strategy/phase-5/board/board_data.py` rồi chạy lại để sinh `board.json` và `00-production-board.md`. Dữ liệu của Claude Artifact (bảng xem) phải cập nhật tay riêng.
-- Còn tồn: tài liệu S2 cũ (`01` đến `06`) vẫn mô tả bản v1; các file Phase 4 vẫn nhắc hook H1a; Artifact bảng sản xuất chưa cập nhật; G0 và C1 chờ chủ dự án duyệt.
+- Còn tồn: tài liệu S2 cũ (`01` đến `06`) vẫn mô tả bản v1; các file Phase 4 vẫn nhắc hook H1a; Artifact bảng sản xuất chưa cập nhật; C1 chờ chủ dự án duyệt.

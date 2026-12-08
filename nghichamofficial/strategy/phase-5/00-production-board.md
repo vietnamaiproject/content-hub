@@ -31,8 +31,8 @@
 
 | ID | G1 Concept | G2 Script | Research/Claim | Storyboard | Visual direction | Visual assets | Voice/TTS | Subtitle | Edit/Build | Technical QC | Content QC | G4 Prototype | G5 Publish |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| S2 | Owner Approved | Owner Approved | Owner Approved | Owner Approved | Awaiting Owner Review | Owner Approved | Owner Approved | Owner Approved | QC Passed | QC Passed | Owner Approved | Owner Approved | Owner Approved |
-| C1 | Awaiting Owner Review | Awaiting Owner Review | Awaiting Owner Review | Awaiting Owner Review | Awaiting Owner Review | Awaiting Owner Review | N/A | N/A | Awaiting Owner Review | QC Passed | Draft | Awaiting Owner Review | Not Started |
+| S2 | Owner Approved | Owner Approved | Owner Approved | Owner Approved | Owner Approved | Owner Approved | Owner Approved | Owner Approved | QC Passed | QC Passed | Owner Approved | Owner Approved | Owner Approved |
+| C1 | Awaiting Owner Review | Awaiting Owner Review | Awaiting Owner Review | Awaiting Owner Review | Owner Approved | Awaiting Owner Review | N/A | N/A | Awaiting Owner Review | QC Passed | Draft | Awaiting Owner Review | Not Started |
 | S5 | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started |
 | S1 | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started |
 | C2 | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started |
@@ -46,15 +46,15 @@
 
 | ID | Blockers | Cần chủ dự án quyết | Link | Thời gian thực tế | Ghi chú |
 |---|---|---|---|---|---|
-| S2 | — | Đã duyệt (chủ dự án, 07/12/2026). Đã lên lịch 08/12/2026 21:30 (GMT+7): YouTube Shorts + TikTok qua Buffer; Facebook Reels + Instagram Reels qua post.json | [Thư mục đăng](https://github.com/vietnamaiproject/content-hub/tree/main/nghichamofficial/contents/2026-12-08-s2-quy-tac-2-phut) · [Caption](https://github.com/vietnamaiproject/content-hub/blob/main/nghichamofficial/contents/2026-12-08-s2-quy-tac-2-phut/caption.md) · [Script giọng](https://github.com/vietnamaiproject/content-hub/blob/main/nghichamofficial/contents/2026-12-08-s2-quy-tac-2-phut/voice-script.txt) · [Khung hình v4](https://github.com/vietnamaiproject/content-hub/tree/main/nghichamofficial/production/atomic-habits/S2/frames-v4) | Chưa đo | Pilot short #1 · một hook, một bản video cho mọi nền tảng · giọng Duyên Hà My (VieNeu) + nhạc Poor, But Happy (CC0) · 64,3 s · G0 (chuyển cảnh) vẫn chờ duyệt |
+| S2 | — | Đã duyệt (chủ dự án, 07/12/2026). Đã lên lịch 08/12/2026 21:30 (GMT+7): YouTube Shorts + TikTok qua Buffer; Facebook Reels + Instagram Reels qua post.json | [Thư mục đăng](https://github.com/vietnamaiproject/content-hub/tree/main/nghichamofficial/contents/2026-12-08-s2-quy-tac-2-phut) · [Caption](https://github.com/vietnamaiproject/content-hub/blob/main/nghichamofficial/contents/2026-12-08-s2-quy-tac-2-phut/caption.md) · [Script giọng](https://github.com/vietnamaiproject/content-hub/blob/main/nghichamofficial/contents/2026-12-08-s2-quy-tac-2-phut/voice-script.txt) · [Khung hình v4](https://github.com/vietnamaiproject/content-hub/tree/main/nghichamofficial/production/atomic-habits/S2/frames-v4) | Chưa đo | Pilot short #1 · một hook, một bản video cho mọi nền tảng · giọng Duyên Hà My (VieNeu) + nhạc Poor, But Happy (CC0) · 64,3 s |
 | C1 | — | G1: gộp 2 việc/slide, thêm hình slide 1? · G2: 7 slide + caption · G4: bộ PNG | [Brief](https://github.com/vietnamaiproject/content-hub/blob/main/nghichamofficial/production/atomic-habits/C1/01-g1-concept-brief.md) · [7 slide](https://github.com/vietnamaiproject/content-hub/blob/main/nghichamofficial/production/atomic-habits/C1/02-g2-slide-content.md) · [PNG](https://github.com/vietnamaiproject/content-hub/tree/main/nghichamofficial/production/atomic-habits/C1/slides) · [Caption](https://github.com/vietnamaiproject/content-hub/blob/main/nghichamofficial/production/atomic-habits/C1/03-caption-instagram.md) · [QC](https://github.com/vietnamaiproject/content-hub/blob/main/nghichamofficial/production/atomic-habits/C1/04-qc-report.md) | ~9 phút (Claude, đến bản thử); duyệt chưa đo | Pilot carousel #1 · claim Lally đã hiệu chỉnh, không dùng 66 ngày |
-| S5 | Chờ pilot S2 + G0 | — | — | — | Một hook cho mọi nền tảng (H1a bỏ) · S2 đã qua G4 |
-| S1 | Chờ pilot S2 + G0 | — | — | — | Một CTA gắn nội dung (H6 hoãn) · hook cần rút gọn ở G1 |
-| C2 | Chờ pilot C1 + G0 | — | — | — | — |
-| S3 | Chờ pilot S2 + G0 | — | — | — | Một CTA gắn nội dung (H6 hoãn) · ghi đúng Duhigg/Clear |
-| T1 | Chờ pilot S2 + G0 | — | — | — | H4: tín hiệu quan sát, không kết luận P5 |
-| S4 | Chờ pilot S2 + G0 | — | — | — | Sổ claim Lally đã hiệu chỉnh: trung vị 66 ngày ở nhóm 39 người |
-| C3 | Chờ pilot C1 + G0 | — | — | — | Không dùng 91%/35% |
+| S5 | Chờ pilot C1 | — | — | — | Một hook cho mọi nền tảng (H1a bỏ) · S2 đã qua G4 |
+| S1 | Chờ pilot C1 | — | — | — | Một CTA gắn nội dung (H6 hoãn) · hook cần rút gọn ở G1 |
+| C2 | Chờ pilot C1 | — | — | — | — |
+| S3 | Chờ pilot C1 | — | — | — | Một CTA gắn nội dung (H6 hoãn) · ghi đúng Duhigg/Clear |
+| T1 | Chờ pilot C1 | — | — | — | H4: tín hiệu quan sát, không kết luận P5 |
+| S4 | Chờ pilot C1 | — | — | — | Sổ claim Lally đã hiệu chỉnh: trung vị 66 ngày ở nhóm 39 người |
+| C3 | Chờ pilot C1 | — | — | — | Không dùng 91%/35% |
 | L1 | Chưa qua cổng Day 14 | — | — | — | Cổng ngày 14 (4 điều kiện) · sản xuất cần chỉ đạo riêng · +1 lượt nếu GO |
 
 ## Đang chặn sản xuất
@@ -62,7 +62,6 @@
 | ID | Ảnh hưởng | Vấn đề | Cần |
 |---|---|---|---|
 | B-TTS | S2 (và mọi short) | Chưa có công cụ TTS; không tạo được audio trong phiên | Chủ dự án: cho phép dùng thử miễn phí 2–3 công cụ ở G3, gửi MP3 |
-| B-G0 | Mọi nội dung | G0 chưa duyệt (màu, art direction, chuyển cảnh) | Chủ dự án duyệt G0 |
 | B-PILOT | S5, S1, S3, T1, S4, C2, C3 | Pilot-first: S2 đã duyệt, còn chờ C1 | Duyệt C1 |
 | B-POST | Đường đăng | Buffer và Meta API chưa chạy thử (carousel 4:5, Reels) | Thử trước Day 1 (R0) |
 
