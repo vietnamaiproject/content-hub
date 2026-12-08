@@ -37,7 +37,7 @@ window.dash = {
     catch (e) { return (this._cache[name] = {status: 'error', data: null, error: String(e)}); }
   },
   async load() {
-    const loaders = Object.assign({history: {url: 'data/history.json', fn: (x) => x}}, this._loaders);
+    const loaders = Object.assign({history: {url: 'data/history.json', fn: (x) => x.items[0]}}, this._loaders);
     await Promise.all(Object.entries(loaders).map(async ([name, o]) => {
       try {
         const r = await fetch(o.url, {cache: 'no-store'});
