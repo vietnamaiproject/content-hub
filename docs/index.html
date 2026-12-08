@@ -5,16 +5,16 @@
 <title>Nghĩ Chậm — số liệu kênh</title>
 <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
 <style>
-:root{--color-bg:#F2F0EB;--color-panel:#FFFFFF;--color-fg:#1E3932;--color-fg-muted:#5b6b66;--color-border-line:#D4E9E2;
+:root{color-scheme:dark;--color-bg:#0E1F1B;--color-panel:#16302A;--color-fg:#F2F0EB;--color-fg-muted:#9FB8B0;--color-border-line:#2A4A42;
 --font-anthropic-sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--font-anthropic-serif:Georgia,"Times New Roman",serif;
 --cds-gap-xs:4px;--cds-gap-sm:8px;--cds-gap-md:12px;--cds-gap-lg:16px;--cds-pad-sm:6px;--cds-pad-md:12px;--cds-pad-lg:16px;
 --cds-font-size-title:28px;--cds-font-size-heading:16px;--cds-font-size-body:14px;--cds-font-size-caption:12px;--cds-font-weight-medium:600;
---cds-radius:10px;--cds-text-secondary:#1E3932;--cds-chart-axis:#8a9a95;--cds-chart-grid:#e3ece9;--cds-surface-popover:#fff;--cds-border:#D4E9E2;
---cds-shadow-popover:0 2px 8px rgba(30,57,50,.15)}
+--cds-radius:10px;--cds-text-secondary:#F2F0EB;--cds-chart-axis:#6F8A82;--cds-chart-grid:#21403A;--cds-surface-popover:#1E3932;--cds-border:#2A4A42;
+--cds-shadow-popover:0 2px 10px rgba(0,0,0,.45)}
 body{margin:0;padding:16px;background:var(--color-bg);color:var(--color-fg)}
 .ck{max-width:980px;margin:0 auto}
 .ck h1{color:var(--color-fg);border-bottom:3px solid #CBA258;display:inline-block;padding-bottom:4px}
-.ck-card{background:var(--color-panel);border-top:4px solid #00704A}
+.ck-card{background:var(--color-panel);border-top:4px solid #7FB8A4}
 .dash-select{font:inherit;padding:4px 8px}
 </style>
 <script>
@@ -58,7 +58,7 @@ window.dash = {
 <style>
 /* VOICE: báo cáo kênh, gọn, số trước lời sau. IDEA: bảng phân vai CASE × nền tảng như lịch đăng của toà soạn.
    COLOUR: đen/đỏ #BB1A12/xám của kênh, không xanh. TYPE: Anthropic sans, số serif. LAYOUT: tóm tắt → 4 thẻ kênh → cảnh báo → ma trận → xu hướng → live Buffer → chi tiết. */
-.ck{--ck-red:#CBA258;--ck-fb:#00704A;--ck-ig:#CBA258;--ck-yt:#1E3932;--ck-tt:#7FB8A4;display:grid;gap:var(--cds-gap-lg);font-family:var(--font-anthropic-sans)}
+.ck{--ck-red:#CBA258;--ck-fb:#4FB58A;--ck-ig:#CBA258;--ck-yt:#D4E9E2;--ck-tt:#7FB8A4;display:grid;gap:var(--cds-gap-lg);font-family:var(--font-anthropic-sans)}
 .ck h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0;line-height:1.1}
 .ck h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-sm)}
 .ck .lead{font-size:var(--cds-font-size-body);max-width:72ch;margin:var(--cds-gap-sm) 0 0}
