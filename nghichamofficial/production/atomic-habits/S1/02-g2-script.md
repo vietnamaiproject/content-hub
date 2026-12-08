@@ -1,4 +1,8 @@
-# S1 · G2 Script · Short (A16) · v2 · Awaiting Owner Review
+# S1 · G2 Script · Short (A16) · v2
+
+**Trạng thái G2: Owner Approved (chủ dự án, 08/12/2026), bản v2.**
+
+Lưu ý cho G3 (chủ dự án): (1) đo giọng thật để xác nhận hook đầu kết thúc và "Chỉ sau ba ngày?" bắt đầu sau mốc 3 giây; (2) đo tổng thời lượng thực tế, Playbook cho phép short dưới 60 giây; (3) nếu thời gian khác dự kiến thì cập nhật timeline phụ đề theo giọng thật, không ép giọng đọc.
 
 v2 (08/12/2026, theo góp ý của chủ dự án): cảnh 1 giữ câu hook trong 3 giây đầu, câu "Chỉ sau ba ngày?" chuyển sang sau mốc 3 giây; cảnh 7 bỏ "hoặc hơn".
 
