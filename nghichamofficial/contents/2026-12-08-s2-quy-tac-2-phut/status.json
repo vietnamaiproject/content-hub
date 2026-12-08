@@ -1,10 +1,10 @@
 {
-  "facebook": {
-    "id": "1039545441731328",
-    "state": "scheduled"
-  },
   "instagram": {
     "id": "18103522187208128",
     "state": "published"
+  },
+  "facebook_devmode": {
+    "id": "1039545441731328",
+    "state": "scheduled"
   }
 }

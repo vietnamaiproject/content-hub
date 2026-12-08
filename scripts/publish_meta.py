@@ -195,6 +195,15 @@ def main():
     print(f"found {len(posts)} post folder(s); mode={MODE}")
     now = datetime.now(timezone.utc)
     for folder, spec, status, status_file in posts:
+        # Posts created while the app was in Development mode are only visible to app admins: delete, then re-post
+        if MODE == "publish" and "facebook_devmode" in status:
+            try:
+                graph("DELETE", status["facebook_devmode"]["id"], params={"access_token": token})
+                print(f"- {folder.name}: deleted dev-mode facebook post {status['facebook_devmode']['id']}")
+            except PublishError as e:
+                print(f"- {folder.name}: could not delete dev-mode post ({e})")
+            status.pop("facebook_devmode")
+            status_file.write_text(json.dumps(status, indent=2, ensure_ascii=False))
         try:
             due = datetime.fromisoformat(spec["publish_at"])
         except (KeyError, ValueError):
