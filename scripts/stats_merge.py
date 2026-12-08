@@ -16,8 +16,8 @@ STATS = os.path.join(NC, "stats")
 VN = dt.timezone(dt.timedelta(hours=7))
 CHANNELS = {
     "facebook": "https://www.facebook.com/profile.php?id=1512567828603978",
-    "instagram": "https://www.instagram.com/",
-    "youtube": "https://www.youtube.com/channel/",
+    "instagram": "https://www.instagram.com/nghichamofficial/",
+    "youtube": "https://www.youtube.com/channel/UCxIhWAG5qyda1Kr8OzqBBsQ/shorts",
     "tiktok": "https://www.tiktok.com/@nghichamofficial",
 }
 BUFFER_SERVICES = ("youtube", "tiktok")
@@ -52,8 +52,8 @@ def load_cases():
         hook = first_line(cap)[:140]
         cases.append({"case": folder, "label": p.get("title") or (hook[:48] + ("…" if len(hook) > 48 else "")) or folder,
                       "made": (p.get("publish_at") or "")[:10], "hook": hook,
-                      # khóa để dashboard gắn bài Buffer trực tiếp: dòng hook (bỏ dấu phẩy để là 1 cụm)
-                      "companies": hook.replace(",", " ").strip(),
+                      # khóa để dashboard gắn bài Buffer trực tiếp: dòng hook (dashboard tách theo dấu phẩy, mọi cụm đều nằm trong caption)
+                      "companies": hook,
                       "fb_id": (st.get("facebook") or {}).get("id"), "ig_id": (st.get("instagram") or {}).get("id"),
                       "publish_at": p.get("publish_at"), "spec": p})
     return cases

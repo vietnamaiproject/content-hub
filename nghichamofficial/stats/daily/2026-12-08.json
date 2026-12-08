@@ -1,0 +1,54 @@
+{
+ "date": "2026-12-08",
+ "collected_at": "2026-12-08T07:50+07:00",
+ "meta_collected_at": "2026-12-08T07:48:56+07:00",
+ "channels": {
+  "facebook": {
+   "followers": 0,
+   "url": "https://www.facebook.com/profile.php?id=1512567828603978"
+  },
+  "instagram": {
+   "followers": 1,
+   "url": "https://www.instagram.com/nghichamofficial/"
+  },
+  "youtube": {
+   "followers": null,
+   "url": "https://www.youtube.com/channel/UCxIhWAG5qyda1Kr8OzqBBsQ/shorts"
+  },
+  "tiktok": {
+   "followers": null,
+   "url": "https://www.tiktok.com/@nghichamofficial"
+  }
+ },
+ "cases": [
+  {
+   "case": "2026-12-08-s2-quy-tac-2-phut",
+   "label": "Bạn có thật sự lười, hay chỉ ngại việc quá nặng?",
+   "made": "2026-12-08",
+   "hook": "Bạn có thật sự lười, hay chỉ ngại việc quá nặng?",
+   "companies": "Bạn có thật sự lười, hay chỉ ngại việc quá nặng?"
+  }
+ ],
+ "posts": [],
+ "alerts": [],
+ "schedule": [
+  {
+   "case": "2026-12-08-s2-quy-tac-2-phut",
+   "platform": "tiktok",
+   "due": "2026-12-08T21:30+07:00",
+   "via": "Buffer"
+  },
+  {
+   "case": "2026-12-08-s2-quy-tac-2-phut",
+   "platform": "youtube",
+   "due": "2026-12-08T21:30+07:00",
+   "via": "Buffer"
+  },
+  {
+   "case": "2026-12-08-s2-quy-tac-2-phut",
+   "platform": "instagram",
+   "due": "2026-12-08T21:30+07:00",
+   "via": "API (GitHub)"
+  }
+ ]
+}
