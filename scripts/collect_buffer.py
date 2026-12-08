@@ -49,7 +49,6 @@ def main():
     variables = {"input": {
         "organizationId": ORG_ID,
         "filter": {"channelIds": CHANNEL_IDS, "status": ["sent", "scheduled"]},
-        "includeMetrics": True,
     }}
     body = call(key, QUERY, variables)
     if body.get("errors"):
