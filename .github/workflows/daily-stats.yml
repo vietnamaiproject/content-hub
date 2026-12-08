@@ -1,0 +1,41 @@
+name: Daily stats + dashboard (chỉ đọc)
+
+on:
+  schedule:
+    - cron: "0 1 * * *"   # 08:00 GMT+7 hằng ngày (GitHub có thể trễ vài phút)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-stats
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lấy số YouTube / TikTok từ Buffer
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: python3 scripts/collect_buffer.py
+      - name: Gộp số 4 kênh và cập nhật lịch sử
+        run: |
+          python3 scripts/stats_merge.py --buffer nghichamofficial/stats/buffer/latest.json
+          python3 scripts/stats_history.py
+      - name: Đưa số vào trang dashboard (docs/)
+        run: |
+          mkdir -p docs/data
+          cp nghichamofficial/stats/history.json docs/data/history.json
+          cp nghichamofficial/stats/buffer/latest.json docs/data/buffer.json
+      - name: Lưu vào repo
+        run: |
+          git add nghichamofficial/stats docs/data
+          if ! git diff --cached --quiet; then
+            git config user.name "stats-bot"; git config user.email "actions@users.noreply.github.com"
+            git commit -m "stats: dashboard $(TZ=Asia/Ho_Chi_Minh date +%F)"
+            git pull --rebase && git push
+          fi

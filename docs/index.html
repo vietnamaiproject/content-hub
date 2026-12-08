@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nghĩ Chậm — số liệu kênh</title>
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<style>
+:root{--color-bg:#F2F0EB;--color-panel:#FFFFFF;--color-fg:#1E3932;--color-fg-muted:#5b6b66;--color-border-line:#D4E9E2;
+--font-anthropic-sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--font-anthropic-serif:Georgia,"Times New Roman",serif;
+--cds-gap-xs:4px;--cds-gap-sm:8px;--cds-gap-md:12px;--cds-gap-lg:16px;--cds-pad-sm:6px;--cds-pad-md:12px;--cds-pad-lg:16px;
+--cds-font-size-title:28px;--cds-font-size-heading:16px;--cds-font-size-body:14px;--cds-font-size-caption:12px;--cds-font-weight-medium:600;
+--cds-radius:10px;--cds-text-secondary:#1E3932;--cds-chart-axis:#8a9a95;--cds-chart-grid:#e3ece9;--cds-surface-popover:#fff;--cds-border:#D4E9E2;
+--cds-shadow-popover:0 2px 8px rgba(30,57,50,.15)}
+body{margin:0;padding:16px;background:var(--color-bg);color:var(--color-fg)}
+.ck{max-width:980px;margin:0 auto}
+.ck h1{color:var(--color-fg);border-bottom:3px solid #CBA258;display:inline-block;padding-bottom:4px}
+.ck-card{background:var(--color-panel);border-top:4px solid #00704A}
+.dash-select{font:inherit;padding:4px 8px}
+</style>
+<script>
+window.dash = {
+  _loaders: {}, _calcs: {}, _cache: {}, _draws: {}, _subs: [],
+  loader(name, o) { this._loaders[name] = o; },
+  calc(name, o) { this._calcs[name] = o; },
+  data(name) { return this._cache[name] || {status: 'loading', data: null}; },
+  draw(name, fn) { this._draws[name] = fn; this._paint(name); },
+  onData(fn) { this._subs.push(fn); },
+  _paint(name) { const fn = this._draws[name]; if (!fn) return;
+    document.querySelectorAll('[data-draw="' + name + '"]').forEach((el) => fn(el)); },
+  _paintAll() { Object.keys(this._draws).forEach((n) => this._paint(n)); this._subs.forEach((f) => f()); },
+  _calc(name) {
+    if (this._cache[name]) return this._cache[name];
+    const c = this._calcs[name];
+    const ins = (c.inputs || []).map((i) => this._cache[i] || (this._calcs[i] ? this._calc(i) : {status: 'error', data: null}));
+    if (ins.some((s) => s.status !== 'ok')) return (this._cache[name] = {status: 'error', data: null});
+    try { return (this._cache[name] = {status: 'ok', data: c.fn(...ins.map((s) => s.data))}); }
+    catch (e) { return (this._cache[name] = {status: 'error', data: null, error: String(e)}); }
+  },
+  async load() {
+    const loaders = Object.assign({history: {url: 'data/history.json', fn: (x) => x}}, this._loaders);
+    await Promise.all(Object.entries(loaders).map(async ([name, o]) => {
+      try {
+        const r = await fetch(o.url, {cache: 'no-store'});
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        const j = await r.json();
+        this._cache[name] = {status: 'ok', data: o.fn ? o.fn({answer: null, items: [j]}) : j};
+      } catch (e) { this._cache[name] = {status: 'error', data: null, error: String(e)}; }
+    }));
+    for (const name of Object.keys(this._calcs)) this._calc(name);
+    this._paintAll();
+  }
+};
+</script>
+</head>
+<body>
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+/* VOICE: báo cáo kênh, gọn, số trước lời sau. IDEA: bảng phân vai CASE × nền tảng như lịch đăng của toà soạn.
+   COLOUR: đen/đỏ #BB1A12/xám của kênh, không xanh. TYPE: Anthropic sans, số serif. LAYOUT: tóm tắt → 4 thẻ kênh → cảnh báo → ma trận → xu hướng → live Buffer → chi tiết. */
+.ck{--ck-red:#CBA258;--ck-fb:#00704A;--ck-ig:#CBA258;--ck-yt:#1E3932;--ck-tt:#7FB8A4;display:grid;gap:var(--cds-gap-lg);font-family:var(--font-anthropic-sans)}
+.ck h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0;line-height:1.1}
+.ck h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-sm)}
+.ck .lead{font-size:var(--cds-font-size-body);max-width:72ch;margin:var(--cds-gap-sm) 0 0}
+.ck .muted{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.ck .num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.ck-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg)}
+.ck-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0}
+@media (prefers-reduced-motion:reduce){.ck *{animation:none!important;transition:none!important}}
+</style>
+<div class="ck">
+
+<header id="tong-quan">
+  <h1>Nghĩ Chậm — số liệu kênh</h1>
+  <p class="lead">Số chụp ngày <b data-draw="d_date" data-source="totals" data-field="date">—</b> · <b class="num" data-draw="d_videos" data-source="totals" data-field="videos">—</b> tập đã làm.</p>
+  <p class="lead muted" id="ck-viewgap" hidden>Facebook và Instagram chưa có lượt xem: token Meta thiếu quyền đọc insights (read_insights, instagram_manage_insights). Like, bình luận và follower vẫn lấy được.</p>
+</header>
+
+<style>
+.ck-sc{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.ck-sc th,.ck-sc td{padding:var(--cds-pad-sm);border-bottom:1px solid var(--color-border-line);text-align:right;white-space:nowrap}
+.ck-sc th:first-child,.ck-sc td:first-child{text-align:left}
+.ck-sc thead th{font-size:var(--cds-font-size-caption);font-weight:var(--cds-font-weight-medium)}
+.ck-sc thead a{color:inherit}
+.ck-sc td{font-family:var(--font-anthropic-serif);font-size:var(--cds-font-size-heading)}
+.ck-sc td:first-child{font-family:var(--font-anthropic-sans);font-size:var(--cds-font-size-body)}
+.ck-sc td.tot,.ck-sc th.tot{background:var(--color-bg);font-weight:var(--cds-font-weight-medium)}
+.ck-sc td.na{color:var(--color-fg-muted);font-family:var(--font-anthropic-sans);font-size:var(--cds-font-size-caption)}
+</style>
+<section id="tong-hop" class="ck-card">
+  <h2>Tổng hợp 4 kênh</h2>
+  <div class="ck-scroll">
+    <table class="ck-sc" data-source="scorecard" data-row-key="metric">
+      <thead><tr><th data-field="label">Chỉ số</th><th data-field="facebook"><span class="ck-dot" style="background:var(--ck-fb)"></span><a href="https://www.facebook.com/profile.php?id=1512567828603978">Facebook</a></th><th data-field="instagram"><span class="ck-dot" style="background:var(--ck-ig)"></span><a href="https://www.instagram.com/nghichamofficial/">Instagram</a></th><th data-field="youtube"><span class="ck-dot" style="background:var(--ck-yt)"></span><a href="https://www.youtube.com/channel/UCxIhWAG5qyda1Kr8OzqBBsQ/shorts">YouTube</a></th><th data-field="tiktok"><span class="ck-dot" style="background:var(--ck-tt)"></span><a href="https://www.tiktok.com/@nghichamofficial">TikTok</a></th><th class="tot" data-field="total">Tổng</th></tr></thead>
+      <tbody data-draw="scorecard"></tbody>
+    </table>
+  </div>
+  <p class="muted">“Chưa đo” là số nền tảng không trả về: follower YouTube và TikTok Buffer không cung cấp. Lượt xem Facebook là tổng lượt phát reel (gồm cả xem lại). Tổng chỉ cộng các ô có số.</p>
+</section>
+<style>
+.ck-alert{border-left:3px solid var(--ck-red);padding:var(--cds-pad-sm) var(--cds-pad-md);background:var(--color-panel)}
+.ck-alert ul{margin:var(--cds-gap-xs) 0 0;padding-left:1.2em}
+</style>
+<section id="canh-bao" class="ck-alert" data-source="alerts_now">
+  <h2>Cần xử lý</h2>
+  <ul data-draw="alerts"></ul>
+</section>
+
+<style>
+.ck-scroll{overflow-x:auto}
+.ck-mx{width:100%;border-collapse:collapse;font-size:var(--cds-font-size-caption)}
+.ck-mx th,.ck-mx td{padding:var(--cds-pad-sm);border-bottom:1px solid var(--color-border-line);text-align:left;vertical-align:top}
+.ck-mx td.c{text-align:right;min-width:92px}
+.ck-mx .v{font-size:var(--cds-font-size-body);font-variant-numeric:tabular-nums}
+.ck-mx .none{color:var(--ck-red)}
+.ck-mx .due{color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium)}
+.ck-mx .hook{color:var(--color-fg-muted);display:block;max-width:34ch}
+</style>
+<section id="ma-tran" class="ck-card">
+  <h2>Từng tập đã lên nền tảng nào</h2>
+  <p class="muted">Mỗi ô: lượt xem, rồi like và bình luận. “Hẹn …” là bài đã lên lịch; “Chưa đăng” là tập chưa có bài cũng chưa có lịch trên nền tảng đó.</p>
+  <div class="ck-scroll">
+    <table class="ck-mx" data-source="matrix">
+      <thead><tr><th>Tập</th><th style="text-align:right">Facebook</th><th style="text-align:right">Instagram</th><th style="text-align:right">YouTube</th><th style="text-align:right">TikTok</th></tr></thead>
+      <tbody data-draw="matrix"></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="lich-dang" class="ck-card">
+  <h2>Lịch đăng sắp tới</h2>
+  <p class="muted">Facebook và Instagram đăng qua API (một tác vụ của Claude kích hoạt đúng giờ); YouTube và TikTok đăng qua Buffer. Cập nhật mỗi sáng cùng số liệu.</p>
+  <div class="ck-scroll">
+    <table class="ck-t" data-source="schedule_now" data-row-key="k">
+      <thead><tr><th data-field="published_at">Giờ hẹn</th><th data-field="label">Tập</th><th data-field="platform">Nền tảng</th><th data-field="note">Đăng qua</th><th>Trạng thái</th></tr></thead>
+      <tbody data-draw="schedule"></tbody>
+    </table>
+  </div>
+</section>
+
+<style>
+.ck-fig{position:relative;min-height:260px}
+.ck-fig svg{display:block;width:100%;height:260px}
+.ck-fig text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption)}
+.ck-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:6px 8px;font-size:var(--cds-font-size-caption);white-space:nowrap}
+.ck-legend{display:flex;flex-wrap:wrap;gap:var(--cds-gap-md);font-size:var(--cds-font-size-caption);margin-top:var(--cds-gap-sm)}
+</style>
+<section id="xu-huong" class="ck-card">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--cds-gap-sm);align-items:baseline">
+    <h2>Diễn biến theo ngày</h2>
+    <select class="dash-select" id="ck-metric" aria-label="Chỉ số">
+      <option value="likes">Like</option><option value="comments">Bình luận</option><option value="views">Lượt xem</option>
+    </select>
+  </div>
+  <div class="ck-fig" data-draw="trend" data-source="trend"></div>
+  <div class="ck-legend"><span><span class="ck-dot" style="background:var(--ck-fb)"></span>Facebook</span><span><span class="ck-dot" style="background:var(--ck-ig)"></span>Instagram</span><span><span class="ck-dot" style="background:var(--ck-yt)"></span>YouTube</span><span><span class="ck-dot" style="background:var(--ck-tt)"></span>TikTok</span></div>
+  <p class="muted">Mỗi ngày là một lần chụp số lúc sáng sớm; số là luỹ kế của mọi bài trên nền tảng tại thời điểm chụp.</p>
+</section>
+
+<style>
+.ck-t{width:100%;border-collapse:collapse;font-size:var(--cds-font-size-caption)}
+.ck-t th,.ck-t td{padding:6px var(--cds-pad-sm);border-bottom:1px solid var(--color-border-line);text-align:left}
+.ck-t td.n,.ck-t th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+</style>
+<section id="live" class="ck-card">
+  <h2>YouTube và TikTok, số mới nhất từ Buffer</h2>
+  <p class="muted">Lấy trực tiếp khi mở trang. Buffer làm mới số khoảng 1 lần/ngày nên có thể trễ tới 24 giờ.</p>
+  <div class="ck-scroll">
+    <table class="ck-t" data-source="live_posts" data-row-key="post_id">
+      <thead><tr><th data-field="platform">Nền tảng</th><th data-field="label">Tập</th><th data-field="sent_at">Đăng lúc</th><th class="n" data-field="views">Lượt xem</th><th class="n" data-field="likes">Like</th><th class="n" data-field="comments">Bình luận</th><th class="n" data-field="avg_watch_s">Xem TB (giây)</th></tr></thead>
+      <tbody data-draw="live"></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="chi-tiet" class="ck-card">
+  <h2>Chi tiết từng bài (lần chụp gần nhất)</h2>
+  <div class="ck-scroll">
+    <table class="ck-t" data-source="posts_now" data-row-key="k">
+      <thead><tr><th data-field="label">Tập</th><th data-field="platform">Nền tảng</th><th data-field="published_at">Đăng lúc</th><th class="n" data-field="views">Lượt xem</th><th class="n" data-field="likes">Like</th><th class="n" data-field="comments">Bình luận</th><th class="n" data-field="shares">Chia sẻ</th><th class="n" data-field="avg_watch_s">Xem TB (giây)</th><th class="n">Còn xem ở giây 3 (FB)</th><th data-field="note">Ghi chú</th><th data-field="url">Link</th></tr></thead>
+      <tbody data-draw="detail"></tbody>
+    </table>
+  </div>
+</section>
+
+</div>
+<script>
+dash.calc('posts_now', {title: 'Bài đăng, lần chụp mới nhất', description: 'Các bài trong lần chụp số gần nhất.', inputs: ['history'],
+  fn: (history) => { const d = history.reduce((m, r) => (r.date > m ? r.date : m), ''); return history.filter((r) => r.kind === 'post' && r.date === d).map((r) => ({...r, k: [r.case || 'x', r.platform, r.published_at].join('_')})); }});
+dash.calc('channel_now', {title: 'Theo nền tảng', description: 'Follower và tổng chỉ số các bài trên từng nền tảng, lần chụp mới nhất.', inputs: ['history'],
+  fn: (history) => {
+    const d = history.reduce((m, r) => (r.date > m ? r.date : m), '');
+    return ['facebook', 'instagram', 'youtube', 'tiktok'].map((p) => {
+      const ps = history.filter((r) => r.kind === 'post' && r.date === d && r.platform === p);
+      const ch = history.find((r) => r.kind === 'channel' && r.date === d && r.platform === p);
+      const sum = (f) => { const v = ps.map((r) => r[f]).filter((x) => x != null); return v.length ? v.reduce((a, b) => a + b, 0) : null; };
+      return {platform: p, followers: ch ? ch.followers : null, posts: ps.length, views: sum('views'), likes: sum('likes'), comments: sum('comments')};
+    });
+  }});
+dash.calc('scorecard', {title: 'Tổng hợp 4 kênh', description: 'Lượt xem, like, bình luận, số bài và follower của từng kênh ở lần chụp mới nhất; cột Tổng cộng các ô có số.', inputs: ['history'],
+  fn: (history) => {
+    const d = history.reduce((m, r) => (r.date > m ? r.date : m), '');
+    const P = ['facebook', 'instagram', 'youtube', 'tiktok'];
+    const val = (p, f) => {
+      if (f === 'followers') { const ch = history.find((r) => r.kind === 'channel' && r.date === d && r.platform === p); return ch ? ch.followers : null; }
+      const ps = history.filter((r) => r.kind === 'post' && r.date === d && r.platform === p);
+      if (f === 'posts') return ps.length;
+      const v = ps.map((r) => r[f]).filter((x) => x != null); return v.length ? v.reduce((a, b) => a + b, 0) : null;
+    };
+    return [['views', 'Lượt xem'], ['likes', 'Like'], ['comments', 'Bình luận'], ['posts', 'Số bài đã đăng'], ['followers', 'Follower']].map(([metric, label]) => {
+      const o = {metric, label};
+      for (const p of P) o[p] = val(p, metric);
+      const v = P.map((p) => o[p]).filter((x) => x != null);
+      o.total = v.length ? v.reduce((a, b) => a + b, 0) : null;
+      return o;
+    });
+  }});
+dash.calc('totals', {title: 'Tổng cả kênh', description: 'Số tập, số lượt đăng và tổng chỉ số trên cả 4 nền tảng, lần chụp mới nhất.', inputs: ['history'],
+  fn: (history) => {
+    const d = history.reduce((m, r) => (r.date > m ? r.date : m), '');
+    const ps = history.filter((r) => r.kind === 'post' && r.date === d);
+    const sum = (f) => ps.reduce((a, r) => a + (r[f] || 0), 0);
+    return [{date: d, videos: history.filter((r) => r.kind === 'case' && r.date === d).length, posts: ps.length, likes: sum('likes'), comments: sum('comments'), views: sum('views'),
+      meta_views_missing: ps.some((r) => (r.platform === 'facebook' || r.platform === 'instagram') && r.views == null)}];
+  }});
+dash.calc('matrix', {title: 'Tập × nền tảng', description: 'Mỗi tập đã đăng ở đâu, kèm lượt xem, like, bình luận, lần chụp mới nhất.', inputs: ['history'],
+  fn: (history) => {
+    const d = history.reduce((m, r) => (r.date > m ? r.date : m), '');
+    const ps = history.filter((r) => r.kind === 'post' && r.date === d);
+    return history.filter((r) => r.kind === 'case' && r.date === d).map((c) => {
+      const o = {case: c.case, label: c.label, hook: c.hook};
+      for (const p of ['facebook', 'instagram', 'youtube', 'tiktok']) {
+        const rs = ps.filter((r) => r.case === c.case && r.platform === p);
+        const sum = (f) => { const v = rs.map((r) => r[f]).filter((x) => x != null); return v.length ? v.reduce((a, b) => a + b, 0) : null; };
+        o[p + '_posts'] = rs.length; o[p + '_views'] = sum('views'); o[p + '_likes'] = sum('likes'); o[p + '_comments'] = sum('comments');
+        const due = history.filter((r) => r.kind === 'schedule' && r.date === d && r.case === c.case && r.platform === p).map((r) => r.published_at).sort();
+        o[p + '_due'] = due.length ? due[0] : null;
+      }
+      return o;
+    });
+  }});
+dash.calc('trend', {title: 'Diễn biến theo ngày', description: 'Tổng like, bình luận, lượt xem của mỗi nền tảng ở từng lần chụp.', inputs: ['history'],
+  fn: (history) => {
+    const out = [];
+    for (const d of [...new Set(history.map((r) => r.date))].sort()) for (const p of ['facebook', 'instagram', 'youtube', 'tiktok']) {
+      const ps = history.filter((r) => r.kind === 'post' && r.date === d && r.platform === p);
+      if (!ps.length) continue;
+      const sum = (f) => { const v = ps.map((r) => r[f]).filter((x) => x != null); return v.length ? v.reduce((a, b) => a + b, 0) : null; };
+      out.push({date: d, platform: p, likes: sum('likes'), comments: sum('comments'), views: sum('views')});
+    }
+    return out;
+  }});
+dash.calc('schedule_now', {title: 'Lịch đăng sắp tới', description: 'Bài đã lên lịch trên cả 4 nền tảng ở lần chụp mới nhất (hàng đợi API cho FB/IG, Buffer cho YouTube/TikTok).', inputs: ['history'],
+  fn: (history) => {
+    const d = history.reduce((m, r) => (r.date > m ? r.date : m), '');
+    return history.filter((r) => r.kind === 'schedule' && r.date === d)
+      .map((r) => ({k: [r.case || 'x', r.platform, r.published_at].join('_'), published_at: r.published_at, label: r.label, platform: r.platform, note: r.note}))
+      .sort((a, b) => String(a.published_at).localeCompare(String(b.published_at)));
+  }});
+dash.calc('alerts_now', {title: 'Cảnh báo', description: 'Việc cần xử lý ở lần chụp mới nhất (bài hẹn mà chưa lên, lỗi đăng).', inputs: ['history'],
+  fn: (history) => { const d = history.reduce((m, r) => (r.date > m ? r.date : m), ''); return history.filter((r) => r.kind === 'alert' && r.date === d).map((r) => ({note: r.note})); }});
+dash.loader('buffer_live', {url: 'data/buffer.json', description: 'Mỗi bài trên Buffer thành một dòng: nền tảng, giờ đăng, đoạn đầu caption và các chỉ số Buffer trả về.',
+  fn: ({answer, items}) => {
+    const list = (items && items.length ? items : [answer]).map((x) => (typeof x === 'string' ? JSON.parse(x) : x));
+    const a = list.find((x) => x && x.edges) || list[0] || {};
+    if (a.error) throw new Error(a.error.message || String(a.error));
+    return (a.edges || []).map((e) => e.node).map((n) => {
+      const m = {}; (n.metrics || []).forEach((x) => { m[x.type] = x.value; });
+      return {post_id: n.id, platform: n.channelService, sent_at: n.sentAt || n.dueAt, text: (n.text || '').slice(0, 300),
+        views: m.views ?? null, likes: m.reactions ?? null, comments: m.comments ?? null, shares: m.shares ?? null,
+        avg_watch_s: m.averageTimeWatched ?? null, metrics_at: n.metricsUpdatedAt || null};
+    });
+  }});
+dash.calc('live_posts', {title: 'YouTube và TikTok trực tiếp', description: 'Bài Buffer gắn với tập bằng câu mở đầu caption.', inputs: ['buffer_live', 'history'],
+  fn: (buffer_live, history) => {
+    const d = history.reduce((m, r) => (r.date > m ? r.date : m), '');
+    const cases = history.filter((r) => r.kind === 'case' && r.date === d);
+    return buffer_live.map((r) => {
+      const t = (r.text || '').toUpperCase(); let best = null, score = 0;
+      for (const c of cases) { const s = (c.companies || '').split(',').map((x) => x.trim().toUpperCase()).filter(Boolean).reduce((a, x, i) => a + (t.includes(x) ? (i ? 1 : 2) : 0), 0); if (s > score) { best = c; score = s; } }
+      return {post_id: r.post_id, platform: r.platform, label: best ? best.label : 'Khác', sent_at: r.sent_at, views: r.views, likes: r.likes, comments: r.comments, avg_watch_s: r.avg_watch_s};
+    });
+  }});
+</script>
+<script>
+{
+  const NAMES = {facebook: 'Facebook', instagram: 'Instagram', youtube: 'YouTube', tiktok: 'TikTok'};
+  const COLORS = {facebook: 'var(--ck-fb)', instagram: 'var(--ck-ig)', youtube: 'var(--ck-yt)', tiktok: 'var(--ck-tt)'};
+  const nf = (v) => (v == null ? '—' : Number(v).toLocaleString('vi-VN', {maximumFractionDigits: 1}));
+  const p2 = (n) => String(n).padStart(2, '0');
+  const dvn = (s) => {
+    if (!s) return '—'; s = String(s);
+    if (/T\d{2}:\d{2}.*(Z|[+-]\d{2}:?\d{2})$/.test(s)) { const t = new Date(Date.parse(s) + 7 * 3600e3); return p2(t.getUTCHours()) + ':' + p2(t.getUTCMinutes()) + ' ' + p2(t.getUTCDate()) + '/' + p2(t.getUTCMonth() + 1); }
+    const m = s.match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? m[3] + '/' + m[2] : s;
+  };
+  const fail = (el, src) => { el.textContent = dash.data(src).status === 'loading' ? '—' : (dash.data(src).status === 'error' ? 'Không tải được' : '—'); };
+  const one = (src, f, fmt) => (el) => { const s = dash.data(src); if (s.status !== 'ok' || !s.data.length) return fail(el, src); el.textContent = (fmt || nf)(s.data[0][f]); };
+  dash.draw('d_date', one('totals', 'date', dvn));
+  dash.draw('d_videos', one('totals', 'videos'));
+  dash.onData(() => {
+    const s = dash.data('totals');
+    for (const el of document.querySelectorAll('#ck-viewgap')) el.hidden = !(s.status === 'ok' && s.data[0] && s.data[0].meta_views_missing);
+  });
+  dash.draw('scorecard', (tb) => {
+    const s = dash.data('scorecard');
+    tb.replaceChildren();
+    if (s.status !== 'ok') { const td = tb.insertRow().insertCell(); td.colSpan = 6; td.textContent = s.status === 'error' ? 'Không tải được' : '—'; return; }
+    for (const r of s.data) {
+      const tr = tb.insertRow(); tr.dataset.key = encodeURIComponent(r.metric);
+      const th = tr.insertCell(); th.textContent = r.label;
+      for (const f of ['facebook', 'instagram', 'youtube', 'tiktok', 'total']) {
+        const td = tr.insertCell();
+        if (f === 'total') td.classList.add('tot');
+        if (r[f] == null) { td.classList.add('na'); td.textContent = 'chưa đo'; } else td.textContent = nf(r[f]);
+      }
+    }
+  });
+  dash.draw('alerts', (ul) => {
+    const s = dash.data('alerts_now');
+    ul.replaceChildren();
+    if (s.status !== 'ok') { const li = document.createElement('li'); li.textContent = s.status === 'error' ? 'Không tải được' : '—'; ul.append(li); return; }
+    if (!s.data.length) { const li = document.createElement('li'); li.textContent = 'Không có việc tồn đọng ở lần chụp gần nhất.'; ul.append(li); return; }
+    s.data.forEach((r, i) => { const li = document.createElement('li'); li.textContent = r.note; li.dataset.source = 'alerts_now'; li.dataset.field = 'note'; li.dataset.row = String(i); ul.append(li); });
+  });
+  dash.draw('matrix', (tb) => {
+    const s = dash.data('matrix');
+    tb.replaceChildren();
+    if (s.status !== 'ok') { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = 5; td.textContent = s.status === 'error' ? 'Không tải được' : '—'; return; }
+    for (const r of s.data) {
+      const tr = tb.insertRow();
+      const th = tr.insertCell(); const b = document.createElement('b'); b.textContent = r.label; const h = document.createElement('span'); h.className = 'hook'; h.textContent = r.hook || ''; th.append(b, h);
+      for (const p of ['facebook', 'instagram', 'youtube', 'tiktok']) {
+        const td = tr.insertCell(); td.className = 'c';
+        const w = 'case=' + encodeURIComponent(r.case);
+        if (!r[p + '_posts']) {
+          const n = document.createElement('span');
+          if (r[p + '_due']) { n.className = 'due'; n.textContent = 'Hẹn ' + dvn(r[p + '_due']); }
+          else { n.className = 'none'; n.textContent = 'Chưa đăng'; }
+          td.append(n); continue;
+        }
+        const v = document.createElement('div'); v.className = 'v';
+        if (r[p + '_views'] == null) { const na = document.createElement('span'); na.className = 'muted'; na.textContent = 'chưa đo xem'; v.append(na); }
+        else { const vn = document.createElement('span'); vn.textContent = nf(r[p + '_views']); Object.assign(vn.dataset, {source: 'matrix', field: p + '_views', where: w}); v.append(vn, document.createTextNode(' xem')); }
+        const sm = document.createElement('div'); sm.className = 'muted';
+        const lk = document.createElement('span'); lk.textContent = nf(r[p + '_likes']); Object.assign(lk.dataset, {source: 'matrix', field: p + '_likes', where: w});
+        const cm = document.createElement('span'); cm.textContent = nf(r[p + '_comments']); Object.assign(cm.dataset, {source: 'matrix', field: p + '_comments', where: w});
+        sm.append(lk, document.createTextNode(' like · '), cm, document.createTextNode(' bình luận'));
+        td.append(v, sm);
+      }
+    }
+  });
+  const metricSel = document.getElementById('ck-metric');
+  if (metricSel) metricSel.addEventListener('change', () => dash.draw('trend'));
+  dash.draw('trend', (el) => {
+    const s = dash.data('trend');
+    el.replaceChildren();
+    if (s.status !== 'ok') { el.textContent = s.status === 'error' ? 'Không tải được' : '—'; return; }
+    const f = (document.getElementById('ck-metric') || {}).value || 'likes';
+    const rows = s.data.filter((r) => r[f] != null);
+    const dates = [...new Set(s.data.map((r) => r.date))].sort();
+    if (!rows.length) { const p = document.createElement('p'); p.className = 'muted'; p.textContent = 'Chưa có số cho chỉ số này.'; el.append(p); return; }
+    const W = el.clientWidth || 600, H = 260, m = {t: 12, r: 16, b: 28, l: 40};
+    const x = d3.scalePoint().domain(dates).range([m.l, W - m.r]).padding(dates.length === 1 ? 0.5 : 0.05);
+    const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => r[f]) || 1]).nice().range([H - m.b, m.t]);
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', 'Diễn biến ' + f + ' theo ngày, từng nền tảng');
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickFormat(dvn).tickSizeOuter(0)).call((g) => g.selectAll('line,path').style('stroke', 'var(--cds-chart-axis)'));
+    svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat((v) => nf(v))).call((g) => { g.select('.domain').remove(); g.selectAll('line').attr('x2', W - m.l - m.r).style('stroke', 'var(--cds-chart-grid)'); });
+    const tip = document.createElement('div'); tip.className = 'ck-tip'; tip.hidden = true; el.append(tip);
+    for (const p of ['facebook', 'instagram', 'youtube', 'tiktok']) {
+      const pr = rows.filter((r) => r.platform === p);
+      if (!pr.length) continue;
+      svg.append('path').datum(pr).attr('fill', 'none').attr('stroke-width', 2).style('stroke', COLORS[p]).attr('d', d3.line().x((r) => x(r.date)).y((r) => y(r[f])));
+      svg.append('g').selectAll('circle').data(pr).join('circle').attr('cx', (r) => x(r.date)).attr('cy', (r) => y(r[f])).attr('r', 5).style('fill', COLORS[p])
+        .on('pointerenter', (ev, r) => { tip.hidden = false; tip.textContent = NAMES[p] + ' · ' + dvn(r.date) + ': ' + nf(r[f]); const b = el.getBoundingClientRect(); tip.style.left = Math.min(ev.clientX - b.left + 10, W - 160) + 'px'; tip.style.top = (ev.clientY - b.top - 30) + 'px'; })
+        .on('pointerleave', () => { tip.hidden = true; });
+    }
+  });
+  const table = (name, src, cols, key) => dash.draw(name, (tb) => {
+    const s = dash.data(src);
+    tb.replaceChildren();
+    if (s.status !== 'ok') { const td = tb.insertRow().insertCell(); td.colSpan = cols.length; td.textContent = s.status === 'error' ? 'Không tải được' : (s.status === 'loading' ? '—' : 'Chưa kết nối'); return; }
+    if (!s.data.length) { const td = tb.insertRow().insertCell(); td.colSpan = cols.length; td.textContent = 'Chưa có bài.'; return; }
+    for (const r of s.data) {
+      const tr = tb.insertRow(); tr.dataset.key = encodeURIComponent(r[key]);
+      for (const [f, kind] of cols) {
+        const td = tr.insertCell();
+        if (kind === 'n') { td.className = 'n'; td.textContent = nf(r[f]); }
+        else if (kind === 'd') td.textContent = dvn(r[f]);
+        else if (kind === 'p') td.textContent = NAMES[r[f]] || r[f] || '';
+        else if (kind === '%') { td.className = 'n'; td.textContent = r[f] == null ? '—' : Math.round(r[f] * 100) + '%'; }
+        else if (kind === 'u') { const u = String(r[f] || ''); if (/^https:\/\//.test(u)) { const a = document.createElement('a'); a.href = u; a.textContent = 'Mở'; a.target = '_blank'; a.rel = 'noopener'; td.append(a); } }
+        else td.textContent = r[f] == null ? '' : String(r[f]);
+      }
+    }
+  });
+  dash.draw('schedule', (tb) => {
+    const s = dash.data('schedule_now');
+    tb.replaceChildren();
+    if (s.status !== 'ok') { const td = tb.insertRow().insertCell(); td.colSpan = 5; td.textContent = s.status === 'error' ? 'Không tải được' : '—'; return; }
+    if (!s.data.length) { const td = tb.insertRow().insertCell(); td.colSpan = 5; td.textContent = 'Chưa có bài nào được lên lịch.'; return; }
+    const now = Date.now();
+    for (const r of s.data) {
+      const tr = tb.insertRow(); tr.dataset.key = encodeURIComponent(r.k);
+      const past = Date.parse(r.published_at) < now;
+      [dvn(r.published_at), r.label, NAMES[r.platform] || r.platform, r.note || ''].forEach((v) => { const td = tr.insertCell(); td.textContent = v; });
+      const st = tr.insertCell(); st.textContent = past ? 'Đã tới giờ, chờ số liệu sáng mai' : 'Đã hẹn';
+      if (past) tr.style.color = 'var(--color-fg-muted)';
+    }
+  });
+  table('live', 'live_posts', [['platform', 'p'], ['label'], ['sent_at', 'd'], ['views', 'n'], ['likes', 'n'], ['comments', 'n'], ['avg_watch_s', 'n']], 'post_id');
+  table('detail', 'posts_now', [['label'], ['platform', 'p'], ['published_at', 'd'], ['views', 'n'], ['likes', 'n'], ['comments', 'n'], ['shares', 'n'], ['avg_watch_s', 'n'], ['ret3', '%'], ['note'], ['url', 'u']], 'k');
+}
+</script>
+
+<script>dash.load();</script>
+</body></html>
