@@ -74,3 +74,5 @@ Nhật ký các quyết định quan trọng và cách làm. Thêm một dòng m
 - Caption short: dòng đầu là hook IN HOA, ngắn và catchy hơn lời đọc (vd. "MUA 3 KHÓA HỌC, SAO VẪN CHƯA GIỎI", không dấu hỏi), rồi mới tới thân caption.
 - Còn tồn: tài liệu S2 cũ (`01` đến `06`) vẫn mô tả bản v1; các file Phase 4 vẫn nhắc hook H1a; Artifact bảng sản xuất chưa cập nhật; C1 chờ chủ dự án duyệt.
 - ChatGPT Project (08/12/2026): gộp master prompt vẽ ảnh và bài học render vào `chatgpt-project/00-project-instructions.md`, xóa `image-master-prompt.md`; chỉ còn MỘT file cho ChatGPT (đổi thì dán lại tay vào ô Project Instructions).
+- S1 G1 v3 được chủ dự án duyệt 08/12/2026: hook "VÌ SAO CÓ LÚC BẠN BỎ CUỘC?"; 5 km là kế hoạch chính, đi bộ 10 phút là phương án dự phòng cho ngày tệ (không thay kế hoạch chính, không phải "thu nhỏ bước bắt đầu" như S2); CTA "Phương án dự phòng cho ngày tệ của bạn là gì?". Phân phối đủ 4 nền tảng, 21:30.
+- Vùng an toàn hình ảnh short (từ S1, 1080×1920, lề 90 px): y 0–480 tiêu đề · 480–1100 hình chính · 1100–1480 phụ đề · 1480–1920 giao diện nền tảng. Ghi ở `strategy/phase-5/01-g0-creative-direction.md` và `chatgpt-project/00-project-instructions.md`.

@@ -19,7 +19,9 @@ QUY TRÌNH (BẮT BUỘC)
 VẼ ẢNH
 - Ảnh KHÔNG có chữ (chữ do Claude đặt sau). Xuất danh sách cảnh (số, mô tả, tên file sX_01.png…) trước khi đưa ảnh. Chủ dự án gửi ảnh cho Claude theo tên file; Claude đặt chữ và dựng.
 - Chuẩn tham chiếu: production/atomic-habits/C2/slides-v1/ và S5/bg/ (đọc từ repo). Làm đúng brief chưa đủ; ảnh phải dễ đọc khi lướt.
-- Prompt vẽ (thay [ ] bằng mô tả cảnh): "Vẽ một minh họa phẳng, vector sạch, dùng đúng bảng màu: xanh lá #00704A, xanh rừng #1E3932, bạc hà #D4E9E2, kem #F2F0EB, đồng #CBA258 (chỉ một điểm nhấn nhỏ), trắng. Tỷ lệ 9:16, 1080×1920. KHÔNG có chữ, số hay logo trong ảnh. Chừa vùng trống phía trên (~25% chiều cao) và phía dưới (~20%) để đặt chữ sau. Nhân vật không có khuôn mặt chi tiết. Không gradient, không bóng đổ nặng. Cảnh: [mô tả]. Giữ phong cách đồng nhất với ảnh tham chiếu."
+- Vùng an toàn (khung 1080×1920, lề ngang 90 px, áp dụng mọi cảnh): y 0–480 vùng tiêu đề, chỉ nền, không vật thể; y 480–1100 vùng hình chính, toàn bộ vật thể và ý chính nằm trong x 90–990; y 1100–1480 vùng phụ đề, nền phẳng thoáng, không vật thể quan trọng, không chi tiết nhiễu; y 1480–1920 vùng giao diện nền tảng, để trống. Không vật thể nào chạm hoặc bị cắt ở mép.
+- Vàng đồng #CBA258 chỉ một chấm nhỏ (≤2% diện tích) ở khoảnh khắc lật niềm tin, không làm chữ; các cảnh khác không dùng vàng, trừ khi cảnh được ghi rõ.
+- Prompt vẽ (thay [ ] bằng mô tả cảnh): "Vẽ một minh họa phẳng, vector sạch, dùng đúng bảng màu: xanh lá #00704A, xanh rừng #1E3932, bạc hà #D4E9E2, kem #F2F0EB, đồng #CBA258 (chỉ một điểm nhấn nhỏ), trắng. Tỷ lệ 9:16, 1080×1920. KHÔNG có chữ, số hay logo trong ảnh. Nền phủ kín khung; vật thể tuân theo vùng an toàn bên dưới. Nhân vật không có khuôn mặt chi tiết. Không gradient, không bóng đổ nặng. Cảnh: [mô tả]. Giữ phong cách đồng nhất với ảnh tham chiếu."
 - Tự kiểm từng ảnh trước khi giao, ở mức chi tiết, không nhận xét chung chung:
   + Không icon hay chi tiết nào chạm sát mép; lề đều.
   + Icon đủ lớn để hiểu ngay khi lướt, nhưng không lấn chỗ của chữ.

@@ -11,10 +11,10 @@ NS = {k: "Not Started" for k in F}
 def item(i, pillar, angle, title, promise, fmt, day, plats, style, **kw):
     d = dict(id=i, pillar=pillar, angle=angle, title=title, promise=promise, format=fmt, day=day, platforms=plats, style=style,
              builds=kw.pop("builds", 1 if fmt == "Short" else 0), slides=kw.pop("slides", 0),
-             distributions=kw.pop("distributions", 3 if fmt == "Short" else 1), current="Not Started", blockers="", decisions="",
+             distributions=kw.pop("distributions", 4 if fmt == "Short" else 1), current="Not Started", blockers="", decisions="",
              links="", time="", note="", **NS)
     d.update(kw); return d
-SH = "TikTok · YouTube Shorts · Facebook Reels"
+SH = "TikTok · YouTube Shorts · Facebook Reels · Instagram Reels"
 VD = "Owner Approved"  # G0 (08/12/2026) shared visual direction
 ITEMS = [
  item("S2","P1","A01","Bạn không lười, bạn chỉ đang bắt đầu quá to","Biết cách bắt đầu một việc trong 2 phút","Short","Day 1",SH,"Reframe",builds=1,
@@ -24,38 +24,45 @@ ITEMS = [
    links=" · ".join([f"[Thư mục đăng]({GT}contents/2026-12-08-s2-quy-tac-2-phut)", f"[Caption]({GH}contents/2026-12-08-s2-quy-tac-2-phut/caption.md)",
      f"[Script giọng]({GH}contents/2026-12-08-s2-quy-tac-2-phut/voice-script.txt)", f"[Khung hình v4]({GT}production/atomic-habits/S2/frames-v4)"]),
    time="Chưa đo", note="Pilot short #1 · một hook, một bản video cho mọi nền tảng · giọng Duyên Hà My (VieNeu) + nhạc Poor, But Happy (CC0) · 64,3 s"),
- item("C1","P3","A18","Lỡ quên 1 ngày? Thử 4 cách này","Kế hoạch quay lại sau khi lỡ ngày","Carousel","Day 3","Instagram","Công cụ/checklist",slides=7,
+ item("C1","P3","A18","Lỡ quên 1 ngày? Thử 4 cách này","Kế hoạch quay lại sau khi lỡ ngày","Carousel","Day 3","Instagram · Facebook · TikTok · YouTube Shorts (slideshow)","Công cụ/checklist",slides=7,distributions=4,
    g1="Owner Approved", g2="Owner Approved", claim="Owner Approved", storyboard="Owner Approved", visual_dir=VD, visual_assets="Owner Approved",
-   voice="N/A", subtitle="N/A", build="Owner Approved", tech_qc="QC Passed", content_qc="Owner Approved", g4="Owner Approved", current="Owner Approved",
-   decisions="Đã duyệt G1–G5 (08/12/2026). Lên lịch 09/12/2026 11:30: Instagram carousel + Facebook nhiều ảnh (post.json), TikTok bài ảnh (Buffer)",
+   voice="N/A", subtitle="N/A", build="Owner Approved", tech_qc="QC Passed", content_qc="Owner Approved", g4="Owner Approved", g5="Owner Approved", current="Owner Approved",
+   decisions="Đã duyệt G1–G5 (08/12/2026). Lên lịch 09/12/2026 11:30: Instagram carousel + Facebook nhiều ảnh (post.json), TikTok bài ảnh + YouTube Shorts slideshow (Buffer)",
    links=" · ".join([f"[Brief]({GH}production/atomic-habits/C1/01-g1-concept-brief.md)", f"[7 slide]({GH}production/atomic-habits/C1/02-g2-slide-content.md)",
      f"[PNG]({GT}production/atomic-habits/C1/slides-v6)", f"[Caption]({GH}production/atomic-habits/C1/03-caption-instagram.md)", f"[QC]({GH}production/atomic-habits/C1/04-qc-report.md)"]),
    time="~9 phút (Claude, đến bản thử); duyệt chưa đo", note="Pilot carousel #1 · claim Lally đã hiệu chỉnh, không dùng 66 ngày"),
- item("S5","P1","A08","Mua 3 khóa học, sao vẫn chưa giỏi","Phân biệt “chuẩn bị” và “làm”: thực hành tiếng Anh 2 phút","Short","Day 2","TikTok · YouTube Shorts · Facebook Reels · Instagram Reels","Thí nghiệm 2 phút",builds=1,
+ item("S5","P1","A08","Mua 3 khóa học, sao vẫn chưa giỏi","Phân biệt “chuẩn bị” và “làm”: thực hành tiếng Anh 2 phút","Short","Day 2",SH,"Thí nghiệm 2 phút",builds=1,
    g1="Owner Approved", g2="Owner Approved", claim="Owner Approved", storyboard="Owner Approved", visual_dir=VD, visual_assets="Owner Approved",
    voice="Owner Approved", subtitle="Owner Approved", build="QC Passed", tech_qc="QC Passed", content_qc="Owner Approved", g4="Owner Approved", g5="Owner Approved", current="Owner Approved",
    blockers="", decisions="Đã duyệt video + caption (chủ dự án, 08/12/2026). Lên lịch 09/12/2026 21:00 (GMT+7): YouTube Shorts + TikTok qua Buffer; Facebook Reels + Instagram Reels qua post.json",
    links=" · ".join([f"[Thư mục đăng]({GT}contents/2026-12-09-s5-ba-khoa-tieng-anh)", f"[Caption]({GH}contents/2026-12-09-s5-ba-khoa-tieng-anh/caption.md)",
      f"[Script giọng]({GH}contents/2026-12-09-s5-ba-khoa-tieng-anh/voice-script.txt)", f"[Brief]({GH}production/atomic-habits/S5/01-g1-concept-brief.md)"]),
    time="Chưa đo", note="Nền minh họa do ChatGPT vẽ + Claude đặt chữ · giọng Duyên Hà My + nhạc Poor, But Happy · 41,5 s · hook caption in hoa, ngắn"),
- item("S1","P3","A16","Vì sao lần nào bạn cũng bỏ cuộc sau 3 ngày?","Hiểu vì sao bỏ cuộc giữa chừng và có cách lên kế hoạch khó bỏ hơn","Short","Day 8",SH,"Problem–Solution", note="Một CTA gắn nội dung (H6 hoãn) · hook cần rút gọn ở G1", blockers="Chờ pilot C1"),
- item("C2","P2","A10+A12","Phòng ngủ ít điện thoại hơn: 6 thay đổi nhỏ","Sắp xếp lại phòng ngủ để ít lướt điện thoại hơn, không cần ý chí","Carousel","Day 10","Instagram, Facebook, TikTok, YouTube Shorts (slideshow)","Công cụ/checklist",slides=8, blockers=""),
- item("S3","P2","A09","Bạn vừa mở điện thoại. Bạn có nhớ vì sao không?","Nhận ra vòng lặp khiến bạn cầm máy","Short","Day 12",SH,"Giải thích hành vi", note="Một CTA gắn nội dung (H6 hoãn) · ghi đúng Duhigg/Clear", blockers="Chờ pilot C1"),
- item("T1","P5","A31","1%: đúng toán, sai đời","Hiểu ý “1% mỗi ngày” đúng ở đâu và giới hạn ở đâu","Short","Day 16",SH,"Review công bằng", note="H4: tín hiệu quan sát, không kết luận P5", blockers="Chờ pilot C1"),
- item("S4","P3","A17","21 ngày để tạo thói quen? Sai rồi","Biết sự thật về thời gian tạo thói quen","Short","Day 19",SH,"Myth check", claim="Draft", note="Sổ claim Lally đã hiệu chỉnh: trung vị 66 ngày ở nhóm 39 người", blockers="Chờ pilot C1"),
- item("C3","P1","A04","Một câu biến “để mai” thành kế hoạch thật","Công thức một câu để viết kế hoạch có giờ và địa điểm","Carousel","Day 21","Instagram","Công cụ/checklist",slides=7, note="Không dùng 91%/35%", blockers="Chờ pilot C1"),
+ item("S1","P3","A16","Vì sao có lúc bạn bỏ cuộc?","Hiểu vì sao kế hoạch vỡ sau vài ngày; có sẵn phương án dự phòng cho ngày tệ mà không bỏ kế hoạch chính","Short","Day 8 (~15/12, 21:30)",SH,"Problem–Solution",
+   g1="Owner Approved", g2="Awaiting Owner Review", visual_dir=VD, current="Awaiting Owner Review",
+   decisions="G1 v3 đã duyệt (chủ dự án, 08/12/2026). G2 script đang chờ duyệt. Phân phối 4 nền tảng, 21:30",
+   links=" · ".join([f"[Brief G1]({GH}production/atomic-habits/S1/01-g1-concept-brief.md)", f"[Script G2]({GH}production/atomic-habits/S1/02-g2-script.md)"]),
+   note="Cho người đã bắt đầu rồi bỏ (khác S2) · kế hoạch chính 5 km + phương án dự phòng đi bộ 10 phút cho ngày tệ · CTA: Phương án dự phòng cho ngày tệ của bạn là gì?"),
+ item("C2","P2","A10+A12","Phòng ngủ ít điện thoại hơn: 6 thay đổi nhỏ","Sắp xếp lại phòng ngủ để ít lướt điện thoại hơn, không cần ý chí","Carousel","Day 10","Instagram · Facebook · TikTok · YouTube Shorts (slideshow)","Công cụ/checklist",slides=8,distributions=4,
+   g1="Owner Approved", g2="Owner Approved", claim="Owner Approved", storyboard="Owner Approved", visual_dir=VD, visual_assets="Owner Approved",
+   voice="N/A", subtitle="N/A", build="Owner Approved", tech_qc="QC Passed", content_qc="Owner Approved", g4="Owner Approved", g5="Owner Approved", current="Owner Approved",
+   decisions="G2 (v2) và G4 (slides-v1) duyệt 08/12/2026. Lên lịch 10/12/2026 11:30: Instagram + Facebook (post.json), TikTok bài ảnh + YouTube Shorts slideshow (Buffer)",
+   links=" · ".join([f"[Slide]({GH}production/atomic-habits/C2/02-g2-slide-content.md)", f"[PNG]({GT}production/atomic-habits/C2/slides-v1)", f"[Caption]({GH}production/atomic-habits/C2/03-caption-instagram.md)"]),
+   note="Đổi lịch từ Day 10 20:00 sang 10/12 11:30"),
+ item("S3","P2","A09","Bạn vừa mở điện thoại. Bạn có nhớ vì sao không?","Nhận ra vòng lặp khiến bạn cầm máy","Short","Day 12",SH,"Giải thích hành vi", note="Một CTA gắn nội dung (H6 hoãn) · ghi đúng Duhigg/Clear"),
+ item("T1","P5","A31","1%: đúng toán, sai đời","Hiểu ý “1% mỗi ngày” đúng ở đâu và giới hạn ở đâu","Short","Day 16",SH,"Review công bằng", note="H4: tín hiệu quan sát, không kết luận P5"),
+ item("S4","P3","A17","21 ngày để tạo thói quen? Sai rồi","Biết sự thật về thời gian tạo thói quen","Short","Day 19",SH,"Myth check", claim="Draft", note="Sổ claim Lally đã hiệu chỉnh: trung vị 66 ngày ở nhóm 39 người"),
+ item("C3","P1","A04","Một câu biến “để mai” thành kế hoạch thật","Công thức một câu để viết kế hoạch có giờ và địa điểm","Carousel","Day 21","Instagram · Facebook · TikTok · YouTube Shorts (slideshow)","Công cụ/checklist",slides=7,distributions=4, note="Không dùng 91%/35%"),
  item("L1","P1","A02+A08+A01+A04","Vì sao bạn biết hết mà vẫn không làm?","Hiểu 4 lý do thường gặp khiến ta hoãn và có kế hoạch bắt đầu 7 ngày","Long-form","Day 27 (có điều kiện)","YouTube","Dòng thời gian ngôi “bạn”",distributions=0,
    current="Conditional / Not Started", note="Cổng ngày 14 (4 điều kiện) · sản xuất cần chỉ đạo riêng · +1 lượt nếu GO", blockers="Chưa qua cổng Day 14"),
 ]
 BACKLOG = [dict(id="T2", pillar="P4", angle="A26", title="Đổi thói quen, có khi phải đổi nhóm chat", status="Deferred", note="Hoãn sau Day 30 (Phương án B); không tính vào sản lượng"),
            dict(id="H6", pillar="—", angle="—", title="Thử nghiệm CTA (S1, S3)", status="Deferred", note="Hoãn, không phải đã có kết quả")]
-BLOCKERS = [dict(id="B-TTS", item="S2 (và mọi short)", blocker="Chưa có công cụ TTS; không tạo được audio trong phiên", needs="Chủ dự án: cho phép dùng thử miễn phí 2–3 công cụ ở G3, gửi MP3"),
-            dict(id="B-PILOT", item="S5, S1, S3, T1, S4, C2, C3", blocker="Pilot-first: S2 đã duyệt, còn chờ C1", needs="Duyệt C1"),
-            dict(id="B-POST", item="Đường đăng", blocker="Buffer và Meta API chưa chạy thử (carousel 4:5, Reels)", needs="Thử trước Day 1 (R0)")]
+BLOCKERS = [dict(id="B-BUFFER", item="Lịch đăng", blocker="Buffer gói miễn phí tối đa 10 bài hẹn giờ; đang có 8, còn trống 2", needs="Lên lịch S1 sau khi S2 (08/12) đã đăng để giải phóng chỗ")]
 if __name__ == "__main__":
     (HERE / "board.json").write_text(json.dumps({"updated": UPDATED, "items": ITEMS, "backlog": BACKLOG, "blockers": BLOCKERS}, ensure_ascii=False, indent=1))
     L = [f"# Phase 5 · 00 · Content Production Board · Atomic Habits",
-         "", f"**Nguồn dữ liệu quản lý chính thức.** Cập nhật {UPDATED}. Sinh từ [board/board_data.py](board/board_data.py); Claude Artifact là giao diện xem: https://claude.ai/artifact/9h2cvfLtMiBRRf5fkTomA1 (dữ liệu cập nhật tay từ file này). **Không mục nào Owner Approved.**",
+         "", f"**Nguồn dữ liệu quản lý chính thức.** Cập nhật {UPDATED}. Sinh từ [board/board_data.py](board/board_data.py); Claude Artifact là giao diện xem: https://claude.ai/artifact/9h2cvfLtMiBRRf5fkTomA1 (dữ liệu cập nhật tay từ file này).",
          "", "## Tổng quan", "",
          "| Chỉ số | Giá trị |", "| --- | --- |",
          f"| Nội dung 30 ngày | {sum(i['format']=='Short' for i in ITEMS)} short · {sum(i['format']=='Carousel' for i in ITEMS)} carousel · {sum(i['format']=='Long-form' for i in ITEMS)} long-form có điều kiện |",
