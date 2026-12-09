@@ -1,0 +1,10 @@
+{
+  "name": "nc-flow",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "playwright-core": "^1.49.0",
+    "pngjs": "^7.0.0"
+  }
+}
