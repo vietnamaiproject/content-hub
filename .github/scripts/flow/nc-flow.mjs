@@ -113,10 +113,12 @@ async function claude(opts, instruction, input, label) {
   say(`    Claude [${label}]: ${info}`);
   return text;
 }
-async function codexReview(opts, prompt, images, outDir, label) {
+const PRE = `BƯỚC 0 (bắt buộc, trước khi review): đọc ĐẦY ĐỦ hai file trong repo hiện tại: nghichamofficial/1-instructions/brand-guideline/brand-guideline.md và nghichamofficial/1-instructions/learnings/learnings.md. Mọi nhận xét phải dựa trên hai file này. Trong JSON, files_reviewed phải liệt kê hai file đó. Không sửa file nào.\n\n`;
+async function codexReview(opts, prompt0, images, outDir, label) {
+  const prompt = PRE + prompt0;
   const rf = path.join(outDir, `review-${label}.json`), lf = path.join(outDir, `codex-${label}.log`);
   const imgs = images.map(i => `-i "${i}"`).join(' ');
-  const r = await run(`codex exec --skip-git-repo-check -s read-only -c model_reasoning_effort=${opts.codexEffort} ${imgs} -o "${rf}" -`, prompt, ROOT);
+  const r = await run(`codex exec --skip-git-repo-check -s read-only -c model_reasoning_effort=${opts.codexEffort} ${imgs} -o "${rf}" -`, prompt, REPO);
   fs.writeFileSync(lf, r.stdout + '\n' + r.stderr, 'utf8');
   if (!fs.existsSync(rf)) throw new Error(`Codex khong tra ket qua. Xem ${lf}`);
   const m = (r.stdout + r.stderr).match(/tokens used\s*\n?\s*([\d,\.]+)/i);
@@ -124,7 +126,10 @@ async function codexReview(opts, prompt, images, outDir, label) {
   usage.codexCalls++;
   const rv = extractJson(fs.readFileSync(rf, 'utf8'));
   const bad = verdictOk(rv); if (bad) throw new Error('JSON review loi: ' + bad);
-  say(`    Codex [${label}]: ${rv.verdict} (${rv.issues.length} van de)`);
+  const fr = JSON.stringify(rv.files_reviewed || []).toLowerCase();
+  const readOk = fr.includes('brand-guideline') && fr.includes('learnings');
+  if (!readOk) { rv.issues.push('CANH BAO: Codex khong xac nhan da doc brand-guideline.md va learnings.md (files_reviewed thieu).'); say('    CANH BAO: Codex khong xac nhan da doc 2 file quy tac.'); }
+  say(`    Codex [${label}]: ${rv.verdict} (${rv.issues.length} van de; da doc quy tac: ${readOk ? 'co' : 'KHONG XAC NHAN'})`);
   fs.writeFileSync(path.join(outDir, `review-${label}-clean.json`), JSON.stringify(rv, null, 2), 'utf8');
   return rv;
 }
@@ -134,8 +139,8 @@ function readIf(p) { return fs.existsSync(p) ? fs.readFileSync(p, 'utf8') : ''; 
 function buildContext(opts) {
   const learn = readIf(path.join(NC, '1-instructions/learnings/learnings.md'));
   const brand = readIf(path.join(NC, '1-instructions/brand-guideline/brand-guideline.md'));
-  const rules = sections(learn, [2, 3, 4, 6, 9]);
-  const brandRules = sections(brand, [1, 2, 3, 4, 5, 6]);
+  const rules = learn;        // TOAN BO learnings.md
+  const brandRules = brand;   // TOAN BO brand-guideline.md
   const audit = readIf(path.join(NC, '2-inputs/strategy/phase-2-final-audit.md'));
   const ledger = (audit.match(/### c\) [\s\S]*?(?=### d\))/) || [''])[0];
   const lib = readIf(path.join(NC, `2-inputs/${opts.campaign}/_campaign/content-angle-library.md`));
@@ -158,10 +163,10 @@ Kiểm tra: (1) tuân quy tắc script (hook 3 giây đầu, tự nhiên khi đ�
 Claim thuộc dòng ✘ hoặc không có trong sổ claim thì verdict phải là NEEDS_OWNER. Chỉ báo lỗi khi vi phạm quy tắc thật sự và dẫn chứng cụ thể; không bịa lỗi.
 Chỉ trả về MỘT khối JSON hợp lệ, không thêm chữ nào khác:
 {"verdict":"READY_FOR_OWNER hoặc REVISE hoặc NEEDS_OWNER","issues":[],"suggested_changes":[],"evidence":[],"files_reviewed":[]}
-Không đọc hay sửa file nào, chỉ dùng nội dung bên dưới.`;
+Ngoài hai file quy tắc ở BƯỚC 0, chỉ dùng nội dung bên dưới.`;
 async function gateG2(opts, ctx, dir) {
   say('[G1-G2] Claude dang viet bang duyet...');
-  const base = `=== QUY TAC KENH ===\n${ctx.rules}\n\n=== SO CLAIM ===\n${ctx.ledger}\n\n=== ANGLE ${opts.angle} ===\n${ctx.angleText}\n\n=== MAU DINH DANG (bai truoc) ===\n${ctx.sample}`;
+  const base = `=== BRAND-GUIDELINE (TOAN VAN) ===\n${ctx.brandRules}\n\n=== LEARNINGS (TOAN VAN) ===\n${ctx.rules}\n\n=== SO CLAIM ===\n${ctx.ledger}\n\n=== ANGLE ${opts.angle} ===\n${ctx.angleText}\n\n=== MAU DINH DANG (bai truoc) ===\n${ctx.sample}`;
   if (!ctx.angleText || !ctx.ledger || !ctx.rules) throw new Error('Khong trich duoc quy tac, so claim hoac angle. Kiem tra --angle va repo.');
   let table = await claude(opts, WRITE_INSTR, base, 'viet');
   fs.writeFileSync(path.join(dir, 'g2-v1.md'), table, 'utf8');
@@ -169,7 +174,7 @@ async function gateG2(opts, ctx, dir) {
   while (rv.verdict === 'REVISE' && round <= opts.maxRev) {
     say(`[G2 sua ${round}] Claude sua theo gop y...`);
     const instr = 'Sửa BẢNG DUYỆT theo các góp ý hợp lý của reviewer. Góp ý trái quy tắc kênh thì bỏ qua. Giữ nguyên angle, cột, giọng tự nhiên, short dưới 60 giây. Chỉ trả về bảng duyệt markdown đầy đủ đã sửa, không giải thích, không dùng công cụ.';
-    table = await claude(opts, instr, `=== QUY TAC VA SO CLAIM ===\n${ctx.rules}\n${ctx.ledger}\n\n=== BANG HIEN TAI ===\n${table}\n\n=== GOP Y REVIEWER ===\n${JSON.stringify(rv, null, 2)}`, `sua ${round}`);
+    table = await claude(opts, instr, `=== BRAND-GUIDELINE ===\n${ctx.brandRules}\n\n=== LEARNINGS ===\n${ctx.rules}\n${ctx.ledger}\n\n=== BANG HIEN TAI ===\n${table}\n\n=== GOP Y REVIEWER ===\n${JSON.stringify(rv, null, 2)}`, `sua ${round}`);
     fs.writeFileSync(path.join(dir, `g2-v${round + 1}.md`), table, 'utf8');
     round++;
     rv = await codexReview(opts, `${REVIEW_G2}\n\n${base}\n\n=== BANG DUYET (vong ${round}) ===\n${table}`, [], dir, `g2-${round}`);
@@ -229,7 +234,7 @@ async function gateG3(opts, ctx, scenes, table, dir) {
   say('[G3] Claude dang ve anh nen (SVG)...');
   const exDir = path.join(NC, `2-inputs/${opts.campaign}/S6/bg/svg`);
   const examples = ['s6_06.svg', 's6_07.svg'].map(f => readIf(path.join(exDir, f))).filter(Boolean).map((s, i) => `--- Ví dụ phong cách ${i + 1} ---\n${s}`).join('\n');
-  const guide = `=== QUY TAC HINH ===\n${ctx.brandRules}\n\n=== BANG DUYET ===\n${table}\n\n${examples}`;
+  const guide = `=== BRAND-GUIDELINE (TOAN VAN) ===\n${ctx.brandRules}\n\n=== LEARNINGS (TOAN VAN) ===\n${ctx.rules}\n\n=== BANG DUYET ===\n${table}\n\n${examples}`;
   let svgs = parseScenes(await claude(opts, SVG_INSTR, guide, 'g3 ve'));
   for (const s of scenes) if (!svgs[s.n]) throw new Error(`Claude khong tra SVG cho canh ${s.n}. Chay lai.`);
   let round = 0, built, rv;
