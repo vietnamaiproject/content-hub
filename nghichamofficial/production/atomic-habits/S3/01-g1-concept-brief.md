@@ -2,6 +2,8 @@
 
 **Trạng thái G1: Owner Approved (chủ dự án, 09/12/2026), bản v2.** G2 đang soạn: [02-g2-script.md](02-g2-script.md).
 
+**Bổ sung 09/12/2026 (chủ dự án đề xuất, chờ xác nhận cùng G2 v2):** thêm 1 cảnh nguồn và ý nghĩa (cảnh 7: vòng lặp đủ bốn điểm + câu James Clear/Atomic Habits), nên **9 cảnh**, file `s3_01.png` đến `s3_09.png`; việc làm "dừng một nhịp" thành cảnh 8, CTA thành cảnh 9. Danh sách cảnh mới: [03-g3-scene-list.md](03-g3-scene-list.md). Bảng ở mục 4 và mục 8 bên dưới là bản 8 cảnh đã duyệt.
+
 Chủ dự án đã chốt thuật ngữ: giai đoạn 2 của vòng lặp là **"khao khát"** (thay "thèm muốn" trong Phase 1/playbook) cho S3 và các nội dung sau. Lịch đăng (mục 7) chưa được chủ dự án chọn A hay B; chốt ở G5.
 
 v2 (09/12/2026, theo góp ý của chủ dự án): thay hook; giữ cảnh 7 là "dừng một nhịp, tự hỏi: mình đang tìm gì?"; thêm giới hạn để không hiểu nhầm mọi lần cầm máy đều cùng một nguyên nhân; cảnh 8 chỉ là nền, logo thêm khi dựng; đối chiếu lịch.
