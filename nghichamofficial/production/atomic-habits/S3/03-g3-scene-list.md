@@ -1,6 +1,6 @@
 # S3 · G3 Danh sách cảnh cho ChatGPT vẽ nền · v1 (9 cảnh)
 
-**Trạng thái:** Awaiting Owner Review (09/12/2026). Dựa trên G2 v2 ([02-g2-script.md](02-g2-script.md)); nếu G2 đổi lời đọc thì cập nhật cột lời đọc. Hình vẽ **không chữ, không số, không logo**; chữ do Claude đặt sau. Khung 9:16, 1080×1920. Vùng an toàn như mọi short: y 0–480 chỉ nền (tiêu đề) · y 480–1100 toàn bộ vật thể, trong x 90–990 · y 1100–1480 nền phẳng thoáng (phụ đề) · y 1480–1920 để trống. Bảng màu: xanh lá #00704A, xanh rừng #1E3932, bạc hà #D4E9E2, kem #F2F0EB, trắng; đồng #CBA258 chỉ một chấm ở cảnh 8.
+**Trạng thái:** Owner Approved (09/12/2026, theo lệnh duyệt video). Dựa trên G2 v2 ([02-g2-script.md](02-g2-script.md)); nếu G2 đổi lời đọc thì cập nhật cột lời đọc. Hình vẽ **không chữ, không số, không logo**; chữ do Claude đặt sau. Khung 9:16, 1080×1920. Vùng an toàn như mọi short: y 0–480 chỉ nền (tiêu đề) · y 480–1100 toàn bộ vật thể, trong x 90–990 · y 1100–1480 nền phẳng thoáng (phụ đề) · y 1480–1920 để trống. Bảng màu: xanh lá #00704A, xanh rừng #1E3932, bạc hà #D4E9E2, kem #F2F0EB, trắng; đồng #CBA258 chỉ một chấm ở cảnh 8.
 
 ## Quy ước chung (áp dụng mọi cảnh)
 - Phong cách phẳng, vector sạch, ít chi tiết, đọc được ngay khi lướt. Không khuôn mặt; tay vẽ đơn giản (không chi tiết móng, vân), một tông da trung tính.

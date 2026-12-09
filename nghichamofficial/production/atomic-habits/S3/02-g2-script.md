@@ -1,6 +1,6 @@
 # S3 · G2 Script · Short (A09) · v2
 
-**Trạng thái G2: v2, Owner Approved 09/12/2026 (chủ dự án: "tốt!") (09/12/2026; chủ dự án đã chỉ đạo sang bước kế nhưng chưa nói "duyệt"; chưa tạo giọng).** v2 thêm câu nguồn và ý nghĩa theo đề xuất của chủ dự án (cảnh 7 mới). G1 v2 đã Owner Approved (09/12/2026): [01-g1-concept-brief.md](01-g1-concept-brief.md). File đọc cho giọng: [02-g2-voice-script.txt](02-g2-voice-script.txt).
+**Trạng thái G2: v2, Owner Approved (09/12/2026; chủ dự án duyệt video S3 và ra lệnh lên lịch).** v2 thêm câu nguồn và ý nghĩa theo đề xuất của chủ dự án (cảnh 7 mới). G1 v2 đã Owner Approved (09/12/2026): [01-g1-concept-brief.md](01-g1-concept-brief.md). File đọc cho giọng: [02-g2-voice-script.txt](02-g2-voice-script.txt).
 
 Thời lượng ước tính **~52–56 giây** (khoảng 176 âm tiết ở nhịp ~3,6 âm tiết/giây cộng quãng nghỉ; **chưa kiểm bằng giọng thật**, đo ở G3). Dưới 60 giây nhưng ít dư địa: nếu G3 đo > 58 s thì rút cảnh 2 hoặc cảnh 3, không bỏ câu nguồn.
 
