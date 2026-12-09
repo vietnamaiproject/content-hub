@@ -15,7 +15,7 @@ def item(i, pillar, angle, title, promise, fmt, day, plats, style, **kw):
              links="", time="", note="", **NS)
     d.update(kw); return d
 SH = "TikTok · YouTube Shorts · Facebook Reels · Instagram Reels"
-VD = "Owner Approved"  # G0 (08/12/2026) shared visual direction
+VD = "Owner Approved"  # brand guideline (08/12/2026) shared visual direction
 ITEMS = [
  item("S2","P1","A01","Bạn không lười, bạn chỉ đang bắt đầu quá to","Biết cách bắt đầu một việc trong 2 phút","Short","Day 1",SH,"Reframe",builds=1,
    g1="Owner Approved", g2="Owner Approved", claim="Owner Approved", storyboard="Owner Approved", visual_dir=VD, visual_assets="Owner Approved",
@@ -55,15 +55,15 @@ ITEMS = [
    decisions="Chủ dự án duyệt video và ra lệnh lên lịch 09/12/2026 ('tốt! đẩy lên github đi' + schedule 21:30 10/12). 4 nền tảng: Facebook Reels + Instagram Reels qua post.json; TikTok + YouTube Shorts qua Buffer",
    links=" · ".join([f"[Thư mục đăng]({GT}3-contents/2026-12-10-s3-dien-thoai-vong-lap)", f"[Caption]({GH}3-contents/2026-12-10-s3-dien-thoai-vong-lap/caption.md)",
      f"[Script giọng]({GH}3-contents/2026-12-10-s3-dien-thoai-vong-lap/voice-script.txt)", f"[Brief G1 v2]({GH}2-inputs/atomic-habits/S3/01-g1-concept-brief.md)", f"[Script G2]({GH}2-inputs/atomic-habits/S3/02-g2-script.md)"]),
-   time="56,1 s", note="Một CTA gắn nội dung (H6 hoãn) · Duhigg 3 bước, Clear 4 giai đoạn · không nghiện/dopamine · giọng Duyên Hà My + nhạc Poor, But Happy 18% · logo nhỏ góc trên phải"),
- item("T1","P5","A31","1%: đúng toán, sai đời","Hiểu ý “1% mỗi ngày” đúng ở đâu và giới hạn ở đâu","Short","Day 16",SH,"Review công bằng", note="H4: tín hiệu quan sát, không kết luận P5"),
+   time="56,1 s", note="Một CTA gắn nội dung · Duhigg 3 bước, Clear 4 giai đoạn · không nghiện/dopamine · giọng Duyên Hà My + nhạc Poor, But Happy 18% · logo nhỏ góc trên phải"),
+ item("S6","P5","A31","1%: đúng toán, sai đời","Hiểu ý “1% mỗi ngày” đúng ở đâu và giới hạn ở đâu","Short","Day 16",SH,"Review công bằng"),
  item("S4","P3","A17","21 ngày để tạo thói quen? Sai rồi","Biết sự thật về thời gian tạo thói quen","Short","Day 19",SH,"Myth check", claim="Draft", note="Sổ claim Lally đã hiệu chỉnh: trung vị 66 ngày ở nhóm 39 người"),
  item("C3","P1","A04","Một câu biến “để mai” thành kế hoạch thật","Công thức một câu để viết kế hoạch có giờ và địa điểm","Carousel","Day 21","Instagram · Facebook · TikTok · YouTube Shorts (slideshow)","Công cụ/checklist",slides=7,distributions=4, note="Không dùng 91%/35%"),
  item("L1","P1","A02+A08+A01+A04","Vì sao bạn biết hết mà vẫn không làm?","Hiểu 4 lý do thường gặp khiến ta hoãn và có kế hoạch bắt đầu 7 ngày","Long-form","Day 27 (có điều kiện)","YouTube","Dòng thời gian ngôi “bạn”",distributions=0,
    current="Conditional / Not Started", note="Cổng ngày 14 (4 điều kiện) · sản xuất cần chỉ đạo riêng · +1 lượt nếu GO", blockers="Chưa qua cổng Day 14"),
 ]
-BACKLOG = [dict(id="T2", pillar="P4", angle="A26", title="Đổi thói quen, có khi phải đổi nhóm chat", status="Deferred", note="Hoãn sau Day 30 (Phương án B); không tính vào sản lượng"),
-           dict(id="H6", pillar="—", angle="—", title="Thử nghiệm CTA (S1, S3)", status="Deferred", note="Hoãn, không phải đã có kết quả")]
+BACKLOG = [dict(id="S7", pillar="P4", angle="A26", title="Đổi thói quen, có khi phải đổi nhóm chat", status="Deferred", note="Hoãn sau Day 30 (Phương án B); không tính vào sản lượng"),
+]
 BLOCKERS = [dict(id="B-BUFFER", item="Lịch đăng", blocker="Buffer gói miễn phí tối đa 10 bài hẹn giờ; đang có 10/10 sau khi lên lịch S1 (YouTube và TikTok)", needs="Đã đủ 10; S2 đăng tối 08/12 sẽ giải phóng 2 chỗ")]
 if __name__ == "__main__":
     (HERE / "board.json").write_text(json.dumps({"updated": UPDATED, "items": ITEMS, "backlog": BACKLOG, "blockers": BLOCKERS}, ensure_ascii=False, indent=1))

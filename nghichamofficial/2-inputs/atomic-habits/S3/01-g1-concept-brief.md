@@ -24,7 +24,7 @@ Giải thích hành vi. ~38–45 s (< 60 s) · 8 cảnh · giọng Duyên Hà My
 Cấu trúc: câu hỏi → khoảnh khắc quen thuộc → bốn giai đoạn mỗi giai đoạn một cảnh (cùng góc nhìn bàn làm việc từ trên xuống, cảnh 3–6) → một việc nhỏ → CTA.
 
 ## 4. Bảng 8 cảnh
-Chữ hiển thị: **tiêu đề** (vùng y 0–480, Claude đặt) và phụ đề (= lời đọc, vùng y 1100–1480). Hình do ChatGPT vẽ, không chữ, không logo; vùng an toàn và màu theo G0/S1 (lề 90 px; hình chính y 480–1100; 440 px cuối để trống).
+Chữ hiển thị: **tiêu đề** (vùng y 0–480, Claude đặt) và phụ đề (= lời đọc, vùng y 1100–1480). Hình do ChatGPT vẽ, không chữ, không logo; vùng an toàn và màu theo brand guideline (lề 90 px; hình chính y 480–1100; 440 px cuối để trống).
 
 | Cảnh | Lời đọc dự kiến (chính thức ở G2) | Chữ hiển thị (tiêu đề) | Hình ảnh | Nền | File |
 |---|---|---|---|---|---|
@@ -44,7 +44,7 @@ Kiểm tra liên kết hình ảnh–nội dung:
 - Vàng đồng chỉ một chấm ở cảnh 7, không dùng ở cảnh khác.
 
 ## 5. CTA
-"Thời điểm bạn cầm máy nhiều nhất là lúc nào? Viết vào bình luận nhé." (một CTA gắn nội dung, H6 hoãn).
+"Thời điểm bạn cầm máy nhiều nhất là lúc nào? Viết vào bình luận nhé." (một CTA gắn nội dung).
 
 ## 6. Nguồn và giới hạn claim
 - Charles Duhigg: vòng lặp **3 bước** (tín hiệu, thói quen, phần thưởng). James Clear: cách trình bày **4 giai đoạn** (tín hiệu, khao khát, phản hồi, phần thưởng; *Atomic Habits* ch.3). Không gán 4 giai đoạn cho Duhigg, không gán 3 bước cho Clear, không nói Clear là người nghĩ ra vòng lặp, không gắn 4 giai đoạn với một nghiên cứu. Hình vòng lặp là cách trình bày của Nghĩ Chậm.

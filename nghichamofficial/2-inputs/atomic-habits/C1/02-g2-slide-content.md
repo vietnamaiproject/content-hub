@@ -15,6 +15,6 @@ Quy tắc: slide 1 và 7 nền xanh lá chữ trắng; không nhãn chữ hoa nh
 
 ## Ghi chú QC (chờ chủ dự án chọn)
 
-1. Vàng đồng: G0 cho dùng một lần mỗi carousel; bản này có ở slide 2 (điểm nhấn) và slide 6 (bookmark/tick). Đề xuất giữ ở slide 6, slide 2 dùng nét xanh lá.
+1. Vàng đồng: brand guideline cho dùng một lần mỗi carousel; bản này có ở slide 2 (điểm nhấn) và slide 6 (bookmark/tick). Đề xuất giữ ở slide 6, slide 2 dùng nét xanh lá.
 2. Slide 3 và 4 nhiều chữ (~80–90 từ). Ở G4 sẽ thử cỡ 42 px; nếu tràn, đề xuất rút ví dụ phụ (giữ nguyên ý).
 3. Claim: chỉ còn Lally 2010 (lỡ một lần), đúng sổ claim; không còn câu "never miss twice" nên không cần ghi nguồn Clear. Ví dụ "Sau khi..., tôi sẽ..." là gợi ý của Nghĩ Chậm.

@@ -1,11 +1,13 @@
 # Phase 4 · 00 · Chiến lược lịch nội dung · Nghĩ Chậm (Atomic Habits)
 
+> **Ghi chú 09/12/2026:** đã bỏ cổng G0 (brand guideline là chuẩn, quy trình còn G1–G5), bỏ A/B testing và các giả thuyết H1a/H1b/H2–H6 (không còn kế hoạch thử nghiệm; hai file testing plan đã xóa), và đổi nhãn T1/T2 thành S6/S7. Phần dưới là hồ sơ lịch sử của giai đoạn lập kế hoạch: các nhắc tới G0, H… chỉ còn giá trị tham khảo. Quy tắc đang dùng nằm ở `1-instructions/`.
+
 **Trạng thái: Approved — Owner Approval, 07/12/2026 (Phương án B).** Chủ dự án đã cho phép bắt đầu Phase 5 — Production (pilot-first; mọi cổng G0–G5 vẫn chờ chủ dự án duyệt). Nội dung lịch dưới đây không đổi. Phase 4 chỉ **lập lịch**. Không script, không media, không bài đăng, không `post.json`. Ranh giới giai đoạn giữ nguyên: Phase 4 = Content Calendar; Phase 5 = Production; Phase 6 = Performance Review.
 
 
 > **Cập nhật 09/12/2026 (chủ dự án):** nhịp phân phối mục tiêu dài hạn đã đổi thành **mỗi ngày 1 carousel 11:30 + 1 short 21:30 (GMT+7)**, cả 4 nền tảng (xem `1-instructions/learnings/learnings.md`, mục 09/12/2026). Các câu trong tài liệu này về nhịp "2–4 ngày", "mỗi ngày tối đa 1 nội dung" và số ngày đăng là **lịch gốc Phase 4**, không còn là nhịp mục tiêu. Các ngày đã duyệt không đổi. Số "Day" không còn khớp ngày thật vì S5, C1, C2, S1 đã được dồn sớm.
 
-Tài liệu đi kèm: [01 lịch 30 ngày](01-30-day-content-calendar.md) · [02 thử nghiệm và đo lường](02-experiment-and-measurement-schedule.md) · [03 audit](03-phase-4-final-audit.md).
+Tài liệu đi kèm: [01 lịch 30 ngày](01-30-day-content-calendar.md) · 02 thử nghiệm và đo lường (đã bỏ) · [03 audit](03-phase-4-final-audit.md).
 
 ## 1. Mục tiêu
 
@@ -15,10 +17,10 @@ Trả lời: xuất bản **nội dung nào, ngày nào, định dạng nào, n�
 
 | Quyết định | Nội dung | Nguồn |
 | --- | --- | --- |
-| Danh sách nội dung | 5 short chính S1–S5, short thử T1, 3 carousel C1–C3, tối đa 1 video dài L1 (có điều kiện). **T2 (A26) hoãn sau Day 30 (Phương án B)** | [priority-content-concepts.md](../../atomic-habits/_campaign/priority-content-concepts.md); chỉ đạo Phase 4 |
+| Danh sách nội dung | 5 short chính S1–S5, short thử S6, 3 carousel C1–C3, tối đa 1 video dài L1 (có điều kiện). **S7 (A26) hoãn sau Day 30 (Phương án B)** | [priority-content-concepts.md](../../atomic-habits/_campaign/priority-content-concepts.md); chỉ đạo Phase 4 |
 | A1 | Instagram chỉ đăng carousel; không Instagram Reels trong 30 ngày | Chủ dự án |
 | A2 | Không thử hook có tên sách (H1b) | Chủ dự án |
-| A3 | Gán 7 kiểu kể: S1 Problem–Solution, S2 Reframe, S3 Giải thích hành vi, S4 Myth check, S5 Thí nghiệm 2 phút, T1 Review công bằng, T2 Vi mô truyện (T2 hoãn sau Day 30) | [01](../phase-3/01-short-form-playbook.md) mục 3 |
+| A3 | Gán 7 kiểu kể: S1 Problem–Solution, S2 Reframe, S3 Giải thích hành vi, S4 Myth check, S5 Thí nghiệm 2 phút, S6 Review công bằng, S7 Vi mô truyện (S7 hoãn sau Day 30) | [01](../phase-3/01-short-form-playbook.md) mục 3 |
 | A4 | C1–C3 giữ kiểu công cụ/checklist; sơ đồ phòng ngủ để sau chiến dịch | Chủ dự án (giữ so sánh H3) |
 | A5 | Nguyên tắc lập lịch (mục 4); phương án B do chủ dự án chọn | Chủ dự án; [Phase 3 audit](../phase-3/07-phase-3-final-audit.md) |
 | Nền tảng | Short: TikTok, YouTube Shorts, Facebook Reels (dùng master TikTok); carousel: Instagram; dài: YouTube. Giới hạn kỹ thuật Reels 90 giây | [00 specs](../phase-3/00-platform-specifications.md), [05](../phase-3/05-repurposing-system.md) |
@@ -47,12 +49,12 @@ Trả lời: xuất bản **nội dung nào, ngày nào, định dạng nào, n�
 | --- | --- |
 | H1a = S2, S5; cùng khung giờ trên TikTok và Shorts; hoán đổi hook | Day 1 và Day 5, 20:00 cả hai nền tảng. **Giữ** |
 | H6 | **Hoãn** (không phải đã có kết quả). S1 (Day 8), S3 (Day 12) một CTA gắn nội dung |
-| L1 không sớm hơn cổng ngày 14; L3 chỉ sau T1 và S4 | L1 ở Day 27 nếu GO và giữ slot; L3 ngoài lịch |
+| L1 không sớm hơn cổng ngày 14; L3 chỉ sau S6 và S4 | L1 ở Day 27 nếu GO và giữ slot; L3 ngoài lịch |
 | Hai nội dung liên tiếp khác ≥3 trục | [01](01-30-day-content-calendar.md) mục 5 |
 | Facebook Reels dùng master TikTok, đăng so le | 21:30, cùng ngày |
-| Tổng | **6 short** (S1–S5, T1) + 3 carousel + tối đa 1 L1. **T2 (A26) hoãn** sang backlog sau Day 30, vẫn nằm trong chiến lược Phase 2 |
+| Tổng | **6 short** (S1–S5, S6) + 3 carousel + tối đa 1 L1. **S7 (A26) hoãn** sang backlog sau Day 30, vẫn nằm trong chiến lược Phase 2 |
 
-**Thứ tự và lý do:** S2 đi đầu vì là **bản thử short** (Video #01 làm lại, không dùng "37 lần") và nằm trong H1a; C1 là **bản thử carousel** (giữ ở Day 3, C3 ở Day 21, không hoán đổi); S5 hoàn tất cặp H1a sớm để có 7 ngày dữ liệu trước ngày 14. S1, S3 ở tuần 2; T1, S4, C3 ở tuần 3 (mỗi bài đủ 7 ngày trong Day 30). **Tuần 4 chỉ còn L1 có điều kiện**, chừa công suất cho L1 và tổng kết Day 30. Mỗi bài đứng riêng một ngày, cách nhau 2–6 ngày.
+**Thứ tự và lý do:** S2 đi đầu vì là **bản thử short** (Video #01 làm lại, không dùng "37 lần") và nằm trong H1a; C1 là **bản thử carousel** (giữ ở Day 3, C3 ở Day 21, không hoán đổi); S5 hoàn tất cặp H1a sớm để có 7 ngày dữ liệu trước ngày 14. S1, S3 ở tuần 2; S6, S4, C3 ở tuần 3 (mỗi bài đủ 7 ngày trong Day 30). **Tuần 4 chỉ còn L1 có điều kiện**, chừa công suất cho L1 và tổng kết Day 30. Mỗi bài đứng riêng một ngày, cách nhau 2–6 ngày.
 
 ## 5. Cadence và công suất
 
@@ -62,7 +64,7 @@ Trả lời: xuất bản **nội dung nào, ngày nào, định dạng nào, n�
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | 1–7 | S2 (D1), C1 (D3), S5 (D5) | 2 | 1 | 0 | 7 (2×3 + 1) |
 | 2 | 8–14 | S1 (D8), C2 (D10), S3 (D12) | 2 | 1 | 0 | 7 |
-| 3 | 15–21 | T1 (D16), S4 (D19), C3 (D21) | 2 | 1 | 0 | 7 |
+| 3 | 15–21 | S6 (D16), S4 (D19), C3 (D21) | 2 | 1 | 0 | 7 |
 | 4 | 22–28 | L1 (D27, có điều kiện) | 0 | 0 | ≤1 | 0 (+1) |
 | 5 | 29–30 | không đăng | 0 | 0 | 0 | 0 |
 | **Tổng** | | | **6** | **3** | **≤1** | **21 (+1)** |
@@ -75,9 +77,9 @@ Phase 3 ([06](../../../1-instructions/learnings/learnings.md)) ghi: TTS chưa ch
 | --- | --- | --- | --- | --- |
 | Trước Day 1 và tuần 1 | 4 (S2×2, S5×2) | 7 (C1) | 3 mục = 12 lượt duyệt, **cộng R0** | Nặng nhất: bản thử S2 và C1, G0, G3 |
 | 2 | 2 (S1, S3) | 8 (C2) | 12 | |
-| 3 | 2 (T1, S4) | 7 (C3) | 12 | Khởi động L1 nếu GO (chỉ khi chủ dự án có chỉ đạo Phase 5) |
+| 3 | 2 (S6, S4) | 7 (C3) | 12 | Khởi động L1 nếu GO (chỉ khi chủ dự án có chỉ đạo Phase 5) |
 | 4 | 0 | 0 | 0 (+4 nếu L1) | Chỉ L1 có điều kiện |
-| Tổng | **8** | **22** | **36 (+4 L1)** | So với Phương án A: bớt 3 bản dựng short (T2 và 2 biến thể CTA của H6) và 4 lượt duyệt (T2) |
+| Tổng | **8** | **22** | **36 (+4 L1)** | So với Phương án A: bớt 3 bản dựng short (S7 và 2 biến thể CTA của H6) và 4 lượt duyệt (S7) |
 
 ### Ghi thời gian thực tế (theo yêu cầu chủ dự án)
 
@@ -92,7 +94,7 @@ Phase 3 ([06](../../../1-instructions/learnings/learnings.md)) ghi: TTS chưa ch
 | Đòn bẩy | Giảm được | Mất gì | Trạng thái |
 | --- | --- | --- | --- |
 | 1. Bỏ H6, S1 và S3 một CTA gắn nội dung | 2 bản dựng, 1 biến, 1 CTA cần duyệt | Thử nghiệm H6 (Loại 1, vốn rất yếu) | **Đã chọn** |
-| 2. Hoãn T2 sang sau Day 30 | 1 short | Pillar P4 không có short trong 30 ngày | **Đã chọn** |
+| 2. Hoãn S7 sang sau Day 30 | 1 short | Pillar P4 không có short trong 30 ngày | **Đã chọn** |
 | 3. Hoãn C3 | 1 carousel | Chỉ còn C1, C2 cho H3 | Chưa chọn (dự phòng) |
 | 4. Bỏ Facebook Reels | 6 lượt đăng | Dữ liệu Facebook | Chưa chọn (dự phòng) |
 | 5. Không mở L1 | Toàn bộ chi phí video dài | Không có nội dung chiều sâu trong 30 ngày | Quyết ở cổng ngày 14 |
@@ -139,6 +141,6 @@ Nếu chưa đạt R0, **Day 1 chưa bắt đầu**; lịch chỉ dịch đồng
 | H1a yếu (n nhỏ, hai video khác nhiều mặt) | Cao (về bằng chứng) | Chỉ ghi hướng, Low confidence; Facebook ngoài phân tích | Có thể không đọc được |
 | Chỉ số giữ chân 3 giây không hiển thị | Trung bình | R0 mục 5; dùng thời gian xem trung bình % thay thế | — |
 | Lặp lại một khuôn (YouTube "nội dung sản xuất hàng loạt") | Cao | Bảy trục; 6 kiểu kể khác nhau; không quá 2 liên tiếp | Không đo được cách phân loại |
-| P4 không có short nào trong 30 ngày (T2 hoãn) | Thấp | Backlog sau Day 30 | Không có dữ liệu P4 |
+| P4 không có short nào trong 30 ngày (S7 hoãn) | Thấp | Backlog sau Day 30 | Không có dữ liệu P4 |
 | L1 dồn công suất | Trung bình | Cổng ngày 14, kiểm tra mốc 21; NO-GO bỏ slot | — |
 | Lỗi đăng một nền tảng của cặp H1a | Trung bình | Đăng bù 24 giờ hoặc hủy đọc cặp | — |

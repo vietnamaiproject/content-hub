@@ -22,6 +22,6 @@ Khung hình: [frames/](frames). Màu: brand-guideline chính thức (kem `#F2F0E
 **Nhịp nền:** kem (vấn đề/đời thường) → rừng (cơ chế) → kem → rừng (phân biệt) → kem (việc làm) → rừng → xanh (thương hiệu, chỉ ở kết). Logo không xuất hiện trong 3 giây đầu; không watermark thường trực.
 
 **Nhận xét sau khi xem bằng mắt (07/12/2026):**
-- Mờ chéo 250 ms giữa hai khung toàn chữ tạo một khoảnh khắc chữ chồng chữ (xem [ảnh](../../../1-instructions/brand-guideline/G0/S2-motion-stills.png), khung 2 và 3). Đề xuất ở G0: **cắt thẳng** giữa hai khung chữ, chỉ mờ khi đổi nền.
+- Mờ chéo 250 ms giữa hai khung toàn chữ tạo một khoảnh khắc chữ chồng chữ (khung 2 và 3). Đề xuất: **cắt thẳng** giữa hai khung chữ, chỉ mờ khi đổi nền.
 - Đẩy chậm 3% đọc như máy ảnh trôi rất nhẹ; **chưa xem trên điện thoại** để kiểm có rung hay không.
 - Nửa dưới khung trống nhiều do giữ vùng an toàn 420 px; cần xem thử trên tài khoản thật (G3).

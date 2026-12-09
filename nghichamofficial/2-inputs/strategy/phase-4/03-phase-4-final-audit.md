@@ -1,6 +1,8 @@
 # Phase 4 · 03 · Tự kiểm tra cuối (audit) · Nghĩ Chậm
 
-**Trạng thái: Approved — Owner Approval, 07/12/2026 (Phương án B).** Chủ dự án đã cho phép bắt đầu Phase 5 — Production (pilot-first; mọi cổng G0–G5 vẫn chờ chủ dự án duyệt). Nội dung lịch dưới đây không đổi.  Tài liệu: [00](00-phase-4-calendar-strategy.md) · [01](01-30-day-content-calendar.md) · [02](02-experiment-and-measurement-schedule.md).
+> **Ghi chú 09/12/2026:** đã bỏ cổng G0 (brand guideline là chuẩn, quy trình còn G1–G5), bỏ A/B testing và các giả thuyết H1a/H1b/H2–H6 (không còn kế hoạch thử nghiệm; hai file testing plan đã xóa), và đổi nhãn T1/T2 thành S6/S7. Phần dưới là hồ sơ lịch sử của giai đoạn lập kế hoạch: các nhắc tới G0, H… chỉ còn giá trị tham khảo. Quy tắc đang dùng nằm ở `1-instructions/`.
+
+**Trạng thái: Approved — Owner Approval, 07/12/2026 (Phương án B).** Chủ dự án đã cho phép bắt đầu Phase 5 — Production (pilot-first; mọi cổng G0–G5 vẫn chờ chủ dự án duyệt). Nội dung lịch dưới đây không đổi.  Tài liệu: [00](00-phase-4-calendar-strategy.md) · [01](01-30-day-content-calendar.md) · 02 (đã bỏ).
 
 ## 1. Tiêu chuẩn nghiệm thu (mục 9 của chỉ đạo Phase 4)
 
@@ -10,7 +12,7 @@
 | Lịch phân bổ hợp lý trong 30 ngày | Đạt, có điều kiện | 9 ngày đăng chắc chắn, cách nhau 2–6 ngày; 7 ngày dữ liệu của mọi bài (trừ L1) nằm trong Day 30 |
 | H1a và H6 bố trí đúng, không trùng biến hoặc cặp | Đạt (H1a); H6 **hoãn theo quyết định chủ dự án** | H1a: S2, S5 hoán đổi hook; H6 không có trong lịch, không phải đã có kết quả |
 | Nền tảng và định dạng tuân thủ Phase 3 | Đạt | A1, master TikTok cho Facebook Reels, ≤90 giây, không Facebook carousel |
-| Mốc ghi số liệu và checkpoint rõ ràng | Đạt | [02](02-experiment-and-measurement-schedule.md) mục 7–8: 24 giờ, 7 ngày, Day 14, 21, 30 |
+| Mốc ghi số liệu và checkpoint rõ ràng | Đạt | 02 (đã bỏ) mục 7–8: 24 giờ, 7 ngày, Day 14, 21, 30 |
 | L1 có điều kiện mở, không mặc định | Đạt | GO/HOLD/NO-GO áp dụng nghiêm; NO-GO bỏ slot Day 27, không thay nội dung khác; GO chỉ giữ cơ hội, Phase 5 cần chỉ đạo riêng |
 | Công suất được đánh giá thực tế | Đạt một phần | "Khả thi có điều kiện"; phương án B đã chọn; **chưa có số giờ** (chưa đo; chủ dự án chưa cam kết số giờ). Ghi thời gian thực tế ở bản thử S2 và C1 |
 | Không có script, media, carousel thành phẩm, bài đăng | Đạt | Chỉ có 4 file Markdown; không `post.json` |
@@ -22,7 +24,7 @@ Script đọc cùng cấu trúc dữ liệu sinh ra các bảng; kết quả **2
 
 | Kết quả | Kiểm tra |
 | --- | --- |
-| PASS | Phương án B: 6 short (S1–S5, T1) + 3 carousel + 1 L1 có điều kiện; T2 không có trong lịch |
+| PASS | Phương án B: 6 short (S1–S5, S6) + 3 carousel + 1 L1 có điều kiện; S7 không có trong lịch |
 | PASS | Số lượt phân phối: TikTok 6, Shorts 6, Facebook Reels 6, Instagram 3, YouTube 1 |
 | PASS | Không nội dung nào đăng hai lần trên cùng một nền tảng |
 | PASS | Mỗi ngày tối đa 1 nội dung |
@@ -50,7 +52,7 @@ Script đọc cùng cấu trúc dữ liệu sinh ra các bảng; kết quả **2
 | PASS | Khoảng cách giữa hai ngày đăng ≥ 2 ngày |
 | PASS | Mọi nội dung có angle và pillar |
 
-Một điểm **theo thiết kế, không phải kiểm tra độc lập**: lịch không chứa H1b. Đã chạy thêm: kiểm tra liên kết nội bộ của 4 file, và tìm các cụm cũ ("T2", "H6", "CTA chung") để chắc chúng chỉ còn trong ngữ cảnh "hoãn/backlog".
+Một điểm **theo thiết kế, không phải kiểm tra độc lập**: lịch không chứa H1b. Đã chạy thêm: kiểm tra liên kết nội bộ của 4 file, và tìm các cụm cũ ("S7", "H6", "CTA chung") để chắc chúng chỉ còn trong ngữ cảnh "hoãn/backlog".
 
 ## 3. Phản hồi chủ dự án đã áp dụng
 
@@ -58,12 +60,12 @@ Một điểm **theo thiết kế, không phải kiểm tra độc lập**: lị
 | --- | --- | --- |
 | Giờ đăng | 20:00 (TikTok, Shorts, Instagram, YouTube dài), 21:30 Facebook Reels; không thử giờ | [00](00-phase-4-calendar-strategy.md) G-2, G-3; [01](01-30-day-content-calendar.md) |
 | Ngày bắt đầu | Day 1 sau R0; chưa chốt ngày; không lấy ngày hiện tại | G-1 |
-| CTA chung H6 | Không triển khai; chỉ tham khảo cho thử nghiệm sau | G-5; [02](02-experiment-and-measurement-schedule.md) mục 4 |
+| CTA chung H6 | Không triển khai; chỉ tham khảo cho thử nghiệm sau | G-5; 02 (đã bỏ) mục 4 |
 | Hook S2 | Hai phương án chờ G1: X "Bạn không lười. Việc đầu tiên quá lớn." (8 từ), Y "Mở laptop rồi, sao vẫn chưa làm?" (7 từ); H1a giữ nguyên thiết kế | G-11; [01](01-30-day-content-calendar.md) mục 4 (kiểm tra sơ bộ) |
-| Sản lượng | **Phương án B**: 5 short chính, T1, 3 carousel, H1a giữ, H6 hoãn, T2 hoãn, L1 có điều kiện; không cam kết số giờ | [00](00-phase-4-calendar-strategy.md) mục 5 |
+| Sản lượng | **Phương án B**: 5 short chính, S6, 3 carousel, H1a giữ, H6 hoãn, S7 hoãn, L1 có điều kiện; không cam kết số giờ | [00](00-phase-4-calendar-strategy.md) mục 5 |
 | Facebook Reels | Master TikTok, 21:30, ngoài H1a | G-4 |
-| H4 | Chấp nhận chỉ T1; không thêm A32 | [02](02-experiment-and-measurement-schedule.md) mục 5 |
-| Cổng L1 | Bốn điều kiện a–d; GO/HOLD/NO-GO nghiêm; Day 21 chưa qua G2 và chưa có bản thử giọng → sau Day 30 | [02](02-experiment-and-measurement-schedule.md) mục 8 |
+| H4 | Chấp nhận chỉ S6; không thêm A32 | 02 (đã bỏ) mục 5 |
+| Cổng L1 | Bốn điều kiện a–d; GO/HOLD/NO-GO nghiêm; Day 21 chưa qua G2 và chưa có bản thử giọng → sau Day 30 | 02 (đã bỏ) mục 8 |
 | Lally | Hiệu chỉnh sổ Phase 2 trước script C1 và S4; không hoán C1/C3 | [01](01-30-day-content-calendar.md) mục 7; R0 mục 7. **Chưa thực hiện** |
 | Facebook carousel | Không thử trong giai đoạn này | G-9 |
 | Bảy trục, hook S1–S4 | Xác nhận là đề xuất; hook rút gọn ở G1; không sửa Phase 2 | G-8; [01](01-30-day-content-calendar.md) mục 7 |
@@ -75,10 +77,10 @@ Số liệu Phương án B: **6 short, 3 carousel, L1 có điều kiện; 21 lư
 | # | Phát hiện | Trạng thái |
 | --- | --- | --- |
 | 1 | Hook S2: Phase 3 thiếu hook Y và hook X dài 10 từ | **Đã có hai phương án làm việc**, chờ G1; chưa đọc thành tiếng, chưa phải hook cuối; Phase 3 không sửa |
-| 2 | H4 thiếu nội dung P5 thứ hai | Chủ dự án chấp nhận chỉ T1 |
+| 2 | H4 thiếu nội dung P5 thứ hai | Chủ dự án chấp nhận chỉ S6 |
 | 3 | Không pillar hay kiểu kể nào đạt ≥3 bài cùng nền tảng; P4 không có short | Loại 3 chưa đọc được; ghi thẻ và tích lũy |
 | 4 | C1 (Day 3) dùng claim Lally | **Chờ nhiệm vụ hiệu chỉnh hẹp** trước script C1 và S4 |
-| 5 | CTA chung, lời hứa T1/T2, CTA T2 chưa có | CTA chung hoãn; T2 hoãn; lời hứa T1 do Phase 4 diễn đạt, xác nhận ở G1 |
+| 5 | CTA chung, lời hứa S6/S7, CTA S7 chưa có | CTA chung hoãn; S7 hoãn; lời hứa S6 do Phase 4 diễn đạt, xác nhận ở G1 |
 | 6 | Hook Y của S2 nói "laptop": có thể thu hẹp người xem so với bản X; thân S2 cần có cảnh mở việc rồi dừng và không đổi nội dung chỉ để phục vụ hook | Kiểm ở G1 |
 
 ## 5. Chưa xác minh (không coi là đã biết)

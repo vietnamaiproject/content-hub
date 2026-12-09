@@ -49,5 +49,5 @@ Mọi quy định về hình ảnh thương hiệu nằm ở đây: màu, font, 
 ## 8. Tài sản trong thư mục này
 - `avatar.png` (1024×1024, nền #00704A, vòng và chữ trắng), `cover-facebook.png` (1640×624).
 - `music/`: nhạc piano nhẹ tự tạo cho Shorts slideshow từ carousel. Nhạc short: "Poor, But Happy" (CC0, thư viện VieNeu).
-- `G0/`: bảng màu, cỡ chữ, chấm vàng, logo đã duyệt G0.
+- `palette-type-board.png`: bảng màu, cỡ chữ, chấm vàng, logo đã duyệt.
 - Mẫu ảnh chuẩn: `2-inputs/atomic-habits/C2/slides-v1/`, `S5/bg/`, `S3/bg/`.

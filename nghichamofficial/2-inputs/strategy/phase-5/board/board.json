@@ -184,7 +184,7 @@
    "decisions": "Chủ dự án duyệt video và ra lệnh lên lịch 09/12/2026 ('tốt! đẩy lên github đi' + schedule 21:30 10/12). 4 nền tảng: Facebook Reels + Instagram Reels qua post.json; TikTok + YouTube Shorts qua Buffer",
    "links": "[Thư mục đăng](https://github.com/vietnamaiproject/content-hub/tree/main/nghichamofficial/3-contents/2026-12-10-s3-dien-thoai-vong-lap) · [Caption](https://github.com/vietnamaiproject/content-hub/blob/main/nghichamofficial/3-contents/2026-12-10-s3-dien-thoai-vong-lap/caption.md) · [Script giọng](https://github.com/vietnamaiproject/content-hub/blob/main/nghichamofficial/3-contents/2026-12-10-s3-dien-thoai-vong-lap/voice-script.txt) · [Brief G1 v2](https://github.com/vietnamaiproject/content-hub/blob/main/nghichamofficial/2-inputs/atomic-habits/S3/01-g1-concept-brief.md) · [Script G2](https://github.com/vietnamaiproject/content-hub/blob/main/nghichamofficial/2-inputs/atomic-habits/S3/02-g2-script.md)",
    "time": "56,1 s",
-   "note": "Một CTA gắn nội dung (H6 hoãn) · Duhigg 3 bước, Clear 4 giai đoạn · không nghiện/dopamine · giọng Duyên Hà My + nhạc Poor, But Happy 18% · logo nhỏ góc trên phải",
+   "note": "Một CTA gắn nội dung · Duhigg 3 bước, Clear 4 giai đoạn · không nghiện/dopamine · giọng Duyên Hà My + nhạc Poor, But Happy 18% · logo nhỏ góc trên phải",
    "g1": "Owner Approved",
    "g2": "Owner Approved",
    "claim": "Owner Approved",
@@ -200,7 +200,7 @@
    "g5": "Scheduled"
   },
   {
-   "id": "T1",
+   "id": "S6",
    "pillar": "P5",
    "angle": "A31",
    "title": "1%: đúng toán, sai đời",
@@ -217,7 +217,7 @@
    "decisions": "",
    "links": "",
    "time": "",
-   "note": "H4: tín hiệu quan sát, không kết luận P5",
+   "note": "",
    "g1": "Not Started",
    "g2": "Not Started",
    "claim": "Not Started",
@@ -334,20 +334,12 @@
  ],
  "backlog": [
   {
-   "id": "T2",
+   "id": "S7",
    "pillar": "P4",
    "angle": "A26",
    "title": "Đổi thói quen, có khi phải đổi nhóm chat",
    "status": "Deferred",
    "note": "Hoãn sau Day 30 (Phương án B); không tính vào sản lượng"
-  },
-  {
-   "id": "H6",
-   "pillar": "—",
-   "angle": "—",
-   "title": "Thử nghiệm CTA (S1, S3)",
-   "status": "Deferred",
-   "note": "Hoãn, không phải đã có kết quả"
   }
  ],
  "blockers": [

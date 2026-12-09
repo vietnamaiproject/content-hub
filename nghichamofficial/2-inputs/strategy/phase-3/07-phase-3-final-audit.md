@@ -1,5 +1,7 @@
 # Phase 3 · 07 · Final Audit · Nghĩ Chậm
 
+> **Ghi chú 09/12/2026:** đã bỏ cổng G0 (brand guideline là chuẩn, quy trình còn G1–G5), bỏ A/B testing và các giả thuyết H1a/H1b/H2–H6 (không còn kế hoạch thử nghiệm; hai file testing plan đã xóa), và đổi nhãn T1/T2 thành S6/S7. Phần dưới là hồ sơ lịch sử của giai đoạn lập kế hoạch: các nhắc tới G0, H… chỉ còn giá trị tham khảo. Quy tắc đang dùng nằm ở `1-instructions/`.
+
 **Trạng thái: Pending Owner Approval. Phase 3 chưa được duyệt** (đã qua hai vòng chỉnh sửa theo review, xem mục 8 và 9). Tài liệu này trình bày kết quả tự kiểm; không có nội dung nào ở đây thay thế quyết định của chủ dự án. Không đổi quyết định chiến lược, pillar hay điểm của Phase 2; không ghi đè tài liệu Phase 1 và Phase 2.
 
 ## Bộ tài liệu Phase 3
@@ -37,7 +39,7 @@ Kết luận: **các playbook đủ làm tiêu chuẩn viết script (Phase 5) v
 | 1 | **Mã màu lệch:** `brand-guideline` (kem `#F2F0EB`, vàng `#CBA258`) khác NC01 (`#F6F1E7`, `#D4A72C`) | Đề xuất lấy brand-guideline làm chuẩn: **Pending (G0)** |
 | 2 | Vàng làm chữ không đạt tương phản (2,08 trên kem; 2,59 trên xanh `#00704A`); NC01 dùng chữ vàng lớn trên xanh | Quy tắc: vàng chỉ là chấm/gạch, chữ vàng chỉ trên rừng thẫm, ≤ 3 từ |
 | 3 | Gợi ý kiểu kể S5 của Phase 2 ("gương soi, tự giễu") **không thuộc 7 kiểu** | Gán S5 = Thí nghiệm 2 phút; giữ giọng tự giễu làm biến thể giọng. Đây là *gợi ý*, không phải quyết định đã chốt; Phase 2 ghi "Phase 3 chốt" |
-| 4 | T1 và T2 chưa có kiểu kể | Gán T1 = Review công bằng, T2 = Vi mô truyện |
+| 4 | S6 và S7 chưa có kiểu kể | Gán S6 = Review công bằng, S7 = Vi mô truyện |
 | 5 | **C1–C3 cùng kiểu công cụ/checklist**, trong khi Phase 3 yêu cầu ba kiểu | Đề xuất C2 theo kiểu Khung: **Pending** (không đổi angle) |
 | 6 | NC01 hiện có (video và carousel) vẫn dùng "37 lần", không có âm thanh thật | Đã biết ở Phase 2 (Video #01 làm lại); script QC xác nhận âm thanh im lặng (−91 dB) |
 | 7 | Outline Phase 3 nói "bộ âm chuyển cảnh cố định" và "ngôn ngữ chuyển động": **chưa có trong quy trình** | Ghi là đề xuất chưa kiểm chứng ([04](../../../1-instructions/brand-guideline/brand-guideline.md) mục 7) |
@@ -88,9 +90,9 @@ Chia theo **thời điểm cần quyết**. Nhóm A ảnh hưởng việc đặt
 | --- | --- | --- | --- | --- | --- |
 | A1 | **Instagram Reels** | **Hoãn** đến sau cổng ngày 30; Instagram chỉ carousel | Giữ Instagram là phép thử sạch cho carousel; về kỹ thuật master đăng được ([00](00-platform-specifications.md)) nên chi phí thêm thấp, lý do hoãn là tránh pha loãng phân tích và thêm biến khi công suất đã căng | Làm ngay với cùng master | Instagram chỉ carousel; lịch không có ô Reels |
 | A2 | **H1b (hook có tên sách)** | **Không chạy** trong 30 ngày đầu | Cần thêm ít nhất hai video, làm loãng H1a vốn đã yếu về cỡ mẫu; "problem-first" vẫn được ghi là giả định thương hiệu | Chạy sau cổng ngày 30 với một cặp riêng | Không chạy; lịch không có cặp H1b |
-| A3 | **Gán kiểu kể** cho 7 nội dung đầu ([01](01-short-form-playbook.md) mục 3) | S1 Problem–Solution · S2 Reframe · S3 Giải thích hành vi · S4 Myth check · S5 Thí nghiệm 2 phút · T1 Review công bằng · T2 Vi mô truyện | Phủ đủ 7 kiểu; S5 "gương soi" của Phase 2 không thuộc 7 kiểu nên đưa về kiểu gần nhất | Gán lại | Như đề xuất |
+| A3 | **Gán kiểu kể** cho 7 nội dung đầu ([01](01-short-form-playbook.md) mục 3) | S1 Problem–Solution · S2 Reframe · S3 Giải thích hành vi · S4 Myth check · S5 Thí nghiệm 2 phút · S6 Review công bằng · S7 Vi mô truyện | Phủ đủ 7 kiểu; S5 "gương soi" của Phase 2 không thuộc 7 kiểu nên đưa về kiểu gần nhất | Gán lại | Như đề xuất |
 | A4 | **Kiểu carousel của C2** | Kiểu *Khung/sơ đồ* (angle A10+A12 giữ nguyên) | Ba carousel Phase 2 đều là checklist, hai kiểu còn lại chưa được thử | Giữ checklist | Giữ checklist cho đến khi duyệt |
-| A5 | **Nguyên tắc bố trí trong lịch** (chỉ là nguyên tắc, chưa phải lịch) | (i) cặp H1a = S2 và S5, đăng **cùng khung giờ trên TikTok và Shorts**, hoán đổi bản hook; (ii) H6 dùng cặp khác (ví dụ S1 và S3), không trùng cặp H1a; (iii) video dài L1 **không sớm hơn cổng ngày 14**, L3 chỉ sau T1 và S4; (iv) hai nội dung liên tiếp đạt quy tắc khác biệt ≥ 3 trục; (v) Facebook Reels dùng master TikTok, đăng so le không cùng phút; (vi) tổng 30 ngày theo Phase 2: 5 short + 2 short thử, 3 carousel, tối đa 1 video dài | Khớp [content-testing-plan.md](../content-testing-plan.md) và quy tắc cổng; số bài mỗi tuần và ngày cụ thể do Phase 4 đề xuất | Cho phép đăng cặp H1a lệch giờ (làm yếu thêm H1a) | Áp dụng (i)–(vi) khi lập lịch |
+| A5 | **Nguyên tắc bố trí trong lịch** (chỉ là nguyên tắc, chưa phải lịch) | (i) cặp H1a = S2 và S5, đăng **cùng khung giờ trên TikTok và Shorts**, hoán đổi bản hook; (ii) H6 dùng cặp khác (ví dụ S1 và S3), không trùng cặp H1a; (iii) video dài L1 **không sớm hơn cổng ngày 14**, L3 chỉ sau S6 và S4; (iv) hai nội dung liên tiếp đạt quy tắc khác biệt ≥ 3 trục; (v) Facebook Reels dùng master TikTok, đăng so le không cùng phút; (vi) tổng 30 ngày theo Phase 2: 5 short + 2 short thử, 3 carousel, tối đa 1 video dài | Khớp content-testing-plan.md (đã bỏ) và quy tắc cổng; số bài mỗi tuần và ngày cụ thể do Phase 4 đề xuất | Cho phép đăng cặp H1a lệch giờ (làm yếu thêm H1a) | Áp dụng (i)–(vi) khi lập lịch |
 
 **Điều kiện sang Phase 4:** chủ dự án duyệt Phase 3 và quyết A1–A5 (hoặc xác nhận dùng giả định tạm). Nhóm B **không** là điều kiện.
 
