@@ -113,3 +113,5 @@ Dán: "Đọc nghichamofficial/README.md, 1-instructions/brand-guideline/brand-g
 - Thêm chế độ "2 AI tự align" (mục 2): chủ dự án chỉ duyệt danh sách cảnh và thành phẩm cuối; áp dụng khi chạy bằng script, chưa pilot. Làm tay trong chat vẫn duyệt từng cổng.
 - Carousel: title slide 1 tối đa 3 dòng, viết ngắn gọn rõ ràng (chủ dự án, 09/12/2026; C3 bỏ "MỘT" khỏi hook). Quy tắc ở `brand-guideline.md` mục 5.
 - Carousel C3 lên lịch 11/12/2026 11:30: Facebook + Instagram qua post.json, YouTube Shorts + TikTok qua Buffer; video slideshow 50,5 s giọng VieNeu "Duyên Hà My" + nhạc 18%, kịch bản giọng 7 câu, mốc chuyển slide theo lời đọc (09/12/2026).
+- S6: hook "1% MỖI NGÀY: ĐÚNG LÝ THUYẾT, SAI THỰC TẾ" đọc 3,35 s, giữ nguyên theo chủ dự án (vượt mốc 3 s); 8 cảnh, 46,9 s; ảnh nền do Claude vẽ SVG vì ChatGPT hết quota ảnh; giọng VieNeu + nhạc Poor, But Happy 18%; đăng 12/12 21:30 cả 4 nền tảng (Buffer đang 10/10).
+- Script flow G1–G4 (Claude làm, Codex review, tối đa 4 lần sửa mỗi cổng) ở `.github/scripts/flow/` (`nc-flow.mjs`, `nc.ps1`); mỗi lần chạy kéo bản mới nhất từ GitHub, Claude và Codex đọc lại toàn văn hai file quy tắc; chưa chạy thử trên máy chủ dự án.

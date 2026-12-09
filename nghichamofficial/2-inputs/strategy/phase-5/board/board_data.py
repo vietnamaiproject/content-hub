@@ -56,7 +56,13 @@ ITEMS = [
    links=" · ".join([f"[Thư mục đăng]({GT}3-contents/2026-12-10-s3-dien-thoai-vong-lap)", f"[Caption]({GH}3-contents/2026-12-10-s3-dien-thoai-vong-lap/caption.md)",
      f"[Script giọng]({GH}3-contents/2026-12-10-s3-dien-thoai-vong-lap/voice-script.txt)", f"[Brief G1 v2]({GH}2-inputs/atomic-habits/S3/01-g1-concept-brief.md)", f"[Script G2]({GH}2-inputs/atomic-habits/S3/02-g2-script.md)"]),
    time="56,1 s", note="Một CTA gắn nội dung · Duhigg 3 bước, Clear 4 giai đoạn · không nghiện/dopamine · giọng Duyên Hà My + nhạc Poor, But Happy 18% · logo nhỏ góc trên phải"),
- item("S6","P5","A31","1%: đúng toán, sai đời","Hiểu ý “1% mỗi ngày” đúng ở đâu và giới hạn ở đâu","Short","Day 16",SH,"Review công bằng"),
+ item("S6","P5","A31","1% mỗi ngày: đúng lý thuyết, sai thực tế","Hiểu ý “1% mỗi ngày” đúng ở đâu và giới hạn ở đâu","Short","12/12 21:30",SH,"Review công bằng",builds=1,
+   g1="Owner Approved", g2="Owner Approved", claim="Owner Approved", storyboard="Owner Approved", visual_dir=VD, visual_assets="Owner Approved",
+   voice="Owner Approved", subtitle="Owner Approved", build="QC Passed", tech_qc="QC Passed", content_qc="Owner Approved", g4="Owner Approved", g5="Scheduled", current="Scheduled",
+   decisions="G2 duyệt 09/12/2026; chủ dự án duyệt video v1 ('tốt rồi') và ra lệnh lên lịch 12/12 21:30 trên 4 nền tảng: Facebook Reels + Instagram Reels qua post.json; TikTok + YouTube Shorts qua Buffer (21:20, 09/12/2026). Hook 3,35 s giữ nguyên theo chủ dự án",
+   links=" · ".join([f"[Thư mục đăng]({GT}3-contents/2026-12-12-s6-1-phan-tram)", f"[Caption]({GH}3-contents/2026-12-12-s6-1-phan-tram/caption.md)",
+     f"[Script giọng]({GH}3-contents/2026-12-12-s6-1-phan-tram/voice-script.txt)", f"[Script G2]({GH}2-inputs/atomic-habits/S6/02-g2-script.md)"]),
+   time="46,9 s", note="Ảnh nền do Claude vẽ SVG (ChatGPT hết quota ảnh) · giọng Duyên Hà My + nhạc Poor, But Happy 18% · hook 3,35 s vượt mốc 3 s · phản biện 1% là cách nhìn của Nghĩ Chậm, không phải kết luận của sách"),
  item("S4","P3","A17","21 ngày để tạo thói quen? Sai rồi","Biết sự thật về thời gian tạo thói quen","Short","Day 19",SH,"Myth check", claim="Draft", note="Sổ claim Lally đã hiệu chỉnh: trung vị 66 ngày ở nhóm 39 người"),
  item("C3","P1","A04","Một câu biến “để mai” thành kế hoạch thật","Công thức một câu để viết kế hoạch có giờ và địa điểm","Carousel","Day 21","Instagram · Facebook · TikTok · YouTube Shorts (slideshow)","Công cụ/checklist",slides=7,distributions=4,
    g1="Owner Approved", g2="Owner Approved", claim="Owner Approved", storyboard="Owner Approved", visual_dir=VD, visual_assets="Owner Approved",
@@ -68,7 +74,7 @@ ITEMS = [
 ]
 BACKLOG = [dict(id="S7", pillar="P4", angle="A26", title="Đổi thói quen, có khi phải đổi nhóm chat", status="Deferred", note="Hoãn sau Day 30 (Phương án B); không tính vào sản lượng"),
 ]
-BLOCKERS = [dict(id="B-BUFFER", item="Lịch đăng", blocker="Buffer gói miễn phí tối đa 10 bài hẹn giờ; đang có 10/10 sau khi lên lịch S1 (YouTube và TikTok)", needs="Đã đủ 10; S2 đăng tối 08/12 sẽ giải phóng 2 chỗ")]
+BLOCKERS = [dict(id="B-BUFFER", item="Lịch đăng", blocker="Buffer gói miễn phí tối đa 10 bài hẹn giờ; đang có 10/10 sau khi lên lịch S6 (YouTube và TikTok, 09/12/2026 21:20)", needs="Đã đủ 10; S3 (10/12 21:30) sẽ giải phóng 2 chỗ")]
 if __name__ == "__main__":
     (HERE / "board.json").write_text(json.dumps({"updated": UPDATED, "items": ITEMS, "backlog": BACKLOG, "blockers": BLOCKERS}, ensure_ascii=False, indent=1))
     L = [f"# Phase 5 · 00 · Content Production Board · Atomic Habits",
