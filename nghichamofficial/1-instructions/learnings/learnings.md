@@ -36,7 +36,7 @@ QUY TẮC CHUNG: không ghi "đã duyệt" thay tôi; không tự viết vào re
 Dán: "Đọc nghichamofficial/README.md, 1-instructions/brand-guideline/brand-guideline.md, 1-instructions/learnings/learnings.md và 2-inputs/strategy/phase-5/00-production-board.md rồi làm <mã bài> từ <cổng>." Sau đó đọc mục 9 (nhật ký) từ ngày gần nhất và thư mục bài đang làm.
 
 ## 2. Quy tắc làm việc
-- Làm từng cổng G1–G5, mỗi cổng dừng lại đưa sản phẩm và hỏi duyệt. Duyệt từng nội dung một. Duyệt script trước khi vẽ ảnh; cho xem khung hình và script giọng trước khi render video. Carousel duyệt G2 xong đi thẳng G4 (không G3).
+- Làm từng cổng G1–G5, mỗi cổng dừng lại đưa sản phẩm và hỏi duyệt. Duyệt từng nội dung một. Duyệt script trước khi vẽ ảnh; cho xem khung hình và script giọng trước khi render video. Carousel duyệt G2 xong đi thẳng G4 (không G3). Carousel: G2 phải kèm ảnh xem trước (slide dựng nháp bằng mẫu `C2/build_c2_v1.py`, contact sheet gửi trong chat và `<mã>/preview-g2/` đẩy GitHub); duyệt G2 bằng chữ + hình, G4 chỉ tinh chỉnh.
 - Không tự ghi "Owner Approved"; chỉ ghi khi chủ dự án nói đã duyệt, kèm ngày. Không tạo `post.json`, không lên lịch, không đăng khi chưa có lệnh. Không chi phí khi chưa được đồng ý; ưu tiên cách miễn phí, ít token.
 - Ảnh, khung hình để duyệt gửi thẳng trong chat; chỉ gửi bản cuối; gom góp ý rồi mới render lại. Trả lời tiếng Việt, ngắn gọn.
 - Một hook và một bản video cho mọi nền tảng. Hook không dựa vào "đọc sách", không dùng "37 lần". Short dưới 60 giây; script nói tự nhiên, đủ chủ ngữ.
@@ -98,3 +98,4 @@ Dán: "Đọc nghichamofficial/README.md, 1-instructions/brand-guideline/brand-g
 - S3: hook "BẠN CÓ BIẾT VÌ SAO MÌNH VỪA MỞ ĐIỆN THOẠI KHÔNG?"; thêm cảnh nguồn James Clear (9 cảnh); duyệt v1 và đăng 10/12 21:30 cả 4 nền tảng. Từ S3: logo nhỏ mọi khung, lề chữ 100 px.
 - Workflow `publish-meta` đổi cron sang mỗi 15 phút.
 - Gộp quy tắc thành hai file (`1-instructions/brand-guideline/brand-guideline.md`, `1-instructions/learnings/learnings.md`); cấu trúc mới `1-instructions/`, `2-inputs/`, `3-contents/` (đánh số theo thứ tự làm; đổi tên 13:10, sửa link 8 bài Buffer đang chờ); script chung chuyển sang `.github/scripts/` ở gốc repo (nhận biến `CHANNEL`, mặc định `nghichamofficial`). Tài liệu cũ còn ghi "thèm muốn" và hook H1a là lịch sử, không sửa.
+- Carousel G2 bắt buộc có ảnh xem trước (nháp render thật), không duyệt chỉ bằng bảng chữ; lưu ở `2-inputs/<chiến dịch>/<mã>/preview-g2/`. `3-contents/` không đổi.
