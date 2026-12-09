@@ -112,3 +112,4 @@ Dán: "Đọc nghichamofficial/README.md, 1-instructions/brand-guideline/brand-g
 - Carousel (từ C3): lề 100 px bốn cạnh, logo nhỏ góc trên phải mọi slide, slide cuối logo lớn; chi tiết ở `brand-guideline.md` mục 5 và 6. Ảnh nền carousel 4:5, chừa góc logo và chân slide.
 - Thêm chế độ "2 AI tự align" (mục 2): chủ dự án chỉ duyệt danh sách cảnh và thành phẩm cuối; áp dụng khi chạy bằng script, chưa pilot. Làm tay trong chat vẫn duyệt từng cổng.
 - Carousel: title slide 1 tối đa 3 dòng, viết ngắn gọn rõ ràng (chủ dự án, 09/12/2026; C3 bỏ "MỘT" khỏi hook). Quy tắc ở `brand-guideline.md` mục 5.
+- Carousel C3 lên lịch 11/12/2026 11:30: Facebook + Instagram qua post.json, YouTube Shorts + TikTok qua Buffer; video slideshow 50,5 s giọng VieNeu "Duyên Hà My" + nhạc 18%, kịch bản giọng 7 câu, mốc chuyển slide theo lời đọc (09/12/2026).

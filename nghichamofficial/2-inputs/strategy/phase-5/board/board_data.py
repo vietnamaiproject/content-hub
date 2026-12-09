@@ -58,7 +58,11 @@ ITEMS = [
    time="56,1 s", note="Một CTA gắn nội dung · Duhigg 3 bước, Clear 4 giai đoạn · không nghiện/dopamine · giọng Duyên Hà My + nhạc Poor, But Happy 18% · logo nhỏ góc trên phải"),
  item("S6","P5","A31","1%: đúng toán, sai đời","Hiểu ý “1% mỗi ngày” đúng ở đâu và giới hạn ở đâu","Short","Day 16",SH,"Review công bằng"),
  item("S4","P3","A17","21 ngày để tạo thói quen? Sai rồi","Biết sự thật về thời gian tạo thói quen","Short","Day 19",SH,"Myth check", claim="Draft", note="Sổ claim Lally đã hiệu chỉnh: trung vị 66 ngày ở nhóm 39 người"),
- item("C3","P1","A04","Một câu biến “để mai” thành kế hoạch thật","Công thức một câu để viết kế hoạch có giờ và địa điểm","Carousel","Day 21","Instagram · Facebook · TikTok · YouTube Shorts (slideshow)","Công cụ/checklist",slides=7,distributions=4, note="Không dùng 91%/35%"),
+ item("C3","P1","A04","Một câu biến “để mai” thành kế hoạch thật","Công thức một câu để viết kế hoạch có giờ và địa điểm","Carousel","Day 21","Instagram · Facebook · TikTok · YouTube Shorts (slideshow)","Công cụ/checklist",slides=7,distributions=4,
+   g1="Owner Approved", g2="Owner Approved", claim="Owner Approved", storyboard="Owner Approved", visual_dir=VD, visual_assets="Owner Approved",
+   voice="Owner Approved", subtitle="N/A", build="QC Passed", tech_qc="QC Passed", content_qc="Owner Approved", g4="Owner Approved", g5="Scheduled", current="Scheduled",
+   links=" · ".join([f"[Brief G1]({GH}2-inputs/atomic-habits/C3/01-g1-concept-brief.md)", f"[Slide G2]({GH}2-inputs/atomic-habits/C3/02-g2-slide-content.md)", f"[Bài đăng]({GH}3-contents/2026-12-11-tuan-sau-minh-se-tap/caption.txt)"]),
+   note="Không dùng 91%/35% · đăng 11/12 11:30 · video 50,5 s giọng Duyên Hà My + nhạc"),
  item("L1","P1","A02+A08+A01+A04","Vì sao bạn biết hết mà vẫn không làm?","Hiểu 4 lý do thường gặp khiến ta hoãn và có kế hoạch bắt đầu 7 ngày","Long-form","Day 27 (có điều kiện)","YouTube","Dòng thời gian ngôi “bạn”",distributions=0,
    current="Conditional / Not Started", note="Cổng ngày 14 (4 điều kiện) · sản xuất cần chỉ đạo riêng · +1 lượt nếu GO", blockers="Chưa qua cổng Day 14"),
 ]

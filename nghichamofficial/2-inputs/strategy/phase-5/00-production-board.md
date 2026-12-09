@@ -10,7 +10,7 @@
 | Bản dựng short | 6 (một bản cho mọi nền tảng) |
 | Slide carousel | 22 |
 | Lượt phân phối mặc định | 36 (+1 L1 nếu GO) |
-| Trạng thái hiện tại | Owner Approved: 4 · Scheduled: 2 · Not Started: 3 · Conditional / Not Started: 1 |
+| Trạng thái hiện tại | Owner Approved: 4 · Scheduled: 3 · Not Started: 2 · Conditional / Not Started: 1 |
 
 ## Danh mục
 
@@ -24,7 +24,7 @@
 | S3 | P2 | A09 | Bạn có biết vì sao mình vừa mở điện thoại không? | Nhận ra vòng lặp khiến bạn cầm máy | Short | 10/12 21:30 | TikTok · YouTube Shorts · Facebook Reels · Instagram Reels | Giải thích hành vi | Scheduled |
 | S6 | P5 | A31 | 1%: đúng toán, sai đời | Hiểu ý “1% mỗi ngày” đúng ở đâu và giới hạn ở đâu | Short | Day 16 | TikTok · YouTube Shorts · Facebook Reels · Instagram Reels | Review công bằng | Not Started |
 | S4 | P3 | A17 | 21 ngày để tạo thói quen? Sai rồi | Biết sự thật về thời gian tạo thói quen | Short | Day 19 | TikTok · YouTube Shorts · Facebook Reels · Instagram Reels | Myth check | Not Started |
-| C3 | P1 | A04 | Một câu biến “để mai” thành kế hoạch thật | Công thức một câu để viết kế hoạch có giờ và địa điểm | Carousel | Day 21 | Instagram · Facebook · TikTok · YouTube Shorts (slideshow) | Công cụ/checklist | Not Started |
+| C3 | P1 | A04 | Một câu biến “để mai” thành kế hoạch thật | Công thức một câu để viết kế hoạch có giờ và địa điểm | Carousel | Day 21 | Instagram · Facebook · TikTok · YouTube Shorts (slideshow) | Công cụ/checklist | Scheduled |
 | L1 | P1 | A02+A08+A01+A04 | Vì sao bạn biết hết mà vẫn không làm? | Hiểu 4 lý do thường gặp khiến ta hoãn và có kế hoạch bắt đầu 7 ngày | Long-form | Day 27 (có điều kiện) | YouTube | Dòng thời gian ngôi “bạn” | Conditional / Not Started |
 
 ## Trạng thái sản xuất (nội dung tách khỏi hình ảnh)
@@ -39,7 +39,7 @@
 | S3 | Owner Approved | Owner Approved | Owner Approved | Owner Approved | Owner Approved | Owner Approved | Owner Approved | Owner Approved | QC Passed | QC Passed | Owner Approved | Owner Approved | Scheduled |
 | S6 | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started |
 | S4 | Not Started | Not Started | Draft | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started |
-| C3 | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started |
+| C3 | Owner Approved | Owner Approved | Owner Approved | Owner Approved | Owner Approved | Owner Approved | Owner Approved | N/A | QC Passed | QC Passed | Owner Approved | Owner Approved | Scheduled |
 | L1 | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started |
 
 ## Quản lý
@@ -54,7 +54,7 @@
 | S3 | — | Chủ dự án duyệt video và ra lệnh lên lịch 09/12/2026 ('tốt! đẩy lên github đi' + schedule 21:30 10/12). 4 nền tảng: Facebook Reels + Instagram Reels qua post.json; TikTok + YouTube Shorts qua Buffer | [Thư mục đăng](https://github.com/vietnamaiproject/content-hub/tree/main/nghichamofficial/3-contents/2026-12-10-s3-dien-thoai-vong-lap) · [Caption](https://github.com/vietnamaiproject/content-hub/blob/main/nghichamofficial/3-contents/2026-12-10-s3-dien-thoai-vong-lap/caption.md) · [Script giọng](https://github.com/vietnamaiproject/content-hub/blob/main/nghichamofficial/3-contents/2026-12-10-s3-dien-thoai-vong-lap/voice-script.txt) · [Brief G1 v2](https://github.com/vietnamaiproject/content-hub/blob/main/nghichamofficial/2-inputs/atomic-habits/S3/01-g1-concept-brief.md) · [Script G2](https://github.com/vietnamaiproject/content-hub/blob/main/nghichamofficial/2-inputs/atomic-habits/S3/02-g2-script.md) | 56,1 s | Một CTA gắn nội dung · Duhigg 3 bước, Clear 4 giai đoạn · không nghiện/dopamine · giọng Duyên Hà My + nhạc Poor, But Happy 18% · logo nhỏ góc trên phải |
 | S6 | — | — | — | — | — |
 | S4 | — | — | — | — | Sổ claim Lally đã hiệu chỉnh: trung vị 66 ngày ở nhóm 39 người |
-| C3 | — | — | — | — | Không dùng 91%/35% |
+| C3 | — | — | [Brief G1](https://github.com/vietnamaiproject/content-hub/blob/main/nghichamofficial/2-inputs/atomic-habits/C3/01-g1-concept-brief.md) · [Slide G2](https://github.com/vietnamaiproject/content-hub/blob/main/nghichamofficial/2-inputs/atomic-habits/C3/02-g2-slide-content.md) · [Bài đăng](https://github.com/vietnamaiproject/content-hub/blob/main/nghichamofficial/3-contents/2026-12-11-tuan-sau-minh-se-tap/caption.txt) | — | Không dùng 91%/35% · đăng 11/12 11:30 · video 50,5 s giọng Duyên Hà My + nhạc |
 | L1 | Chưa qua cổng Day 14 | — | — | — | Cổng ngày 14 (4 điều kiện) · sản xuất cần chỉ đạo riêng · +1 lượt nếu GO |
 
 ## Đang chặn sản xuất
