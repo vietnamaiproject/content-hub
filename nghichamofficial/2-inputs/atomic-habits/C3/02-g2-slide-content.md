@@ -6,7 +6,7 @@ G1 v2 đã được chủ dự án cho sang G2 (09/12/2026). Chưa có G4, chưa
 
 | Slide | Title | Content | Nền + bố cục |
 |---|---|---|---|
-| 1 | "TUẦN SAU MÌNH SẼ TẬP": MỘT KẾ HOẠCH DỄ TRÔI MẤT | Đổi sang câu có giờ và địa điểm để kế hoạch cụ thể hơn. | Xanh lá #00704A, chữ trắng · minh họa nhỏ: ô lịch trống có dấu "?" |
+| 1 | "TUẦN SAU MÌNH SẼ TẬP": KẾ HOẠCH DỄ TRÔI MẤT | Đổi sang câu có giờ và địa điểm để kế hoạch cụ thể hơn. | Xanh lá #00704A, chữ trắng · minh họa nhỏ: ô lịch trống có dấu "?" |
 | 2 | Vì sao câu đó hay trôi mất? | "Tuần sau" chưa nói rõ khi nào, ở đâu. Thêm giờ và nơi để biết lúc nào mình sẽ làm. | Kem · mũi tên mờ dần về phía "tuần sau" |
 | 3 | Công thức một câu | **Tôi sẽ [việc] lúc [giờ] ở [nơi].** Một nghiên cứu về kế hoạch cụ thể cho thấy người tham gia thường làm theo ý định nhiều hơn. · chân slide: Công thức: James Clear, *Atomic Habits* (ch.5). Nghiên cứu nói về các mục tiêu cụ thể, không đảm bảo kết quả cho mọi người. | Xanh rừng #1E3932, chữ kem · ba ô nối nhau: việc, giờ, nơi |
 | 4 | #1 Việc: nhỏ và đo được | "Tập thể dục" thì mơ hồ, "đi bộ 10 phút" thì làm được. "Học tiếng Anh" thì mơ hồ, "học 15 từ" thì làm được. | Kem · icon giày |

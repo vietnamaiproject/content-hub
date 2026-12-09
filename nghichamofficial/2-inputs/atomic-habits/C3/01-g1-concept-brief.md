@@ -6,7 +6,7 @@
 | --- | --- |
 | Content ID | C3 |
 | Pillar / Angle | P1 · A04 "Tuần sau mình sẽ tập" ([angle library](../_campaign/content-angle-library.md)) |
-| Hook slide 1 | **"TUẦN SAU MÌNH SẼ TẬP": MỘT KẾ HOẠCH DỄ TRÔI MẤT** |
+| Hook slide 1 | **"TUẦN SAU MÌNH SẼ TẬP": KẾ HOẠCH DỄ TRÔI MẤT** |
 | Subtitle | Đổi sang câu có giờ và địa điểm để kế hoạch cụ thể hơn. |
 | Lời hứa | Một công thức một câu để chụp màn hình và dùng ngay |
 | Đối tượng | Người hay nói "để mai / tuần sau" nhưng kế hoạch mơ hồ |
@@ -19,7 +19,7 @@
 
 | Slide | Title | Content | Nền + minh họa |
 | --- | --- | --- | --- |
-| 1 | "TUẦN SAU MÌNH SẼ TẬP": MỘT KẾ HOẠCH DỄ TRÔI MẤT | Đổi sang câu có giờ và địa điểm để kế hoạch cụ thể hơn. | Xanh lá #00704A, chữ trắng. Ô lịch trống có dấu "?" |
+| 1 | "TUẦN SAU MÌNH SẼ TẬP": KẾ HOẠCH DỄ TRÔI MẤT | Đổi sang câu có giờ và địa điểm để kế hoạch cụ thể hơn. | Xanh lá #00704A, chữ trắng. Ô lịch trống có dấu "?" |
 | 2 | Vì sao câu đó hay trôi mất? | "Tuần sau" chưa nói rõ khi nào, ở đâu. Thêm giờ và nơi để biết lúc nào mình sẽ làm. | Kem. Mũi tên mờ dần về phía "tuần sau" |
 | 3 | Công thức một câu | **Tôi sẽ [việc] lúc [giờ] ở [nơi].** Một nghiên cứu về kế hoạch cụ thể cho thấy người tham gia thường làm theo ý định nhiều hơn. | Xanh rừng, chữ kem. Ba ô nối nhau: việc, giờ, nơi |
 | 4 | #1 Việc: nhỏ và đo được | "Tập thể dục" thì mơ hồ. "Đi bộ 10 phút" thì làm được. | Kem. Icon giày |
@@ -49,3 +49,4 @@ Chân slide 3 (dòng nguồn nhỏ): "Công thức: James Clear, Atomic Habits (
 - Slide 5: ví dụ có "sau khi cất laptop" không khớp công thức; chọn đổi tiêu đề thành "chọn thật cụ thể" và bỏ ô "sau khi" (giữ công thức ngắn).
 - Slide 3: nêu rõ "nghiên cứu về kế hoạch cụ thể", "làm theo ý định nhiều hơn"; giữ dòng nguồn; phân biệt Clear (công thức) và Gollwitzer (nền tảng).
 - Flow 7 slide giữ nguyên.
+- Chủ dự án (09/12/2026): bỏ "MỘT" khỏi hook slide 1 để title tối đa 3 dòng.
