@@ -2,6 +2,8 @@
 
 G1 v2 đã được chủ dự án cho sang G2 (09/12/2026). Chưa có G4, chưa có `post.json`. Hook, subtitle và flow lấy từ [01-g1-concept-brief.md](01-g1-concept-brief.md) v2.
 
+**Xem trước (bản nháp G2, ChatGPT vẽ minh họa + Claude đặt chữ; giày slide 4 Claude tự vẽ):** [contact sheet](preview-g2/C3-g2-contact-sheet.jpg) · từng slide trong [preview-g2/](preview-g2/) · script dựng `build_c3_g2.py`.
+
 | Slide | Title | Content | Nền + bố cục |
 |---|---|---|---|
 | 1 | "TUẦN SAU MÌNH SẼ TẬP": MỘT KẾ HOẠCH DỄ TRÔI MẤT | Đổi sang câu có giờ và địa điểm để kế hoạch cụ thể hơn. | Xanh lá #00704A, chữ trắng · minh họa nhỏ: ô lịch trống có dấu "?" |
