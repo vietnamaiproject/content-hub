@@ -45,10 +45,10 @@ Dán: "Đọc nghichamofficial/README.md, instructions/brand-guideline/brand-gui
 - Gemini (Nano Banana) có watermark ngôi sao góc dưới phải: để dưới 23% khung phẳng rồi phủ màu nền hoặc cắt. Không dùng công cụ xóa watermark.
 
 ## 5. Dựng
-- Code dùng chung ở `workflows/render/` (repo gốc): `nc_render.py` (`render()` HTML→PNG, `video()` zoom ≤ 3% + mờ chéo), `qc_media.py`, `carousel_to_short.py` (Shorts slideshow cho carousel, nhạc `instructions/brand-guideline/music/`).
+- Code dùng chung ở `.github/scripts/render/` (repo gốc): `nc_render.py` (`render()` HTML→PNG, `video()` zoom ≤ 3% + mờ chéo), `qc_media.py`, `carousel_to_short.py` (Shorts slideshow cho carousel, nhạc `instructions/brand-guideline/music/`).
 - Mẫu short: `inputs/atomic-habits/S3/build_s3.py` (khung) + `build_s3_video.py` (biên cảnh `B`, phụ đề `SUBS` là lớp PNG phủ theo giờ giọng; sửa phụ đề không cần dựng lại cả video). Short mới: copy hai file, đổi nội dung.
 - CSS `zoom` nhân cả vị trí: `zoom: 0.58` thì `top/right` cũng bị nhân; chia vị trí cho hệ số.
-- QC: `python3 -I workflows/render/qc_media.py video <file>` (1080×1920, 30 fps, h264, yuv420p, có tiếng, < 90 s). Luôn xem vài khung trong video ở kích thước nhỏ; lỗi sát mép chỉ lộ ở đó.
+- QC: `python3 -I .github/scripts/render/qc_media.py video <file>` (1080×1920, 30 fps, h264, yuv420p, có tiếng, < 90 s). Luôn xem vài khung trong video ở kích thước nhỏ; lỗi sát mép chỉ lộ ở đó.
 
 ## 6. Caption
 - Short: dòng đầu là hook IN HOA, ngắn và catchy hơn lời đọc, không dấu hỏi (vd. "MUA 3 KHÓA HỌC, SAO VẪN CHƯA GIỎI"); có dòng giới hạn khi dễ bị hiểu tuyệt đối và dòng nguồn khi dùng ý tác giả. YouTube thêm #shorts.
@@ -57,13 +57,13 @@ Dán: "Đọc nghichamofficial/README.md, instructions/brand-guideline/brand-gui
 
 ## 7. Đăng và lên lịch
 - Thư mục `contents/YYYY-MM-DD-ten-ngan/` theo NGÀY ĐĂNG: video hoặc slide, `caption.md`, `voice-script.txt`, `post.json` (publish_at ISO +07:00, video hoặc images, facebook.caption, instagram.caption). Không có `post.json` thì không bị đăng. Thư mục bắt đầu bằng `_` (như `_stats`) bị bỏ qua.
-- Facebook và Instagram qua GitHub: workflow `publish-meta` (mỗi 15 phút, `workflows/publish/publish_meta.py`, ghi `status.json`). Facebook lên lịch ở lần chạy kế tiếp; Instagram chỉ đăng khi tới giờ nên có thể trễ. Kích hoạt tay: REST `POST /repos/vietnamaiproject/content-hub/actions/workflows/444015330/dispatches` (inputs mode=check hoặc publish); `gh workflow run` không chạy được vì GraphQL bị chặn.
+- Facebook và Instagram qua GitHub: workflow `publish-meta` (mỗi 15 phút, `.github/scripts/publish/publish_meta.py`, ghi `status.json`). Facebook lên lịch ở lần chạy kế tiếp; Instagram chỉ đăng khi tới giờ nên có thể trễ. Kích hoạt tay: REST `POST /repos/vietnamaiproject/content-hub/actions/workflows/444015330/dispatches` (inputs mode=check hoặc publish); `gh workflow run` không chạy được vì GraphQL bị chặn.
 - YouTube Shorts và TikTok qua Buffer: `create_post` với `customScheduled`, `schedulingType: automatic`, `dueAt` +07:00; video là link raw `https://raw.githubusercontent.com/vietnamaiproject/content-hub/main/nghichamofficial/contents/<thư mục>/<file>.mp4` (repo phải public; vì vậy KHÔNG đổi tên hay chuyển `contents/`); assets `{video:{id:null,url:<link>}}` (`upload_asset` không có quyền). YouTube: `type: short`, `categoryId` 27, public, không dành cho trẻ em. TikTok cần `title`. Carousel: TikTok bài ảnh, YouTube Shorts slideshow. Không lên lịch Facebook ở Buffer.
 - Buffer gói free: 3 kênh, tối đa 10 bài chờ; kiểm số bài đang chờ trước khi lên lịch.
 - Sau khi lên lịch: đẩy repo, sửa `inputs/strategy/phase-5/board/board_data.py` rồi chạy để sinh `board.json` và `00-production-board.md` (Artifact bảng xem cập nhật tay), ghi một dòng vào mục 9. Sau giờ đăng kiểm `status.json` và trạng thái `sent` trên Buffer.
 
 ## 8. Số liệu
-- Workflow `collect-stats` và `daily-stats` chạy `workflows/stats/*.py`, ghi vào `contents/_stats/`, dashboard ở `docs/` (GitHub Pages). Token: secret `META_STATS_TOKEN` (đọc số) tách với `META_LONG_TOKEN` (đăng bài). Chi tiết: `contents/_stats/README.md`.
+- Workflow `collect-stats` và `daily-stats` chạy `.github/scripts/stats/*.py`, ghi vào `contents/_stats/`, dashboard ở `docs/` (GitHub Pages). Token: secret `META_STATS_TOKEN` (đọc số) tách với `META_LONG_TOKEN` (đăng bài). Chi tiết: `contents/_stats/README.md`.
 
 ## 9. Nhật ký quyết định (chỉ điều chưa nằm trong quy tắc trên; thêm dòng mới ở cuối)
 ### 07/12/2026
@@ -80,4 +80,4 @@ Dán: "Đọc nghichamofficial/README.md, instructions/brand-guideline/brand-gui
 - Nhịp 1 carousel 11:30 + 1 short 21:30 mỗi ngày thay lịch "2–4 ngày một nội dung" của Phase 4. Số nội dung đã lên kế hoạch chưa đủ cho nhịp mới; 7 angle tiếp theo (A02, A20, A03, A14, A23, A11, A19) mới là đề xuất.
 - S3: hook "BẠN CÓ BIẾT VÌ SAO MÌNH VỪA MỞ ĐIỆN THOẠI KHÔNG?"; thêm cảnh nguồn James Clear (9 cảnh); duyệt v1 và đăng 10/12 21:30 cả 4 nền tảng. Từ S3: logo nhỏ mọi khung, lề chữ 100 px.
 - Workflow `publish-meta` đổi cron sang mỗi 15 phút.
-- Gộp quy tắc thành hai file (`instructions/brand-guideline/brand-guideline.md`, `instructions/learnings/learnings.md`); cấu trúc mới `instructions/`, `inputs/`, `contents/`; script chung chuyển sang `workflows/` ở gốc repo (nhận biến `CHANNEL`, mặc định `nghichamofficial`). Tài liệu cũ còn ghi "thèm muốn" và hook H1a là lịch sử, không sửa.
+- Gộp quy tắc thành hai file (`instructions/brand-guideline/brand-guideline.md`, `instructions/learnings/learnings.md`); cấu trúc mới `instructions/`, `inputs/`, `contents/`; script chung chuyển sang `.github/scripts/` ở gốc repo (nhận biến `CHANNEL`, mặc định `nghichamofficial`). Tài liệu cũ còn ghi "thèm muốn" và hook H1a là lịch sử, không sửa.

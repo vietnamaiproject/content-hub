@@ -4,7 +4,7 @@ nghichamofficial/contents/_stats/history.json — một mảng dòng, cột `kin
 """
 import glob, json, os
 
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 CHANNEL = os.environ.get("CHANNEL", "nghichamofficial")
 
 COLS = ["kind", "date", "case", "label", "platform", "published_at", "views", "reach", "likes", "comments",

@@ -2,7 +2,7 @@
 Run from repo root: python3 nghichamofficial/inputs/atomic-habits/S5/build_s5_video.py <out.mp4>"""
 import sys, pathlib, base64, subprocess, tempfile
 HERE = pathlib.Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parents[3] / "workflows" / "render")); sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parents[3] / ".github" / "scripts" / "render")); sys.path.insert(0, str(HERE))
 from playwright.sync_api import sync_playwright
 import nc_render as r
 from nc_render import FOREST, WHITE

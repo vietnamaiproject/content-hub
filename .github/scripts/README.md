@@ -1,4 +1,4 @@
-# workflows · script dùng chung
+# .github/scripts · script dùng chung
 
 Mọi script nhận biến môi trường `CHANNEL` (tên thư mục kênh, mặc định `nghichamofficial`) và đọc/ghi trong `<CHANNEL>/contents/`. Kênh mới: tạo thư mục kênh cùng cấu trúc, thêm file kích hoạt trong `.github/workflows/` với `CHANNEL: <tên>` và secret riêng.
 

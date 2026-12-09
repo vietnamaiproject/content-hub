@@ -2,7 +2,7 @@
 Run: python3 build_s3_video.py <out.mp4>"""
 import sys, pathlib, tempfile, subprocess
 HERE = pathlib.Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parents[3] / "workflows" / "render")); sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parents[3] / ".github" / "scripts" / "render")); sys.path.insert(0, str(HERE))
 from playwright.sync_api import sync_playwright
 import nc_render as r
 import build_s3 as b

@@ -11,7 +11,7 @@ import urllib.request, urllib.parse, urllib.error
 GRAPH = "https://graph.facebook.com/v27.0"
 PAGE_ID = "1512567828603978"
 IG_ID = "17841411439927116"
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 CHANNEL = os.environ.get("CHANNEL", "nghichamofficial")
 
 STATS = os.path.join(ROOT, CHANNEL, "contents", "_stats")

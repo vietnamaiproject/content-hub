@@ -21,7 +21,7 @@ jobs:
       - name: Thu số liệu FB / IG (chỉ đọc)
         env:
           META_STATS_TOKEN: ${{ secrets.META_STATS_TOKEN }}
-        run: python3 workflows/stats/collect_stats.py
+        run: python3 .github/scripts/stats/collect_stats.py
       - name: Lưu vào repo
         run: |
           git add nghichamofficial/contents/_stats/meta

@@ -13,7 +13,7 @@
 | 04 | [04-visual-identity-production-system.md](../../../instructions/brand-guideline/brand-guideline.md) | Màu, chữ, lưới, logo, chấm vàng, chuyển động, tài sản; tách ĐÃ CÓ / ĐỀ XUẤT |
 | 05 | [05-repurposing-system.md](05-repurposing-system.md) | Topic spine, quy tắc chuyển định dạng, đóng gói, thẻ |
 | 06 | [06-production-workflow-qc.md](../../../instructions/learnings/learnings.md) | 11 công đoạn, cổng G0–G5, QC, năng lực công cụ |
-| — | [../../tools/qc_media.py](../../../../workflows/render/qc_media.py) | Script QC kỹ thuật (đã chạy thử trên NC01) |
+| — | [../../tools/qc_media.py](../../../../.github/scripts/render/qc_media.py) | Script QC kỹ thuật (đã chạy thử trên NC01) |
 
 ## 1. Mỗi định dạng đã đủ chi tiết để triển khai chưa?
 
@@ -191,7 +191,7 @@ Phạm vi hẹp, sửa trực tiếp file gốc trước, audit sau. Không sử
 
 | Kiểm tra | Kết quả |
 | --- | --- |
-| Đường dẫn script/tài liệu không tồn tại | Quét liên kết nội bộ và đường dẫn `workflows/render/…`: **không còn**; `qc_media.py` tồn tại, hai lệnh đã chạy |
+| Đường dẫn script/tài liệu không tồn tại | Quét liên kết nội bộ và đường dẫn `.github/scripts/render/…`: **không còn**; `qc_media.py` tồn tại, hai lệnh đã chạy |
 | Hook, beat, thời lượng, CTA của S5 | Nhất quán: hook 8 từ, beat 35–45 giây, CTA "xong rồi thì viết ba câu vào bình luận", 2 phút thực hiện **sau** video, không đồng hồ đếm ngược trong video (đã sửa cả mục 04) |
 | Ví dụ hook trong thư viện (mục 4 của 01) | Rút các ví dụ minh họa về ≤ 8 từ cho khớp quy tắc; các hook gốc Phase 2 của S1–S4 vẫn dài hơn (ghi ở mục 9, chờ G1) |
 | Thông số nền tảng | Tách ✔ (chính thức), ◐ (mâu thuẫn hoặc cũ), ✘ (không xác minh), quy ước nội bộ (vùng an toàn, thumbnail 1920×1080 < 2 MB); thumbnail YouTube dung lượng ghi ◐ |

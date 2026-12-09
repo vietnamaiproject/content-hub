@@ -2,7 +2,7 @@
 Run from repo root: python3 nghichamofficial/inputs/atomic-habits/S5/build_s5.py"""
 import sys, pathlib
 HERE = pathlib.Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parents[3] / "workflows" / "render"))
+sys.path.insert(0, str(HERE.parents[3] / ".github" / "scripts" / "render"))
 from nc_render import render, GREEN, FOREST, MINT, CREAM, BRASS, WHITE
 
 VO = [

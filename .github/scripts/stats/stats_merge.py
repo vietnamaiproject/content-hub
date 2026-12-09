@@ -10,7 +10,7 @@ Dùng: stats_merge.py --buffer /tmp/buffer.json [--date YYYY-MM-DD]
 """
 import argparse, glob, json, os, re, datetime as dt
 
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 CHANNEL = os.environ.get("CHANNEL", "nghichamofficial")
 
 NC = os.path.join(ROOT, CHANNEL)

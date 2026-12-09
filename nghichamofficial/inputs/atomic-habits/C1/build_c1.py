@@ -2,7 +2,7 @@
 python3 nghichamofficial/inputs/atomic-habits/C1/build_c1.py"""
 import sys, pathlib, time, json
 HERE = pathlib.Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parents[3] / "workflows" / "render"))
+sys.path.insert(0, str(HERE.parents[3] / ".github" / "scripts" / "render"))
 from nc_render import render, GREEN, FOREST, MINT, CREAM, BRASS, WHITE
 N = 7
 def pg(i, dark=False, handle=False):

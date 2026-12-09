@@ -20,7 +20,7 @@ Mọi quy định về hình ảnh thương hiệu nằm ở đây: màu, font, 
 - Vàng đồng chỉ là một chấm nhỏ (≤ 2% diện tích): một lần mỗi video ở khoảnh khắc lật niềm tin; carousel đánh dấu đúng một mục quan trọng nhất; ngoài ra chỉ trong logo.
 
 ## 3. Font và chữ
-- Montserrat (file `workflows/render/fonts/Montserrat-VF.ttf`). Chữ nội dung 700; thân ≥ 48 px (video) / ≥ 42 px (carousel); tiêu đề video thường 78–120 px.
+- Montserrat (file `.github/scripts/render/fonts/Montserrat-VF.ttf`). Chữ nội dung 700; thân ≥ 48 px (video) / ≥ 42 px (carousel); tiêu đề video thường 78–120 px.
 - Màn hình đầu short và slide 1 carousel luôn nền xanh lá, chữ trắng. Không dùng nhãn chữ hoa nhỏ đầu slide (kiểu "CHECKLIST · LƯU LẠI").
 - Carousel ngắn: tiêu đề + 1–2 câu mỗi ý.
 

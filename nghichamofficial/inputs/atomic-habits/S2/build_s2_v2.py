@@ -3,7 +3,7 @@ one visual motif (the step) across all frames. FRAMES ONLY until owner approves;
 Run from repo root: python3 nghichamofficial/inputs/atomic-habits/S2/build_s2_v2.py"""
 import sys, pathlib, re, json
 HERE = pathlib.Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parents[3] / "workflows" / "render"))
+sys.path.insert(0, str(HERE.parents[3] / ".github" / "scripts" / "render"))
 from nc_render import render, GREEN, FOREST, MINT, CREAM, BRASS, WHITE
 
 # (id, voice-over = subtitle)

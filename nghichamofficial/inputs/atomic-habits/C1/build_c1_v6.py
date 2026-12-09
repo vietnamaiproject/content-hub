@@ -2,7 +2,7 @@
 Run from repo root: python3 nghichamofficial/inputs/atomic-habits/C1/build_c1_v6.py"""
 import sys, pathlib, time, json
 HERE = pathlib.Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE.parents[3] / "workflows" / "render"))
+sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE.parents[3] / ".github" / "scripts" / "render"))
 from nc_render import render, GREEN, FOREST, MINT, CREAM, WHITE
 from build_c1_v5 import pg, P, CAL, SHRINK, CAUSES, CHAIN, STAIRS, DOTS, BOOKMARK, BUBBLE
 

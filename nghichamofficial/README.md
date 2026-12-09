@@ -10,4 +10,4 @@
 | `inputs/<chiến dịch>/` | Mỗi chiến dịch một thư mục (hiện có `atomic-habits/`). `_campaign/` là tài liệu chiến dịch (campaign, angle library, concept ưu tiên); `C1`, `S3`… là hồ sơ từng bài (brief, script, ảnh nền, script dựng, bản nháp). |
 | `contents/` | Thành phẩm đã duyệt để đăng, mỗi bài một thư mục `YYYY-MM-DD-ten-ngan/` theo ngày đăng (video/slide, caption, `post.json`, `status.json`). Không đổi tên thư mục này: Buffer và workflow đọc video theo đường dẫn. `_stats/` là số liệu do bot ghi. |
 
-Quy tắc chỉ nằm ở hai file trong `instructions/`; các tài liệu khác là chiến lược, hồ sơ hay lịch sử. Script dùng chung ở `../workflows/`.
+Quy tắc chỉ nằm ở hai file trong `instructions/`; các tài liệu khác là chiến lược, hồ sơ hay lịch sử. Script dùng chung ở `../.github/scripts/`.

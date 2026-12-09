@@ -3,7 +3,7 @@ Run from repo root: python3 -I nghichamofficial/inputs/atomic-habits/S3/build_s3
 Backgrounds are cropped 45/80 px (white borders / slivers from the generator) then rescaled to 1080x1920."""
 import sys, pathlib, base64, io
 HERE = pathlib.Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parents[3] / "workflows" / "render"))
+sys.path.insert(0, str(HERE.parents[3] / ".github" / "scripts" / "render"))
 from nc_render import render, FOREST, CREAM, WHITE, MINT, GREEN
 from PIL import Image
 

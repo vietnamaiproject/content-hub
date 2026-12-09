@@ -21,7 +21,7 @@ API = "https://graph.facebook.com/v27.0"
 PAGE_ID = "1512567828603978"
 IG_ID = "17841411439927116"
 CHANNEL = os.environ.get("CHANNEL", "nghichamofficial")
-ROOT = Path(__file__).resolve().parents[2] / CHANNEL / "contents"
+ROOT = Path(__file__).resolve().parents[3] / CHANNEL / "contents"
 MODE = os.environ.get("MODE", "check")
 SECRET = os.environ.get("META_LONG_TOKEN", "").strip()
 

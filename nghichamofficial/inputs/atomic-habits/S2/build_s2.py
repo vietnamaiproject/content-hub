@@ -5,7 +5,7 @@ Run from repo root:  python3 nghichamofficial/inputs/atomic-habits/S2/build_s2.p
 """
 import sys, pathlib, json, time, re
 HERE = pathlib.Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parents[3] / "workflows" / "render"))
+sys.path.insert(0, str(HERE.parents[3] / ".github" / "scripts" / "render"))
 from nc_render import render, video, GREEN, FOREST, MINT, CREAM, BRASS, WHITE
 
 HOOK = {"X": "Bạn không lười. Việc đầu tiên quá lớn.", "Y": "Mở laptop rồi, sao vẫn chưa làm?"}

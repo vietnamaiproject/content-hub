@@ -35,7 +35,7 @@ jobs:
         env:
           META_LONG_TOKEN: ${{ secrets.META_LONG_TOKEN }}
           MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || 'publish' }}
-        run: python workflows/publish/publish_meta.py
+        run: python .github/scripts/publish/publish_meta.py
 
       - name: Commit status files
         run: |
