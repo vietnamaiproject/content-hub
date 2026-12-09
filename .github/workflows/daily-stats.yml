@@ -2,7 +2,7 @@ name: Daily stats + dashboard (chỉ đọc)
 
 on:
   schedule:
-    - cron: "0 1,8,13 * * *"   # 08:00, 15:00, 20:00 GMT+7 (GitHub có thể trễ vài phút)
+    - cron: "0 1,5,8,13,16 * * *"   # 08:00, 12:00, 15:00, 20:00, 23:00 GMT+7 (GitHub có thể trễ vài phút)
   workflow_dispatch:
 
 permissions:
