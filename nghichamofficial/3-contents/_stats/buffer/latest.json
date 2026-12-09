@@ -2,6 +2,110 @@
  "edges": [
   {
    "node": {
+    "id": "6b190636485da12a24033a4a",
+    "status": "scheduled",
+    "channelService": "tiktok",
+    "sentAt": null,
+    "dueAt": "2026-12-11T04:30:00.000Z",
+    "text": "\"Tuần sau mình sẽ tập\" nghe thì ổn, nhưng nó chưa nói rõ khi nào, ở đâu. Đôi khi, chỉ cần viết lại kế hoạch cụ thể hơn một chút.\nBạn lướt xem công thức một câu nhé 👉\n\nLưu bài lại để điền kế hoạch tuần này. Còn bạn, tuần này bạn định làm gì, lúc nào, ở đâu? Kể Nghĩ Chậm nghe ở bình luận nhé.\n#nghicham #phattrienbanthan #thoiquen #kehoach #atomichabits #giaiquyettrihoan",
+    "externalLink": null,
+    "metricsUpdatedAt": "2026-12-09T07:41:42.386Z",
+    "assets": [
+     {
+      "source": "https://raw.githubusercontent.com/vietnamaiproject/content-hub/main/nghichamofficial/3-contents/2026-12-11-tuan-sau-minh-se-tap/slide_01.jpg"
+     },
+     {
+      "source": "https://raw.githubusercontent.com/vietnamaiproject/content-hub/main/nghichamofficial/3-contents/2026-12-11-tuan-sau-minh-se-tap/slide_02.jpg"
+     },
+     {
+      "source": "https://raw.githubusercontent.com/vietnamaiproject/content-hub/main/nghichamofficial/3-contents/2026-12-11-tuan-sau-minh-se-tap/slide_03.jpg"
+     },
+     {
+      "source": "https://raw.githubusercontent.com/vietnamaiproject/content-hub/main/nghichamofficial/3-contents/2026-12-11-tuan-sau-minh-se-tap/slide_04.jpg"
+     },
+     {
+      "source": "https://raw.githubusercontent.com/vietnamaiproject/content-hub/main/nghichamofficial/3-contents/2026-12-11-tuan-sau-minh-se-tap/slide_05.jpg"
+     },
+     {
+      "source": "https://raw.githubusercontent.com/vietnamaiproject/content-hub/main/nghichamofficial/3-contents/2026-12-11-tuan-sau-minh-se-tap/slide_06.jpg"
+     },
+     {
+      "source": "https://raw.githubusercontent.com/vietnamaiproject/content-hub/main/nghichamofficial/3-contents/2026-12-11-tuan-sau-minh-se-tap/slide_07.jpg"
+     }
+    ],
+    "metrics": [
+     {
+      "type": "reactions",
+      "value": 0
+     },
+     {
+      "type": "comments",
+      "value": 0
+     },
+     {
+      "type": "engagementRate",
+      "value": 0
+     },
+     {
+      "type": "views",
+      "value": 0
+     },
+     {
+      "type": "shares",
+      "value": 0
+     },
+     {
+      "type": "reach",
+      "value": 0
+     },
+     {
+      "type": "totalTimeWatched",
+      "value": 0
+     },
+     {
+      "type": "averageTimeWatched",
+      "value": 0
+     }
+    ]
+   }
+  },
+  {
+   "node": {
+    "id": "6b1906353b428e50b404f7f4",
+    "status": "scheduled",
+    "channelService": "youtube",
+    "sentAt": null,
+    "dueAt": "2026-12-11T04:30:00.000Z",
+    "text": "\"Tuần sau mình sẽ tập\" nghe thì ổn, nhưng nó chưa nói rõ khi nào, ở đâu. Đôi khi, chỉ cần viết lại kế hoạch cụ thể hơn một chút.\nXem công thức một câu trong video nhé.\n\nCòn bạn, tuần này bạn định làm gì, lúc nào, ở đâu? Kể Nghĩ Chậm nghe ở bình luận nhé.\n#nghicham #phattrienbanthan #thoiquen #kehoach #atomichabits #giaiquyettrihoan #shorts",
+    "externalLink": null,
+    "metricsUpdatedAt": "2026-12-09T07:41:41.423Z",
+    "assets": [
+     {
+      "source": "https://raw.githubusercontent.com/vietnamaiproject/content-hub/main/nghichamofficial/3-contents/2026-12-11-tuan-sau-minh-se-tap/short_9x16.mp4"
+     }
+    ],
+    "metrics": [
+     {
+      "type": "reactions",
+      "value": 0
+     },
+     {
+      "type": "comments",
+      "value": 0
+     },
+     {
+      "type": "engagementRate",
+      "value": 0
+     },
+     {
+      "type": "views",
+      "value": 0
+     }
+    ]
+   }
+  },
+  {
+   "node": {
     "id": "6b18c9129deff8d778e0738e",
     "status": "scheduled",
     "channelService": "tiktok",
@@ -409,7 +513,7 @@
     "dueAt": "2026-12-09T04:30:00.000Z",
     "text": "Lỡ quên một ngày chưa phải là thất bại. Điều đáng lo là bỏ luôn những ngày sau đó.\nLần tới lỡ nhịp, bạn lướt xem 4 cách sau nhé 👉\n\nLưu bài lại để dùng khi cần. Còn bạn, lần gần nhất bạn quên là thói quen gì? Kể Nghĩ Chậm nghe ở bình luận nhé.\n#nghicham #phattrienbanthan #thoiquen #xaydungthoiquen #atomichabits #kyluat",
     "externalLink": "https://tiktok.com/@nghichamofficial/video/7717156943118290184",
-    "metricsUpdatedAt": "2026-12-08T00:59:15.830Z",
+    "metricsUpdatedAt": "2026-12-09T07:58:36.979Z",
     "assets": [
      {
       "source": "https://buffer-updates-media-backfill-bucket.s3.amazonaws.com/6b166aa54955a120a0963dd6/6b1682b45ead0a865d4267eb/6b1756638146f41ca3b325a4_photo.jpg"
@@ -436,7 +540,7 @@
     "metrics": [
      {
       "type": "reactions",
-      "value": 0
+      "value": 21
      },
      {
       "type": "comments",
@@ -444,11 +548,11 @@
      },
      {
       "type": "engagementRate",
-      "value": 0
+      "value": 5.37
      },
      {
       "type": "views",
-      "value": 0
+      "value": 391
      },
      {
       "type": "shares",
@@ -460,11 +564,11 @@
      },
      {
       "type": "totalTimeWatched",
-      "value": 0
+      "value": 80.88
      },
      {
       "type": "averageTimeWatched",
-      "value": 0
+      "value": 9
      }
     ]
    }
@@ -478,7 +582,7 @@
     "dueAt": "2026-12-08T14:30:00.000Z",
     "text": "Bạn có thật sự lười, hay chỉ ngại việc quá nặng?\n\nThử quy tắc 2 phút: chọn một việc, làm phần nhỏ nhất của nó trong 2 phút.\n• Muốn tập chạy: đi bộ vài bước\n• Muốn học điều mới: nghe một phần bài học\n• Muốn dọn nhà: lau một chiếc bàn\n\nĐây là một mẹo hình thành thói quen của James Clear, tác giả cuốn Atomic Habits.\n\nBước 2 phút của bạn là gì? Kể mình nghe ở bình luận nhé.\n\n#nghicham #thoiquen #atomichabits #phattrienbanthan",
     "externalLink": "https://tiktok.com/@nghichamofficial/video/7716940703561010452",
-    "metricsUpdatedAt": "2026-12-07T16:30:04.993Z",
+    "metricsUpdatedAt": "2026-12-09T07:58:36.979Z",
     "assets": [
      {
       "source": "https://buffer-updates-media-backfill-bucket.s3.amazonaws.com/6b166aa54955a120a0963dd6/6b1682b45ead0a865d4267eb/6b16df0ccde26374dda872e1_video.mp4"
@@ -487,23 +591,23 @@
     "metrics": [
      {
       "type": "reactions",
-      "value": 0
+      "value": 18
      },
      {
       "type": "comments",
-      "value": 0
+      "value": 1
      },
      {
       "type": "engagementRate",
-      "value": 0
+      "value": 4.44
      },
      {
       "type": "views",
-      "value": 0
+      "value": 450
      },
      {
       "type": "shares",
-      "value": 0
+      "value": 1
      },
      {
       "type": "reach",
@@ -511,11 +615,11 @@
      },
      {
       "type": "totalTimeWatched",
-      "value": 0
+      "value": 40.25
      },
      {
       "type": "averageTimeWatched",
-      "value": 0
+      "value": 4.11
      }
     ]
    }

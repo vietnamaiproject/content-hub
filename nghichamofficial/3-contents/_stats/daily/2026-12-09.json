@@ -1,7 +1,7 @@
 {
  "date": "2026-12-09",
- "collected_at": "2026-12-09T13:38+07:00",
- "meta_collected_at": "2026-12-09T13:38:16+07:00",
+ "collected_at": "2026-12-09T16:51+07:00",
+ "meta_collected_at": "2026-12-09T16:51:02+07:00",
  "channels": {
   "facebook": {
    "followers": 0,
@@ -62,6 +62,13 @@
    "made": "2026-12-11",
    "hook": "BỎ CUỘC SAU 3 NGÀY? THỬ KẾ HOẠCH DỰ PHÒNG",
    "companies": "BỎ CUỘC SAU 3 NGÀY? THỬ KẾ HOẠCH DỰ PHÒNG"
+  },
+  {
+   "case": "2026-12-11-tuan-sau-minh-se-tap",
+   "label": "\"Tuần sau mình sẽ tập\" nghe thì ổn, nhưng nó chư…",
+   "made": "2026-12-11",
+   "hook": "\"Tuần sau mình sẽ tập\" nghe thì ổn, nhưng nó chưa nói rõ khi nào, ở đâu. Đôi khi, chỉ cần viết lại kế hoạch cụ thể hơn một chút.",
+   "companies": "\"Tuần sau mình sẽ tập\" nghe thì ổn, nhưng nó chưa nói rõ khi nào, ở đâu. Đôi khi, chỉ cần viết lại kế hoạch cụ thể hơn một chút."
   }
  ],
  "posts": [
@@ -88,15 +95,15 @@
    "post_id": "18103522187208128",
    "published_at": "2026-12-08T22:14+07:00",
    "url": "https://www.instagram.com/reel/DgsTPKVB5CX/",
-   "views": 76,
-   "reach": 65,
+   "views": 79,
+   "reach": 68,
    "likes": 2,
    "comments": 0,
    "shares": 0,
    "saves": 1,
    "ret3": null,
-   "avg_watch_s": 4.667,
-   "watch_min": 5.911816666666667,
+   "avg_watch_s": 4.541,
+   "watch_min": 5.980133333333334,
    "metrics_note": null
   },
   {
@@ -105,16 +112,16 @@
    "post_id": "6b16df0ccde26374dda872e1",
    "published_at": "2026-12-08T21:32+07:00",
    "url": "https://tiktok.com/@nghichamofficial/video/7716940703561010452",
-   "views": 0,
+   "views": 450,
    "reach": 0,
-   "likes": 0,
-   "comments": 0,
-   "shares": 0,
+   "likes": 18,
+   "comments": 1,
+   "shares": 1,
    "saves": null,
    "ret3": null,
-   "avg_watch_s": 0,
-   "watch_min": 0,
-   "metrics_at": "2026-12-07T23:30+07:00",
+   "avg_watch_s": 4.11,
+   "watch_min": 40.25,
+   "metrics_at": "2026-12-09T14:58+07:00",
    "metrics_note": null
   },
   {
@@ -123,7 +130,7 @@
    "post_id": "6b16df0bd2b93f464ce72192",
    "published_at": "2026-12-08T21:31+07:00",
    "url": "https://www.youtube.com/shorts/WLcs3oDnvVI",
-   "views": 12,
+   "views": 15,
    "reach": null,
    "likes": 1,
    "comments": 0,
@@ -132,7 +139,7 @@
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2026-12-09T13:38+07:00",
+   "metrics_at": "2026-12-09T16:51+07:00",
    "metrics_note": "số trực tiếp từ YouTube"
   },
   {
@@ -158,16 +165,16 @@
    "post_id": "6b1756638146f41ca3b325a4",
    "published_at": "2026-12-09T11:32+07:00",
    "url": "https://tiktok.com/@nghichamofficial/video/7717156943118290184",
-   "views": 0,
+   "views": 391,
    "reach": 0,
-   "likes": 0,
+   "likes": 21,
    "comments": 0,
    "shares": 0,
    "saves": null,
    "ret3": null,
-   "avg_watch_s": 0,
-   "watch_min": 0,
-   "metrics_at": "2026-12-08T07:59+07:00",
+   "avg_watch_s": 9,
+   "watch_min": 80.88,
+   "metrics_at": "2026-12-09T14:58+07:00",
    "metrics_note": null
   },
   {
@@ -176,7 +183,7 @@
    "post_id": "6b1758438146f41ca3b4978e",
    "published_at": "2026-12-09T11:30+07:00",
    "url": "https://www.youtube.com/shorts/AdFRVBUAG0I",
-   "views": 8,
+   "views": 225,
    "reach": null,
    "likes": 1,
    "comments": 0,
@@ -185,7 +192,7 @@
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2026-12-09T13:38+07:00",
+   "metrics_at": "2026-12-09T16:51+07:00",
    "metrics_note": "số trực tiếp từ YouTube"
   }
  ],
@@ -261,6 +268,30 @@
    "case": "2026-12-10-s3-dien-thoai-vong-lap",
    "platform": "instagram",
    "due": "2026-12-10T21:30+07:00",
+   "via": "API (GitHub)"
+  },
+  {
+   "case": "2026-12-11-tuan-sau-minh-se-tap",
+   "platform": "tiktok",
+   "due": "2026-12-11T11:30+07:00",
+   "via": "Buffer"
+  },
+  {
+   "case": "2026-12-11-tuan-sau-minh-se-tap",
+   "platform": "youtube",
+   "due": "2026-12-11T11:30+07:00",
+   "via": "Buffer"
+  },
+  {
+   "case": "2026-12-11-tuan-sau-minh-se-tap",
+   "platform": "facebook",
+   "due": "2026-12-11T11:30+07:00",
+   "via": "API (GitHub)"
+  },
+  {
+   "case": "2026-12-11-tuan-sau-minh-se-tap",
+   "platform": "instagram",
+   "due": "2026-12-11T11:30+07:00",
    "via": "API (GitHub)"
   },
   {
