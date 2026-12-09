@@ -2,6 +2,92 @@
  "edges": [
   {
    "node": {
+    "id": "6b1963dae73876e5f12c62eb",
+    "status": "scheduled",
+    "channelService": "tiktok",
+    "sentAt": null,
+    "dueAt": "2026-12-12T14:30:00.000Z",
+    "text": "1% MỖI NGÀY: ĐÚNG LÝ THUYẾT, SAI THỰC TẾ\n\nPhép tính 1% mỗi ngày của James Clear đúng về toán. Nhưng đời không chạy thẳng: có tuần bạn tiến nhanh, có tuần chỉ đứng yên. Không tiến đều không có nghĩa là bạn làm sai.\n\nĐây là cách nhìn của Nghĩ Chậm, không phải kết luận của sách.\n\nHôm nay bạn sẽ chọn việc nhỏ nào? Viết vào bình luận nhé, Nghĩ Chậm đọc hết!\n\nNguồn: James Clear, Atomic Habits.\n\n#nghicham #phattrienbanthan #thoiquen #atomichabits #tientunho",
+    "externalLink": null,
+    "metricsUpdatedAt": "2026-12-09T14:21:14.090Z",
+    "assets": [
+     {
+      "source": "https://raw.githubusercontent.com/vietnamaiproject/content-hub/main/nghichamofficial/3-contents/2026-12-12-s6-1-phan-tram/short_9x16.mp4"
+     }
+    ],
+    "metrics": [
+     {
+      "type": "reactions",
+      "value": 0
+     },
+     {
+      "type": "comments",
+      "value": 0
+     },
+     {
+      "type": "engagementRate",
+      "value": 0
+     },
+     {
+      "type": "views",
+      "value": 0
+     },
+     {
+      "type": "shares",
+      "value": 0
+     },
+     {
+      "type": "reach",
+      "value": 0
+     },
+     {
+      "type": "totalTimeWatched",
+      "value": 0
+     },
+     {
+      "type": "averageTimeWatched",
+      "value": 0
+     }
+    ]
+   }
+  },
+  {
+   "node": {
+    "id": "6b1963d93d4cbb6b7bdca296",
+    "status": "scheduled",
+    "channelService": "youtube",
+    "sentAt": null,
+    "dueAt": "2026-12-12T14:30:00.000Z",
+    "text": "1% MỖI NGÀY: ĐÚNG LÝ THUYẾT, SAI THỰC TẾ\n\nPhép tính 1% mỗi ngày của James Clear đúng về toán. Nhưng đời không chạy thẳng: có tuần bạn tiến nhanh, có tuần chỉ đứng yên. Không tiến đều không có nghĩa là bạn làm sai.\n\nĐây là cách nhìn của Nghĩ Chậm, không phải kết luận của sách.\n\nHôm nay bạn sẽ chọn việc nhỏ nào? Viết vào bình luận nhé, Nghĩ Chậm đọc hết!\n\nNguồn: James Clear, Atomic Habits.\n\n#nghicham #phattrienbanthan #thoiquen #atomichabits #tientunho #shorts",
+    "externalLink": null,
+    "metricsUpdatedAt": "2026-12-09T14:21:13.583Z",
+    "assets": [
+     {
+      "source": "https://raw.githubusercontent.com/vietnamaiproject/content-hub/main/nghichamofficial/3-contents/2026-12-12-s6-1-phan-tram/short_9x16.mp4"
+     }
+    ],
+    "metrics": [
+     {
+      "type": "reactions",
+      "value": 0
+     },
+     {
+      "type": "comments",
+      "value": 0
+     },
+     {
+      "type": "engagementRate",
+      "value": 0
+     },
+     {
+      "type": "views",
+      "value": 0
+     }
+    ]
+   }
+  },
+  {
+   "node": {
     "id": "6b190636485da12a24033a4a",
     "status": "scheduled",
     "channelService": "tiktok",
@@ -386,13 +472,13 @@
   {
    "node": {
     "id": "6b17658e8f7a00e624e384a7",
-    "status": "scheduled",
+    "status": "sent",
     "channelService": "youtube",
-    "sentAt": null,
+    "sentAt": "2026-12-09T14:03:06.305Z",
     "dueAt": "2026-12-09T14:00:00.000Z",
     "text": "MUA 3 KHÓA HỌC, SAO VẪN CHƯA GIỎI\n\nMua khóa học là bước chuẩn bị. Muốn giỏi lên, bạn vẫn phải thực hành.\n\nThử ngay: dành 2 phút nói 3 câu tiếng Anh về ngày hôm nay của bạn.\nXong rồi thì viết 3 câu đó vào bình luận nhé, Nghĩ Chậm đọc hết!\n\n#nghicham #phattrienbanthan #hoctienganh #tienganh #thoiquen #tuhoc #Shorts",
-    "externalLink": null,
-    "metricsUpdatedAt": "2026-12-08T02:03:58.166Z",
+    "externalLink": "https://www.youtube.com/shorts/zbael7urxXQ",
+    "metricsUpdatedAt": "2026-12-09T14:05:12.135Z",
     "assets": [
      {
       "source": "https://raw.githubusercontent.com/vietnamaiproject/content-hub/main/nghichamofficial/3-contents/2026-12-09-s5-ba-khoa-tieng-anh/short_9x16.mp4"
@@ -421,16 +507,16 @@
   {
    "node": {
     "id": "6b17658d8f7a00e624e38462",
-    "status": "scheduled",
+    "status": "sent",
     "channelService": "tiktok",
-    "sentAt": null,
+    "sentAt": "2026-12-09T14:04:57.105Z",
     "dueAt": "2026-12-09T14:00:00.000Z",
     "text": "MUA 3 KHÓA HỌC, SAO VẪN CHƯA GIỎI\n\nMua khóa học là bước chuẩn bị. Muốn giỏi lên, bạn vẫn phải thực hành.\n\nThử ngay: dành 2 phút nói 3 câu tiếng Anh về ngày hôm nay của bạn.\nXong rồi thì viết 3 câu đó vào bình luận nhé, Nghĩ Chậm đọc hết!\n\n#nghicham #phattrienbanthan #hoctienganh #tienganh #thoiquen #tuhoc",
-    "externalLink": null,
+    "externalLink": "https://tiktok.com/@nghichamofficial/video/7717304741113384244",
     "metricsUpdatedAt": "2026-12-08T02:03:57.563Z",
     "assets": [
      {
-      "source": "https://raw.githubusercontent.com/vietnamaiproject/content-hub/main/nghichamofficial/3-contents/2026-12-09-s5-ba-khoa-tieng-anh/short_9x16.mp4"
+      "source": "https://buffer-updates-media-backfill-bucket.s3.amazonaws.com/6b166aa54955a120a0963dd6/6b1682b45ead0a865d4267eb/6b17658d8f7a00e624e38462_video.mp4"
      }
     ],
     "metrics": [
@@ -478,7 +564,7 @@
     "dueAt": "2026-12-09T04:30:00.000Z",
     "text": "Lỡ quên một ngày chưa phải là thất bại. Điều đáng lo là bỏ luôn những ngày sau đó.\nLần tới lỡ nhịp, bạn xem 4 cách trong video nhé.\n\nCòn bạn, lần gần nhất bạn quên là thói quen gì? Kể Nghĩ Chậm nghe ở bình luận nhé.\n#nghicham #phattrienbanthan #thoiquen #xaydungthoiquen #atomichabits #kyluat",
     "externalLink": "https://www.youtube.com/shorts/AdFRVBUAG0I",
-    "metricsUpdatedAt": "2026-12-09T04:31:55.689Z",
+    "metricsUpdatedAt": "2026-12-09T13:37:24.142Z",
     "assets": [
      {
       "source": "https://raw.githubusercontent.com/vietnamaiproject/content-hub/main/nghichamofficial/contents/2026-12-09-c1-lo-quen-1-ngay/short_9x16.mp4"
@@ -487,7 +573,7 @@
     "metrics": [
      {
       "type": "reactions",
-      "value": 0
+      "value": 1
      },
      {
       "type": "comments",
@@ -495,11 +581,11 @@
      },
      {
       "type": "engagementRate",
-      "value": 0
+      "value": 0.39
      },
      {
       "type": "views",
-      "value": 0
+      "value": 255
      }
     ]
    }
@@ -633,7 +719,7 @@
     "dueAt": "2026-12-08T14:30:00.000Z",
     "text": "Bạn có thật sự lười, hay chỉ ngại việc quá nặng?\n\nThử quy tắc 2 phút: chọn một việc, làm phần nhỏ nhất của nó trong 2 phút.\n• Muốn tập chạy: đi bộ vài bước\n• Muốn học điều mới: nghe một phần bài học\n• Muốn dọn nhà: lau một chiếc bàn\n\nĐây là một mẹo hình thành thói quen của James Clear, tác giả cuốn Atomic Habits.\n\nBước 2 phút của bạn là gì? Kể mình nghe ở bình luận nhé.\n\n#nghicham #thoiquen #atomichabits #phattrienbanthan #Shorts",
     "externalLink": "https://www.youtube.com/shorts/WLcs3oDnvVI",
-    "metricsUpdatedAt": "2026-12-08T14:32:58.830Z",
+    "metricsUpdatedAt": "2026-12-09T13:37:24.142Z",
     "assets": [
      {
       "source": "https://raw.githubusercontent.com/vietnamaiproject/content-hub/main/nghichamofficial/contents/2026-12-08-s2-quy-tac-2-phut/short_9x16.mp4"
@@ -642,7 +728,7 @@
     "metrics": [
      {
       "type": "reactions",
-      "value": 0
+      "value": 1
      },
      {
       "type": "comments",
@@ -650,11 +736,11 @@
      },
      {
       "type": "engagementRate",
-      "value": 0
+      "value": 4.17
      },
      {
       "type": "views",
-      "value": 0
+      "value": 24
      }
     ]
    }

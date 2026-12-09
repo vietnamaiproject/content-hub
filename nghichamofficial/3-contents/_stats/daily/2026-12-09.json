@@ -1,14 +1,14 @@
 {
  "date": "2026-12-09",
- "collected_at": "2026-12-09T16:51+07:00",
- "meta_collected_at": "2026-12-09T16:51:02+07:00",
+ "collected_at": "2026-12-09T21:53+07:00",
+ "meta_collected_at": "2026-12-09T21:53:22+07:00",
  "channels": {
   "facebook": {
-   "followers": 0,
+   "followers": null,
    "url": "https://www.facebook.com/profile.php?id=1512567828603978"
   },
   "instagram": {
-   "followers": 1,
+   "followers": null,
    "url": "https://www.instagram.com/nghichamofficial/"
   },
   "youtube": {
@@ -69,43 +69,16 @@
    "made": "2026-12-11",
    "hook": "\"Tuần sau mình sẽ tập\" nghe thì ổn, nhưng nó chưa nói rõ khi nào, ở đâu. Đôi khi, chỉ cần viết lại kế hoạch cụ thể hơn một chút.",
    "companies": "\"Tuần sau mình sẽ tập\" nghe thì ổn, nhưng nó chưa nói rõ khi nào, ở đâu. Đôi khi, chỉ cần viết lại kế hoạch cụ thể hơn một chút."
+  },
+  {
+   "case": "2026-12-12-s6-1-phan-tram",
+   "label": "1% MỖI NGÀY: ĐÚNG LÝ THUYẾT, SAI THỰC TẾ",
+   "made": "2026-12-12",
+   "hook": "1% MỖI NGÀY: ĐÚNG LÝ THUYẾT, SAI THỰC TẾ",
+   "companies": "1% MỖI NGÀY: ĐÚNG LÝ THUYẾT, SAI THỰC TẾ"
   }
  ],
  "posts": [
-  {
-   "platform": "facebook",
-   "case": "2026-12-08-s2-quy-tac-2-phut",
-   "post_id": "1187998913637767",
-   "published_at": "2026-12-08T22:43+07:00",
-   "url": "https://www.facebook.com/reel/1187998913637767/",
-   "views": 213,
-   "reach": null,
-   "likes": 2,
-   "comments": 0,
-   "shares": 0,
-   "saves": null,
-   "ret3": 0.6,
-   "avg_watch_s": 2.485,
-   "watch_min": 8.532833333333333,
-   "metrics_note": null
-  },
-  {
-   "platform": "instagram",
-   "case": "2026-12-08-s2-quy-tac-2-phut",
-   "post_id": "18103522187208128",
-   "published_at": "2026-12-08T22:14+07:00",
-   "url": "https://www.instagram.com/reel/DgsTPKVB5CX/",
-   "views": 79,
-   "reach": 68,
-   "likes": 2,
-   "comments": 0,
-   "shares": 0,
-   "saves": 1,
-   "ret3": null,
-   "avg_watch_s": 4.541,
-   "watch_min": 5.980133333333334,
-   "metrics_note": null
-  },
   {
    "platform": "tiktok",
    "case": "2026-12-08-s2-quy-tac-2-phut",
@@ -139,25 +112,8 @@
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2026-12-09T16:51+07:00",
+   "metrics_at": "2026-12-09T21:53+07:00",
    "metrics_note": "số trực tiếp từ YouTube"
-  },
-  {
-   "platform": "instagram",
-   "case": "2026-12-09-c1-lo-quen-1-ngay",
-   "post_id": "18076518935780850",
-   "published_at": "2026-12-09T11:34+07:00",
-   "url": "https://www.instagram.com/p/Dgtu4EwmnGG/",
-   "views": 0,
-   "reach": 0,
-   "likes": 0,
-   "comments": 0,
-   "shares": 0,
-   "saves": 0,
-   "ret3": null,
-   "avg_watch_s": null,
-   "watch_min": null,
-   "metrics_note": null
   },
   {
    "platform": "tiktok",
@@ -183,7 +139,7 @@
    "post_id": "6b1758438146f41ca3b4978e",
    "published_at": "2026-12-09T11:30+07:00",
    "url": "https://www.youtube.com/shorts/AdFRVBUAG0I",
-   "views": 225,
+   "views": 283,
    "reach": null,
    "likes": 1,
    "comments": 0,
@@ -192,32 +148,53 @@
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2026-12-09T16:51+07:00",
+   "metrics_at": "2026-12-09T21:53+07:00",
+   "metrics_note": "số trực tiếp từ YouTube"
+  },
+  {
+   "platform": "tiktok",
+   "case": "2026-12-09-s5-ba-khoa-tieng-anh",
+   "post_id": "6b17658d8f7a00e624e38462",
+   "published_at": "2026-12-09T21:04+07:00",
+   "url": "https://tiktok.com/@nghichamofficial/video/7717304741113384244",
+   "views": 0,
+   "reach": 0,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "saves": null,
+   "ret3": null,
+   "avg_watch_s": 0,
+   "watch_min": 0,
+   "metrics_at": "2026-12-08T09:03+07:00",
+   "metrics_note": null
+  },
+  {
+   "platform": "youtube",
+   "case": "2026-12-09-s5-ba-khoa-tieng-anh",
+   "post_id": "6b17658e8f7a00e624e384a7",
+   "published_at": "2026-12-09T21:03+07:00",
+   "url": "https://www.youtube.com/shorts/zbael7urxXQ",
+   "views": 0,
+   "reach": null,
+   "likes": 0,
+   "comments": 0,
+   "shares": null,
+   "saves": null,
+   "ret3": null,
+   "avg_watch_s": null,
+   "watch_min": null,
+   "metrics_at": "2026-12-09T21:53+07:00",
    "metrics_note": "số trực tiếp từ YouTube"
   }
  ],
- "alerts": [],
+ "alerts": [
+  "Lỗi đọc facebook: 400 200: API access blocked.",
+  "Lỗi đọc instagram: 400 200: API access blocked."
+ ],
  "schedule": [
   {
    "case": "2026-12-09-s5-ba-khoa-tieng-anh",
-   "platform": "youtube",
-   "due": "2026-12-09T21:00+07:00",
-   "via": "Buffer"
-  },
-  {
-   "case": "2026-12-09-s5-ba-khoa-tieng-anh",
-   "platform": "tiktok",
-   "due": "2026-12-09T21:00+07:00",
-   "via": "Buffer"
-  },
-  {
-   "case": "2026-12-09-s5-ba-khoa-tieng-anh",
-   "platform": "facebook",
-   "due": "2026-12-09T21:00+07:00",
-   "via": "API (GitHub)"
-  },
-  {
-   "case": "2026-12-09-s5-ba-khoa-tieng-anh",
    "platform": "instagram",
    "due": "2026-12-09T21:00+07:00",
    "via": "API (GitHub)"
@@ -316,6 +293,30 @@
    "case": "2026-12-11-s1-vi-sao-bo-cuoc",
    "platform": "instagram",
    "due": "2026-12-11T21:30+07:00",
+   "via": "API (GitHub)"
+  },
+  {
+   "case": "2026-12-12-s6-1-phan-tram",
+   "platform": "tiktok",
+   "due": "2026-12-12T21:30+07:00",
+   "via": "Buffer"
+  },
+  {
+   "case": "2026-12-12-s6-1-phan-tram",
+   "platform": "youtube",
+   "due": "2026-12-12T21:30+07:00",
+   "via": "Buffer"
+  },
+  {
+   "case": "2026-12-12-s6-1-phan-tram",
+   "platform": "facebook",
+   "due": "2026-12-12T21:30+07:00",
+   "via": "API (GitHub)"
+  },
+  {
+   "case": "2026-12-12-s6-1-phan-tram",
+   "platform": "instagram",
+   "due": "2026-12-12T21:30+07:00",
    "via": "API (GitHub)"
   }
  ]
