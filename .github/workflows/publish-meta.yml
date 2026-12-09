@@ -2,7 +2,7 @@ name: Publish to Facebook and Instagram
 
 on:
   schedule:
-    - cron: "5 * * * *"        # hourly; GitHub may delay it, Facebook posts are scheduled ahead so this is safe
+    - cron: "*/15 * * * *"      # every 15 min (GitHub delays cron runs, so Instagram posts go out closer to the scheduled time; Facebook is scheduled ahead)
   workflow_dispatch:
     inputs:
       mode:
