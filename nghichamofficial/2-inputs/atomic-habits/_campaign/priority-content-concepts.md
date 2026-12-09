@@ -29,7 +29,7 @@ Các dòng đánh dấu *(sửa sau audit)* khác với bản Phase 2 đầu ti�
 
 **Ra khỏi danh sách:** A29 (3,60, "trống rỗng": hiện tượng cảm xúc, nằm sát sức khỏe tinh thần, sách không giải thích) chuyển sang reserve. **Dự bị:** A23 (3,80; lớp ứng dụng, dùng trong chuỗi "hệ thống cho…" về sau) và A11 (3,70).
 
-**Hai ô thử nghiệm ngoài 5 short:** P4 và P5 mỗi pillar chiếm 15% nhưng không có short nào trong S1–S5. Thêm **T1 = A31** (P5) và **T2 = A26** (P4) làm short thử, để các giả thuyết về P4 và P5 có dữ liệu. Tổng 30 ngày đầu: 5 short chính + 2 short thử, 3 carousel, tối đa 1 video dài (L1) sau cổng ngày 14.
+**Hai ô thử nghiệm ngoài 5 short:** P4 và P5 mỗi pillar chiếm 15% nhưng không có short nào trong S1–S5. Thêm **S6 = A31** (P5) và **S7 = A26** (P4) làm short thử, để các giả thuyết về P4 và P5 có dữ liệu. Tổng 30 ngày đầu: 5 short chính + 2 short thử, 3 carousel, tối đa 1 video dài (L1) sau cổng ngày 14.
 
 ---
 
@@ -44,7 +44,7 @@ Các dòng đánh dấu *(sửa sau audit)* khác với bản Phase 2 đầu ti�
 | **Việc làm ngay** *(mới, để các short không trùng lời khuyên)* | Viết bản tối thiểu của việc bạn định làm cho ngày bạn mệt nhất | Chọn một việc, thu nhỏ còn 2 phút, gắn vào một thói quen có sẵn | Đặt điện thoại ra khỏi tầm tay trong một khung giờ | Đổi câu hỏi từ "bao nhiêu ngày" sang "tuần này mình lặp lại mấy lần" | Đặt giới hạn thời gian chuẩn bị, rồi làm bản thô đầu tiên |
 | **Kiểu kể (gợi ý, Phase 3 chốt)** | Problem–Solution | Reframe (lật niềm tin) | Giải thích hành vi, kể bằng cảnh | Myth check (phá huyền thoại có nguồn) | Gương soi, tự giễu có chừng mực |
 | **Giải quyết** | Bỏ cuộc giữa chừng | Không bắt đầu được | Lướt điện thoại vô thức | Kỳ vọng sai, nản sớm | Ôm khóa học, sách, kế hoạch mà không làm |
-| **Lý do sản xuất** | Nỗi đau phổ biến; điểm Re giờ là 3 vì Phase 1 chưa có dữ liệu nhu cầu | Đã có bản dựng, chỉ thay hook; Re 4 | Chủ đề điện thoại có tín hiệu nhu cầu (924K), Re 4 | Nguồn kiểm chứng tốt nhất (bài gốc đã đối chiếu); dùng thử H2; Tier 2 | Khác biệt cao nhưng chưa tìm riêng chủ đề; Re 4 |
+| **Lý do sản xuất** | Nỗi đau phổ biến; điểm Re giờ là 3 vì Phase 1 chưa có dữ liệu nhu cầu | Đã có bản dựng, chỉ thay hook; Re 4 | Chủ đề điện thoại có tín hiệu nhu cầu (924K), Re 4 | Nguồn kiểm chứng tốt nhất (bài gốc đã đối chiếu); Tier 2 | Khác biệt cao nhưng chưa tìm riêng chủ đề; Re 4 |
 | **Khác biệt** | Kết thúc bằng một việc cụ thể thay vì lời động viên | Ví dụ Việt, không dùng con số 37 | Tháo cơ chế từng bước, không gọi là "nghiện" | Chưa thấy trong mẫu 40 video (chưa tìm riêng) | Chưa thấy trong mẫu 40 video (chưa tìm riêng) |
 | **Format** | Short 35–45 giây, typography + motion | Short 35–45 giây | Short 30–40 giây, cảnh điện thoại minh họa | Short 30–40 giây, infographic | Short 35–45 giây |
 
@@ -80,6 +80,6 @@ Các dòng đánh dấu *(sửa sau audit)* khác với bản Phase 2 đầu ti�
 | **Kiểu kể (gợi ý)** | Người xem là nhân vật chính, đi theo dòng thời gian | Một buổi tối, nhìn không gian | Điều tra ba con số, mỗi con số một chương |
 | **Format** | 15–20 phút, chương theo lý do | 15–20 phút, kể theo một buổi tối | 18–25 phút, dạng kiểm tra con số |
 
-**Thứ tự đề xuất:** L1 trước. L3 chỉ làm sau khi T1 (A31) và S4 (A17) cho tín hiệu về góc phản biện (xem [content-testing-plan.md](../../strategy/content-testing-plan.md)).
+**Thứ tự đề xuất:** L1 trước. L3 chỉ làm sau khi S6 (A31) và S4 (A17) cho tín hiệu về góc phản biện (xem content-testing-plan.md (đã bỏ)).
 
 **Khác nhau giữa các video dài:** L1 và L2 từng cùng mở bằng một nhân vật hư cấu; đã đổi L1 sang dòng thời gian ngôi "bạn". Nhân vật hư cấu, nếu dùng, phải ghi rõ là hư cấu.

@@ -1,7 +1,7 @@
 # Phase 3 · 03 · YouTube Long-form Playbook · Nghĩ Chậm
 
 Đầu vào: L1–L3 trong [priority-content-concepts.md](../../atomic-habits/_campaign/priority-content-concepts.md), sổ claim trong [phase-2-final-audit.md](../phase-2-final-audit.md), [00-platform-specifications.md](00-platform-specifications.md).
-Không phải script. **Chỉ làm video dài sau cổng ngày 14**; L1 trước, L3 chỉ sau khi T1 và S4 cho tín hiệu về góc phản biện.
+Không phải script. **Chỉ làm video dài sau cổng ngày 14**; L1 trước, L3 chỉ sau khi S6 và S4 cho tín hiệu về góc phản biện.
 
 ## 1. Vai trò và rủi ro
 

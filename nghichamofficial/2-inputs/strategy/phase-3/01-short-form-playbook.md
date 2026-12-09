@@ -1,6 +1,8 @@
 # Phase 3 · 01 · Short-form Video Playbook · Nghĩ Chậm
 
-Đầu vào: [priority-content-concepts.md](../../atomic-habits/_campaign/priority-content-concepts.md), [content-testing-plan.md](../content-testing-plan.md), [phase-2-final-audit.md](../phase-2-final-audit.md) (sổ claim, mục 2.2c), [00-platform-specifications.md](00-platform-specifications.md).
+> **Ghi chú 09/12/2026:** đã bỏ cổng G0 (brand guideline là chuẩn, quy trình còn G1–G5), bỏ A/B testing và các giả thuyết H1a/H1b/H2–H6 (không còn kế hoạch thử nghiệm; hai file testing plan đã xóa), và đổi nhãn T1/T2 thành S6/S7. Phần dưới là hồ sơ lịch sử của giai đoạn lập kế hoạch: các nhắc tới G0, H… chỉ còn giá trị tham khảo. Quy tắc đang dùng nằm ở `1-instructions/`.
+
+Đầu vào: [priority-content-concepts.md](../../atomic-habits/_campaign/priority-content-concepts.md), content-testing-plan.md (đã bỏ), [phase-2-final-audit.md](../phase-2-final-audit.md) (sổ claim, mục 2.2c), [00-platform-specifications.md](00-platform-specifications.md).
 **Đây là tiêu chuẩn vận hành, không phải script.** Ví dụ chỉ ở mức dòng hook minh họa và beat; script hoàn chỉnh thuộc Phase 5.
 Mốc thời gian trong beat sheet là **khoảng điểm xuất phát**, tính theo nhịp đọc ~3,6 âm tiết/giây trong `build.py` (giả định chưa kiểm chứng; tính lại khi chốt giọng ở G3).
 
@@ -36,8 +38,8 @@ Gán kiểu cho 7 nội dung của 30 ngày đầu (**đề xuất của Phase 3
 | S3 · A09 | Giải thích hành vi | giữ |
 | S4 · A17 | Myth check | giữ |
 | S5 · A08 | **Thí nghiệm 2 phút** | Phase 2 ghi "gương soi, tự giễu" (không thuộc 7 kiểu). Đưa về kiểu gần nhất; giữ giọng tự giễu có chừng mực làm *biến thể giọng* |
-| T1 · A31 | **Review công bằng** | mới (Phase 2 chưa gán) |
-| T2 · A26 | **Vi mô truyện** | mới (có nhân vật hư cấu, ghi rõ "hư cấu") |
+| S6 · A31 | **Review công bằng** | mới (Phase 2 chưa gán) |
+| S7 · A26 | **Vi mô truyện** | mới (có nhân vật hư cấu, ghi rõ "hư cấu") |
 
 Như vậy 7 nội dung phủ đủ 7 kiểu, đúng với yêu cầu thử nhiều cấu trúc, không biến kênh thành một khuôn.
 
@@ -119,7 +121,7 @@ Như vậy 7 nội dung phủ đủ 7 kiểu, đúng với yêu cầu thử nhi�
 - **Dùng khi:** chủ đề quan hệ/môi trường xã hội. **Nhân vật hư cấu phải ghi rõ "hư cấu"** trên màn hình và trong caption.
 - **Không dùng khi:** giả làm tâm sự thật; kể lại chuyện của một người có thật.
 - **Beat:** 0–3 một câu mở truyện · 3–25 ba khoảnh khắc (trước, giữa, sau) · 25–35 điều nhân vật nhận ra, **không kết luận thay người xem** · 35–45 một câu hỏi.
-- **Ví dụ (T2):** nhóm chat; nhân vật hư cấu không ghi tên thật; việc làm ngay: rời hoặc tắt một nhóm trong một tuần, thử và xem.
+- **Ví dụ (S7):** nhóm chat; nhân vật hư cấu không ghi tên thật; việc làm ngay: rời hoặc tắt một nhóm trong một tuần, thử và xem.
 - **Nhịp:** chậm, nhiều khoảng lặng; không dùng nhạc dồn dập.
 - **Lỗi:** giống tâm sự giả; kết luận về "người xung quanh độc hại"; dùng mẫu hình ảnh phổ biến của kênh kể chuyện khác.
 - **Claim:** nếu nói "môi trường xã hội ảnh hưởng thói quen", dùng cách nói của Clear, không số liệu.
@@ -128,7 +130,7 @@ Như vậy 7 nội dung phủ đủ 7 kiểu, đúng với yêu cầu thử nhi�
 - **Mục đích:** nói đúng và sai của một ý nổi tiếng.
 - **Dùng khi:** có ý nổi tiếng, được nhiều người trích. P5.
 - **Beat:** 0–3 ý đó là gì · 3–14 **đúng ở đâu** · 14–26 **giới hạn** · 26–38 dùng sao cho đúng · 38–45 khép.
-- **Ví dụ (T1):** "1%: đúng toán, sai đời." 1,01^365 ≈ 37,78 là phép nhân đúng; đó là **minh họa của Clear, không phải dự báo**. Nguồn phê bình của Phase 1 là blog thứ cấp: coi là suy luận của Nghĩ Chậm.
+- **Ví dụ (S6):** "1%: đúng toán, sai đời." 1,01^365 ≈ 37,78 là phép nhân đúng; đó là **minh họa của Clear, không phải dự báo**. Nguồn phê bình của Phase 1 là blog thứ cấp: coi là suy luận của Nghĩ Chậm.
 - **Nhịp:** hai cột (đúng/giới hạn) lặp cấu trúc; chấm vàng ở dòng "dùng sao cho đúng".
 - **CTA:** "Bạn đồng ý hay không? Viết lý do."
 - **Biến thể:** thứ tự đúng→giới hạn hay giới hạn→đúng.

@@ -19,7 +19,7 @@ Nền (màu) phủ kín khung. Quy tắc dưới đây chỉ áp cho vật thể
 - **Vùng hình chính (y 480–1100, x 90–990):** toàn bộ vật thể và ý chính nằm trong đây.
 - **Vùng phụ đề (y 1100–1480):** nền phẳng, không vật thể quan trọng, không chi tiết nhiễu; phụ đề (tối đa 2 dòng) đặt ở đây, đáy phụ đề cách đáy khung khoảng 440 px.
 - **440 px cuối (y 1480–1920):** để trống, nhường giao diện nền tảng (nút, tên kênh, caption).
-- **Màu và chấm vàng (theo G0):** chỉ dùng xanh lá #00704A, xanh rừng #1E3932, bạc hà #D4E9E2, kem #F2F0EB, trắng. Vàng đồng #CBA258 chỉ **một chấm duy nhất ở cảnh 4** (khoảnh khắc lật niềm tin), ≤ 2% diện tích, không làm chữ. Các cảnh khác không dùng vàng. Logo (có chấm vàng) chỉ Claude đặt ở cảnh 8.
+- **Màu và chấm vàng (theo brand guideline):** chỉ dùng xanh lá #00704A, xanh rừng #1E3932, bạc hà #D4E9E2, kem #F2F0EB, trắng. Vàng đồng #CBA258 chỉ **một chấm duy nhất ở cảnh 4** (khoảnh khắc lật niềm tin), ≤ 2% diện tích, không làm chữ. Các cảnh khác không dùng vàng. Logo (có chấm vàng) chỉ Claude đặt ở cảnh 8.
 
 ## Cảnh
 

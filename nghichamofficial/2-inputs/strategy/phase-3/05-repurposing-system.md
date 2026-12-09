@@ -1,5 +1,7 @@
 # Phase 3 · 05 · Repurposing System · Nghĩ Chậm
 
+> **Ghi chú 09/12/2026:** đã bỏ cổng G0 (brand guideline là chuẩn, quy trình còn G1–G5), bỏ A/B testing và các giả thuyết H1a/H1b/H2–H6 (không còn kế hoạch thử nghiệm; hai file testing plan đã xóa), và đổi nhãn T1/T2 thành S6/S7. Phần dưới là hồ sơ lịch sử của giai đoạn lập kế hoạch: các nhắc tới G0, H… chỉ còn giá trị tham khảo. Quy tắc đang dùng nằm ở `1-instructions/`.
+
 Mục tiêu: một lần nghiên cứu cho nhiều định dạng **mà không đăng lại máy móc**. Nguyên tắc: mọi định dạng sinh ra từ **trang topic spine**, không sinh từ nhau.
 
 ## 1. Trang topic spine (một trang mỗi chủ đề)
@@ -38,7 +40,7 @@ Lưu cùng thư mục chiến dịch; mẫu:
 | Video dài → short | Mỗi short là **một lối vào riêng**; tối đa 3 short/video | Hook riêng, vòng cung trọn vẹn, tự đứng được | Cắt clip; cắt giữa câu |
 | Carousel → short | Slide tóm tắt có nhu cầu rõ | Viết lại như short mới | Quay lại cuộn slide |
 
-Điều kiện "thắng ở ngày 14/30" theo [content-testing-plan.md](../content-testing-plan.md): **tín hiệu định hướng, không phải bằng chứng** (30 ngày đầu chỉ là hướng). Mọi ngưỡng số (nếu đặt) là **giả thuyết** và được ghi lại là ngưỡng thử, không phải ngưỡng đã kiểm chứng.
+Điều kiện "thắng ở ngày 14/30" theo content-testing-plan.md (đã bỏ): **tín hiệu định hướng, không phải bằng chứng** (30 ngày đầu chỉ là hướng). Mọi ngưỡng số (nếu đặt) là **giả thuyết** và được ghi lại là ngưỡng thử, không phải ngưỡng đã kiểm chứng.
 
 ## 4. Đóng gói theo nền tảng
 

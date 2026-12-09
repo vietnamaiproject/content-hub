@@ -3,7 +3,7 @@
 Ngày truy cập tất cả nguồn: **07/12/2026** (riêng trang thumbnail YouTube: bản lưu truy xuất 06/12/2026 23:33 UTC, cùng các bản trong kết quả tìm kiếm 07/12/2026). Ưu tiên trang chính thức của nền tảng (help center, tài liệu API, trang creator).
 **Cách đã xác minh:** nội dung đối chiếu với kết quả tìm kiếm ngày 07/12/2026 trên các trang chính thức; URL ghi nguyên văn từ kết quả; các trang **chưa được mở lại từng trang bằng trình duyệt**. Thông số **ứng dụng/sản phẩm** và **API** luôn ghi riêng; thông số API chỉ áp cho đường đăng tự động.
 Trạng thái: **✔** trang chính thức, rõ ràng · **◐** chính thức nhưng cũ, mâu thuẫn với trang khác, hoặc chỉ áp cho API/quảng cáo · **✘** không xác minh được, **không dùng làm căn cứ**.
-Thông số thay đổi nhanh: kiểm tra lại trước mỗi đợt sản xuất (cổng G0 và G3).
+Thông số thay đổi nhanh: kiểm tra lại trước mỗi đợt sản xuất (cổng G3).
 
 ## 1. Video ngắn
 

@@ -33,7 +33,7 @@ In đậm = ô đã đổi so với bảng gốc. Cột "Điểm cũ" kèm thay 
 | 7 | A02 | P1 | Việc 20 phút mất 2 tiếng để bắt đầu | 5 | 4 | 4 | 4 | 3 | 4 | 4 | 4.05 | Tier 1 | 4.05 |
 | 8 | A20 | P3 | Hai tháng chưa thấy gì | 5 | **3** | 5 | 3 | 4 | 4 | 4 | 4.00 | Tier 1 | 4.20 |
 | 9 | A04 | P1 | "Tuần sau mình sẽ tập" (ý định thực hiện) | 4 | 3 | 3 | 5 | 4 | 4 | 5 | 3.90 | Tier 2 | 3.90 |
-| 10 | A17 | P3 | 21 ngày? Sai rồi | 4 | **3** | 5 | 3 | **4** | 4 | 5 | 3.90 | Tier 2 | 4.45 (T1→T2) |
+| 10 | A17 | P3 | 21 ngày? Sai rồi | 4 | **3** | 5 | 3 | **4** | 4 | 5 | 3.90 | Tier 2 | 4.45 (S6→S7) |
 | 11 | A03 | P1 | Người kỷ luật ít phải gồng ý chí hơn bạn | 4 | 4 | 4 | 3 | 4 | 4 | 4 | 3.85 | Tier 2 | 3.85 |
 | 12 | A12 | P2 | Đừng xóa TikTok, tăng ma sát | 4 | 3 | 4 | 5 | 3 | 3 | 5 | 3.85 | Tier 2 | 3.85 |
 | 13 | A14 | P2 | Mạng xã hội dễ dính hơn việc học | 5 | 4 | 4 | 3 | 3 | 4 | 3 | 3.80 | Tier 2 | 3.80 |

@@ -23,7 +23,7 @@
 | P4 Danh tính & thay đổi bản thân | "Mình muốn trở thành ai?" | Cảm xúc + chia sẻ | 15% |
 | P5 Tư duy phản biện về self-help | "Điều mình tin có đúng không?" | Khác biệt thương hiệu + bình luận | 15% |
 
-Tỷ trọng là đề xuất ban đầu, điều chỉnh sau 30 ngày theo [content-testing-plan.md](content-testing-plan.md).
+Tỷ trọng là đề xuất ban đầu, điều chỉnh sau 30 ngày theo content-testing-plan.md (đã bỏ).
 
 ---
 

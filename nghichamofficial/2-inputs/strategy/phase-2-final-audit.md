@@ -1,5 +1,7 @@
 # Phase 2 Final Audit · Atomic Habits / Nghĩ Chậm
 
+> **Ghi chú 09/12/2026:** đã bỏ cổng G0 (brand guideline là chuẩn, quy trình còn G1–G5), bỏ A/B testing và các giả thuyết H1a/H1b/H2–H6 (không còn kế hoạch thử nghiệm; hai file testing plan đã xóa), và đổi nhãn T1/T2 thành S6/S7. Phần dưới là hồ sơ lịch sử của giai đoạn lập kế hoạch: các nhắc tới G0, H… chỉ còn giá trị tham khảo. Quy tắc đang dùng nằm ở `1-instructions/`.
+
 Ngày audit: 07/12/2026. Phạm vi: toàn bộ 7 file chiến lược đã đọc đầy đủ. Không nghiên cứu lại Phase 1. Có đối chiếu thêm nguồn gốc cho các claim khoa học (mục 2.2c) và hai chính sách nền tảng ảnh hưởng tới Phase 3 (mục 5).
 
 ## Tóm tắt
@@ -10,7 +12,7 @@ Ngày audit: 07/12/2026. Phạm vi: toàn bộ 7 file chiến lược đã đọ
 | Angle và concept | Giữ chiến lược. Sửa tiêu đề/hook hứa quá mức (A03, A10, A14, A18, A24, A25, L2, L3, C2, C3), thêm giới hạn nguồn (A04, A13, A17, A18, A31), đánh dấu 5 cụm trùng lặp |
 | Pillar | Giữ 5 pillar. Chuyển 3 angle sai pillar (A05, A15, A25). Làm rõ pillar khác kiểu kể |
 | Chấm điểm | **Hiệu chỉnh 13 angle** vì điểm reach và khác biệt vượt trần của chính rubric. Tier 1: 9 → 8; A17 rời Tier 1 |
-| Concept ưu tiên | Thay A29 bằng A14; thêm 2 short thử (T1, T2) để P4 và P5 có dữ liệu; thêm "việc làm ngay" riêng cho từng short |
+| Concept ưu tiên | Thay A29 bằng A14; thêm 2 short thử (S6, S7) để P4 và P5 có dữ liệu; thêm "việc làm ngay" riêng cho từng short |
 | Chưa chắc chắn | Điểm reach/engagement là dự đoán; chỉ số giữ chân từng nền tảng chưa xác minh; chưa tìm riêng từng chủ đề trong video tiếng Việt; một số số liệu nghiên cứu chưa đối chiếu bài gốc |
 
 ---
@@ -19,7 +21,7 @@ Ngày audit: 07/12/2026. Phạm vi: toàn bộ 7 file chiến lược đã đọ
 
 ### Phát hiện chung (ảnh hưởng cả 6 giả thuyết)
 
-1. **Cỡ mẫu.** 30 ngày đầu chỉ có khoảng 7 short và 3 carousel. Tính độ nhạy (bảng ở [content-testing-plan.md](content-testing-plan.md)): chỉ số giữ chân cần khoảng 500 view mỗi bản để đọc chênh lệch ≥9 điểm %; chỉ số hiếm như share chỉ đọc được khi chênh gấp đôi và mỗi bản có ≥20 sự kiện. Ở bản trước, "vài trăm view" quá thấp cho chỉ số hiếm. Hệ quả: các thử nghiệm cho **hướng**, không cho kết luận.
+1. **Cỡ mẫu.** 30 ngày đầu chỉ có khoảng 7 short và 3 carousel. Tính độ nhạy (bảng ở content-testing-plan.md (đã bỏ)): chỉ số giữ chân cần khoảng 500 view mỗi bản để đọc chênh lệch ≥9 điểm %; chỉ số hiếm như share chỉ đọc được khi chênh gấp đôi và mỗi bản có ≥20 sự kiện. Ở bản trước, "vài trăm view" quá thấp cho chỉ số hiếm. Hệ quả: các thử nghiệm cho **hướng**, không cho kết luận.
 2. **Tên gọi.** Bản cũ gọi tất cả là thử nghiệm A/B hoặc "đối chứng". Không bài nào là đối chứng ngẫu nhiên; đã phân thành Loại 1 (A/B một biến, có bù nhiễu), Loại 2 (so sánh concept), Loại 3 (quan sát).
 3. **Đăng hai bản của cùng video trên cùng nền tảng** (bản cũ H1) gây nhiễu: người xem đã thấy bản đầu, thuật toán có thể giảm phân phối bản trùng. Chưa có nguồn xác nhận mức ảnh hưởng. Đã thay bằng thiết kế **hoán đổi nền tảng**, không đăng trùng trên cùng nền tảng.
 
@@ -30,7 +32,7 @@ Ngày audit: 07/12/2026. Phạm vi: toàn bộ 7 file chiến lược đã đọ
 | H1 | Rõ | Hook | **Gần đúng**: chỉ đổi hook nhưng đăng nối tiếp cùng nền tảng | Thứ tự, người xem đã thấy, bản trùng | Giữ chân 3 giây: phù hợp, nhưng chưa xác minh nền tảng nào hiển thị | Hướng, nếu lặp lại | **Thiết kế lại** thành H1a (phủ định so với cảnh, hoán đổi nền tảng). Nhánh "có tên sách" tách thành H1b tùy chọn |
 | H2 | Rõ | Kiểu nội dung | **Không**: S4 và S1 khác chủ đề, hook, tiêu đề, độ khó | Tất cả | Share/1.000: hiếm, nhiễu | Chỉ xếp hạng 2 concept | **Chuyển thành quan sát** (gắn thẻ, đọc khi ≥3 bài mỗi kiểu) |
 | H3 | Mâu thuẫn | Ghi "slide 6 có/không" nhưng so hai carousel khác chủ đề | **Không** | Chủ đề, tệp người xem | Save/reach: hiếm | Chỉ so concept | **Sửa**: mặc định so concept; thêm bản hoán đổi nếu còn công sức |
-| H4 | Rõ | "Pillar" | **Không** (một bài so với trung bình nhiều bài) | Chủ đề, hook | Share, comment | Chỉ "có thu hút không" | **Giữ ở Loại 2**, thêm bài thứ hai và đọc nội dung bình luận. Bản cũ dùng A31 nhưng A31 không nằm trong S1–S5 → thêm T1 |
+| H4 | Rõ | "Pillar" | **Không** (một bài so với trung bình nhiều bài) | Chủ đề, hook | Share, comment | Chỉ "có thu hút không" | **Giữ ở Loại 2**, thêm bài thứ hai và đọc nội dung bình luận. Bản cũ dùng A31 nhưng A31 không nằm trong S1–S5 → thêm S6 |
 | H5 | Rõ | "Pillar" | **Không** (S3 và S1 khác hook, tiêu đề) | Hook, tiêu đề | Reach | Không | **Bỏ khỏi giả thuyết**, chuyển quan sát |
 | H6 | Rõ | CTA | **Không**: biến CTA trùng hoàn toàn với biến nền tảng | Nền tảng | Tổng comment: nhiễu | Không | **Sửa**: hoán đổi nền tảng, đo bình luận làm theo CTA |
 
@@ -143,7 +145,7 @@ Ngày audit: 07/12/2026. Phạm vi: toàn bộ 7 file chiến lược đã đọ
 | Video dài không thành tóm tắt sách | Đạt về cấu trúc (chương theo vấn đề) | Phase 3 thêm quy tắc cụ thể |
 | Không lặp một cách kể | **Chưa đạt**: cả 5 short theo cùng flow; L1 và L2 cùng mở bằng nhân vật hư cấu | Thêm hàng "Kiểu kể" (Phase 3 chốt); L1 đổi sang dòng thời gian ngôi "bạn" |
 | Ví dụ gần gũi người Việt 18–35 | Đạt (nhà trọ, khóa học tiếng Anh, nhóm chat) | Giữ |
-| Phủ pillar | **Thiếu**: không short nào cho P4, P5 | Thêm T1 = A31, T2 = A26 |
+| Phủ pillar | **Thiếu**: không short nào cho P4, P5 | Thêm S6 = A31, S7 = A26 |
 | Đại diện P4 | A29 yếu về nguồn và nhạy cảm | Thay bằng A14 trong 15 angle; P4 còn A26 |
 
 ---
@@ -154,7 +156,7 @@ Ngày audit: 07/12/2026. Phạm vi: toàn bộ 7 file chiến lược đã đọ
 2. Điểm 13 angle hạ về trần rubric; A17 rời Tier 1; hạng 1 đổi từ A16 sang A01/A08.
 3. A05, A15, A25 đổi pillar.
 4. Tiêu đề, hook sửa: A03, A05, A10, A14, A18, A24, A25, C1–C3 hook, L2, L3.
-5. A29 xuống reserve; A14 vào danh sách 15; thêm T1 và T2.
+5. A29 xuống reserve; A14 vào danh sách 15; thêm S6 và S7.
 6. Phương án C của Video #01 ("Mục tiêu càng to…") loại.
 
 ## 4. Chưa chắc chắn
