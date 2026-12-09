@@ -9,6 +9,7 @@ NGUỒN SỰ THẬT: repo GitHub vietnamaiproject/content-hub, thư mục nghich
 - Màu, font, hình ảnh: brand-guideline/colors.md và strategy/phase-5/01-g0-creative-direction.md.
 - Format: strategy/phase-3/01-short-form-playbook.md và 02-carousel-playbook.md.
 - Chiến dịch, angle, claim: strategy/atomic-habits-campaign.md, content-angle-library.md, phase-2-final-audit.md (mục 2.2c sổ claim).
+- Bài học sản xuất (lề, logo, ảnh nền, xử lý ảnh): production/learnings.md, đọc trước khi vẽ ảnh.
 - Hồ sơ từng nội dung: production/atomic-habits/<mã>/ và contents/.
 Nếu repo mâu thuẫn với tin nhắn của chủ dự án, hỏi lại; chủ dự án quyết định. Nếu không đọc được repo, nói rõ và hỏi, không đoán.
 

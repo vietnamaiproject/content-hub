@@ -10,6 +10,8 @@ Nhật ký các quyết định quan trọng và cách làm. Thêm một dòng m
 - Script cho giọng nữ: nói tự nhiên, đủ chủ ngữ, không cụt.
 - Short chỉ cần dưới 60 giây (không cần ép dưới 45 giây).
 - Một hook và một bản video cho mọi nền tảng (TikTok, YouTube Shorts, Facebook Reels); không làm hook A/B theo nền tảng.
+- Lề an toàn cho chữ trên khung 1080×1920 (short và carousel): tiêu đề cách mép trên ít nhất 100 px, cách mép trái và phải ít nhất 100 px; phụ đề cách trái/phải ít nhất 100 px. Không để tiêu đề sát mép khung (09/12/2026, từ góp ý chủ dự án sau khi xem S3 cảnh 7).
+- Learnings sản xuất (lề, logo, ảnh nền, giọng, dựng video): đọc `production/learnings.md` trước khi vẽ ảnh, đặt chữ hay dựng video; bổ sung mục mới sau mỗi nội dung.
 - Hook không dựa vào "đọc sách", không dùng "37 lần".
 - Mọi caption có tối thiểu #nghicham và #phattrienbanthan; hashtag còn lại tùy nội dung.
 - Không nhân bản giọng người thật; không chi phí hay gói trả phí khi chưa được đồng ý.
@@ -58,6 +60,7 @@ Nhật ký các quyết định quan trọng và cách làm. Thêm một dòng m
 - **Thuật ngữ (09/12/2026):** giai đoạn 2 của vòng lặp Clear gọi là **"khao khát"** (thay "thèm muốn"), áp dụng từ S3 trở đi; các tài liệu Phase 1 và playbook cũ vẫn ghi "thèm muốn" (chưa sửa). Nguồn: Duhigg vòng 3 bước; Clear trình bày 4 giai đoạn.
 - S3 (09/12/2026, chủ dự án đề xuất): thêm một câu nguồn và ý nghĩa sau 4 giai đoạn: "Đây là cách James Clear, trong Atomic Habits, trình bày việc một thói quen hình thành. Hiểu cơ chế này là một bước đầu để xây thói quen tốt và bỏ thói quen xấu." Thành cảnh 7 mới (vòng lặp đủ 4 nút), S3 thành 9 cảnh (`s3_01` đến `s3_09`). Dùng "trình bày", không nói Clear nghĩ ra vòng lặp. Chờ chủ dự án duyệt G2 v2.
 - Cách thêm angle: mỗi angle làm cả carousel lẫn short; làm theo mẻ; nội dung làm thêm thì đẩy lịch sang các ngày sau, giữ nhịp 1 carousel 11:30 + 1 short 21:30. Danh sách 7 angle tiếp theo (A02, A20, A03, A14, A23, A11, A19) mới là đề xuất, chủ dự án sẽ quyết sau.
+- S3 (09/12/2026): chủ dự án duyệt video S3 v1 ("tốt!") và ra lệnh đẩy GitHub rồi lên lịch 21:30 ngày 10/12 trên cả 4 nền tảng (Facebook Reels + Instagram Reels qua `post.json`; TikTok + YouTube Shorts qua Buffer). Thư mục: `contents/2026-12-10-s3-dien-thoai-vong-lap/`. G2, G3, G4 coi như đã duyệt theo lệnh này. Góp ý trong lúc duyệt: lề chữ tối thiểu 100 px; logo nhỏ ở góc trên bên phải mọi khung, dùng đúng vòng hở có chấm đồng của avatar. Đã ghi vào `production/learnings.md`.
 
 ## 3. Cách làm một short, từ đầu đến lúc lên lịch
 
