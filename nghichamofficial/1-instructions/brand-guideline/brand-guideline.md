@@ -37,10 +37,17 @@ Mọi quy định về hình ảnh thương hiệu nằm ở đây: màu, font, 
 - Hook ở giữa màn hình: hình minh họa nhỏ và nằm dưới chữ, không có tia sáng chồng lên chữ.
 - Carousel 4:5 dùng cùng hệ thống màu, font, lề 100 px cho chữ.
 
+### Carousel 1080×1350 (4:5): lề và vùng (cập nhật 09/12/2026, áp dụng từ C3)
+- Lề 100 px ở cả bốn cạnh cho chữ và mọi thành phần (trước đây mẫu C2 dùng 90/70 px; từ C3 theo 100 px).
+- Vùng cố định: góc trên bên phải dành cho logo nhỏ (khoảng 340×80 px, cách mép trên và phải 100 px); chân slide (y > 1250) dành cho số trang, dòng nguồn và handle. Ảnh nền hoặc minh họa KHÔNG đặt vật thể vào hai vùng này, và vật thể nằm trọn trong lề 100 px, không chạm hay bị cắt ở mép.
+- Tiêu đề bắt đầu dưới hàng logo (không đè lên logo).
+- Ảnh nền/minh họa do AI vẽ (nếu dùng): tỷ lệ 4:5, không chữ, số, logo, chừa vùng chữ và hai vùng cố định trên; mỗi ý một hình đơn giản, nét phẳng, đúng bảng màu.
+
 ## 6. Logo
 - Nguồn đúng: `avatar.png`. Vòng cung trắng bắt đầu ở đỉnh, chạy theo chiều kim đồng hồ, dừng ở khoảng 10 giờ 30; chấm đồng ở đầu cung; còn khe hở giữa chấm và đỉnh. Chữ "nghĩ" đậm, "chậm" mảnh, viết thường.
 - Vẽ bằng SVG, không dùng viền CSS (khe hở sai vị trí): đường `M300 50 A250 250 0 1 1 117.2 129.5`, nét 54, đầu bo tròn, chấm đồng r=54 ở cuối cung (hằng `RING` trong `2-inputs/atomic-habits/S3/build_s3.py`).
 - Short: logo nhỏ (vòng + chữ) ở góc trên bên phải MỌI khung hình, lề 100 px. Khung cuối dùng logo lớn ở dưới, bỏ logo nhỏ phía trên.
+- Carousel: logo nhỏ (vòng + chữ) ở góc trên bên phải MỌI slide, lề 100 px (chữ trắng trên nền xanh lá/xanh rừng, xanh rừng trên nền kem). Slide cuối dùng logo lớn ở dưới, bỏ logo nhỏ phía trên. Handle @nghichamofficial chỉ ở slide checklist/mẫu và slide cuối.
 - Thêm logo hay phần tử cố định thì kiểm va chạm với tiêu đề ở TẤT CẢ các cảnh; va chạm thì hạ tiêu đề hoặc giảm cỡ chữ.
 
 ## 7. Phụ đề

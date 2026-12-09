@@ -99,3 +99,4 @@ Dán: "Đọc nghichamofficial/README.md, 1-instructions/brand-guideline/brand-g
 - Workflow `publish-meta` đổi cron sang mỗi 15 phút.
 - Gộp quy tắc thành hai file (`1-instructions/brand-guideline/brand-guideline.md`, `1-instructions/learnings/learnings.md`); cấu trúc mới `1-instructions/`, `2-inputs/`, `3-contents/` (đánh số theo thứ tự làm; đổi tên 13:10, sửa link 8 bài Buffer đang chờ); script chung chuyển sang `.github/scripts/` ở gốc repo (nhận biến `CHANNEL`, mặc định `nghichamofficial`). Tài liệu cũ còn ghi "thèm muốn" và hook H1a là lịch sử, không sửa.
 - Carousel G2 bắt buộc có ảnh xem trước (nháp render thật), không duyệt chỉ bằng bảng chữ; lưu ở `2-inputs/<chiến dịch>/<mã>/preview-g2/`. `3-contents/` không đổi.
+- Carousel (từ C3): lề 100 px bốn cạnh, logo nhỏ góc trên phải mọi slide, slide cuối logo lớn; chi tiết ở `brand-guideline.md` mục 5 và 6. Ảnh nền carousel 4:5, chừa góc logo và chân slide.
