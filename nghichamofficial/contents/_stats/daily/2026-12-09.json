@@ -1,7 +1,7 @@
 {
  "date": "2026-12-09",
- "collected_at": "2026-12-09T09:13+07:00",
- "meta_collected_at": "2026-12-09T09:13:36+07:00",
+ "collected_at": "2026-12-09T12:56+07:00",
+ "meta_collected_at": "2026-12-09T12:56:16+07:00",
  "channels": {
   "facebook": {
    "followers": 0,
@@ -50,6 +50,13 @@
    "companies": "Muốn bớt cầm điện thoại trong phòng ngủ? Đôi khi, thay đổi vị trí vài món đồ đã là một khởi đầu tốt."
   },
   {
+   "case": "2026-12-10-s3-dien-thoai-vong-lap",
+   "label": "TAY TỰ CẦM ĐIỆN THOẠI, VÌ SAO",
+   "made": "2026-12-10",
+   "hook": "TAY TỰ CẦM ĐIỆN THOẠI, VÌ SAO",
+   "companies": "TAY TỰ CẦM ĐIỆN THOẠI, VÌ SAO"
+  },
+  {
    "case": "2026-12-11-s1-vi-sao-bo-cuoc",
    "label": "BỎ CUỘC SAU 3 NGÀY? THỬ KẾ HOẠCH DỰ PHÒNG",
    "made": "2026-12-11",
@@ -64,15 +71,15 @@
    "post_id": "1187998913637767",
    "published_at": "2026-12-08T22:43+07:00",
    "url": "https://www.facebook.com/reel/1187998913637767/",
-   "views": 209,
+   "views": 213,
    "reach": null,
-   "likes": 1,
+   "likes": 2,
    "comments": 0,
    "shares": 0,
    "saves": null,
-   "ret3": 0.5862,
-   "avg_watch_s": 2.422,
-   "watch_min": 8.15605,
+   "ret3": 0.6,
+   "avg_watch_s": 2.485,
+   "watch_min": 8.532833333333333,
    "metrics_note": null
   },
   {
@@ -81,15 +88,15 @@
    "post_id": "18103522187208128",
    "published_at": "2026-12-08T22:14+07:00",
    "url": "https://www.instagram.com/reel/DgsTPKVB5CX/",
-   "views": 71,
-   "reach": 61,
-   "likes": 1,
+   "views": 75,
+   "reach": 64,
+   "likes": 2,
    "comments": 0,
    "shares": 0,
    "saves": 1,
    "ret3": null,
-   "avg_watch_s": 4.76,
-   "watch_min": 5.553866666666667,
+   "avg_watch_s": 4.72,
+   "watch_min": 5.90065,
    "metrics_note": null
   },
   {
@@ -127,35 +134,64 @@
    "watch_min": null,
    "metrics_at": "2026-12-09T09:13+07:00",
    "metrics_note": "số trực tiếp từ YouTube"
+  },
+  {
+   "platform": "instagram",
+   "case": "2026-12-09-c1-lo-quen-1-ngay",
+   "post_id": "18076518935780850",
+   "published_at": "2026-12-09T11:34+07:00",
+   "url": "https://www.instagram.com/p/Dgtu4EwmnGG/",
+   "views": 0,
+   "reach": 0,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "saves": 0,
+   "ret3": null,
+   "avg_watch_s": null,
+   "watch_min": null,
+   "metrics_note": null
+  },
+  {
+   "platform": "tiktok",
+   "case": "2026-12-09-c1-lo-quen-1-ngay",
+   "post_id": "6b1756638146f41ca3b325a4",
+   "published_at": "2026-12-09T11:32+07:00",
+   "url": "https://tiktok.com/@nghichamofficial/video/7717156943118290184",
+   "views": 0,
+   "reach": 0,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "saves": null,
+   "ret3": null,
+   "avg_watch_s": 0,
+   "watch_min": 0,
+   "metrics_at": "2026-12-08T07:59+07:00",
+   "metrics_note": null
+  },
+  {
+   "platform": "youtube",
+   "case": "2026-12-09-c1-lo-quen-1-ngay",
+   "post_id": "6b1758438146f41ca3b4978e",
+   "published_at": "2026-12-09T11:30+07:00",
+   "url": "https://www.youtube.com/shorts/AdFRVBUAG0I",
+   "views": 0,
+   "reach": null,
+   "likes": 0,
+   "comments": 0,
+   "shares": null,
+   "saves": null,
+   "ret3": null,
+   "avg_watch_s": null,
+   "watch_min": null,
+   "metrics_at": "2026-12-09T11:31+07:00",
+   "metrics_note": null
   }
  ],
  "alerts": [],
  "schedule": [
   {
-   "case": "2026-12-09-c1-lo-quen-1-ngay",
-   "platform": "youtube",
-   "due": "2026-12-09T11:30+07:00",
-   "via": "Buffer"
-  },
-  {
-   "case": "2026-12-09-c1-lo-quen-1-ngay",
-   "platform": "tiktok",
-   "due": "2026-12-09T11:30+07:00",
-   "via": "Buffer"
-  },
-  {
-   "case": "2026-12-09-c1-lo-quen-1-ngay",
-   "platform": "facebook",
-   "due": "2026-12-09T11:30+07:00",
-   "via": "API (GitHub)"
-  },
-  {
-   "case": "2026-12-09-c1-lo-quen-1-ngay",
-   "platform": "instagram",
-   "due": "2026-12-09T11:30+07:00",
-   "via": "API (GitHub)"
-  },
-  {
    "case": "2026-12-09-s5-ba-khoa-tieng-anh",
    "platform": "youtube",
    "due": "2026-12-09T21:00+07:00",
@@ -201,6 +237,30 @@
    "case": "2026-12-10-c2-dien-thoai-phong-ngu",
    "platform": "instagram",
    "due": "2026-12-10T11:30+07:00",
+   "via": "API (GitHub)"
+  },
+  {
+   "case": "2026-12-10-s3-dien-thoai-vong-lap",
+   "platform": "tiktok",
+   "due": "2026-12-10T21:30+07:00",
+   "via": "Buffer"
+  },
+  {
+   "case": "2026-12-10-s3-dien-thoai-vong-lap",
+   "platform": "youtube",
+   "due": "2026-12-10T21:30+07:00",
+   "via": "Buffer"
+  },
+  {
+   "case": "2026-12-10-s3-dien-thoai-vong-lap",
+   "platform": "facebook",
+   "due": "2026-12-10T21:30+07:00",
+   "via": "API (GitHub)"
+  },
+  {
+   "case": "2026-12-10-s3-dien-thoai-vong-lap",
+   "platform": "instagram",
+   "due": "2026-12-10T21:30+07:00",
    "via": "API (GitHub)"
   },
   {

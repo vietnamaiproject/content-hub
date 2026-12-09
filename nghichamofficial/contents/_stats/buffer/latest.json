@@ -2,6 +2,92 @@
  "edges": [
   {
    "node": {
+    "id": "6b18c9129deff8d778e0738e",
+    "status": "scheduled",
+    "channelService": "tiktok",
+    "sentAt": null,
+    "dueAt": "2026-12-10T14:30:00.000Z",
+    "text": "TAY TỰ CẦM ĐIỆN THOẠI, VÌ SAO\n\nNhiều khi, tay đã cầm máy trước khi bạn kịp nghĩ. Một cách nhìn: tín hiệu, khao khát, phản hồi, phần thưởng. Lần tới, thử dừng một nhịp và hỏi: mình đang tìm gì?\n\nKhông phải lần nào cầm máy cũng giống nhau; đây chỉ là một cách nhìn để bạn tự quan sát.\n\nThời điểm bạn cầm máy nhiều nhất là lúc nào? Viết vào bình luận nhé, Nghĩ Chậm đọc hết!\n\nNguồn: Charles Duhigg mô tả vòng lặp ba bước; James Clear trình bày thành bốn giai đoạn trong Atomic Habits.\n\n#nghicham #phattrienbanthan #thoiquen #atomichabits #dienthoai",
+    "externalLink": null,
+    "metricsUpdatedAt": "2026-12-09T03:20:50.107Z",
+    "assets": [
+     {
+      "source": "https://raw.githubusercontent.com/vietnamaiproject/content-hub/main/nghichamofficial/contents/2026-12-10-s3-dien-thoai-vong-lap/short_9x16.mp4"
+     }
+    ],
+    "metrics": [
+     {
+      "type": "reactions",
+      "value": 0
+     },
+     {
+      "type": "comments",
+      "value": 0
+     },
+     {
+      "type": "engagementRate",
+      "value": 0
+     },
+     {
+      "type": "views",
+      "value": 0
+     },
+     {
+      "type": "shares",
+      "value": 0
+     },
+     {
+      "type": "reach",
+      "value": 0
+     },
+     {
+      "type": "totalTimeWatched",
+      "value": 0
+     },
+     {
+      "type": "averageTimeWatched",
+      "value": 0
+     }
+    ]
+   }
+  },
+  {
+   "node": {
+    "id": "6b18c9049deff8d778e06f48",
+    "status": "scheduled",
+    "channelService": "youtube",
+    "sentAt": null,
+    "dueAt": "2026-12-10T14:30:00.000Z",
+    "text": "TAY TỰ CẦM ĐIỆN THOẠI, VÌ SAO\n\nNhiều khi, tay đã cầm máy trước khi bạn kịp nghĩ. Một cách nhìn: tín hiệu, khao khát, phản hồi, phần thưởng. Lần tới, thử dừng một nhịp và hỏi: mình đang tìm gì?\n\nKhông phải lần nào cầm máy cũng giống nhau; đây chỉ là một cách nhìn để bạn tự quan sát.\n\nThời điểm bạn cầm máy nhiều nhất là lúc nào? Viết vào bình luận nhé, Nghĩ Chậm đọc hết!\n\nNguồn: Charles Duhigg mô tả vòng lặp ba bước; James Clear trình bày thành bốn giai đoạn trong Atomic Habits.\n\n#nghicham #phattrienbanthan #thoiquen #atomichabits #dienthoai #shorts",
+    "externalLink": null,
+    "metricsUpdatedAt": "2026-12-09T03:20:36.329Z",
+    "assets": [
+     {
+      "source": "https://raw.githubusercontent.com/vietnamaiproject/content-hub/main/nghichamofficial/contents/2026-12-10-s3-dien-thoai-vong-lap/short_9x16.mp4"
+     }
+    ],
+    "metrics": [
+     {
+      "type": "reactions",
+      "value": 0
+     },
+     {
+      "type": "comments",
+      "value": 0
+     },
+     {
+      "type": "engagementRate",
+      "value": 0
+     },
+     {
+      "type": "views",
+      "value": 0
+     }
+    ]
+   }
+  },
+  {
+   "node": {
     "id": "6b17bf69c8c88b0e2865f271",
     "status": "scheduled",
     "channelService": "tiktok",
@@ -282,13 +368,13 @@
   {
    "node": {
     "id": "6b1758438146f41ca3b4978e",
-    "status": "scheduled",
+    "status": "sent",
     "channelService": "youtube",
-    "sentAt": null,
+    "sentAt": "2026-12-09T04:30:24.278Z",
     "dueAt": "2026-12-09T04:30:00.000Z",
     "text": "Lỡ quên một ngày chưa phải là thất bại. Điều đáng lo là bỏ luôn những ngày sau đó.\nLần tới lỡ nhịp, bạn xem 4 cách trong video nhé.\n\nCòn bạn, lần gần nhất bạn quên là thói quen gì? Kể Nghĩ Chậm nghe ở bình luận nhé.\n#nghicham #phattrienbanthan #thoiquen #xaydungthoiquen #atomichabits #kyluat",
-    "externalLink": null,
-    "metricsUpdatedAt": "2026-12-08T01:07:15.336Z",
+    "externalLink": "https://www.youtube.com/shorts/AdFRVBUAG0I",
+    "metricsUpdatedAt": "2026-12-09T04:31:55.689Z",
     "assets": [
      {
       "source": "https://raw.githubusercontent.com/vietnamaiproject/content-hub/main/nghichamofficial/contents/2026-12-09-c1-lo-quen-1-ngay/short_9x16.mp4"
@@ -317,34 +403,34 @@
   {
    "node": {
     "id": "6b1756638146f41ca3b325a4",
-    "status": "scheduled",
+    "status": "sent",
     "channelService": "tiktok",
-    "sentAt": null,
+    "sentAt": "2026-12-09T04:32:04.904Z",
     "dueAt": "2026-12-09T04:30:00.000Z",
     "text": "Lỡ quên một ngày chưa phải là thất bại. Điều đáng lo là bỏ luôn những ngày sau đó.\nLần tới lỡ nhịp, bạn lướt xem 4 cách sau nhé 👉\n\nLưu bài lại để dùng khi cần. Còn bạn, lần gần nhất bạn quên là thói quen gì? Kể Nghĩ Chậm nghe ở bình luận nhé.\n#nghicham #phattrienbanthan #thoiquen #xaydungthoiquen #atomichabits #kyluat",
-    "externalLink": null,
+    "externalLink": "https://tiktok.com/@nghichamofficial/video/7717156943118290184",
     "metricsUpdatedAt": "2026-12-08T00:59:15.830Z",
     "assets": [
      {
-      "source": "https://raw.githubusercontent.com/vietnamaiproject/content-hub/main/nghichamofficial/contents/2026-12-09-c1-lo-quen-1-ngay/slide_01.jpg"
+      "source": "https://buffer-updates-media-backfill-bucket.s3.amazonaws.com/6b166aa54955a120a0963dd6/6b1682b45ead0a865d4267eb/6b1756638146f41ca3b325a4_photo.jpg"
      },
      {
-      "source": "https://raw.githubusercontent.com/vietnamaiproject/content-hub/main/nghichamofficial/contents/2026-12-09-c1-lo-quen-1-ngay/slide_02.jpg"
+      "source": "https://buffer-updates-media-backfill-bucket.s3.amazonaws.com/6b166aa54955a120a0963dd6/6b1682b45ead0a865d4267eb/6b1756638146f41ca3b325a4_photo_1.jpg"
      },
      {
-      "source": "https://raw.githubusercontent.com/vietnamaiproject/content-hub/main/nghichamofficial/contents/2026-12-09-c1-lo-quen-1-ngay/slide_03.jpg"
+      "source": "https://buffer-updates-media-backfill-bucket.s3.amazonaws.com/6b166aa54955a120a0963dd6/6b1682b45ead0a865d4267eb/6b1756638146f41ca3b325a4_photo_2.jpg"
      },
      {
-      "source": "https://raw.githubusercontent.com/vietnamaiproject/content-hub/main/nghichamofficial/contents/2026-12-09-c1-lo-quen-1-ngay/slide_04.jpg"
+      "source": "https://buffer-updates-media-backfill-bucket.s3.amazonaws.com/6b166aa54955a120a0963dd6/6b1682b45ead0a865d4267eb/6b1756638146f41ca3b325a4_photo_3.jpg"
      },
      {
-      "source": "https://raw.githubusercontent.com/vietnamaiproject/content-hub/main/nghichamofficial/contents/2026-12-09-c1-lo-quen-1-ngay/slide_05.jpg"
+      "source": "https://buffer-updates-media-backfill-bucket.s3.amazonaws.com/6b166aa54955a120a0963dd6/6b1682b45ead0a865d4267eb/6b1756638146f41ca3b325a4_photo_4.jpg"
      },
      {
-      "source": "https://raw.githubusercontent.com/vietnamaiproject/content-hub/main/nghichamofficial/contents/2026-12-09-c1-lo-quen-1-ngay/slide_06.jpg"
+      "source": "https://buffer-updates-media-backfill-bucket.s3.amazonaws.com/6b166aa54955a120a0963dd6/6b1682b45ead0a865d4267eb/6b1756638146f41ca3b325a4_photo_5.jpg"
      },
      {
-      "source": "https://raw.githubusercontent.com/vietnamaiproject/content-hub/main/nghichamofficial/contents/2026-12-09-c1-lo-quen-1-ngay/slide_07.jpg"
+      "source": "https://buffer-updates-media-backfill-bucket.s3.amazonaws.com/6b166aa54955a120a0963dd6/6b1682b45ead0a865d4267eb/6b1756638146f41ca3b325a4_photo_6.jpg"
      }
     ],
     "metrics": [
