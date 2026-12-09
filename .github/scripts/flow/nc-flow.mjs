@@ -113,9 +113,9 @@ async function claude(opts, instruction, input, label) {
   say(`    Claude [${label}]: ${info}`);
   return text;
 }
-const PRE = `BƯỚC 0 (bắt buộc, trước khi review): đọc ĐẦY ĐỦ hai file trong repo hiện tại: nghichamofficial/1-instructions/brand-guideline/brand-guideline.md và nghichamofficial/1-instructions/learnings/learnings.md. Mọi nhận xét phải dựa trên hai file này. Trong JSON, files_reviewed phải liệt kê hai file đó. Không sửa file nào.\n\n`;
+const PRE = () => `BƯỚC 0 (bắt buộc, trước khi review): repo hiện tại vừa được kéo mới nhất từ GitHub (commit ${SYNC.head}). Đọc lại ĐẦY ĐỦ từ đĩa, không dựa vào trí nhớ hay lần chạy trước, hai file: nghichamofficial/1-instructions/brand-guideline/brand-guideline.md và nghichamofficial/1-instructions/learnings/learnings.md. Mọi nhận xét phải dựa trên hai file này. Trong JSON, files_reviewed phải liệt kê hai file đó và evidence phải có một dòng ghi \"commit ${SYNC.head}\" để xác nhận đã đọc đúng bản này. Không sửa file nào.\n\n`;
 async function codexReview(opts, prompt0, images, outDir, label) {
-  const prompt = PRE + prompt0;
+  const prompt = PRE() + prompt0;
   const rf = path.join(outDir, `review-${label}.json`), lf = path.join(outDir, `codex-${label}.log`);
   const imgs = images.map(i => `-i "${i}"`).join(' ');
   const r = await run(`codex exec --skip-git-repo-check -s read-only -c model_reasoning_effort=${opts.codexEffort} ${imgs} -o "${rf}" -`, prompt, REPO);
@@ -127,11 +127,31 @@ async function codexReview(opts, prompt0, images, outDir, label) {
   const rv = extractJson(fs.readFileSync(rf, 'utf8'));
   const bad = verdictOk(rv); if (bad) throw new Error('JSON review loi: ' + bad);
   const fr = JSON.stringify(rv.files_reviewed || []).toLowerCase();
-  const readOk = fr.includes('brand-guideline') && fr.includes('learnings');
-  if (!readOk) { rv.issues.push('CANH BAO: Codex khong xac nhan da doc brand-guideline.md va learnings.md (files_reviewed thieu).'); say('    CANH BAO: Codex khong xac nhan da doc 2 file quy tac.'); }
+  const readOk = fr.includes('brand-guideline') && fr.includes('learnings') && JSON.stringify(rv.evidence || []).includes(SYNC.head);
+  if (!readOk) { rv.issues.push('CANH BAO: Codex khong xac nhan da doc ban moi nhat (thieu 2 file trong files_reviewed hoac thieu dong commit trong evidence).'); say('    CANH BAO: Codex khong xac nhan da doc 2 file quy tac.'); }
   say(`    Codex [${label}]: ${rv.verdict} (${rv.issues.length} van de; da doc quy tac: ${readOk ? 'co' : 'KHONG XAC NHAN'})`);
   fs.writeFileSync(path.join(outDir, `review-${label}-clean.json`), JSON.stringify(rv, null, 2), 'utf8');
   return rv;
+}
+
+// ---------------- dong bo GitHub (bat buoc moi lan chay) ----------------
+const RULE_FILES = ['nghichamofficial/1-instructions/brand-guideline/brand-guideline.md', 'nghichamofficial/1-instructions/learnings/learnings.md'];
+let SYNC = { head: '', info: '' };
+async function syncRepo(dir) {
+  const f = await run('git fetch --depth 1 origin main', null, REPO, 180000);
+  if (f.code !== 0) throw new Error('KHONG KEO DUOC BAN MOI NHAT TU GITHUB (kiem tra mang/dang nhap git). Dung lai, khong dung ban cu.\n' + f.stderr.slice(0, 300));
+  const r = await run('git reset --hard FETCH_HEAD', null, REPO, 60000);
+  if (r.code !== 0) throw new Error('git reset loi: ' + r.stderr.slice(0, 300));
+  const h = (await run('git log -1 --format=%h|%cI|%s', null, REPO, 30000)).stdout.trim();
+  SYNC.head = h.split('|')[0];
+  const lines = [`Repo vua keo tu GitHub (origin/main): commit ${h}`];
+  for (const fp of RULE_FILES) {
+    const l = (await run(`git log -1 --format=%h|%cI -- ${fp}`, null, REPO, 30000)).stdout.trim();
+    lines.push(`${path.basename(fp)}: sua lan cuoi ${l}`);
+  }
+  SYNC.info = lines.join('\n');
+  fs.writeFileSync(path.join(dir, 'rules-version.txt'), SYNC.info + '\n', 'utf8');
+  say(SYNC.info);
 }
 
 // ---------------- ngu canh ----------------
@@ -166,7 +186,7 @@ Chỉ trả về MỘT khối JSON hợp lệ, không thêm chữ nào khác:
 Ngoài hai file quy tắc ở BƯỚC 0, chỉ dùng nội dung bên dưới.`;
 async function gateG2(opts, ctx, dir) {
   say('[G1-G2] Claude dang viet bang duyet...');
-  const base = `=== BRAND-GUIDELINE (TOAN VAN) ===\n${ctx.brandRules}\n\n=== LEARNINGS (TOAN VAN) ===\n${ctx.rules}\n\n=== SO CLAIM ===\n${ctx.ledger}\n\n=== ANGLE ${opts.angle} ===\n${ctx.angleText}\n\n=== MAU DINH DANG (bai truoc) ===\n${ctx.sample}`;
+  const base = `=== PHIEN BAN QUY TAC ===\n${SYNC.info}\n\n=== BRAND-GUIDELINE (TOAN VAN) ===\n${ctx.brandRules}\n\n=== LEARNINGS (TOAN VAN) ===\n${ctx.rules}\n\n=== SO CLAIM ===\n${ctx.ledger}\n\n=== ANGLE ${opts.angle} ===\n${ctx.angleText}\n\n=== MAU DINH DANG (bai truoc) ===\n${ctx.sample}`;
   if (!ctx.angleText || !ctx.ledger || !ctx.rules) throw new Error('Khong trich duoc quy tac, so claim hoac angle. Kiem tra --angle va repo.');
   let table = await claude(opts, WRITE_INSTR, base, 'viet');
   fs.writeFileSync(path.join(dir, 'g2-v1.md'), table, 'utf8');
@@ -343,6 +363,7 @@ function writePackage(opts, dir, scenes, res) {
   const gate = (n, r) => `<li><b>${n}:</b> ${esc(r.verdict)}${r.issues?.length ? '<ul>' + r.issues.map(i => `<li>${esc(String(i))}</li>`).join('') + '</ul>' : ''}</li>`;
   const html = `<html><head><meta charset="utf-8"><title>${opts.post} goi duyet</title><style>body{font-family:Segoe UI,Arial;max-width:1200px;margin:24px auto;padding:0 16px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:8px;vertical-align:top;font-size:14px}th{background:#D4E9E2}h1,h2{color:#1E3932}</style></head><body>
 <h1>${opts.post} (angle ${opts.angle}) - goi duyet</h1>
+<pre>${esc(SYNC.info)}</pre>
 <p><b>Ket luan cua hai AI chi la qua checklist, chua phai ban da duyet.</b> Duyet xong, noi "duyet" voi Claude trong chat.</p>
 <ul>${gate('G1-G2 kich ban', res.g2)}${gate('G3 anh nen', res.g3)}${gate('G4 khung hinh', res.g4)}</ul>
 <table><tr><th>Khung</th><th>Canh</th><th>Tieu de tren man hinh</th><th>Loi doc = phu de</th><th>Claim</th></tr>${rows}</table></body></html>`;
@@ -356,7 +377,7 @@ async function main() {
   const stamp = new Date().toISOString().replace(/[-:T]/g, '').slice(0, 13);
   const dir = opts.dir ? path.resolve(opts.dir) : path.join(ROOT, 'out', `${opts.post}-${stamp}`);
   fs.mkdirSync(dir, { recursive: true });
-  const git = await run('git pull -q', null, REPO, 120000); if (git.code !== 0) say('Khong cap nhat duoc repo (bo qua).');
+  await syncRepo(dir);
   await detectEffort();
   say(`== ${opts.post} (angle ${opts.angle}) | Claude ${opts.claudeModel}, Codex ${opts.codexEffort}, toi da ${opts.maxRev} luot sua moi cong ==`);
   const ctx = buildContext(opts);
