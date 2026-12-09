@@ -1,6 +1,8 @@
 # S3 · G1 Concept Brief · Short (A09) · v2
 
-**Trạng thái G1: Awaiting Owner Review (09/12/2026).** Chưa được duyệt; chưa chuyển G2.
+**Trạng thái G1: Owner Approved (chủ dự án, 09/12/2026), bản v2.** G2 đang soạn: [02-g2-script.md](02-g2-script.md).
+
+Chủ dự án đã chốt thuật ngữ: giai đoạn 2 của vòng lặp là **"khao khát"** (thay "thèm muốn" trong Phase 1/playbook) cho S3 và các nội dung sau. Lịch đăng (mục 7) chưa được chủ dự án chọn A hay B; chốt ở G5.
 
 v2 (09/12/2026, theo góp ý của chủ dự án): thay hook; giữ cảnh 7 là "dừng một nhịp, tự hỏi: mình đang tìm gì?"; thêm giới hạn để không hiểu nhầm mọi lần cầm máy đều cùng một nguyên nhân; cảnh 8 chỉ là nền, logo thêm khi dựng; đối chiếu lịch.
 
@@ -47,7 +49,7 @@ Kiểm tra liên kết hình ảnh–nội dung:
 - Caption: dòng nguồn "Charles Duhigg mô tả vòng lặp ba bước; James Clear trình bày thành bốn giai đoạn trong Atomic Habits", cùng một câu giới hạn kiểu: "Không phải lần nào cầm máy cũng giống nhau; đây chỉ là một cách nhìn để bạn tự quan sát." Không biến mô hình giải thích hành vi thành kết luận khoa học tuyệt đối.
 - Không dùng "nghiện", không dopamine hay tác động não bộ (sổ claim: dopamine ✘), không số liệu, không "khoa học chứng minh".
 - Việc làm ở cảnh 7 ("dừng một nhịp, tự hỏi mình đang tìm gì") là gợi ý của Nghĩ Chậm, không gán cho Clear hay Duhigg. Khác C2: C2 xử lý môi trường và vị trí điện thoại; S3 xử lý nhận diện nhu cầu đằng sau hành vi, không dạy đặt máy ra xa.
-- Thuật ngữ: chủ dự án dùng "khao khát" (Phase 1 dùng "thèm muốn"); brief theo từ của chủ dự án.
+- Thuật ngữ (đã duyệt 09/12/2026): "khao khát" (Phase 1 và playbook cũ dùng "thèm muốn", chưa sửa).
 
 ## 7. Lịch phân phối
 - Phân phối: TikTok, YouTube Shorts, Facebook Reels, Instagram Reels; giờ short mặc định 21:30 (GMT+7); một hook, một bản video.

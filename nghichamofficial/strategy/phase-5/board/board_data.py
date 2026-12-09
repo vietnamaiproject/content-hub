@@ -4,7 +4,7 @@ import json, pathlib
 HERE = pathlib.Path(__file__).resolve().parent
 GH = "https://github.com/vietnamaiproject/content-hub/blob/main/nghichamofficial/"
 GT = "https://github.com/vietnamaiproject/content-hub/tree/main/nghichamofficial/"
-UPDATED = "2026-12-08"
+UPDATED = "2026-12-09"
 F = ["g1","g2","claim","storyboard","visual_dir","visual_assets","voice","subtitle","build","tech_qc","content_qc","g4","g5"]
 LAB = {"g1":"G1 Concept","g2":"G2 Script","claim":"Research/Claim","storyboard":"Storyboard","visual_dir":"Visual direction","visual_assets":"Visual assets","voice":"Voice/TTS","subtitle":"Subtitle","build":"Edit/Build","tech_qc":"Technical QC","content_qc":"Content QC","g4":"G4 Prototype","g5":"G5 Publish"}
 NS = {k: "Not Started" for k in F}
@@ -49,7 +49,11 @@ ITEMS = [
    decisions="G2 (v2) và G4 (slides-v1) duyệt 08/12/2026. Lên lịch 10/12/2026 11:30: Instagram + Facebook (post.json), TikTok bài ảnh + YouTube Shorts slideshow (Buffer)",
    links=" · ".join([f"[Slide]({GH}production/atomic-habits/C2/02-g2-slide-content.md)", f"[PNG]({GT}production/atomic-habits/C2/slides-v1)", f"[Caption]({GH}production/atomic-habits/C2/03-caption-instagram.md)"]),
    note="Đổi lịch từ Day 10 20:00 sang 10/12 11:30"),
- item("S3","P2","A09","Bạn vừa mở điện thoại. Bạn có nhớ vì sao không?","Nhận ra vòng lặp khiến bạn cầm máy","Short","Day 12",SH,"Giải thích hành vi", note="Một CTA gắn nội dung (H6 hoãn) · ghi đúng Duhigg/Clear"),
+ item("S3","P2","A09","Bạn có biết vì sao mình vừa mở điện thoại không?","Nhận ra vòng lặp khiến bạn cầm máy","Short","Chưa chốt ngày (10/12 hoặc 12/12, 21:30)",SH,"Giải thích hành vi",
+   g1="Owner Approved", visual_dir=VD, g2="Draft", current="In Production",
+   decisions="G1 v2 đã duyệt (chủ dự án, 09/12/2026): hook chủ dự án chọn, cảnh 7 dừng một nhịp tự hỏi mình đang tìm gì, thuật ngữ khao khát. G2 đang soạn (chưa duyệt). Ngày đăng chưa chốt: 10/12 21:30 (chỉ đạo gần nhất) hoặc 12/12 21:30",
+   links=" · ".join([f"[Brief G1 v2]({GH}production/atomic-habits/S3/01-g1-concept-brief.md)", f"[Script G2]({GH}production/atomic-habits/S3/02-g2-script.md)"]),
+   note="Một CTA gắn nội dung (H6 hoãn) · Duhigg 3 bước, Clear 4 giai đoạn · không nghiện/dopamine · khác C2 (nhận diện nhu cầu, không đặt máy ra xa)"),
  item("T1","P5","A31","1%: đúng toán, sai đời","Hiểu ý “1% mỗi ngày” đúng ở đâu và giới hạn ở đâu","Short","Day 16",SH,"Review công bằng", note="H4: tín hiệu quan sát, không kết luận P5"),
  item("S4","P3","A17","21 ngày để tạo thói quen? Sai rồi","Biết sự thật về thời gian tạo thói quen","Short","Day 19",SH,"Myth check", claim="Draft", note="Sổ claim Lally đã hiệu chỉnh: trung vị 66 ngày ở nhóm 39 người"),
  item("C3","P1","A04","Một câu biến “để mai” thành kế hoạch thật","Công thức một câu để viết kế hoạch có giờ và địa điểm","Carousel","Day 21","Instagram · Facebook · TikTok · YouTube Shorts (slideshow)","Công cụ/checklist",slides=7,distributions=4, note="Không dùng 91%/35%"),

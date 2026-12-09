@@ -54,6 +54,9 @@ Nhật ký các quyết định quan trọng và cách làm. Thêm một dòng m
 - Áp dụng cả 4 nền tảng (TikTok, YouTube Shorts, Facebook, Instagram), theo cách phân phối riêng của từng định dạng đã thống nhất (carousel: Instagram carousel, Facebook nhiều ảnh, TikTok bài ảnh, YouTube Shorts slideshow; short: TikTok, YouTube Shorts, Facebook Reels, Instagram Reels).
 - Thay cho cách hiểu lịch cũ ("mỗi 2–4 ngày một nội dung, không ngày nào đăng hai nội dung" trong Phase 4). Lịch Phase 4 giữ làm tài liệu gốc; các ngày đã duyệt/đã lên lịch không đổi (S2 08/12 21:30; C1 09/12 11:30; S5 09/12 21:00; C2 10/12 11:30; S1 11/12 21:30). S3 chưa chốt ngày (chờ chủ dự án quyết).
 - Hệ quả đã ghi nhận: số nội dung đã lên kế hoạch (6 short + 3 carousel) không đủ cho nhịp mới; khoảng trống và đề xuất xử lý chờ chủ dự án quyết, chưa tạo nội dung mới. Buffer gói free (tối đa 10 bài hẹn giờ) chỉ lên lịch trước được khoảng 2–3 ngày ở nhịp này.
+- S3 G1 v2 được chủ dự án duyệt 09/12/2026: hook **"BẠN CÓ BIẾT VÌ SAO MÌNH VỪA MỞ ĐIỆN THOẠI KHÔNG?"** (11 từ, giữ nguyên văn; xử lý thời lượng bằng nhịp dựng: giữ cảnh 1 đến giọng dứt + ~0,4 s); cảnh 7 giữ "dừng một nhịp, tự hỏi: mình đang tìm gì?" (không đổi thành đặt máy ra xa vì C2 đã lo môi trường); 8 cảnh; cảnh 8 chỉ là nền CTA, logo thêm khi dựng. Ngày đăng S3 chưa chốt (10/12 21:30 hoặc 12/12 21:30).
+- **Thuật ngữ (09/12/2026):** giai đoạn 2 của vòng lặp Clear gọi là **"khao khát"** (thay "thèm muốn"), áp dụng từ S3 trở đi; các tài liệu Phase 1 và playbook cũ vẫn ghi "thèm muốn" (chưa sửa). Nguồn: Duhigg vòng 3 bước; Clear trình bày 4 giai đoạn.
+- Cách thêm angle: mỗi angle làm cả carousel lẫn short; làm theo mẻ; nội dung làm thêm thì đẩy lịch sang các ngày sau, giữ nhịp 1 carousel 11:30 + 1 short 21:30. Danh sách 7 angle tiếp theo (A02, A20, A03, A14, A23, A11, A19) mới là đề xuất, chủ dự án sẽ quyết sau.
 
 ## 3. Cách làm một short, từ đầu đến lúc lên lịch
 

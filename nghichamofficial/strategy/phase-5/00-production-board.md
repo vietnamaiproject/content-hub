@@ -1,6 +1,6 @@
 # Phase 5 · 00 · Content Production Board · Atomic Habits
 
-**Nguồn dữ liệu quản lý chính thức.** Cập nhật 2026-12-08. Sinh từ [board/board_data.py](board/board_data.py); Claude Artifact là giao diện xem: https://claude.ai/artifact/9h2cvfLtMiBRRf5fkTomA1 (dữ liệu cập nhật tay từ file này).
+**Nguồn dữ liệu quản lý chính thức.** Cập nhật 2026-12-09. Sinh từ [board/board_data.py](board/board_data.py); Claude Artifact là giao diện xem: https://claude.ai/artifact/9h2cvfLtMiBRRf5fkTomA1 (dữ liệu cập nhật tay từ file này).
 
 ## Tổng quan
 
@@ -10,7 +10,7 @@
 | Bản dựng short | 6 (một bản cho mọi nền tảng) |
 | Slide carousel | 22 |
 | Lượt phân phối mặc định | 36 (+1 L1 nếu GO) |
-| Trạng thái hiện tại | Owner Approved: 4 · Scheduled: 1 · Not Started: 4 · Conditional / Not Started: 1 |
+| Trạng thái hiện tại | Owner Approved: 4 · Scheduled: 1 · In Production: 1 · Not Started: 3 · Conditional / Not Started: 1 |
 
 ## Danh mục
 
@@ -21,7 +21,7 @@
 | S5 | P1 | A08 | Mua 3 khóa học, sao vẫn chưa giỏi | Phân biệt “chuẩn bị” và “làm”: thực hành tiếng Anh 2 phút | Short | Day 2 | TikTok · YouTube Shorts · Facebook Reels · Instagram Reels | Thí nghiệm 2 phút | Owner Approved |
 | S1 | P3 | A16 | Vì sao có lúc bạn bỏ cuộc? | Hiểu vì sao kế hoạch vỡ sau vài ngày; có sẵn phương án dự phòng cho ngày tệ mà không bỏ kế hoạch chính | Short | 11/12, 21:30 | TikTok · YouTube Shorts · Facebook Reels · Instagram Reels | Problem–Solution | Scheduled |
 | C2 | P2 | A10+A12 | Phòng ngủ ít điện thoại hơn: 6 thay đổi nhỏ | Sắp xếp lại phòng ngủ để ít lướt điện thoại hơn, không cần ý chí | Carousel | Day 10 | Instagram · Facebook · TikTok · YouTube Shorts (slideshow) | Công cụ/checklist | Owner Approved |
-| S3 | P2 | A09 | Bạn vừa mở điện thoại. Bạn có nhớ vì sao không? | Nhận ra vòng lặp khiến bạn cầm máy | Short | Day 12 | TikTok · YouTube Shorts · Facebook Reels · Instagram Reels | Giải thích hành vi | Not Started |
+| S3 | P2 | A09 | Bạn có biết vì sao mình vừa mở điện thoại không? | Nhận ra vòng lặp khiến bạn cầm máy | Short | Chưa chốt ngày (10/12 hoặc 12/12, 21:30) | TikTok · YouTube Shorts · Facebook Reels · Instagram Reels | Giải thích hành vi | In Production |
 | T1 | P5 | A31 | 1%: đúng toán, sai đời | Hiểu ý “1% mỗi ngày” đúng ở đâu và giới hạn ở đâu | Short | Day 16 | TikTok · YouTube Shorts · Facebook Reels · Instagram Reels | Review công bằng | Not Started |
 | S4 | P3 | A17 | 21 ngày để tạo thói quen? Sai rồi | Biết sự thật về thời gian tạo thói quen | Short | Day 19 | TikTok · YouTube Shorts · Facebook Reels · Instagram Reels | Myth check | Not Started |
 | C3 | P1 | A04 | Một câu biến “để mai” thành kế hoạch thật | Công thức một câu để viết kế hoạch có giờ và địa điểm | Carousel | Day 21 | Instagram · Facebook · TikTok · YouTube Shorts (slideshow) | Công cụ/checklist | Not Started |
@@ -36,7 +36,7 @@
 | S5 | Owner Approved | Owner Approved | Owner Approved | Owner Approved | Owner Approved | Owner Approved | Owner Approved | Owner Approved | QC Passed | QC Passed | Owner Approved | Owner Approved | Owner Approved |
 | S1 | Owner Approved | Owner Approved | Not Started | Not Started | Owner Approved | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started |
 | C2 | Owner Approved | Owner Approved | Owner Approved | Owner Approved | Owner Approved | Owner Approved | N/A | N/A | Owner Approved | QC Passed | Owner Approved | Owner Approved | Owner Approved |
-| S3 | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started |
+| S3 | Owner Approved | Draft | Not Started | Not Started | Owner Approved | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started |
 | T1 | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started |
 | S4 | Not Started | Not Started | Draft | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started |
 | C3 | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started | Not Started |
@@ -51,7 +51,7 @@
 | S5 | — | Đã duyệt video + caption (chủ dự án, 08/12/2026). Lên lịch 09/12/2026 21:00 (GMT+7): YouTube Shorts + TikTok qua Buffer; Facebook Reels + Instagram Reels qua post.json | [Thư mục đăng](https://github.com/vietnamaiproject/content-hub/tree/main/nghichamofficial/contents/2026-12-09-s5-ba-khoa-tieng-anh) · [Caption](https://github.com/vietnamaiproject/content-hub/blob/main/nghichamofficial/contents/2026-12-09-s5-ba-khoa-tieng-anh/caption.md) · [Script giọng](https://github.com/vietnamaiproject/content-hub/blob/main/nghichamofficial/contents/2026-12-09-s5-ba-khoa-tieng-anh/voice-script.txt) · [Brief](https://github.com/vietnamaiproject/content-hub/blob/main/nghichamofficial/production/atomic-habits/S5/01-g1-concept-brief.md) | Chưa đo | Nền minh họa do ChatGPT vẽ + Claude đặt chữ · giọng Duyên Hà My + nhạc Poor, But Happy · 41,5 s · hook caption in hoa, ngắn |
 | S1 | — | G1 v3 và G2 v2 đã duyệt (08/12/2026); G2 v3 (7 cảnh) chủ dự án chỉ đạo dựng. Chủ dự án ra lệnh lên lịch 11/12 21:30 trên 4 nền tảng (15:26, 08/12/2026); video bản chưa có nhạc nền, thay được trước giờ đăng | [Brief G1](https://github.com/vietnamaiproject/content-hub/blob/main/nghichamofficial/production/atomic-habits/S1/01-g1-concept-brief.md) · [Script G2 v3](https://github.com/vietnamaiproject/content-hub/blob/main/nghichamofficial/production/atomic-habits/S1/02-g2-script.md) · [Bài đăng](https://github.com/vietnamaiproject/content-hub/blob/main/nghichamofficial/contents/2026-12-11-s1-vi-sao-bo-cuoc/caption.md) | — | Cho người đã bắt đầu rồi bỏ (khác S2) · kế hoạch chính 5 km + phương án dự phòng đi bộ 10 phút cho ngày tệ · CTA: Phương án dự phòng cho ngày tệ của bạn là gì? |
 | C2 | — | G2 (v2) và G4 (slides-v1) duyệt 08/12/2026. Lên lịch 10/12/2026 11:30: Instagram + Facebook (post.json), TikTok bài ảnh + YouTube Shorts slideshow (Buffer) | [Slide](https://github.com/vietnamaiproject/content-hub/blob/main/nghichamofficial/production/atomic-habits/C2/02-g2-slide-content.md) · [PNG](https://github.com/vietnamaiproject/content-hub/tree/main/nghichamofficial/production/atomic-habits/C2/slides-v1) · [Caption](https://github.com/vietnamaiproject/content-hub/blob/main/nghichamofficial/production/atomic-habits/C2/03-caption-instagram.md) | — | Đổi lịch từ Day 10 20:00 sang 10/12 11:30 |
-| S3 | — | — | — | — | Một CTA gắn nội dung (H6 hoãn) · ghi đúng Duhigg/Clear |
+| S3 | — | G1 v2 đã duyệt (chủ dự án, 09/12/2026): hook chủ dự án chọn, cảnh 7 dừng một nhịp tự hỏi mình đang tìm gì, thuật ngữ khao khát. G2 đang soạn (chưa duyệt). Ngày đăng chưa chốt: 10/12 21:30 (chỉ đạo gần nhất) hoặc 12/12 21:30 | [Brief G1 v2](https://github.com/vietnamaiproject/content-hub/blob/main/nghichamofficial/production/atomic-habits/S3/01-g1-concept-brief.md) · [Script G2](https://github.com/vietnamaiproject/content-hub/blob/main/nghichamofficial/production/atomic-habits/S3/02-g2-script.md) | — | Một CTA gắn nội dung (H6 hoãn) · Duhigg 3 bước, Clear 4 giai đoạn · không nghiện/dopamine · khác C2 (nhận diện nhu cầu, không đặt máy ra xa) |
 | T1 | — | — | — | — | H4: tín hiệu quan sát, không kết luận P5 |
 | S4 | — | — | — | — | Sổ claim Lally đã hiệu chỉnh: trung vị 66 ngày ở nhóm 39 người |
 | C3 | — | — | — | — | Không dùng 91%/35% |
