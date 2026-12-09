@@ -1,0 +1,231 @@
+{
+ "date": "2026-12-09",
+ "collected_at": "2026-12-09T08:18+07:00",
+ "meta_collected_at": "2026-12-09T08:18:21+07:00",
+ "channels": {
+  "facebook": {
+   "followers": 0,
+   "url": "https://www.facebook.com/profile.php?id=1512567828603978"
+  },
+  "instagram": {
+   "followers": 1,
+   "url": "https://www.instagram.com/nghichamofficial/"
+  },
+  "youtube": {
+   "followers": null,
+   "url": "https://www.youtube.com/channel/UCxIhWAG5qyda1Kr8OzqBBsQ/shorts"
+  },
+  "tiktok": {
+   "followers": null,
+   "url": "https://www.tiktok.com/@nghichamofficial"
+  }
+ },
+ "cases": [
+  {
+   "case": "2026-12-08-s2-quy-tac-2-phut",
+   "label": "Bạn có thật sự lười, hay chỉ ngại việc quá nặng?",
+   "made": "2026-12-08",
+   "hook": "Bạn có thật sự lười, hay chỉ ngại việc quá nặng?",
+   "companies": "Bạn có thật sự lười, hay chỉ ngại việc quá nặng?"
+  },
+  {
+   "case": "2026-12-09-c1-lo-quen-1-ngay",
+   "label": "Lỡ quên một ngày chưa phải là thất bại. Điều đán…",
+   "made": "2026-12-09",
+   "hook": "Lỡ quên một ngày chưa phải là thất bại. Điều đáng lo là bỏ luôn những ngày sau đó.",
+   "companies": "Lỡ quên một ngày chưa phải là thất bại. Điều đáng lo là bỏ luôn những ngày sau đó."
+  },
+  {
+   "case": "2026-12-09-s5-ba-khoa-tieng-anh",
+   "label": "MUA 3 KHÓA HỌC, SAO VẪN CHƯA GIỎI",
+   "made": "2026-12-09",
+   "hook": "MUA 3 KHÓA HỌC, SAO VẪN CHƯA GIỎI",
+   "companies": "MUA 3 KHÓA HỌC, SAO VẪN CHƯA GIỎI"
+  },
+  {
+   "case": "2026-12-10-c2-dien-thoai-phong-ngu",
+   "label": "Muốn bớt cầm điện thoại trong phòng ngủ? Đôi khi…",
+   "made": "2026-12-10",
+   "hook": "Muốn bớt cầm điện thoại trong phòng ngủ? Đôi khi, thay đổi vị trí vài món đồ đã là một khởi đầu tốt.",
+   "companies": "Muốn bớt cầm điện thoại trong phòng ngủ? Đôi khi, thay đổi vị trí vài món đồ đã là một khởi đầu tốt."
+  },
+  {
+   "case": "2026-12-11-s1-vi-sao-bo-cuoc",
+   "label": "BỎ CUỘC SAU 3 NGÀY? THỬ KẾ HOẠCH DỰ PHÒNG",
+   "made": "2026-12-11",
+   "hook": "BỎ CUỘC SAU 3 NGÀY? THỬ KẾ HOẠCH DỰ PHÒNG",
+   "companies": "BỎ CUỘC SAU 3 NGÀY? THỬ KẾ HOẠCH DỰ PHÒNG"
+  }
+ ],
+ "posts": [
+  {
+   "platform": "facebook",
+   "case": "2026-12-08-s2-quy-tac-2-phut",
+   "post_id": "1187998913637767",
+   "published_at": "2026-12-08T22:43+07:00",
+   "url": "https://www.facebook.com/reel/1187998913637767/",
+   "views": 209,
+   "reach": null,
+   "likes": 1,
+   "comments": 0,
+   "shares": 0,
+   "saves": null,
+   "ret3": 0.5862,
+   "avg_watch_s": 2.422,
+   "watch_min": 8.15605,
+   "metrics_note": null
+  },
+  {
+   "platform": "instagram",
+   "case": "2026-12-08-s2-quy-tac-2-phut",
+   "post_id": "18103522187208128",
+   "published_at": "2026-12-08T22:14+07:00",
+   "url": "https://www.instagram.com/reel/DgsTPKVB5CX/",
+   "views": 71,
+   "reach": 61,
+   "likes": 1,
+   "comments": 0,
+   "shares": 0,
+   "saves": 1,
+   "ret3": null,
+   "avg_watch_s": 4.76,
+   "watch_min": 5.553866666666667,
+   "metrics_note": null
+  },
+  {
+   "platform": "tiktok",
+   "case": "2026-12-08-s2-quy-tac-2-phut",
+   "post_id": "6b16df0ccde26374dda872e1",
+   "published_at": "2026-12-08T21:32+07:00",
+   "url": "https://tiktok.com/@nghichamofficial/video/7716940703561010452",
+   "views": 0,
+   "reach": 0,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "saves": null,
+   "ret3": null,
+   "avg_watch_s": 0,
+   "watch_min": 0,
+   "metrics_at": "2026-12-07T23:30+07:00",
+   "metrics_note": null
+  },
+  {
+   "platform": "youtube",
+   "case": "2026-12-08-s2-quy-tac-2-phut",
+   "post_id": "6b16df0bd2b93f464ce72192",
+   "published_at": "2026-12-08T21:31+07:00",
+   "url": "https://www.youtube.com/shorts/WLcs3oDnvVI",
+   "views": 0,
+   "reach": null,
+   "likes": 0,
+   "comments": 0,
+   "shares": null,
+   "saves": null,
+   "ret3": null,
+   "avg_watch_s": null,
+   "watch_min": null,
+   "metrics_at": "2026-12-08T21:32+07:00",
+   "metrics_note": null
+  }
+ ],
+ "alerts": [],
+ "schedule": [
+  {
+   "case": "2026-12-09-c1-lo-quen-1-ngay",
+   "platform": "youtube",
+   "due": "2026-12-09T11:30+07:00",
+   "via": "Buffer"
+  },
+  {
+   "case": "2026-12-09-c1-lo-quen-1-ngay",
+   "platform": "tiktok",
+   "due": "2026-12-09T11:30+07:00",
+   "via": "Buffer"
+  },
+  {
+   "case": "2026-12-09-c1-lo-quen-1-ngay",
+   "platform": "facebook",
+   "due": "2026-12-09T11:30+07:00",
+   "via": "API (GitHub)"
+  },
+  {
+   "case": "2026-12-09-c1-lo-quen-1-ngay",
+   "platform": "instagram",
+   "due": "2026-12-09T11:30+07:00",
+   "via": "API (GitHub)"
+  },
+  {
+   "case": "2026-12-09-s5-ba-khoa-tieng-anh",
+   "platform": "youtube",
+   "due": "2026-12-09T21:00+07:00",
+   "via": "Buffer"
+  },
+  {
+   "case": "2026-12-09-s5-ba-khoa-tieng-anh",
+   "platform": "tiktok",
+   "due": "2026-12-09T21:00+07:00",
+   "via": "Buffer"
+  },
+  {
+   "case": "2026-12-09-s5-ba-khoa-tieng-anh",
+   "platform": "facebook",
+   "due": "2026-12-09T21:00+07:00",
+   "via": "API (GitHub)"
+  },
+  {
+   "case": "2026-12-09-s5-ba-khoa-tieng-anh",
+   "platform": "instagram",
+   "due": "2026-12-09T21:00+07:00",
+   "via": "API (GitHub)"
+  },
+  {
+   "case": "2026-12-10-c2-dien-thoai-phong-ngu",
+   "platform": "youtube",
+   "due": "2026-12-10T11:30+07:00",
+   "via": "Buffer"
+  },
+  {
+   "case": "2026-12-10-c2-dien-thoai-phong-ngu",
+   "platform": "tiktok",
+   "due": "2026-12-10T11:30+07:00",
+   "via": "Buffer"
+  },
+  {
+   "case": "2026-12-10-c2-dien-thoai-phong-ngu",
+   "platform": "facebook",
+   "due": "2026-12-10T11:30+07:00",
+   "via": "API (GitHub)"
+  },
+  {
+   "case": "2026-12-10-c2-dien-thoai-phong-ngu",
+   "platform": "instagram",
+   "due": "2026-12-10T11:30+07:00",
+   "via": "API (GitHub)"
+  },
+  {
+   "case": "2026-12-11-s1-vi-sao-bo-cuoc",
+   "platform": "tiktok",
+   "due": "2026-12-11T21:30+07:00",
+   "via": "Buffer"
+  },
+  {
+   "case": "2026-12-11-s1-vi-sao-bo-cuoc",
+   "platform": "youtube",
+   "due": "2026-12-11T21:30+07:00",
+   "via": "Buffer"
+  },
+  {
+   "case": "2026-12-11-s1-vi-sao-bo-cuoc",
+   "platform": "facebook",
+   "due": "2026-12-11T21:30+07:00",
+   "via": "API (GitHub)"
+  },
+  {
+   "case": "2026-12-11-s1-vi-sao-bo-cuoc",
+   "platform": "instagram",
+   "due": "2026-12-11T21:30+07:00",
+   "via": "API (GitHub)"
+  }
+ ]
+}

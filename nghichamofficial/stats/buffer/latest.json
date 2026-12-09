@@ -386,16 +386,16 @@
   {
    "node": {
     "id": "6b16df0ccde26374dda872e1",
-    "status": "scheduled",
+    "status": "sent",
     "channelService": "tiktok",
-    "sentAt": null,
+    "sentAt": "2026-12-08T14:32:58.079Z",
     "dueAt": "2026-12-08T14:30:00.000Z",
     "text": "Bạn có thật sự lười, hay chỉ ngại việc quá nặng?\n\nThử quy tắc 2 phút: chọn một việc, làm phần nhỏ nhất của nó trong 2 phút.\n• Muốn tập chạy: đi bộ vài bước\n• Muốn học điều mới: nghe một phần bài học\n• Muốn dọn nhà: lau một chiếc bàn\n\nĐây là một mẹo hình thành thói quen của James Clear, tác giả cuốn Atomic Habits.\n\nBước 2 phút của bạn là gì? Kể mình nghe ở bình luận nhé.\n\n#nghicham #thoiquen #atomichabits #phattrienbanthan",
-    "externalLink": null,
+    "externalLink": "https://tiktok.com/@nghichamofficial/video/7716940703561010452",
     "metricsUpdatedAt": "2026-12-07T16:30:04.993Z",
     "assets": [
      {
-      "source": "https://raw.githubusercontent.com/vietnamaiproject/content-hub/main/nghichamofficial/contents/2026-12-08-s2-quy-tac-2-phut/short_9x16.mp4"
+      "source": "https://buffer-updates-media-backfill-bucket.s3.amazonaws.com/6b166aa54955a120a0963dd6/6b1682b45ead0a865d4267eb/6b16df0ccde26374dda872e1_video.mp4"
      }
     ],
     "metrics": [
@@ -437,13 +437,13 @@
   {
    "node": {
     "id": "6b16df0bd2b93f464ce72192",
-    "status": "scheduled",
+    "status": "sent",
     "channelService": "youtube",
-    "sentAt": null,
+    "sentAt": "2026-12-08T14:31:21.499Z",
     "dueAt": "2026-12-08T14:30:00.000Z",
     "text": "Bạn có thật sự lười, hay chỉ ngại việc quá nặng?\n\nThử quy tắc 2 phút: chọn một việc, làm phần nhỏ nhất của nó trong 2 phút.\n• Muốn tập chạy: đi bộ vài bước\n• Muốn học điều mới: nghe một phần bài học\n• Muốn dọn nhà: lau một chiếc bàn\n\nĐây là một mẹo hình thành thói quen của James Clear, tác giả cuốn Atomic Habits.\n\nBước 2 phút của bạn là gì? Kể mình nghe ở bình luận nhé.\n\n#nghicham #thoiquen #atomichabits #phattrienbanthan #Shorts",
-    "externalLink": null,
-    "metricsUpdatedAt": "2026-12-07T16:30:03.127Z",
+    "externalLink": "https://www.youtube.com/shorts/WLcs3oDnvVI",
+    "metricsUpdatedAt": "2026-12-08T14:32:58.830Z",
     "assets": [
      {
       "source": "https://raw.githubusercontent.com/vietnamaiproject/content-hub/main/nghichamofficial/contents/2026-12-08-s2-quy-tac-2-phut/short_9x16.mp4"
