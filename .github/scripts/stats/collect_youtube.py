@@ -3,7 +3,7 @@
 
 - Có YOUTUBE_API_KEY (GitHub secret): dùng YouTube Data API v3 -> views, likes, comments + số subscriber.
 - Không có key: dùng RSS công khai của kênh -> chỉ views và like (starRating), không có comment/subscriber.
-Ghi nghichamofficial/contents/_stats/youtube/latest.json để stats_merge.py ghi đè số YouTube của Buffer.
+Ghi nghichamofficial/3-contents/_stats/youtube/latest.json để stats_merge.py ghi đè số YouTube của Buffer.
 """
 import json
 import os
@@ -14,7 +14,7 @@ import xml.etree.ElementTree as ET
 import datetime as dt
 
 CHANNEL_ID = "UCxIhWAG5qyda1Kr8OzqBBsQ"
-OUT = os.path.join(os.environ.get("CHANNEL", "nghichamofficial"), "contents", "_stats", "youtube", "latest.json")
+OUT = os.path.join(os.environ.get("CHANNEL", "nghichamofficial"), "3-contents", "_stats", "youtube", "latest.json")
 API = "https://www.googleapis.com/youtube/v3/"
 NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015",
       "m": "http://search.yahoo.com/mrss/"}

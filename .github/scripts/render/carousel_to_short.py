@@ -3,7 +3,7 @@ Usage (repo root): python3 .github/scripts/render/carousel_to_short.py <slides_d
 import os, sys, pathlib, tempfile
 from PIL import Image
 sys.path.insert(0, str(pathlib.Path(__file__).parent)); import nc_render as r
-MUSIC = pathlib.Path(__file__).parents[3] / os.environ.get("CHANNEL", "nghichamofficial") / "instructions/brand-guideline/music/piano-nhe-carousel.wav"  # 25 s, self-made, no licence
+MUSIC = pathlib.Path(__file__).parents[3] / os.environ.get("CHANNEL", "nghichamofficial") / "1-instructions/brand-guideline/music/piano-nhe-carousel.wav"  # 25 s, self-made, no licence
 src, out = pathlib.Path(sys.argv[1]), sys.argv[2]
 files = sorted([p for p in src.iterdir() if p.suffix.lower() in (".png", ".jpg")])
 tmp = pathlib.Path(tempfile.mkdtemp()); frames = []

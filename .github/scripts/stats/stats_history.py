@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Gộp mọi snapshot nghichamofficial/contents/_stats/daily/*.json thành 1 file dạng bảng dài cho dashboard:
-nghichamofficial/contents/_stats/history.json — một mảng dòng, cột `kind` = post | channel | case | alert.
+"""Gộp mọi snapshot nghichamofficial/3-contents/_stats/daily/*.json thành 1 file dạng bảng dài cho dashboard:
+nghichamofficial/3-contents/_stats/history.json — một mảng dòng, cột `kind` = post | channel | case | alert.
 """
 import glob, json, os
 
@@ -17,7 +17,7 @@ def row(**kw):
 
 def main():
     out = []
-    for path in sorted(glob.glob(os.path.join(ROOT, CHANNEL, "contents", "_stats", "daily", "*.json"))):
+    for path in sorted(glob.glob(os.path.join(ROOT, CHANNEL, "3-contents", "_stats", "daily", "*.json"))):
         s = json.load(open(path, encoding="utf-8"))
         d = s["date"]
         labels = {c["case"]: c["label"] for c in s.get("cases", [])}
@@ -37,7 +37,7 @@ def main():
                            platform=r["platform"], published_at=r.get("due"), note=r.get("via")))
         for a in s.get("alerts", []):
             out.append(row(kind="alert", date=d, note=a))
-    dst = os.path.join(ROOT, CHANNEL, "contents", "_stats", "history.json")
+    dst = os.path.join(ROOT, CHANNEL, "3-contents", "_stats", "history.json")
     json.dump(out, open(dst, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print(dst, len(out), "dòng")
 

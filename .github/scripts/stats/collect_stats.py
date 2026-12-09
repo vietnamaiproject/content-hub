@@ -3,7 +3,7 @@
 Chạy trong GitHub Actions (workflow collect-stats). Token: secret META_STATS_TOKEN (token user dài hạn
 có read_insights + instagram_manage_insights); script đổi ra page token khi chạy.
 
-Ghi: nghichamofficial/contents/_stats/meta/YYYY-MM-DD.json và nghichamofficial/contents/_stats/meta/latest.json
+Ghi: nghichamofficial/3-contents/_stats/meta/YYYY-MM-DD.json và nghichamofficial/3-contents/_stats/meta/latest.json
 """
 import json, os, datetime as dt
 import urllib.request, urllib.parse, urllib.error
@@ -14,7 +14,7 @@ IG_ID = "17841411439927116"
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 CHANNEL = os.environ.get("CHANNEL", "nghichamofficial")
 
-STATS = os.path.join(ROOT, CHANNEL, "contents", "_stats")
+STATS = os.path.join(ROOT, CHANNEL, "3-contents", "_stats")
 VN = dt.timezone(dt.timedelta(hours=7))
 
 

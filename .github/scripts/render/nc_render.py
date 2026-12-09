@@ -1,5 +1,5 @@
 """Nghĩ Chậm render helpers (Phase 5 pilot).
-Reuses the approach of contents/2026-12-08-atomic-habits/build.py (HTML -> PNG via Playwright, ffmpeg),
+Reuses the approach of 3-contents/2026-12-08-atomic-habits/build.py (HTML -> PNG via Playwright, ffmpeg),
 with the font in a separate file (Phase 3 doc 04 §9) and the official brand-guideline palette.
 Adds: per-scene slow push (zoompan, <=3%) and 250 ms crossfades (xfade). Visual-only: no TTS.
 """
@@ -8,7 +8,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent
 FONT = ROOT / "fonts" / "Montserrat-VF.ttf"
-# nghichamofficial/instructions/brand-guideline/brand-guideline.md (official)
+# nghichamofficial/1-instructions/brand-guideline/brand-guideline.md (official)
 GREEN, FOREST, MINT, CREAM, BRASS, WHITE = "#00704A", "#1E3932", "#D4E9E2", "#F2F0EB", "#CBA258", "#FFFFFF"
 
 def base_css():

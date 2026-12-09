@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Lấy số YouTube / TikTok từ Buffer (chỉ đọc). Dùng BUFFER_API_KEY (key cá nhân).
 
-Ghi nghichamofficial/contents/_stats/buffer/latest.json theo đúng dạng {"edges":[{"node":...}]}
+Ghi nghichamofficial/3-contents/_stats/buffer/latest.json theo đúng dạng {"edges":[{"node":...}]}
 để stats_merge.py đọc được.
 """
 import json
@@ -13,7 +13,7 @@ import urllib.request
 ENDPOINT = "https://api.buffer.com"
 ORG_ID = "6b166aa54955a120a0963dd6"
 CHANNEL_IDS = ["6b1683ad5ead0a865d4270a1", "6b1682b45ead0a865d4267eb"]  # YouTube, TikTok
-OUT_DIR = os.path.join(os.environ.get("CHANNEL", "nghichamofficial"), "contents", "_stats", "buffer")
+OUT_DIR = os.path.join(os.environ.get("CHANNEL", "nghichamofficial"), "3-contents", "_stats", "buffer")
 
 QUERY = """
 query Posts($input: PostsInput!) {

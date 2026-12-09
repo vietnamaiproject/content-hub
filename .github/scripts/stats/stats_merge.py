@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Gộp FB/IG (stats/meta/latest.json) + YouTube/TikTok (Buffer list_posts includeMetrics=true, lưu JSON)
-thành snapshot ngày nghichamofficial/contents/_stats/daily/YYYY-MM-DD.json, rồi stats_history.py gộp thành history.json.
+thành snapshot ngày nghichamofficial/3-contents/_stats/daily/YYYY-MM-DD.json, rồi stats_history.py gộp thành history.json.
 
-Gắn bài với tập (thư mục contents/<folder>):
-- FB/IG: theo id trong contents/<folder>/status.json (do publish_meta.py ghi), dự phòng bằng dòng đầu caption.
+Gắn bài với tập (thư mục 3-contents/<folder>):
+- FB/IG: theo id trong 3-contents/<folder>/status.json (do publish_meta.py ghi), dự phòng bằng dòng đầu caption.
 - YouTube/TikTok: theo tên thư mục nằm trong link video của bài Buffer, dự phòng bằng dòng đầu caption.
 
 Dùng: stats_merge.py --buffer /tmp/buffer.json [--date YYYY-MM-DD]
@@ -14,7 +14,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.a
 CHANNEL = os.environ.get("CHANNEL", "nghichamofficial")
 
 NC = os.path.join(ROOT, CHANNEL)
-STATS = os.path.join(NC, "contents", "_stats")
+STATS = os.path.join(NC, "3-contents", "_stats")
 VN = dt.timezone(dt.timedelta(hours=7))
 CHANNELS = {
     "facebook": "https://www.facebook.com/profile.php?id=1512567828603978",
@@ -43,9 +43,9 @@ def first_line(t):
 
 
 def load_cases():
-    """Mỗi thư mục contents/<folder> có post.json là một tập."""
+    """Mỗi thư mục 3-contents/<folder> có post.json là một tập."""
     cases = []
-    for spec in sorted(glob.glob(os.path.join(NC, "contents", "*", "post.json"))):
+    for spec in sorted(glob.glob(os.path.join(NC, "3-contents", "*", "post.json"))):
         folder = os.path.basename(os.path.dirname(spec))
         p = json.load(open(spec, encoding="utf-8"))
         st_path = os.path.join(os.path.dirname(spec), "status.json")

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Publish Nghi Cham posts to a Facebook Page (Reels) and Instagram (Reels) via the Meta Graph API.
 
-Reads every folder nghichamofficial/contents/<folder>/post.json, publishes what is due,
+Reads every folder nghichamofficial/3-contents/<folder>/post.json, publishes what is due,
 and records the result in <folder>/status.json (the workflow commits it back).
 
 Env:
@@ -21,7 +21,7 @@ API = "https://graph.facebook.com/v27.0"
 PAGE_ID = "1512567828603978"
 IG_ID = "17841411439927116"
 CHANNEL = os.environ.get("CHANNEL", "nghichamofficial")
-ROOT = Path(__file__).resolve().parents[3] / CHANNEL / "contents"
+ROOT = Path(__file__).resolve().parents[3] / CHANNEL / "3-contents"
 MODE = os.environ.get("MODE", "check")
 SECRET = os.environ.get("META_LONG_TOKEN", "").strip()
 
@@ -34,7 +34,7 @@ def die(msg):
     raise PublishError(msg)
 
 
-RAW = "https://raw.githubusercontent.com/vietnamaiproject/content-hub/main/" + CHANNEL + "/contents"
+RAW = "https://raw.githubusercontent.com/vietnamaiproject/content-hub/main/" + CHANNEL + "/3-contents"
 
 
 def raw_url(folder, name):
