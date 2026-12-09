@@ -1,12 +1,13 @@
 # Content hub
 
-Lưu toàn bộ quá trình tạo nội dung cho các kênh thuộc tài khoản này. Mỗi dự án/kênh là một thư mục ngang hàng ở cấp gốc.
+Lưu toàn bộ quá trình làm nội dung cho các kênh. Mỗi kênh là một thư mục ngang hàng ở gốc; script dùng chung nằm ở `workflows/`.
 
-- `nghichamofficial/`: kênh Nghĩ Chậm
-  - `brand-guideline/`: avatar, ảnh bìa, bảng màu
-  - `contents/`: nội dung theo ngày tạo
-  - `production/learnings.md`: FILE DUY NHẤT ghi quy tắc và bài học sản xuất (ChatGPT và Claude đọc đầu tiên)
-  - `decision-log.md`: quyết định theo ngày
-  - `strategy/`: chiến lược theo phase; bảng sản xuất ở `strategy/phase-5/00-production-board.md`
-  - `chatgpt-project/`: con trỏ để dán vào ChatGPT Project Instructions
-  - `tools/`, `stats/`: công cụ dựng và số liệu
+| Thư mục | Vai trò |
+| --- | --- |
+| `nghichamofficial/` | Kênh Nghĩ Chậm. Đọc `nghichamofficial/README.md` trước. |
+| `workflows/` | Script dùng lại cho mọi kênh: đăng FB/IG, thu số liệu, dựng khung và video. Xem `workflows/README.md`. |
+| `.github/workflows/` | File kích hoạt GitHub Actions (bắt buộc ở đây): `publish-meta`, `collect-stats`, `daily-stats`. |
+| `docs/` | Dashboard số liệu, phục vụ bằng GitHub Pages (bắt buộc ở đây). |
+| `privacy-policy.md` | Chính sách quyền riêng tư cho Meta app (giữ nguyên chỗ vì link đã khai với Meta). |
+
+Repo công khai: không ghi token hay mật khẩu. Token nằm trong GitHub Secrets.
