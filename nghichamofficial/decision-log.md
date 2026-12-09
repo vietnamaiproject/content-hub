@@ -2,22 +2,9 @@
 
 Nhật ký các quyết định quan trọng và cách làm. Thêm một dòng mỗi khi có quyết định mới. Không ghi token, mật khẩu hay thông tin nhạy cảm (repo đang công khai).
 
-## 1. Quy tắc cố định (chủ dự án đã dặn)
+## 1. Quy tắc và learnings
 
-- Duyệt từng nội dung một, không dồn nhiều bài cùng lúc.
-- Phải cho chủ dự án xem khung hình đã sửa và script giọng đọc trước khi render video.
-- Màn hình đầu của short và slide 1 của carousel luôn nền xanh lá, chữ trắng (kể cả màn hình nhấn mạnh quy tắc 2 phút của James Clear).
-- Script cho giọng nữ: nói tự nhiên, đủ chủ ngữ, không cụt.
-- Short chỉ cần dưới 60 giây (không cần ép dưới 45 giây).
-- Một hook và một bản video cho mọi nền tảng (TikTok, YouTube Shorts, Facebook Reels); không làm hook A/B theo nền tảng.
-- Lề an toàn cho chữ trên khung 1080×1920 (short và carousel): tiêu đề cách mép trên ít nhất 100 px, cách mép trái và phải ít nhất 100 px; phụ đề cách trái/phải ít nhất 100 px. Không để tiêu đề sát mép khung (09/12/2026, từ góp ý chủ dự án sau khi xem S3 cảnh 7).
-- Learnings sản xuất (lề, logo, ảnh nền, giọng, dựng video): đọc `production/learnings.md` trước khi vẽ ảnh, đặt chữ hay dựng video; bổ sung mục mới sau mỗi nội dung.
-- Hook không dựa vào "đọc sách", không dùng "37 lần".
-- Mọi caption có tối thiểu #nghicham và #phattrienbanthan; hashtag còn lại tùy nội dung.
-- Không nhân bản giọng người thật; không chi phí hay gói trả phí khi chưa được đồng ý.
-- Claim khoa học đi qua sổ claim trong `strategy/phase-2-final-audit.md` (đã hiệu chỉnh Lally 2010).
-- Không sửa bản nháp NC01 gốc (`contents/2026-12-08-atomic-habits`).
-- Nhịp phân phối mục tiêu từ 09/12/2026: mỗi ngày 1 carousel 11:30 + 1 short 21:30 (GMT+7); chi tiết ở mục quyết định 09/12/2026.
+Tất cả quy tắc cố định và bài học sản xuất nằm ở MỘT file duy nhất: [`production/learnings.md`](production/learnings.md). Đọc file đó trước khi làm. File này chỉ ghi quyết định theo ngày.
 
 ## 2. Quyết định theo ngày
 
@@ -62,33 +49,11 @@ Nhật ký các quyết định quan trọng và cách làm. Thêm một dòng m
 - Cách thêm angle: mỗi angle làm cả carousel lẫn short; làm theo mẻ; nội dung làm thêm thì đẩy lịch sang các ngày sau, giữ nhịp 1 carousel 11:30 + 1 short 21:30. Danh sách 7 angle tiếp theo (A02, A20, A03, A14, A23, A11, A19) mới là đề xuất, chủ dự án sẽ quyết sau.
 - S3 (09/12/2026): chủ dự án duyệt video S3 v1 ("tốt!") và ra lệnh đẩy GitHub rồi lên lịch 21:30 ngày 10/12 trên cả 4 nền tảng (Facebook Reels + Instagram Reels qua `post.json`; TikTok + YouTube Shorts qua Buffer). Thư mục: `contents/2026-12-10-s3-dien-thoai-vong-lap/`. G2, G3, G4 coi như đã duyệt theo lệnh này. Góp ý trong lúc duyệt: lề chữ tối thiểu 100 px; logo nhỏ ở góc trên bên phải mọi khung, dùng đúng vòng hở có chấm đồng của avatar. Đã ghi vào `production/learnings.md`. Đã lên lịch Buffer 10/12/2026 21:30 (GMT+7): YouTube Shorts (post 6b18c9049deff8d778e06f48) và TikTok (post 6b18c9129deff8d778e0738e); Facebook Reels và Instagram Reels do workflow `publish-meta` đọc `post.json`. Workflow `publish-meta` đổi cron từ mỗi giờ sang mỗi 15 phút (chủ dự án chọn, 09/12/2026) để Instagram ít trễ hơn, không tốn token. Buffer đang có 10/10 bài lên lịch (mức tối đa) cho tới khi S5/C1 đăng xong hôm nay.
 
-## 3. Cách làm một short, từ đầu đến lúc lên lịch
+## 3. Ghi chú theo bài
 
-1. Viết concept và script, chủ dự án duyệt từng bước (G1 concept, G2 script).
-2. Dựng khung hình: `tools/nc_render.py` (HTML sang PNG bằng Playwright, bảng màu thương hiệu). Xem ví dụ ở `production/atomic-habits/S2/build_s2_v4.py` và `frames-v4/`.
-3. Tạo giọng ở VieNeu Studio (https://www.vieneu.io/#/studio), đăng nhập bằng tài khoản dự án:
-   - Chọn giọng ở đầu trang Phòng thu (Duyên Hà My); dán script vào ô văn bản.
-   - Thẻ cảm xúc dùng được: [cười] [thở dài] [hắng giọng] [ừm] [shh] và [1] (ngắt nghỉ). Dấu "..." tạo quãng ngắt.
-   - Gói miễn phí giới hạn khoảng 10.000 token mỗi ngày (một script đầy đủ khoảng 1.900 token), hết thì chờ ngày hôm sau; nên gom hết góp ý rồi mới render lại.
-   - Dán văn bản bằng cách gán giá trị trực tiếp vào ô (gõ phím qua trình duyệt dễ bị nhân đôi chữ).
-4. Chèn nhạc: ở mỗi dòng trong "Bản ghi" bấm biểu tượng nốt nhạc, lọc "Video ngắn · Thư giãn · Chậm", chọn bài CC0, đặt âm lượng nhạc khoảng 18%, giữ "Tự động nhỏ nhạc khi có lời", rồi bấm "Tải xuống". Lưu ý: file có thể xuất hiện chậm hoặc ghi đè lên file cũ cùng tên trong Downloads; kiểm tra thời gian sửa file.
-5. Lấy file vào workspace: cấp quyền thư mục Downloads (cần mở ứng dụng Claude desktop), rồi chuyển file lên.
-6. Dựng video: lấy thời gian từng câu từ khoảng lặng của file giọng (ffmpeg silencedetect), đặt thời lượng khung theo đó, ghép bằng `nc_render.video()` có mờ chéo 0,2 giây. Kiểm tra: `python3 -I tools/qc_media.py video <file>`.
-7. Soạn caption (rule hashtag ở mục 1), tạo thư mục `contents/YYYY-MM-DD-ten-ngan/` chứa video, caption, script và `post.json` (publish_at, video, facebook, instagram).
-8. Đẩy lên GitHub, rồi lên lịch YouTube Shorts và TikTok bằng Buffer (`customScheduled`, giờ GMT+7).
-
-## 4. Lưu ý kỹ thuật
-
-- Đường đăng: Facebook Reels và Instagram Reels qua GitHub (workflow `publish-meta` chạy mỗi giờ, đọc `post.json`, ghi `status.json`); YouTube Shorts và TikTok qua Buffer. Không lên lịch Facebook ở Buffer để tránh đăng trùng.
-- Buffer chỉ nhận link video công khai, nên dùng link raw của GitHub: `https://raw.githubusercontent.com/vietnamaiproject/content-hub/main/<đường dẫn>.mp4`. Vì vậy repo phải để public. Nếu muốn đổi lại private thì phải có chỗ lưu video công khai khác.
-- Workflow Meta: Facebook được lên lịch ở lần chạy hằng giờ kế tiếp; Instagram chỉ đăng khi tới giờ hẹn, có thể trễ vài chục phút.
-- Buffer: gói miễn phí giới hạn 3 kênh (YouTube, TikTok, Facebook) và 10 bài lên lịch.
-- Bảng sản xuất: sửa `strategy/phase-5/board/board_data.py` rồi chạy lại để sinh `board.json` và `00-production-board.md`. Dữ liệu của Claude Artifact (bảng xem) phải cập nhật tay riêng.
 - S5 (08/12/2026) đã duyệt video + caption; lên lịch 09/12 21:00: YouTube Shorts + TikTok (Buffer), Facebook Reels (post.json), có thêm Instagram Reels (post.json) theo quyết định đổi A1. Thư mục đặt theo NGÀY ĐĂNG (`2026-12-09-s5-ba-khoa-tieng-anh`).
-- Caption short: dòng đầu là hook IN HOA, ngắn và catchy hơn lời đọc (vd. "MUA 3 KHÓA HỌC, SAO VẪN CHƯA GIỎI", không dấu hỏi), rồi mới tới thân caption.
 - Còn tồn: tài liệu S2 cũ (`01` đến `06`) vẫn mô tả bản v1; các file Phase 4 vẫn nhắc hook H1a; Artifact bảng sản xuất chưa cập nhật; C1 chờ chủ dự án duyệt.
-- ChatGPT Project (08/12/2026): gộp master prompt vẽ ảnh và bài học render vào `chatgpt-project/00-project-instructions.md`, xóa `image-master-prompt.md`; chỉ còn MỘT file cho ChatGPT (đổi thì dán lại tay vào ô Project Instructions).
+- ChatGPT Project (08/12/2026): gộp master prompt vẽ ảnh và bài học render vào `chatgpt-project/00-project-instructions.md`, xóa `image-master-prompt.md`; chỉ còn MỘT file cho ChatGPT (đổi thì dán lại tay vào ô Project Instructions). 09/12/2026: quy tắc và learnings gộp hết vào `production/learnings.md`; xóa `strategy/phase-5/01-g0-creative-direction.md`, `production/STATUS.md`, `strategy/phase-5/02-production-workflow-status.md`; `chatgpt-project` chỉ còn con trỏ tới learnings.
 - S1 G1 v3 được chủ dự án duyệt 08/12/2026: hook "VÌ SAO CÓ LÚC BẠN BỎ CUỘC?"; 5 km là kế hoạch chính, đi bộ 10 phút là phương án dự phòng cho ngày tệ (không thay kế hoạch chính, không phải "thu nhỏ bước bắt đầu" như S2); CTA "Phương án dự phòng cho ngày tệ của bạn là gì?". Phân phối đủ 4 nền tảng, 21:30.
-- Vùng an toàn hình ảnh short (từ S1, 1080×1920, lề 90 px): y 0–480 tiêu đề · 480–1100 hình chính · 1100–1480 phụ đề · 1480–1920 giao diện nền tảng. Ghi ở `strategy/phase-5/01-g0-creative-direction.md` và `chatgpt-project/00-project-instructions.md`.
 - S1 G2 v2 được chủ dự án duyệt 08/12/2026: cảnh 1 giữ hook trong 3 giây đầu, "Chỉ sau ba ngày?" bắt đầu sau mốc 3 s; cảnh 7 bỏ "hoặc hơn". Quy tắc G3 cho short: đo giọng thật (mốc 3 s, tổng thời lượng < 60 s); nếu lệch dự kiến thì cập nhật timeline phụ đề theo giọng, không ép giọng đọc.
 - S1 (08/12/2026, 15:26): G2 v3 (chủ dự án): cảnh 5 bỏ "Kế hoạch chính vẫn giữ nguyên.", bỏ cảnh 7 cũ vì trùng cảnh 6; còn 7 cảnh, CTA là cảnh 7. Giọng tạo lại (36,6 s; "Chỉ sau ba ngày?" bắt đầu giây 3,48). Caption duyệt. Chủ dự án ra lệnh lên lịch 11/12/2026 21:30 (GMT+7) trên 4 nền tảng. Video đăng bản chưa có nhạc nền (VieNeu không tải được bản có nhạc); thư mục `contents/2026-12-11-s1-vi-sao-bo-cuoc`.

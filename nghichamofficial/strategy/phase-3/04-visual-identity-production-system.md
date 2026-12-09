@@ -1,3 +1,5 @@
+> **LỊCH SỬ (Phase 3, đã thay thế).** Quy tắc hiện hành chỉ nằm ở [production/learnings.md](../../production/learnings.md). Nếu khác nhau, theo learnings.md.
+
 # Phase 3 · 04 · Visual Identity & Production System · Nghĩ Chậm
 
 **Quy ước trạng thái trong tài liệu:**

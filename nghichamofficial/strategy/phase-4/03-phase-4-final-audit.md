@@ -102,4 +102,4 @@ Số liệu Phương án B: **6 short, 3 carousel, L1 có điều kiện; 21 lư
 
 ## 7. Kết luận
 
-Bộ tài liệu Phase 4 (Phương án B) **đã được chủ dự án duyệt ngày 07/12/2026**. Phase 5 bắt đầu theo chỉ đạo riêng; hiệu chỉnh claim Lally ở Phase 1/2 đã thực hiện trong Phase 5 (xem [phase-5/02-production-workflow-status.md](../phase-5/02-production-workflow-status.md)). Tôi chưa bắt đầu Phase 5, chưa sửa Phase 2 và chưa viết script, media, bài đăng hay `post.json`.
+Bộ tài liệu Phase 4 (Phương án B) **đã được chủ dự án duyệt ngày 07/12/2026**. Phase 5 bắt đầu theo chỉ đạo riêng; hiệu chỉnh claim Lally ở Phase 1/2 đã thực hiện trong Phase 5 (ghi tại sổ claim `phase-2-final-audit.md` mục 2.2c; file trạng thái Phase 5 cũ đã gộp và xóa 09/12/2026). Tôi chưa bắt đầu Phase 5, chưa sửa Phase 2 và chưa viết script, media, bài đăng hay `post.json`.

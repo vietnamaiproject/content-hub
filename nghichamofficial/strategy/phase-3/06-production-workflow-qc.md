@@ -1,3 +1,5 @@
+> **LỊCH SỬ (Phase 3, đã thay thế).** Quy tắc hiện hành chỉ nằm ở [production/learnings.md](../../production/learnings.md). Nếu khác nhau, theo learnings.md.
+
 # Phase 3 · 06 · Production Workflow & Quality Control · Nghĩ Chậm
 
 Giữ nguyên cổng **G0–G5** và quy tắc **một bản thử mỗi định dạng trước khi mở rộng** (đã chốt trong outline).
