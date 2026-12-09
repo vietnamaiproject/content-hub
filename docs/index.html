@@ -88,7 +88,7 @@ window.dash = {
 .ck-sc td.na{color:var(--color-fg-muted);font-family:var(--font-anthropic-sans);font-size:var(--cds-font-size-caption)}
 </style>
 <section id="tong-hop" class="ck-card">
-  <h2>Tổng hợp 4 kênh</h2>
+  <h2>SUMMARY</h2>
   <div class="ck-scroll">
     <table class="ck-sc" data-source="scorecard" data-row-key="metric">
       <thead><tr><th data-field="label">Chỉ số</th><th data-field="facebook"><span class="ck-dot" style="background:var(--ck-fb)"></span><a href="https://www.facebook.com/profile.php?id=1512567828603978">Facebook</a></th><th data-field="instagram"><span class="ck-dot" style="background:var(--ck-ig)"></span><a href="https://www.instagram.com/nghichamofficial/">Instagram</a></th><th data-field="youtube"><span class="ck-dot" style="background:var(--ck-yt)"></span><a href="https://www.youtube.com/channel/UCxIhWAG5qyda1Kr8OzqBBsQ/shorts">YouTube</a></th><th data-field="tiktok"><span class="ck-dot" style="background:var(--ck-tt)"></span><a href="https://www.tiktok.com/@nghichamofficial">TikTok</a></th><th class="tot" data-field="total">Tổng</th></tr></thead>
@@ -102,7 +102,7 @@ window.dash = {
 .ck-alert ul{margin:var(--cds-gap-xs) 0 0;padding-left:1.2em}
 </style>
 <section id="canh-bao" class="ck-alert" data-source="alerts_now">
-  <h2>Cần xử lý</h2>
+  <h2>BACKLOGS</h2>
   <ul data-draw="alerts"></ul>
 </section>
 
@@ -114,10 +114,13 @@ window.dash = {
 .ck-mx .v{font-size:var(--cds-font-size-body);font-variant-numeric:tabular-nums}
 .ck-mx .none{color:var(--ck-red)}
 .ck-mx .due{color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium)}
-.ck-mx .hook{color:var(--color-fg-muted);display:block;max-width:34ch}
+.ck-mx .hook{color:var(--color-fg-muted);display:block;max-width:44ch}
+.ck-mx th:first-child,.ck-mx td:first-child{min-width:230px}
+.ck h3{font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);margin:var(--cds-gap-md) 0 var(--cds-gap-sm)}
+.ck-det th:first-child,.ck-det td:first-child{min-width:230px}
 </style>
 <section id="ma-tran" class="ck-card">
-  <h2>Từng tập đã lên nền tảng nào</h2>
+  <h2>CONTENT LOG</h2>
   <p class="muted">Mỗi ô: lượt xem, rồi like và bình luận. “Hẹn …” là bài đã lên lịch; “Chưa đăng” là tập chưa có bài cũng chưa có lịch trên nền tảng đó.</p>
   <div class="ck-scroll">
     <table class="ck-mx" data-source="matrix">
@@ -128,7 +131,7 @@ window.dash = {
 </section>
 
 <section id="lich-dang" class="ck-card">
-  <h2>Lịch đăng sắp tới</h2>
+  <h2>CONTENT SCHEDULE</h2>
   <p class="muted">Facebook và Instagram đăng qua API (một tác vụ của Claude kích hoạt đúng giờ); YouTube và TikTok đăng qua Buffer. Cập nhật mỗi sáng cùng số liệu.</p>
   <div class="ck-scroll">
     <table class="ck-t" data-source="schedule_now" data-row-key="k">
@@ -147,7 +150,7 @@ window.dash = {
 </style>
 <section id="xu-huong" class="ck-card">
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--cds-gap-sm);align-items:baseline">
-    <h2>Diễn biến theo ngày</h2>
+    <h2>DAILY REPORT</h2>
     <select class="dash-select" id="ck-metric" aria-label="Chỉ số">
       <option value="likes">Like</option><option value="comments">Bình luận</option><option value="views">Lượt xem</option>
     </select>
@@ -162,23 +165,20 @@ window.dash = {
 .ck-t th,.ck-t td{padding:6px var(--cds-pad-sm);border-bottom:1px solid var(--color-border-line);text-align:left}
 .ck-t td.n,.ck-t th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 </style>
-<section id="live" class="ck-card">
-  <h2>YouTube và TikTok, số mới nhất từ Buffer</h2>
-  <p class="muted">Lấy trực tiếp khi mở trang. Buffer làm mới số khoảng 1 lần/ngày nên có thể trễ tới 24 giờ.</p>
+<section id="chi-tiet" class="ck-card">
+  <h2>POST DETAILS</h2>
+  <h3>Video / Short videos</h3>
   <div class="ck-scroll">
-    <table class="ck-t" data-source="live_posts" data-row-key="post_id">
-      <thead><tr><th data-field="platform">Nền tảng</th><th data-field="label">Tập</th><th data-field="sent_at">Đăng lúc</th><th class="n" data-field="views">Lượt xem</th><th class="n" data-field="likes">Like</th><th class="n" data-field="comments">Bình luận</th><th class="n" data-field="avg_watch_s">Xem TB (giây)</th></tr></thead>
-      <tbody data-draw="live"></tbody>
+    <table class="ck-t ck-det" data-source="posts_video" data-row-key="k">
+      <thead><tr><th data-field="label">Tập</th><th data-field="platform">Nền tảng</th><th data-field="published_at">Đăng lúc</th><th class="n" data-field="views">Lượt xem</th><th class="n" data-field="likes">Like</th><th class="n" data-field="comments">Bình luận</th><th class="n" data-field="shares">Chia sẻ</th><th class="n" data-field="avg_watch_s">Xem TB (giây)</th><th class="n">Còn xem ở giây 3 (FB)</th><th data-field="note">Ghi chú</th><th data-field="url">Link</th></tr></thead>
+      <tbody data-draw="detail_video"></tbody>
     </table>
   </div>
-</section>
-
-<section id="chi-tiet" class="ck-card">
-  <h2>Chi tiết từng bài (lần chụp gần nhất)</h2>
+  <h3>Carousel</h3>
   <div class="ck-scroll">
-    <table class="ck-t" data-source="posts_now" data-row-key="k">
-      <thead><tr><th data-field="label">Tập</th><th data-field="platform">Nền tảng</th><th data-field="published_at">Đăng lúc</th><th class="n" data-field="views">Lượt xem</th><th class="n" data-field="likes">Like</th><th class="n" data-field="comments">Bình luận</th><th class="n" data-field="shares">Chia sẻ</th><th class="n" data-field="avg_watch_s">Xem TB (giây)</th><th class="n">Còn xem ở giây 3 (FB)</th><th data-field="note">Ghi chú</th><th data-field="url">Link</th></tr></thead>
-      <tbody data-draw="detail"></tbody>
+    <table class="ck-t ck-det" data-source="posts_carousel" data-row-key="k">
+      <thead><tr><th data-field="label">Tập</th><th data-field="platform">Nền tảng</th><th data-field="published_at">Đăng lúc</th><th class="n" data-field="views">Lượt xem</th><th class="n" data-field="likes">Like</th><th class="n" data-field="comments">Bình luận</th><th class="n" data-field="shares">Chia sẻ</th><th data-field="note">Ghi chú</th><th data-field="url">Link</th></tr></thead>
+      <tbody data-draw="detail_carousel"></tbody>
     </table>
   </div>
 </section>
@@ -187,6 +187,9 @@ window.dash = {
 <script>
 dash.calc('posts_now', {title: 'Bài đăng, lần chụp mới nhất', description: 'Các bài trong lần chụp số gần nhất.', inputs: ['history'],
   fn: (history) => { const d = history.reduce((m, r) => (r.date > m ? r.date : m), ''); return history.filter((r) => r.kind === 'post' && r.date === d).map((r) => ({...r, k: [r.case || 'x', r.platform, r.published_at].join('_')})); }});
+const isCarousel = (r) => /-c\d+-/.test(r.case || '');
+dash.calc('posts_video', {title: 'Video / Short videos', description: 'Bài video ngắn, lần chụp mới nhất.', inputs: ['posts_now'], fn: (ps) => ps.filter((r) => !isCarousel(r))});
+dash.calc('posts_carousel', {title: 'Carousel', description: 'Bài carousel (ảnh), lần chụp mới nhất.', inputs: ['posts_now'], fn: (ps) => ps.filter(isCarousel)});
 dash.calc('channel_now', {title: 'Theo nền tảng', description: 'Follower và tổng chỉ số các bài trên từng nền tảng, lần chụp mới nhất.', inputs: ['history'],
   fn: (history) => {
     const d = history.reduce((m, r) => (r.date > m ? r.date : m), '');
@@ -407,8 +410,8 @@ dash.calc('live_posts', {title: 'YouTube và TikTok trực tiếp', description:
       if (past) tr.style.color = 'var(--color-fg-muted)';
     }
   });
-  table('live', 'live_posts', [['platform', 'p'], ['label'], ['sent_at', 'd'], ['views', 'n'], ['likes', 'n'], ['comments', 'n'], ['avg_watch_s', 'n']], 'post_id');
-  table('detail', 'posts_now', [['label'], ['platform', 'p'], ['published_at', 'd'], ['views', 'n'], ['likes', 'n'], ['comments', 'n'], ['shares', 'n'], ['avg_watch_s', 'n'], ['ret3', '%'], ['note'], ['url', 'u']], 'k');
+  table('detail_video', 'posts_video', [['label'], ['platform', 'p'], ['published_at', 'd'], ['views', 'n'], ['likes', 'n'], ['comments', 'n'], ['shares', 'n'], ['avg_watch_s', 'n'], ['ret3', '%'], ['note'], ['url', 'u']], 'k');
+  table('detail_carousel', 'posts_carousel', [['label'], ['platform', 'p'], ['published_at', 'd'], ['views', 'n'], ['likes', 'n'], ['comments', 'n'], ['shares', 'n'], ['note'], ['url', 'u']], 'k');
 }
 </script>
 
