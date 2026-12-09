@@ -46,6 +46,16 @@ Dán: "Đọc nghichamofficial/README.md, 1-instructions/brand-guideline/brand-g
 - Không sửa bản nháp NC01 gốc (`3-contents/2026-12-08-atomic-habits`). Không ghi token, mật khẩu vào repo (repo công khai).
 - Nhịp phân phối từ 09/12/2026: mỗi ngày 1 carousel 11:30 + 1 short 21:30 (GMT+7), cả 4 nền tảng; làm thêm thì đẩy lịch sang hôm sau. Mỗi angle làm cả carousel và short, theo mẻ.
 
+### Chế độ 2 AI tự align (chỉ áp dụng cho bài chạy bằng script điều phối; chưa có script hoặc làm tay trong chat thì vẫn duyệt từng cổng như trên)
+- Chủ dự án chỉ duyệt hai điểm: (a) danh sách cảnh trước khi tạo ảnh; (b) thành phẩm cuối. G1–G3 không dừng duyệt từng cổng: Claude tạo, ChatGPT review, lặp tới khi đạt. G4 đảo vai: ChatGPT tạo, Claude review.
+- Vùng ghi: mỗi bài một thư mục nháp `2-inputs/<chiến dịch>/<mã>/draft/`. AI không ghi ngoài vùng này, không tạo `post.json`, không lên lịch, không đăng, không đụng Buffer hay GitHub Actions.
+- Review trả JSON cố định: `{"verdict": "READY_FOR_OWNER" | "REVISE" | "NEEDS_OWNER", "issues": [], "suggested_changes": [], "evidence": [], "files_reviewed": []}`. Thiếu hoặc sai trường thì dừng và báo chủ dự án. Mỗi kết luận gắn đúng phiên bản bài; reviewer xem lại toàn bài theo checklist mỗi lượt, không chỉ xác nhận góp ý cũ.
+- Tối đa 2 lượt sửa cho cả bài (không đặt lại theo từng cổng hay từng ảnh). Sau lượt 2 còn `REVISE` thì chuyển `NEEDS_OWNER`, không tự nới vòng lặp.
+- Claim tâm lý hoặc khoa học phải đối chiếu sổ claim hoặc nguồn đáng tin; không tìm được bằng chứng thì `NEEDS_OWNER`. Hai AI đồng ý với nhau không chứng minh claim đúng.
+- `READY_FOR_OWNER` chỉ nghĩa là đã qua checklist, không phải đã duyệt. Chỉ ghi "Owner Approved" khi chủ dự án nói đã duyệt, kèm ngày.
+- Khoá phiên bản script khi duyệt danh sách cảnh. Sửa nội dung làm đổi ý nghĩa hoặc hình minh họa thì duyệt lại cảnh bị ảnh hưởng; vì vậy "hai lần chạm" là mục tiêu, không phải cam kết mọi bài.
+- Ảnh: script chuẩn bị prompt theo bảng cảnh (ID, tên file, câu thoại/ý, vật thể và hành động, nền/bảng màu, vùng để trống, chấm đồng có/không). Chủ dự án tạo ảnh trong ChatGPT, lưu vào `draft/`, Claude review ảnh.
+
 ## 3. Giọng, nhạc, thời gian
 - Giọng nữ ~28–32 tuổi, miền Nam: VieNeu Studio (https://www.vieneu.io/#/studio), giọng "Duyên Hà My". Chủ dự án tự đồng ý điều khoản và đăng nhập Google.
 - Dán script bằng cách gán giá trị trực tiếp vào ô văn bản (gõ phím dễ nhân đôi chữ). Thẻ: [cười] [thở dài] [hắng giọng] [ừm] [shh] [1] (ngắt); "..." tạo quãng ngắt. Gói miễn phí ~10.000 token/ngày (một script ~1.900 token).
@@ -100,3 +110,4 @@ Dán: "Đọc nghichamofficial/README.md, 1-instructions/brand-guideline/brand-g
 - Gộp quy tắc thành hai file (`1-instructions/brand-guideline/brand-guideline.md`, `1-instructions/learnings/learnings.md`); cấu trúc mới `1-instructions/`, `2-inputs/`, `3-contents/` (đánh số theo thứ tự làm; đổi tên 13:10, sửa link 8 bài Buffer đang chờ); script chung chuyển sang `.github/scripts/` ở gốc repo (nhận biến `CHANNEL`, mặc định `nghichamofficial`). Tài liệu cũ còn ghi "thèm muốn" và hook H1a là lịch sử, không sửa.
 - Carousel G2 bắt buộc có ảnh xem trước (nháp render thật), không duyệt chỉ bằng bảng chữ; lưu ở `2-inputs/<chiến dịch>/<mã>/preview-g2/`. `3-contents/` không đổi.
 - Carousel (từ C3): lề 100 px bốn cạnh, logo nhỏ góc trên phải mọi slide, slide cuối logo lớn; chi tiết ở `brand-guideline.md` mục 5 và 6. Ảnh nền carousel 4:5, chừa góc logo và chân slide.
+- Thêm chế độ "2 AI tự align" (mục 2): chủ dự án chỉ duyệt danh sách cảnh và thành phẩm cuối; áp dụng khi chạy bằng script, chưa pilot. Làm tay trong chat vẫn duyệt từng cổng.
