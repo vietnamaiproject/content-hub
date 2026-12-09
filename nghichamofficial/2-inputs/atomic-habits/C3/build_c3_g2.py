@@ -54,9 +54,9 @@ SHOE = (f'<svg width="760" height="405" viewBox="0 0 300 160" xmlns="http://www.
 def S():
     pages = {}
     # 1 hook (xanh lá, chữ trắng)
-    pages["01"] = ('<div class="f green">' + bgimg("c3_01.png", 170, GREEN) + logo_small(WHITE)
-        + title('“TUẦN SAU MÌNH SẼ TẬP”: MỘT KẾ HOẠCH DỄ TRÔI&nbsp;MẤT', WHITE, 84, 232)
-        + body('Đổi sang câu có giờ và địa điểm để kế hoạch cụ thể&nbsp;hơn.', WHITE, 640, 44)
+    pages["01"] = ('<div class="f green">' + bgimg("c3_01.png", 130, GREEN) + logo_small(WHITE)
+        + title('“TUẦN SAU MÌNH SẼ TẬP”: KẾ HOẠCH DỄ TRÔI&nbsp;MẤT', WHITE, 76, 232)
+        + body('Đổi sang câu có giờ và địa điểm để kế hoạch cụ thể&nbsp;hơn.', WHITE, 560, 44)
         + pg(1, MINT) + '</div>')
     # 2
     pages["02"] = ('<div class="f cream">' + bgimg("c3_02.png", 40) + logo_small(FOREST)

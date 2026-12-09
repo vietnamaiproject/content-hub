@@ -41,6 +41,7 @@ Mọi quy định về hình ảnh thương hiệu nằm ở đây: màu, font, 
 - Lề 100 px ở cả bốn cạnh cho chữ và mọi thành phần (trước đây mẫu C2 dùng 90/70 px; từ C3 theo 100 px).
 - Vùng cố định: góc trên bên phải dành cho logo nhỏ (khoảng 340×80 px, cách mép trên và phải 100 px); chân slide (y > 1250) dành cho số trang, dòng nguồn và handle. Ảnh nền hoặc minh họa KHÔNG đặt vật thể vào hai vùng này, và vật thể nằm trọn trong lề 100 px, không chạm hay bị cắt ở mép.
 - Tiêu đề bắt đầu dưới hàng logo (không đè lên logo).
+- Slide 1 là quan trọng nhất: title phải ngắn gọn, rõ ràng, tối đa 3 dòng (viết gọn trước; nếu cần thì giảm cỡ chữ, không dưới khoảng 76 px).
 - Ảnh nền/minh họa do AI vẽ (nếu dùng): tỷ lệ 4:5, không chữ, số, logo, chừa vùng chữ và hai vùng cố định trên; mỗi ý một hình đơn giản, nét phẳng, đúng bảng màu.
 
 ## 6. Logo

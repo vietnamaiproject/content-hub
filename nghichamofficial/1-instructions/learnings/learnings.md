@@ -111,3 +111,4 @@ Dán: "Đọc nghichamofficial/README.md, 1-instructions/brand-guideline/brand-g
 - Carousel G2 bắt buộc có ảnh xem trước (nháp render thật), không duyệt chỉ bằng bảng chữ; lưu ở `2-inputs/<chiến dịch>/<mã>/preview-g2/`. `3-contents/` không đổi.
 - Carousel (từ C3): lề 100 px bốn cạnh, logo nhỏ góc trên phải mọi slide, slide cuối logo lớn; chi tiết ở `brand-guideline.md` mục 5 và 6. Ảnh nền carousel 4:5, chừa góc logo và chân slide.
 - Thêm chế độ "2 AI tự align" (mục 2): chủ dự án chỉ duyệt danh sách cảnh và thành phẩm cuối; áp dụng khi chạy bằng script, chưa pilot. Làm tay trong chat vẫn duyệt từng cổng.
+- Carousel: title slide 1 tối đa 3 dòng, viết ngắn gọn rõ ràng (chủ dự án, 09/12/2026; C3 bỏ "MỘT" khỏi hook). Quy tắc ở `brand-guideline.md` mục 5.
