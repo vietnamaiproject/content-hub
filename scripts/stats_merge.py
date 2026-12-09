@@ -130,6 +130,43 @@ def buffer_rows(buf, cases):
     return rows
 
 
+def load_youtube(path):
+    if path and os.path.exists(path):
+        return json.load(open(path, encoding="utf-8"))
+    return None
+
+
+def apply_youtube(rows, buf, yt):
+    """Ghi đè số YouTube của Buffer (trễ ~1-3 ngày) bằng số trực tiếp từ YouTube. Gắn video theo giờ đăng, dự phòng theo caption."""
+    if not yt or not yt.get("videos"):
+        return
+    sent = {n["id"]: n for n in buffer_nodes(buf) if n.get("channelService") == "youtube"}
+    for r in rows:
+        if r["platform"] != "youtube":
+            continue
+        n = sent.get(r["post_id"]) or {}
+        t0 = n.get("sentAt") or n.get("dueAt")
+        hook = first_line(n.get("text")).upper()
+        best = None
+        for v in yt["videos"]:
+            same_text = hook and hook in ((v.get("description") or "") + " " + (v.get("title") or "")).upper()
+            close = False
+            if t0 and v.get("published_at"):
+                a = dt.datetime.fromisoformat(t0.replace("Z", "+00:00"))
+                b = dt.datetime.fromisoformat(v["published_at"].replace("Z", "+00:00"))
+                close = abs((a - b).total_seconds()) < 1800
+            if same_text or close:
+                best = v
+                break
+        if best:
+            for k in ("views", "likes", "comments"):
+                if best.get(k) is not None:
+                    r[k] = best[k]
+            r["url"] = f"https://www.youtube.com/shorts/{best['id']}"
+            r["metrics_at"] = iso_vn(yt.get("collected_at"))
+            r["metrics_note"] = "số trực tiếp từ YouTube"
+
+
 def schedules(buf, cases, now):
     out, alerts = [], []
     for n in buffer_nodes(buf):
@@ -156,6 +193,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--buffer", required=True)
     ap.add_argument("--meta", default=os.path.join(STATS, "meta", "latest.json"))
+    ap.add_argument("--youtube", default=os.path.join(STATS, "youtube", "latest.json"))
     ap.add_argument("--date")
     a = ap.parse_args()
     now = dt.datetime.now(VN)
@@ -164,6 +202,8 @@ def main():
     meta = json.load(open(a.meta, encoding="utf-8")) if os.path.exists(a.meta) else {}
     buf = json.load(open(a.buffer, encoding="utf-8"))
     rows = meta_rows(meta, cases) + buffer_rows(buf, cases)
+    yt = load_youtube(a.youtube)
+    apply_youtube(rows, buf, yt)
     rows.sort(key=lambda r: (r["case"] or "zz", r["platform"]))
     sched, alerts = schedules(buf, cases, now)
     fb, ig = meta.get("facebook", {}), meta.get("instagram", {})
@@ -179,7 +219,7 @@ def main():
             "facebook": {"followers": num((fb.get("page") or {}).get("followers_count")), "url": CHANNELS["facebook"]},
             "instagram": {"followers": num((ig.get("account") or {}).get("followers_count")),
                           "url": f"https://www.instagram.com/{ig_user}/" if ig_user else CHANNELS["instagram"]},
-            "youtube": {"followers": None, "url": CHANNELS["youtube"]},
+            "youtube": {"followers": (yt or {}).get("subscribers"), "url": CHANNELS["youtube"]},
             "tiktok": {"followers": None, "url": CHANNELS["tiktok"]},
         },
         "cases": [{k: c[k] for k in ("case", "label", "made", "hook", "companies")} for c in cases],

@@ -26,6 +26,11 @@ jobs:
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
         run: python3 scripts/collect_buffer.py
+      - name: Lấy số YouTube trực tiếp (không qua Buffer)
+        continue-on-error: true
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python3 scripts/collect_youtube.py
       - name: Gộp số 4 kênh và cập nhật lịch sử
         run: |
           python3 scripts/stats_merge.py --buffer nghichamofficial/stats/buffer/latest.json
