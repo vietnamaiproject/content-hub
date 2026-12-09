@@ -15,6 +15,7 @@ Nhật ký các quyết định quan trọng và cách làm. Thêm một dòng m
 - Không nhân bản giọng người thật; không chi phí hay gói trả phí khi chưa được đồng ý.
 - Claim khoa học đi qua sổ claim trong `strategy/phase-2-final-audit.md` (đã hiệu chỉnh Lally 2010).
 - Không sửa bản nháp NC01 gốc (`contents/2026-12-08-atomic-habits`).
+- Nhịp phân phối mục tiêu từ 09/12/2026: mỗi ngày 1 carousel 11:30 + 1 short 21:30 (GMT+7); chi tiết ở mục quyết định 09/12/2026.
 
 ## 2. Quyết định theo ngày
 
@@ -47,6 +48,12 @@ Nhật ký các quyết định quan trọng và cách làm. Thêm một dòng m
 - Giờ đăng short từ 08/12/2026: **21:30** (chủ dự án đổi từ 20:00; áp dụng cho S1 và các short sau, trừ khi chủ dự án đổi).
 - C2: chủ dự án xác nhận phân phối trên cả 4 nền tảng: Instagram carousel, Facebook bài nhiều ảnh, TikTok bài ảnh, YouTube Shorts slideshow (9:16, ~25 s, nhạc piano nhẹ tự tạo).
 - C2: G2 duyệt (v2), G4 duyệt (slides-v1, `production/atomic-habits/C2/build_c2_v1.py`), 08/12/2026. G5: chủ dự án đổi giờ đăng sang **11:30 ngày 10/12/2026** (thay Day 10 20:00), cả 4 nền tảng: Instagram + Facebook qua post.json, TikTok bài ảnh + YouTube Shorts slideshow qua Buffer.
+
+### 09/12/2026
+- **Nhịp phân phối mục tiêu (dài hạn), áp dụng từ 09/12/2026:** mỗi ngày đăng đúng **1 carousel lúc 11:30** và đúng **1 short lúc 21:30** (GMT+7), tức 2 nội dung mỗi ngày. Không đăng thêm nội dung cùng định dạng trong ngày.
+- Áp dụng cả 4 nền tảng (TikTok, YouTube Shorts, Facebook, Instagram), theo cách phân phối riêng của từng định dạng đã thống nhất (carousel: Instagram carousel, Facebook nhiều ảnh, TikTok bài ảnh, YouTube Shorts slideshow; short: TikTok, YouTube Shorts, Facebook Reels, Instagram Reels).
+- Thay cho cách hiểu lịch cũ ("mỗi 2–4 ngày một nội dung, không ngày nào đăng hai nội dung" trong Phase 4). Lịch Phase 4 giữ làm tài liệu gốc; các ngày đã duyệt/đã lên lịch không đổi (S2 08/12 21:30; C1 09/12 11:30; S5 09/12 21:00; C2 10/12 11:30; S1 11/12 21:30). S3 chưa chốt ngày (chờ chủ dự án quyết).
+- Hệ quả đã ghi nhận: số nội dung đã lên kế hoạch (6 short + 3 carousel) không đủ cho nhịp mới; khoảng trống và đề xuất xử lý chờ chủ dự án quyết, chưa tạo nội dung mới. Buffer gói free (tối đa 10 bài hẹn giờ) chỉ lên lịch trước được khoảng 2–3 ngày ở nhịp này.
 
 ## 3. Cách làm một short, từ đầu đến lúc lên lịch
 

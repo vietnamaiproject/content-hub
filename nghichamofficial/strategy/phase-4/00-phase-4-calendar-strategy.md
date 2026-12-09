@@ -2,6 +2,9 @@
 
 **Trạng thái: Approved — Owner Approval, 07/12/2026 (Phương án B).** Chủ dự án đã cho phép bắt đầu Phase 5 — Production (pilot-first; mọi cổng G0–G5 vẫn chờ chủ dự án duyệt). Nội dung lịch dưới đây không đổi. Phase 4 chỉ **lập lịch**. Không script, không media, không bài đăng, không `post.json`. Ranh giới giai đoạn giữ nguyên: Phase 4 = Content Calendar; Phase 5 = Production; Phase 6 = Performance Review.
 
+
+> **Cập nhật 09/12/2026 (chủ dự án):** nhịp phân phối mục tiêu dài hạn đã đổi thành **mỗi ngày 1 carousel 11:30 + 1 short 21:30 (GMT+7)**, cả 4 nền tảng (xem `decision-log.md`, mục 09/12/2026). Các câu trong tài liệu này về nhịp "2–4 ngày", "mỗi ngày tối đa 1 nội dung" và số ngày đăng là **lịch gốc Phase 4**, không còn là nhịp mục tiêu. Các ngày đã duyệt không đổi. Số "Day" không còn khớp ngày thật vì S5, C1, C2, S1 đã được dồn sớm.
+
 Tài liệu đi kèm: [01 lịch 30 ngày](01-30-day-content-calendar.md) · [02 thử nghiệm và đo lường](02-experiment-and-measurement-schedule.md) · [03 audit](03-phase-4-final-audit.md).
 
 ## 1. Mục tiêu
