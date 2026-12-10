@@ -46,6 +46,12 @@ Dán: "Đọc nghichamofficial/README.md, 1-instructions/brand-guideline/brand-g
 - Không sửa bản nháp NC01 gốc (`3-contents/2026-12-08-atomic-habits`). Không ghi token, mật khẩu vào repo (repo công khai).
 - Nhịp phân phối từ 09/12/2026: mỗi ngày 1 carousel 11:30 + 1 short 21:30 (GMT+7), cả 4 nền tảng; làm thêm thì đẩy lịch sang hôm sau. Mỗi angle làm cả carousel và short, theo mẻ.
 
+### Quy cách G1 và nội dung carousel (bổ sung 11/12/2026)
+- G1: file `01-g1-concept-brief.md` ghi ở đầu `Trạng thái G1: Awaiting Owner Review (ngày)`, có mục "Cần chủ dự án duyệt", đủ để ChatGPT đọc một mình. Mỗi bước (G1 đến G4) lưu vào `2-inputs/<chiến dịch>/<mã>/` và đẩy lên `main` trước khi hỏi duyệt, để ChatGPT đọc được; chưa tạo `post.json`. Câu lệnh mẫu cho ChatGPT: "Task B (góp ý script) cho <mã>. Đọc <file> rồi góp ý hook, flow và claim."
+- Short: lời hook trong video có thể nói chung hơn ví dụ cụ thể phía sau (vd. "mua ba khóa học" rồi mới đến "tiếng Anh"). Caption đưa chủ dự án duyệt trong chat trước khi đẩy GitHub; chủ dự án sửa chữ thì dùng đúng chữ họ viết.
+- Carousel, nội dung: mỗi slide tối đa khoảng 35 từ (tiêu đề + 1–2 câu ngắn); đánh số ý bằng "#1, #2", không dùng "Cách 1"; slide cuối là một câu hỏi ngắn dễ trả lời kèm "Kể Nghĩ Chậm nghe ở bình luận nhé!"; nguồn chỉ là một dòng nhỏ ở chân slide có claim; mỗi ý có một icon SVG nét phẳng màu xanh lá (tự vẽ, không tốn phí).
+- Carousel, bảng đề xuất luôn dạng `Slide | Title | Content | Nền + minh họa`. Caption: 1–2 câu mở, câu dẫn lướt xem, kêu gọi lưu bài, câu hỏi bình luận, hashtag. Tự kiểm bằng contact sheet (tràn chữ, đè hình, thiếu icon) rồi gửi ảnh thẳng trong chat.
+
 ### Chế độ 2 AI tự align (chỉ áp dụng cho bài chạy bằng script điều phối; chưa có script hoặc làm tay trong chat thì vẫn duyệt từng cổng như trên)
 - Chủ dự án chỉ duyệt hai điểm: (a) danh sách cảnh trước khi tạo ảnh; (b) thành phẩm cuối. G1–G3 không dừng duyệt từng cổng: Claude tạo, ChatGPT review, lặp tới khi đạt. G4 đảo vai: ChatGPT tạo, Claude review.
 - Vùng ghi: mỗi bài một thư mục nháp `2-inputs/<chiến dịch>/<mã>/draft/`. AI không ghi ngoài vùng này, không tạo `post.json`, không lên lịch, không đăng, không đụng Buffer hay GitHub Actions.
@@ -61,6 +67,7 @@ Dán: "Đọc nghichamofficial/README.md, 1-instructions/brand-guideline/brand-g
 - Dán script bằng cách gán giá trị trực tiếp vào ô văn bản (gõ phím dễ nhân đôi chữ). Thẻ: [cười] [thở dài] [hắng giọng] [ừm] [shh] [1] (ngắt); "..." tạo quãng ngắt. Gói miễn phí ~10.000 token/ngày (một script ~1.900 token).
 - Nhạc: bấm nốt nhạc ở dòng bản ghi, chọn "Poor, But Happy", chỉnh thanh trượt bằng JavaScript về ~18%, giữ "Tự động nhỏ nhạc khi có lời", MP3, "Tải xuống". File `tts-<mã>-nhac-nen.mp3` hiện sau ~30 giây (có thể 1–2 phút, bấm lại nếu treo); kiểm thời gian sửa file vì có thể ghi đè. Lấy vào workspace qua quyền thư mục Downloads (cần ứng dụng Claude desktop).
 - Đo thời gian câu: `ffmpeg -af silencedetect=n=-22dB:d=0.4` trên file có nhạc; lặng ≥ 0,64 s là hết câu/cảnh, ~0,5 s là dấu phẩy.
+- Khi nhạc chồng giọng mà `silencedetect` không ra khoảng lặng: dùng đường bao RMS (cửa sổ 50 ms, ngưỡng khoảng -35 dB) trên bản wav mono 16 kHz, hoặc dùng bản chỉ giọng nếu có; đối chiếu quãng nghỉ sau dấu phẩy với script để khỏi cắt cảnh nhầm.
 - Đặt khung theo giọng thật, không theo ước tính (hook S3 thật 2,4 s, ước 3,2 s); lệch thì chỉnh timeline phụ đề, không ép giọng. Đo mốc hook 3 s đầu và tổng < 60 s.
 
 ## 4. Ảnh nền (ChatGPT, Gemini)
@@ -87,6 +94,7 @@ Dán: "Đọc nghichamofficial/README.md, 1-instructions/brand-guideline/brand-g
 - Thư mục `3-contents/YYYY-MM-DD-ten-ngan/` theo NGÀY ĐĂNG: video hoặc slide, `caption.md`, `voice-script.txt`, `post.json` (publish_at ISO +07:00, video hoặc images, facebook.caption, instagram.caption). Không có `post.json` thì không bị đăng. Thư mục bắt đầu bằng `_` (như `_stats`) bị bỏ qua.
 - Facebook và Instagram qua GitHub: workflow `publish-meta` (mỗi 15 phút, `.github/scripts/publish/publish_meta.py`, ghi `status.json`). Facebook lên lịch ở lần chạy kế tiếp; Instagram chỉ đăng khi tới giờ nên có thể trễ. Kích hoạt tay: REST `POST /repos/vietnamaiproject/content-hub/actions/workflows/444015330/dispatches` (inputs mode=check hoặc publish); `gh workflow run` không chạy được vì GraphQL bị chặn.
 - YouTube Shorts và TikTok qua Buffer: `create_post` với `customScheduled`, `schedulingType: automatic`, `dueAt` +07:00; video là link raw `https://raw.githubusercontent.com/vietnamaiproject/content-hub/main/nghichamofficial/3-contents/<thư mục>/<file>.mp4` (repo phải public; đổi tên hay chuyển `3-contents/` thì phải sửa link trong các bài Buffer đang chờ bằng `edit_post`); assets `{video:{id:null,url:<link>}}` (`upload_asset` không có quyền). YouTube: `type: short`, `categoryId` 27, public, không dành cho trẻ em. TikTok cần `title`. Carousel: TikTok bài ảnh, YouTube Shorts slideshow. Không lên lịch Facebook ở Buffer.
+- Đẩy repo bị từ chối vì remote mới hơn thì `git pull --rebase` rồi đẩy lại.
 - Buffer gói free: 3 kênh, tối đa 10 bài chờ; kiểm số bài đang chờ trước khi lên lịch.
 - Sau khi lên lịch: đẩy repo, sửa `2-inputs/strategy/phase-5/board/board_data.py` rồi chạy để sinh `board.json` và `00-production-board.md` (Artifact bảng xem cập nhật tay), ghi một dòng vào mục 9. Sau giờ đăng kiểm `status.json` và trạng thái `sent` trên Buffer.
 
@@ -119,3 +127,4 @@ Dán: "Đọc nghichamofficial/README.md, 1-instructions/brand-guideline/brand-g
 
 ### 11/12/2026
 - Màu nền và ảnh bìa (chủ dự án góp ý sau khi xem lưới TikTok): S3 có nền `#017558` lệch khỏi `#00704A` (ảnh AI vẽ); chữ S5 bị cắt đầu dòng ở lưới 3:4 vì bắt đầu y≈218, S6 bắt đầu y≈100. Từ nay khung đầu mọi short đặt chữ trong y 300–1500, kiểm bằng ảnh cắt thử 3:4 gửi kèm bản duyệt, và nền ảnh AI được ép về đúng hex. Quy tắc ở `brand-guideline.md` mục 2 và 5. S3 và S6 chờ chủ dự án quyết sửa hay không.
+- Bổ sung vào mục 2, 3, 7 các quy tắc còn nằm riêng trong skill content-generation (quy cách G1, nội dung carousel, đo thời gian khi nhạc chồng giọng, mẹo `git pull --rebase`); skill không còn thông tin độc nhất, có thể tạm không dùng hoặc xóa.
