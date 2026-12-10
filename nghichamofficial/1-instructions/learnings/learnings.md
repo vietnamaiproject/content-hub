@@ -69,6 +69,7 @@ Dán: "Đọc nghichamofficial/README.md, 1-instructions/brand-guideline/brand-g
 - Tự kiểm từng ảnh ở mức chi tiết trước khi giao: không chi tiết nào chạm mép; icon đủ lớn khi lướt nhưng không lấn chỗ chữ; một ý chính mỗi ảnh; có khoảng thở; hình dung chữ đặt lên thật rồi mới kết luận đạt. Không mặc định ảnh tốt chỉ vì đúng yêu cầu.
 - Claude xử lý ảnh ChatGPT: viền trắng mảnh ở mép thì cắt (45/80 px mỗi cạnh) rồi đưa về 9:16; vật thể lấn vùng chữ thì thêm dải màu chuyển dần ở vùng tiêu đề hoặc đặt tiêu đề vào trong hình (bong bóng suy nghĩ S3 cảnh 4).
 - Sơ đồ vòng lặp (S3 cảnh 7): vẽ 4 hình tròn để trống, nhãn đặt vào tâm từng hình, ảnh gọn để không lấn vùng chữ.
+- Màu nền ảnh AI vẽ phải đúng hex thương hiệu: Claude đưa điểm ảnh gần màu nền về đúng mã rồi lấy mẫu 5 điểm kiểm (sai lệch ≤ 3 mỗi kênh) trước khi trình duyệt. Quy tắc ở `brand-guideline.md` mục 2.
 - Gemini (Nano Banana) có watermark ngôi sao góc dưới phải: để dưới 23% khung phẳng rồi phủ màu nền hoặc cắt. Không dùng công cụ xóa watermark.
 
 ## 5. Dựng
@@ -115,3 +116,6 @@ Dán: "Đọc nghichamofficial/README.md, 1-instructions/brand-guideline/brand-g
 - Carousel C3 lên lịch 11/12/2026 11:30: Facebook + Instagram qua post.json, YouTube Shorts + TikTok qua Buffer; video slideshow 50,5 s giọng VieNeu "Duyên Hà My" + nhạc 18%, kịch bản giọng 7 câu, mốc chuyển slide theo lời đọc (09/12/2026).
 - S6: hook "1% MỖI NGÀY: ĐÚNG LÝ THUYẾT, SAI THỰC TẾ" đọc 3,35 s, giữ nguyên theo chủ dự án (vượt mốc 3 s); 8 cảnh, 46,9 s; ảnh nền do Claude vẽ SVG vì ChatGPT hết quota ảnh; giọng VieNeu + nhạc Poor, But Happy 18%; đăng 12/12 21:30 cả 4 nền tảng (Buffer đang 10/10).
 - Script flow G1–G4 (Claude làm, Codex review, tối đa 4 lần sửa mỗi cổng) ở `.github/scripts/flow/` (`nc-flow.mjs`, `nc.ps1`); mỗi lần chạy kéo bản mới nhất từ GitHub, Claude và Codex đọc lại toàn văn hai file quy tắc; chưa chạy thử trên máy chủ dự án.
+
+### 11/12/2026
+- Màu nền và ảnh bìa (chủ dự án góp ý sau khi xem lưới TikTok): S3 có nền `#017558` lệch khỏi `#00704A` (ảnh AI vẽ); chữ S5 bị cắt đầu dòng ở lưới 3:4 vì bắt đầu y≈218, S6 bắt đầu y≈100. Từ nay khung đầu mọi short đặt chữ trong y 300–1500, kiểm bằng ảnh cắt thử 3:4 gửi kèm bản duyệt, và nền ảnh AI được ép về đúng hex. Quy tắc ở `brand-guideline.md` mục 2 và 5. S3 và S6 chờ chủ dự án quyết sửa hay không.

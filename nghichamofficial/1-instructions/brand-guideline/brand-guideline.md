@@ -17,6 +17,7 @@ Mọi quy định về hình ảnh thương hiệu nằm ở đây: màu, font, 
 | Vàng đồng | `#CBA258` | Điểm nhấn duy nhất, không làm chữ |
 | Trắng | `#FFFFFF` | Chữ và vòng chính trên nền xanh |
 
+- Màu nền phải đúng mã hex trong bảng. Sai lệch cho phép tối đa 3 đơn vị mỗi kênh RGB (video nén xong thường lệch 1). Ảnh nền do AI vẽ thường lệch màu (S3 ra `#017558` thay vì `#00704A`): Claude đưa các điểm ảnh gần màu nền về đúng mã hex, rồi lấy mẫu 5 điểm (4 góc và giữa mép) để kiểm trước khi trình duyệt.
 - Vàng đồng chỉ là một chấm nhỏ (≤ 2% diện tích): một lần mỗi video ở khoảnh khắc lật niềm tin; carousel đánh dấu đúng một mục quan trọng nhất; ngoài ra chỉ trong logo.
 
 ## 3. Font và chữ
@@ -32,6 +33,7 @@ Mọi quy định về hình ảnh thương hiệu nằm ở đây: màu, font, 
 
 ## 5. Khung short 1080×1920: vùng và lề
 - Vùng dọc: y 0–480 tiêu đề (chỉ nền, không vật thể) · 480–1100 hình chính · 1100–1480 phụ đề (nền phẳng thoáng) · 1480–1920 giao diện nền tảng (để trống).
+- Ảnh bìa (khung đầu của short) hiển thị trên lưới hồ sơ TikTok ở tỷ lệ 3:4, cắt giữa nên chỉ thấy y 240–1680; số lượt xem nằm góc dưới trái. Ở khung đầu, mọi chữ và vật thể chính nằm trong y 300–1500 và x 90–990; khối hook căn giữa (tham chiếu S2), minh họa nhỏ nằm dưới chữ. Vùng y 0–480 "chỉ nền" ở dòng trên áp dụng cho các cảnh sau; riêng khung đầu thì khối chữ bắt đầu từ y ≥ 300. Trước khi trình duyệt, cắt thử khung đầu theo 3:4 (y 240–1680) và gửi kèm bản duyệt để kiểm chữ không bị cắt.
 - Vật thể: toàn bộ nằm trong x 90–990; không vật thể nào chạm hoặc bị cắt ở mép.
 - Chữ: tiêu đề cách mép trên, trái, phải ít nhất 100 px; phụ đề cách trái và phải ít nhất 100 px.
 - Hook ở giữa màn hình: hình minh họa nhỏ và nằm dưới chữ, không có tia sáng chồng lên chữ.
