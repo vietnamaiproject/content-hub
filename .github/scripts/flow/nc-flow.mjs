@@ -1,5 +1,5 @@
-// nc-flow.mjs - G1..G4 cho kenh "Nghi Cham": Claude lam, ChatGPT (Codex) review, hai ben tu align; chu du an chi duyet cuoi.
-// Chay: .\nc.ps1 -Post S7 -Angle A02   (xem nc.ps1). Chi doc repo, moi ket qua ghi vao out\<Post>-<gio>\ . Khong dang, khong len lich.
+// nc-flow.mjs - G2, G3.1, G3.2 cho kenh "Nghi Cham" (xem 1-instructions/production-flow.md): Claude lam, ChatGPT (Codex) review, hai ben tu align; dung dung cong bang --to de chu du an duyet.
+// Chay: .\nc.ps1 -Post S7 -Angle A02 -To g2   (xem nc.ps1). Chi doc repo, moi ket qua ghi vao out\<Post>-<gio>\ . Khong dang, khong len lich.
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
@@ -13,7 +13,7 @@ const say = (...a) => console.log(...a);
 
 // ---------------- tien ich thuan (co the test rieng) ----------------
 export function parseArgs(argv) {
-  const o = { post: 'S7', angle: '', campaign: 'atomic-habits', maxRev: 4, from: 'g1', dir: '', claudeModel: 'claude-sonnet-5-5', codexEffort: 'low' };
+  const o = { post: 'S7', angle: '', campaign: 'atomic-habits', maxRev: 4, from: 'g1', to: 'g3.2', dir: '', claudeModel: 'claude-sonnet-5-5', codexEffort: 'low' };
   for (let i = 0; i < argv.length; i++) {
     const k = argv[i];
     const v = () => argv[++i];
@@ -22,6 +22,7 @@ export function parseArgs(argv) {
     else if (k === '--campaign') o.campaign = v();
     else if (k === '--max-rev') o.maxRev = parseInt(v(), 10);
     else if (k === '--from') o.from = v().toLowerCase();
+    else if (k === '--to') o.to = v().toLowerCase();
     else if (k === '--dir') o.dir = v();
     else if (k === '--claude-model') o.claudeModel = v();
     else if (k === '--codex-effort') o.codexEffort = v();
@@ -34,10 +35,20 @@ export function extractJson(raw) {
   return JSON.parse(raw.slice(s, e + 1));
 }
 export function parseTable(md) {
-  return md.split(/\r?\n/).filter(l => /^\|\s*\d+\s*\|/.test(l)).map(l => {
-    const c = l.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(s => s.trim());
-    const desc = c[3] || '';
-    return { n: String(parseInt(c[0], 10)).padStart(2, '0'), vo: c[1] || '', title: c[2] || '', desc, claim: c[4] || '',
+  // Dinh dang moi (production-flow.md): Khung | Title chinh | Phu de | Loi doc | Mo ta anh nen | Nen | Claim. Doc theo ten cot.
+  // Dinh dang cu (S1-S6): Canh | Loi doc = phu de | Tieu de | Mo ta | Claim. Van doc duoc.
+  const rows = md.split(/\r?\n/).filter(l => /^\s*\|/.test(l)).map(l => l.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(s => s.trim()));
+  const head = rows.find(c => /^(khung|cảnh|canh)$/i.test(c[0] || ''));
+  let ix = { vo: 1, title: 2, desc: 3, claim: 4, sub: -1, bg: -1 };
+  if (head) {
+    const f = re => head.findIndex(h => re.test(h));
+    const m = { title: f(/title|tiêu đề/i), sub: f(/phụ đề/i), vo: f(/lời đọc/i), desc: f(/mô tả/i), bg: f(/^nền/i), claim: f(/claim/i) };
+    if (m.title >= 0 && m.desc >= 0) ix = { ...ix, ...Object.fromEntries(Object.entries(m).filter(([, v]) => v >= 0)) };
+  }
+  return rows.filter(c => /^\d+$/.test(c[0] || '')).map(c => {
+    const g = i => (i >= 0 ? c[i] : '') || '';
+    const desc = g(ix.desc), vo = g(ix.vo);
+    return { n: String(parseInt(c[0], 10)).padStart(2, '0'), vo, sub: g(ix.sub) || vo, title: g(ix.title), desc, bgcol: g(ix.bg), claim: g(ix.claim),
       brass: /có chấm đồng/i.test(desc) && !/không có chấm đồng/i.test(desc) };
   });
 }
@@ -166,27 +177,28 @@ function buildContext(opts) {
   const lib = readIf(path.join(NC, `2-inputs/${opts.campaign}/_campaign/content-angle-library.md`));
   const angleText = (lib.match(new RegExp(`\\*\\*${opts.angle} ·[\\s\\S]*?(?=\\n\\*\\*A\\d\\d ·|$)`)) || [''])[0];
   const sample = readIf(path.join(NC, `2-inputs/${opts.campaign}/S6/02-g2-script.md`)) || readIf(path.join(NC, `2-inputs/${opts.campaign}/S5/01-g1-concept-brief.md`));
-  return { rules, brandRules, ledger, angleText, sample };
+  const brief = readIf(path.join(NC, `2-inputs/${opts.campaign}/${opts.post}/01-g1-concept-brief.md`));
+  return { rules, brandRules, ledger, angleText, sample, brief };
 }
 
 // ---------------- G1+G2: bang duyet ----------------
-const WRITE_INSTR = `Bạn là biên tập viên kịch bản cho kênh faceless "Nghĩ Chậm" (tiếng Việt, tâm lý và thói quen). Dựa vào QUY TẮC, SỔ CLAIM, ANGLE và MẪU ĐỊNH DẠNG trong dữ liệu đầu vào, hãy viết BẢNG DUYỆT cho một short mới (G1 ý tưởng + G2 kịch bản).
+const WRITE_INSTR = `Bạn là biên tập viên kịch bản cho kênh faceless "Nghĩ Chậm" (tiếng Việt, tâm lý và thói quen). Dựa vào QUY TẮC, SỔ CLAIM, ANGLE và MẪU ĐỊNH DẠNG trong dữ liệu đầu vào, hãy viết BẢNG DUYỆT (G2: script và bảng khung) cho một short mới. Nếu có BRIEF G1 đã duyệt thì bám đúng brief, không đổi hook và lời hứa.
 Yêu cầu:
 - 7 đến 9 cảnh, tổng dưới 60 giây khi đọc; lời đọc tự nhiên, đủ chủ ngữ. Hook 3 giây đầu rõ ràng (khoảng 10 âm tiết trở xuống).
 - Mọi con số hoặc tuyên bố khoa học phải có dòng ✔ hoặc ◐ trong sổ claim và dùng đúng cách diễn đạt đã ghi; dòng ✘ hoặc không có trong sổ thì không dùng. Tuân các điều đã chốt ở mục 9 của quy tắc.
-- Bảng markdown có đúng các cột: Cảnh | Lời đọc = phụ đề | Tiêu đề trên màn hình | Mô tả ảnh nền (Claude vẽ SVG) | Claim.
+- Bảng markdown có đúng các cột: Khung | Title chính | Phụ đề | Lời đọc | Mô tả ảnh nền (Claude vẽ SVG) | Nền | Claim. Title chính là chữ lớn trên màn hình (tối đa 3 dòng). Phụ đề là chữ nhỏ bên dưới, thường là lời đọc rút gọn (tối đa 2 dòng). Cột Nền là một màu thương hiệu (khung 1: xanh lá #00704A). Sau bảng ghi đúng một dòng: Tổng số khung: N.
 - Cột mô tả ảnh: một vật thể phẳng đơn giản mỗi cảnh, không chữ, số, logo; ghi vật thể, bảng màu thương hiệu, nền (cảnh 1 luôn nền xanh lá #00704A), vật thể nằm trong x 90–990, y 480–1100; ghi rõ "Có chấm đồng" hay "Không chấm đồng" (chấm đồng tối đa một cảnh, ở khoảnh khắc lật niềm tin).
 - Trước bảng: dòng lời hứa, dòng hook caption IN HOA, ước tính thời lượng và cách tính. Sau bảng: mục "Giới hạn và nguồn" 2 đến 3 dòng.
 Chỉ trả về nội dung markdown, không giải thích, không dùng công cụ.`;
 const REVIEW_G2 = `Bạn là reviewer độc lập cho kênh "Nghĩ Chậm". Bên dưới là QUY TẮC, SỔ CLAIM, ANGLE và BẢNG DUYỆT cần review.
-Kiểm tra: (1) tuân quy tắc script (hook 3 giây đầu, tự nhiên khi đọc to, đủ chủ ngữ, short dưới 60 giây, ước tính thời lượng hợp lý); (2) từng claim có dòng ✔ hoặc ◐ trong sổ claim và dùng đúng cách diễn đạt đã ghi; (3) mô tả ảnh không có chữ, số, logo, đúng bảng màu, vật thể trong vùng x 90–990, y 480–1100, cảnh 1 nền xanh lá, chấm đồng tối đa một cảnh; (4) không vi phạm điều đã chốt ở mục 9.
+Kiểm tra: (1) tuân quy tắc script (hook 3 giây đầu, tự nhiên khi đọc to, đủ chủ ngữ, short dưới 60 giây, ước tính thời lượng hợp lý); (2) từng claim có dòng ✔ hoặc ◐ trong sổ claim và dùng đúng cách diễn đạt đã ghi; (3) mô tả ảnh không có chữ, số, logo, đúng bảng màu, vật thể trong vùng x 90–990, y 480–1100, cảnh 1 nền xanh lá, chấm đồng tối đa một cảnh; (4) không vi phạm điều đã chốt ở mục 9; (5) bảng đủ cột Khung, Title chính, Phụ đề, Lời đọc, Mô tả ảnh nền, Nền, Claim và có dòng Tổng số khung khớp số dòng.
 Claim thuộc dòng ✘ hoặc không có trong sổ claim thì verdict phải là NEEDS_OWNER. Chỉ báo lỗi khi vi phạm quy tắc thật sự và dẫn chứng cụ thể; không bịa lỗi.
 Chỉ trả về MỘT khối JSON hợp lệ, không thêm chữ nào khác:
 {"verdict":"READY_FOR_OWNER hoặc REVISE hoặc NEEDS_OWNER","issues":[],"suggested_changes":[],"evidence":[],"files_reviewed":[]}
 Ngoài hai file quy tắc ở BƯỚC 0, chỉ dùng nội dung bên dưới.`;
 async function gateG2(opts, ctx, dir) {
   say('[G1-G2] Claude dang viet bang duyet...');
-  const base = `=== PHIEN BAN QUY TAC ===\n${SYNC.info}\n\n=== BRAND-GUIDELINE (TOAN VAN) ===\n${ctx.brandRules}\n\n=== LEARNINGS (TOAN VAN) ===\n${ctx.rules}\n\n=== SO CLAIM ===\n${ctx.ledger}\n\n=== ANGLE ${opts.angle} ===\n${ctx.angleText}\n\n=== MAU DINH DANG (bai truoc) ===\n${ctx.sample}`;
+  const base = `=== PHIEN BAN QUY TAC ===\n${SYNC.info}\n\n=== BRAND-GUIDELINE (TOAN VAN) ===\n${ctx.brandRules}\n\n=== LEARNINGS (TOAN VAN) ===\n${ctx.rules}\n\n=== SO CLAIM ===\n${ctx.ledger}\n\n=== ANGLE ${opts.angle} ===\n${ctx.angleText}\n\n=== MAU DINH DANG (bai truoc) ===\n${ctx.sample}${ctx.brief ? '\n\n=== BRIEF G1 DA DUYET (bam theo, khong doi hook va loi hua) ===\n' + ctx.brief : ''}`;
   if (!ctx.angleText || !ctx.ledger || !ctx.rules) throw new Error('Khong trich duoc quy tac, so claim hoac angle. Kiem tra --angle va repo.');
   let table = await claude(opts, WRITE_INSTR, base, 'viet');
   fs.writeFileSync(path.join(dir, 'g2-v1.md'), table, 'utf8');
@@ -251,7 +263,7 @@ Kiểm tra từng cảnh: (1) ảnh có đúng vật thể và ý của mô tả
 Chỉ báo lỗi cụ thể, ghi rõ số cảnh và cách sửa; không bịa lỗi. Chỉ trả về MỘT khối JSON hợp lệ:
 {"verdict":"READY_FOR_OWNER hoặc REVISE hoặc NEEDS_OWNER","issues":[],"suggested_changes":[],"evidence":[],"files_reviewed":[]}`;
 async function gateG3(opts, ctx, scenes, table, dir) {
-  say('[G3] Claude dang ve anh nen (SVG)...');
+  say('[G3.1] Claude dang ve anh nen (SVG)...');
   const exDir = path.join(NC, `2-inputs/${opts.campaign}/S6/bg/svg`);
   const examples = ['s6_06.svg', 's6_07.svg'].map(f => readIf(path.join(exDir, f))).filter(Boolean).map((s, i) => `--- Ví dụ phong cách ${i + 1} ---\n${s}`).join('\n');
   const guide = `=== BRAND-GUIDELINE (TOAN VAN) ===\n${ctx.brandRules}\n\n=== LEARNINGS (TOAN VAN) ===\n${ctx.rules}\n\n=== BANG DUYET ===\n${table}\n\n${examples}`;
@@ -268,7 +280,7 @@ async function gateG3(opts, ctx, scenes, table, dir) {
     rv = await codexReview(opts, prompt, [sheet], dir, `g3-${round + 1}`);
     const mech = built.issues.length > 0;
     if ((rv.verdict === 'REVISE' || mech) && round < opts.maxRev) {
-      round++; say(`[G3 sua ${round}] Claude sua anh...`);
+      round++; say(`[G3.1 sua ${round}] Claude sua anh...`);
       const cur = scenes.map(s => `<<<SCENE ${s.n}>>>\n${svgs[s.n]}\n<<<END>>>`).join('\n');
       const instr = SVG_INSTR + '\nLần này là SỬA: chỉ trả về các cảnh bạn thay đổi theo góp ý (cùng định dạng). Cảnh không đổi thì không trả về.';
       const fixes = parseScenes(await claude(opts, instr, `${guide}\n\n=== SVG HIEN TAI ===\n${cur}\n\n=== BAO CAO KIEM TRA MAY ===\n${report}\n\n=== GOP Y REVIEWER ===\n${JSON.stringify(rv, null, 2)}`, `g3 sua ${round}`));
@@ -295,7 +307,7 @@ function frameHtml(s, bgB64, dark, last, o) {
   return `<div class="f" style="background:url(data:image/png;base64,${bgB64}) center/cover;color:${fg}">
 <div style="position:absolute;left:100px;right:100px;top:200px;height:280px;display:flex;align-items:center"><div id="t" style="font-size:${o.size || 80}px;font-weight:700;line-height:1.15;letter-spacing:-1px">${nb(esc(o.title ?? s.title))}</div></div>
 ${logoTop}${logoBig}
-<div style="position:absolute;left:100px;right:100px;top:1100px;height:${subH}px;display:flex;align-items:center;justify-content:center"><span id="u" style="background:${sb};color:${sf};font-weight:600;font-size:50px;line-height:1.32;padding:22px 36px;border-radius:26px;text-align:center">${nb(esc(s.vo))}</span></div></div>`;
+<div style="position:absolute;left:100px;right:100px;top:1100px;height:${subH}px;display:flex;align-items:center;justify-content:center"><span id="u" style="background:${sb};color:${sf};font-weight:600;font-size:50px;line-height:1.32;padding:22px 36px;border-radius:26px;text-align:center">${nb(esc(s.sub || s.vo))}</span></div></div>`;
 }
 const CSS = b64 => `@font-face{font-family:M;src:url(data:font/ttf;base64,${b64});font-weight:100 900}*{margin:0;box-sizing:border-box}html,body{width:100%;height:100%}body{font-family:M;overflow:hidden;-webkit-font-smoothing:antialiased}.f{width:100%;height:100%;position:relative;overflow:hidden}.logo{display:flex;align-items:center;gap:22px;letter-spacing:.5px}.logo b{font-weight:600}.logo i{font-style:normal;font-weight:300}`;
 async function buildFrames(scenes, dir, overrides) {
@@ -333,7 +345,7 @@ Kiểm tra từng khung: (1) tiêu đề đọc được, tối đa 3 dòng, kh�
 Chỉ báo lỗi cụ thể, ghi số cảnh và cách sửa (chỉ được đề nghị rút gọn tiêu đề hoặc đổi cỡ chữ; không đổi lời đọc). Không bịa lỗi. Chỉ trả về MỘT khối JSON hợp lệ:
 {"verdict":"READY_FOR_OWNER hoặc REVISE hoặc NEEDS_OWNER","issues":[],"suggested_changes":[],"evidence":[],"files_reviewed":[]}`;
 async function gateG4(opts, ctx, scenes, dir) {
-  say('[G4] Dang lap chu va logo vao khung...');
+  say('[G3.2] Dang lap chu va logo vao khung...');
   const overrides = {}; let round = 0, built, rv;
   while (true) {
     built = await buildFrames(scenes, dir, overrides);
@@ -341,7 +353,7 @@ async function gateG4(opts, ctx, scenes, dir) {
     const tbl = scenes.map(s => `Cảnh ${s.n} | tiêu đề: ${overrides[s.n]?.title ?? s.title} | lời đọc = phụ đề: ${s.vo}`).join('\n');
     rv = await codexReview(opts, `${REVIEW_G4}\n\n=== QUY TAC HINH ===\n${ctx.brandRules}\n\n=== BANG ===\n${tbl}\n\n=== BAO CAO KIEM TRA MAY (vong ${round + 1}) ===\n${report}`, [path.join(dir, 'frames-sheet.png')], dir, `g4-${round + 1}`);
     if ((rv.verdict === 'REVISE' || built.issues.length) && round < opts.maxRev) {
-      round++; say(`[G4 sua ${round}] Claude chinh tieu de/co chu...`);
+      round++; say(`[G3.2 sua ${round}] Claude chinh tieu de/co chu...`);
       const instr = 'Dựa vào góp ý và báo cáo, trả về MỘT khối JSON duy nhất: {"01":{"title":"tiêu đề mới IN HOA, ngắn hơn","size":76}, ...} chỉ cho các cảnh cần sửa. Chỉ sửa tiêu đề trên màn hình hoặc cỡ chữ (60–90); KHÔNG đổi lời đọc. Tiêu đề phải giữ đúng ý lời đọc và quy tắc claim. Không dùng công cụ, không giải thích.';
       try {
         const j = extractJson(await claude(opts, instr, `=== QUY TAC HINH ===\n${ctx.brandRules}\n\n=== CAC CANH ===\n${scenes.map(s => `Cảnh ${s.n}: tiêu đề "${overrides[s.n]?.title ?? s.title}" | lời đọc: ${s.vo}`).join('\n')}\n\n=== BAO CAO MAY ===\n${report}\n\n=== GOP Y ===\n${JSON.stringify(rv, null, 2)}`, `g4 sua ${round}`));
@@ -365,7 +377,7 @@ function writePackage(opts, dir, scenes, res) {
 <h1>${opts.post} (angle ${opts.angle}) - goi duyet</h1>
 <pre>${esc(SYNC.info)}</pre>
 <p><b>Ket luan cua hai AI chi la qua checklist, chua phai ban da duyet.</b> Duyet xong, noi "duyet" voi Claude trong chat.</p>
-<ul>${gate('G1-G2 kich ban', res.g2)}${gate('G3 anh nen', res.g3)}${gate('G4 khung hinh', res.g4)}</ul>
+<ul>${gate('G1-G2 kich ban', res.g2)}${gate('G3.1 anh nen', res.g3)}${gate('G3.2 khung hinh', res.g4)}</ul>
 <table><tr><th>Khung</th><th>Canh</th><th>Tieu de tren man hinh</th><th>Loi doc = phu de</th><th>Claim</th></tr>${rows}</table></body></html>`;
   const f = path.join(dir, 'GOI-DUYET.html'); fs.writeFileSync(f, html, 'utf8'); return f;
 }
@@ -383,16 +395,22 @@ async function main() {
   const ctx = buildContext(opts);
   const res = {};
   let table;
+  const STOP = { 'g2': 1, 'g3.1': 2, 'g3.2': 3 }, stopAt = STOP[opts.to];
+  if (!stopAt) throw new Error('--to phai la g2, g3.1 hoac g3.2');
   if (opts.from === 'g1') { res.g2 = await gateG2(opts, ctx, dir); table = res.g2.table; }
   else { table = readIf(path.join(dir, 'g2-FINAL.md')); if (!table) throw new Error('Khong co g2-FINAL.md trong --dir'); res.g2 = { verdict: '(dung ban G2 co san)', issues: [] }; }
   const scenes = parseTable(table);
   if (scenes.length < 5) throw new Error(`Bang duyet chi parse duoc ${scenes.length} canh. Xem ${path.join(dir, 'g2-FINAL.md')}`);
   if (res.g2.verdict === 'NEEDS_OWNER') { say('G2 can chu du an xem truoc (NEEDS_OWNER). Dung lai o day.'); say('Xem: ' + path.join(dir, 'g2-FINAL.md')); return; }
-  res.g3 = await gateG3(opts, ctx, scenes, table, dir);
+  if (stopAt === 1) { say(`\nDUNG SAU G2 (--to g2). Ket luan: ${res.g2.verdict}. Duyet bang tai: ${path.join(dir, 'g2-FINAL.md')}`); say(`Duyet xong chay tiep: .\\nc.ps1 -Post ${opts.post} -From g3 -Dir "${dir}"`); return; }
+  if (opts.from !== 'g3.2') {
+    res.g3 = await gateG3(opts, ctx, scenes, table, dir);
+    if (stopAt === 2) { say(`\nDUNG SAU G3.1 (--to g3.1). Ket luan: ${res.g3.verdict}. Anh nen o ${path.join(dir, 'bg')}`); say(`Chay tiep: .\\nc.ps1 -Post ${opts.post} -From g3.2 -Dir "${dir}"`); return; }
+  } else { res.g3 = { verdict: '(dung anh nen co san)', issues: [] }; }
   res.g4 = await gateG4(opts, ctx, scenes, dir);
   const f = writePackage(opts, dir, scenes, { ...res, overrides: res.g4.overrides });
-  fs.writeFileSync(path.join(dir, 'tong-ket.json'), JSON.stringify({ post: opts.post, angle: opts.angle, g2: res.g2.verdict, g3: res.g3.verdict, g4: res.g4.verdict, usage }, null, 2), 'utf8');
-  say('\nXONG. Ket luan: G2 ' + res.g2.verdict + ' | G3 ' + res.g3.verdict + ' | G4 ' + res.g4.verdict);
+  fs.writeFileSync(path.join(dir, 'tong-ket.json'), JSON.stringify({ post: opts.post, angle: opts.angle, g2: res.g2.verdict, g3_1: res.g3.verdict, g3_2: res.g4.verdict, usage }, null, 2), 'utf8');
+  say('\nXONG. Ket luan: G2 ' + res.g2.verdict + ' | G3.1 ' + res.g3.verdict + ' | G3.2 ' + res.g4.verdict);
   say(`Token: Claude ${usage.claudeCalls} luot (vao ${usage.claudeIn} / ra ${usage.claudeOut}); Codex ${usage.codexCalls} luot (~${usage.codexTok} token)`);
   say('Goi duyet: ' + f);
   await run(`start "" "${f}"`, null, ROOT, 20000).catch(() => {});

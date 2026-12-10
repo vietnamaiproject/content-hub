@@ -4,14 +4,17 @@ Tra nhanh các ký hiệu hay gặp trong repo. Quy tắc làm việc vẫn nằ
 
 ## Cổng sản xuất (G1–G5)
 
-Mỗi cổng dừng lại đưa sản phẩm cho chủ dự án duyệt. Carousel bỏ G3.
+Bảng đầy đủ và quy tắc từng cổng nằm ở `production-flow.md` (nguồn duy nhất). Chủ dự án duyệt 4 lần: cuối G1, G2, G3, G4. Duyệt G4 là lệnh lên lịch.
 
 | Cổng | Việc | File điển hình |
 | --- | --- | --- |
-| **G1** | Concept brief: ý tưởng, lời hứa, hook, CTA | `01-g1-concept-brief.md` |
-| **G2** | Script (short) hoặc nội dung từng slide (carousel) | `02-g2-script.md`, `02-g2-slide-content.md` |
-| **G3** | Giọng đọc, timing, danh sách cảnh (chỉ short) | `03-g3-voice-timing.md`, `03-g3-scene-list.md` |
-| **G4** | Dựng thành sản phẩm: ảnh nền, slide, video | `build_*.py`, `slides-*/`, `frames-*/` |
+| **G1** | Concept brief: ý tưởng, lời hứa, hook, claim | `01-g1-concept-brief.md` |
+| **G2** | Script và bảng khung (chung cho short và carousel) | `02-g2-script.md` |
+| **G3.1** | Ảnh nền chưa chữ | `bg/` |
+| **G3.2** | Đặt chữ và logo vào khung | `frames/`, `slides/` |
+| **G4.1** | Âm thanh: short có giọng + nhạc, carousel chỉ nhạc | `voice-music.mp3` |
+| **G4.2** | Thời gian: đo theo giọng (short) hoặc chia theo lượng chữ (carousel) | |
+| **G4.3** | Ghép video và QC | `short_9x16.mp4` |
 | **G5** | Đăng: caption, `post.json`, lên lịch | thư mục `3-contents/` |
 
 Cổng G0 (duyệt hệ nhận diện) đã bỏ; brand guideline là chuẩn chung.

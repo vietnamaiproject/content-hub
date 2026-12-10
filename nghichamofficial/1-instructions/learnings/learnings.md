@@ -33,10 +33,10 @@ QUY TẮC CHUNG: không ghi "đã duyệt" thay tôi; không tự viết vào re
 ```
 
 ## 1. Mở chat mới (Claude)
-Dán: "Đọc nghichamofficial/README.md, 1-instructions/brand-guideline/brand-guideline.md, 1-instructions/learnings/learnings.md và 2-inputs/strategy/phase-5/00-production-board.md rồi làm <mã bài> từ <cổng>." Sau đó đọc mục 9 (nhật ký) từ ngày gần nhất và thư mục bài đang làm.
+Dán: "Đọc nghichamofficial/README.md, 1-instructions/brand-guideline/brand-guideline.md, 1-instructions/learnings/learnings.md, 1-instructions/production-flow.md và 2-inputs/strategy/phase-5/00-production-board.md rồi làm <mã bài> từ <cổng>." Sau đó đọc mục 9 (nhật ký) từ ngày gần nhất và thư mục bài đang làm.
 
 ## 2. Quy tắc làm việc
-- Làm từng cổng G1–G5, mỗi cổng dừng lại đưa sản phẩm và hỏi duyệt. Duyệt từng nội dung một. Duyệt script trước khi vẽ ảnh; cho xem khung hình và script giọng trước khi render video. Carousel duyệt G2 xong đi thẳng G4 (không G3). Carousel: G2 phải kèm ảnh xem trước (slide dựng nháp bằng mẫu `C2/build_c2_v1.py`, contact sheet gửi trong chat và `<mã>/preview-g2/` đẩy GitHub); duyệt G2 bằng chữ + hình, G4 chỉ tinh chỉnh.
+- Làm theo `1-instructions/production-flow.md` (nguồn duy nhất cho G1–G5): duyệt 4 lần (cuối G1, G2, G3, G4), mỗi lần dừng lại đưa sản phẩm và hỏi duyệt; duyệt G4 là lệnh lên lịch. Duyệt từng nội dung một. Duyệt script trước khi vẽ ảnh; cho xem khung hình và script giọng trước khi render video. Carousel cũng đi đủ G3.1, G3.2 và G4 (G4 chỉ nhạc nhẹ, không giọng). Carousel: G2 phải kèm ảnh xem trước (slide dựng nháp bằng mẫu `C2/build_c2_v1.py`, contact sheet gửi trong chat và `<mã>/preview-g2/` đẩy GitHub); duyệt G2 bằng chữ + hình, G3.2 chỉ tinh chỉnh.
 - Không tự ghi "Owner Approved"; chỉ ghi khi chủ dự án nói đã duyệt, kèm ngày. Không tạo `post.json`, không lên lịch, không đăng khi chưa có lệnh. Không chi phí khi chưa được đồng ý; ưu tiên cách miễn phí, ít token.
 - Ảnh, khung hình để duyệt gửi thẳng trong chat; chỉ gửi bản cuối; gom góp ý rồi mới render lại. Trả lời tiếng Việt, ngắn gọn.
 - Một hook và một bản video cho mọi nền tảng. Hook không dựa vào "đọc sách", không dùng "37 lần". Short dưới 60 giây; script nói tự nhiên, đủ chủ ngữ.
@@ -53,13 +53,13 @@ Dán: "Đọc nghichamofficial/README.md, 1-instructions/brand-guideline/brand-g
 - Carousel, bảng đề xuất luôn dạng `Slide | Title | Content | Nền + minh họa`. Caption: 1–2 câu mở, câu dẫn lướt xem, kêu gọi lưu bài, câu hỏi bình luận, hashtag. Tự kiểm bằng contact sheet (tràn chữ, đè hình, thiếu icon) rồi gửi ảnh thẳng trong chat.
 
 ### Chế độ 2 AI tự align (chỉ áp dụng cho bài chạy bằng script điều phối; chưa có script hoặc làm tay trong chat thì vẫn duyệt từng cổng như trên)
-- Chủ dự án chỉ duyệt hai điểm: (a) danh sách cảnh trước khi tạo ảnh; (b) thành phẩm cuối. G1–G3 không dừng duyệt từng cổng: Claude tạo, ChatGPT review, lặp tới khi đạt. G4 đảo vai: ChatGPT tạo, Claude review.
+- Chủ dự án duyệt 4 lần (cuối G1, G2, G3, G4), như `production-flow.md`. Trong mỗi cổng hai AI tự align: Claude tạo, ChatGPT review, lặp tới khi đạt; riêng ảnh nền G3.1 thì ChatGPT hoặc Gemini tạo, Claude review.
 - Vùng ghi: mỗi bài một thư mục nháp `2-inputs/<chiến dịch>/<mã>/draft/`. AI không ghi ngoài vùng này, không tạo `post.json`, không lên lịch, không đăng, không đụng Buffer hay GitHub Actions.
 - Review trả JSON cố định: `{"verdict": "READY_FOR_OWNER" | "REVISE" | "NEEDS_OWNER", "issues": [], "suggested_changes": [], "evidence": [], "files_reviewed": []}`. Thiếu hoặc sai trường thì dừng và báo chủ dự án. Mỗi kết luận gắn đúng phiên bản bài; reviewer xem lại toàn bài theo checklist mỗi lượt, không chỉ xác nhận góp ý cũ.
-- Tối đa 2 lượt sửa cho cả bài (không đặt lại theo từng cổng hay từng ảnh). Sau lượt 2 còn `REVISE` thì chuyển `NEEDS_OWNER`, không tự nới vòng lặp.
+- Tối đa 4 lượt sửa mỗi cổng (chủ dự án, 09/12/2026; thay cho quy định cũ 2 lượt cho cả bài). Sau lượt 4 còn `REVISE` thì chuyển `NEEDS_OWNER`, không tự nới vòng lặp.
 - Claim tâm lý hoặc khoa học phải đối chiếu sổ claim hoặc nguồn đáng tin; không tìm được bằng chứng thì `NEEDS_OWNER`. Hai AI đồng ý với nhau không chứng minh claim đúng.
 - `READY_FOR_OWNER` chỉ nghĩa là đã qua checklist, không phải đã duyệt. Chỉ ghi "Owner Approved" khi chủ dự án nói đã duyệt, kèm ngày.
-- Khoá phiên bản script khi duyệt danh sách cảnh. Sửa nội dung làm đổi ý nghĩa hoặc hình minh họa thì duyệt lại cảnh bị ảnh hưởng; vì vậy "hai lần chạm" là mục tiêu, không phải cam kết mọi bài.
+- Khoá phiên bản bảng G2 khi duyệt G2. Sửa nội dung làm đổi ý nghĩa hoặc hình minh họa thì duyệt lại phần bị ảnh hưởng.
 - Ảnh: script chuẩn bị prompt theo bảng cảnh (ID, tên file, câu thoại/ý, vật thể và hành động, nền/bảng màu, vùng để trống, chấm đồng có/không). Chủ dự án tạo ảnh trong ChatGPT, lưu vào `draft/`, Claude review ảnh.
 
 ## 3. Giọng, nhạc, thời gian
@@ -128,3 +128,4 @@ Dán: "Đọc nghichamofficial/README.md, 1-instructions/brand-guideline/brand-g
 ### 11/12/2026
 - Màu nền và ảnh bìa (chủ dự án góp ý sau khi xem lưới TikTok): S3 có nền `#017558` lệch khỏi `#00704A` (ảnh AI vẽ); chữ S5 bị cắt đầu dòng ở lưới 3:4 vì bắt đầu y≈218, S6 bắt đầu y≈100. Từ nay khung đầu mọi short đặt chữ trong y 300–1500, kiểm bằng ảnh cắt thử 3:4 gửi kèm bản duyệt, và nền ảnh AI được ép về đúng hex. Quy tắc ở `brand-guideline.md` mục 2 và 5. S3 và S6 chờ chủ dự án quyết sửa hay không.
 - Bổ sung vào mục 2, 3, 7 các quy tắc còn nằm riêng trong skill content-generation (quy cách G1, nội dung carousel, đo thời gian khi nhạc chồng giọng, mẹo `git pull --rebase`); skill không còn thông tin độc nhất, có thể tạm không dùng hoặc xóa.
+- Cấu trúc sản xuất mới (chủ dự án, 11/12/2026), nguồn duy nhất ở `production-flow.md`: G1; G2 (bảng khung chung cho short và carousel, một file `02-g2-script.md`); G3.1 ảnh nền chưa chữ, G3.2 đặt chữ và logo (cả short lẫn carousel); G4.1 âm thanh, G4.2 thời gian, G4.3 ghép video; G5 đăng. Duyệt 4 lần (G1, G2, G3, G4), duyệt G4 là lệnh lên lịch. Carousel không có giọng, chỉ nhạc nhẹ; giọng đọc chỉ dành cho short. C3 đã sản xuất bản YouTube có giọng, chủ dự án giữ nguyên, không làm lại. Mỗi cổng tối đa 4 lượt sửa (thay quy định 2 lượt cả bài ở mục 2).
