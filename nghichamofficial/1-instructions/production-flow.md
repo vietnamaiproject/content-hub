@@ -99,11 +99,12 @@ Script chạy G2 → G3.1 → G3.2 (G1, G4, G5 làm trong chat). Chạy từng c
 
 Script đọc `01-g1-concept-brief.md` đã duyệt nếu file có trong repo (nên G1 phải đẩy lên `main` trước), và đọc bảng G2 theo tên cột (cả bảng mới lẫn bảng cũ của S1–S6).
 
-Còn thiếu so với quy trình, cần làm hoặc kiểm tay khi chạy thử:
-1. Khung đầu của short: script đặt title ở y 200–480, vi phạm vùng an toàn ảnh bìa (y ≥ 300). Cần sửa trước khi dùng cho bài đăng thật.
-2. Chưa có bước ép nền về đúng hex và ảnh cắt thử 3:4; kiểm tay theo mục G3.1 và G3.2.
-3. G3.1 trong script do Claude vẽ SVG; muốn ChatGPT hoặc Gemini vẽ thì chạy tới `-To g2` rồi dùng danh sách cảnh.
-4. Bản script trên máy `nc-pilot` là bản sao: sau khi repo đổi, chép lại hai file `nc-flow.mjs` và `nc.ps1` từ `.github/scripts/flow/`.
+Đã có sẵn trong script (từ 11/12/2026): khung đầu của short đặt title ở y 360–620 và logo ở y 300 (trong vùng an toàn ảnh bìa y 300–1500), vật thể khung đầu phải ở y 620–1100; nền ảnh tự ép về đúng hex của cột "Nền" trong bảng G2 (báo lỗi nếu lệch xa); sinh `cover-3x4-preview.png` (cắt y 240–1680) để chủ dự án xem ảnh bìa lưới TikTok khi duyệt G3.2.
+
+Còn thiếu, cần kiểm tay khi chạy thử:
+1. Script mới chỉ kiểm cú pháp và quy tắc vùng bằng ảnh giả, chưa chạy trọn với `claude`, `codex` và Edge; lần chạy thử đầu cần xem kỹ `frames-sheet.png` và `cover-3x4-preview.png`.
+2. G3.1 trong script do Claude vẽ SVG; muốn ChatGPT hoặc Gemini vẽ thì chạy tới `-To g2` rồi dùng danh sách cảnh.
+3. Bản script trên máy `nc-pilot` là bản sao: sau khi repo đổi, chép lại hai file `nc-flow.mjs` và `nc.ps1` từ `.github/scripts/flow/`.
 
 ## 5. Thư mục mỗi bài
 

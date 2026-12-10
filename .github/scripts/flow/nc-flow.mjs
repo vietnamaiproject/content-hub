@@ -83,7 +83,7 @@ export function zoneReport(png, { n, brass }) {
   if (x1 < 0) issues.push(`canh ${n}: anh trong tron (khong co vat the)`);
   else {
     if (x0 < 90 || x1 > 990) issues.push(`canh ${n}: vat the lech ngang (x ${x0}-${x1}, can trong 90-990)`);
-    if (y0 < 480 || y1 > 1100) issues.push(`canh ${n}: vat the ra ngoai vung hinh chinh (y ${y0}-${y1}, can trong 480-1100)`);
+    const yMin = n === '01' ? 620 : 480; if (y0 < yMin || y1 > 1100) issues.push(`canh ${n}: vat the ra ngoai vung hinh chinh (y ${y0}-${y1}, can trong ${yMin}-1100${n === '01' ? '; khung dau chua cho tieu de y 300-600' : ''})`);
   }
   if (!brass && brassN > 20) issues.push(`canh ${n}: co mau dong #CBA258 (${brassN} px) nhung bang khong cho phep`);
   if (brass && brassN < 20) issues.push(`canh ${n}: bang yeu cau cham dong nhung anh khong co`);
@@ -251,7 +251,16 @@ async function buildImages(scenes, svgs, dir) {
     const svg = svgs[s.n]; if (!svg) { issues.push(`canh ${s.n}: thieu SVG`); continue; }
     fs.writeFileSync(path.join(bgDir, 'svg', `s_${s.n}.svg`), svg, 'utf8');
     let buf; try { buf = await rasterize(svg); } catch (e) { issues.push(`canh ${s.n}: SVG loi, khong ve duoc (${String(e).slice(0, 80)})`); continue; }
-    const f = path.join(bgDir, `s_${s.n}.png`); fs.writeFileSync(f, buf); files.push(f);
+    const f = path.join(bgDir, `s_${s.n}.png`);
+    const hx = (String(s.bgcol || '').match(/#[0-9a-fA-F]{6}/) || [])[0];
+    if (hx) { // ep nen ve dung ma hex cua bang G2 (sai so <= 12 moi kenh), do 5 diem
+      const im = await loadPng(buf), T = [1, 3, 5].map(k => parseInt(hx.slice(k, k + 2), 16)), d = im.data, b0 = [d[0], d[1], d[2]];
+      if (b0.every((v, k) => Math.abs(v - T[k]) <= 12)) {
+        for (let i = 0; i < d.length; i += 4) if (Math.abs(d[i] - b0[0]) <= 12 && Math.abs(d[i + 1] - b0[1]) <= 12 && Math.abs(d[i + 2] - b0[2]) <= 12) { d[i] = T[0]; d[i + 1] = T[1]; d[i + 2] = T[2]; }
+        const { PNG } = await import('pngjs'); buf = PNG.sync.write(im);
+      } else issues.push(`canh ${s.n}: mau nen ${'#' + b0.map(v => v.toString(16).padStart(2, '0')).join('')} lech xa ma bang ${hx}`);
+    }
+    fs.writeFileSync(f, buf); files.push(f);
     if (/<text[\s>]/i.test(svg)) issues.push(`canh ${s.n}: SVG co the <text> (khong duoc co chu)`);
     issues.push(...zoneReport(await loadPng(buf), s).issues);
   }
@@ -301,11 +310,12 @@ const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 function frameHtml(s, bgB64, dark, last, o) {
   const fg = dark ? WHITE : FOREST;
   const [sb, sf] = dark ? ['rgba(255,255,255,.94)', FOREST] : ['rgba(30,57,50,.92)', WHITE];
-  const subH = last ? 300 : 380;
-  const logoTop = last ? '' : `<div class="logo" style="position:absolute;right:100px;top:100px;font-size:40px;gap:14px">${RING.replace('width="76" height="76"', 'width="46" height="46"')}<span><b>nghĩ</b> <i>chậm</i></span></div>`;
+  const first = o.first, subH = last ? 300 : 380;
+  const tTop = first ? 360 : 200, tH = first ? 260 : 280, lgTop = first ? 300 : 100;
+  const logoTop = last ? '' : `<div class="logo" style="position:absolute;right:100px;top:${lgTop}px;font-size:40px;gap:14px">${RING.replace('width="76" height="76"', 'width="46" height="46"')}<span><b>nghĩ</b> <i>chậm</i></span></div>`;
   const logoBig = last ? `<div class="logo" style="position:absolute;left:0;right:0;top:1450px;display:flex;justify-content:center;font-size:64px">${RING}<span><b>nghĩ</b> <i>chậm</i></span></div>` : '';
   return `<div class="f" style="background:url(data:image/png;base64,${bgB64}) center/cover;color:${fg}">
-<div style="position:absolute;left:100px;right:100px;top:200px;height:280px;display:flex;align-items:center"><div id="t" style="font-size:${o.size || 80}px;font-weight:700;line-height:1.15;letter-spacing:-1px">${nb(esc(o.title ?? s.title))}</div></div>
+<div style="position:absolute;left:100px;right:100px;top:${tTop}px;height:${tH}px;display:flex;align-items:center"><div id="t" style="font-size:${o.size || 80}px;font-weight:700;line-height:1.15;letter-spacing:-1px">${nb(esc(o.title ?? s.title))}</div></div>
 ${logoTop}${logoBig}
 <div style="position:absolute;left:100px;right:100px;top:1100px;height:${subH}px;display:flex;align-items:center;justify-content:center"><span id="u" style="background:${sb};color:${sf};font-weight:600;font-size:50px;line-height:1.32;padding:22px 36px;border-radius:26px;text-align:center">${nb(esc(s.sub || s.vo))}</span></div></div>`;
 }
@@ -320,20 +330,26 @@ async function buildFrames(scenes, dir, overrides) {
   for (const s of scenes) {
     const png = fs.readFileSync(path.join(dir, 'bg', `s_${s.n}.png`));
     const im = await loadPng(png); const lum = (0.2126 * im.data[0] + 0.7152 * im.data[1] + 0.0722 * im.data[2]) / 255;
-    const last = s.n === scenes[scenes.length - 1].n; const o = overrides[s.n] || {};
+    const last = s.n === scenes[scenes.length - 1].n; const o = { ...(overrides[s.n] || {}), first: s === scenes[0] }; const tMax = o.first ? 260 : 280;
     await page.setContent(`<html><head><style>${CSS(font)}</style></head><body>${frameHtml(s, png.toString('base64'), lum < 0.45, last, o)}</body></html>`);
     await page.evaluate(() => document.fonts.ready);
-    const m = await page.evaluate((subMax) => {
+    const m = await page.evaluate(([subMax, tMax]) => {
       const t = document.getElementById('t'), u = document.getElementById('u');
-      let size = parseFloat(getComputedStyle(t).fontSize); while (t.offsetHeight > 280 && size > 60) { size -= 2; t.style.fontSize = size + 'px'; }
+      let size = parseFloat(getComputedStyle(t).fontSize); while (t.offsetHeight > tMax && size > 60) { size -= 2; t.style.fontSize = size + 'px'; }
       const lines = Math.round(t.offsetHeight / (size * 1.15));
-      return { size, titleH: t.offsetHeight, lines, subH: u.offsetHeight, subMax };
-    }, last ? 300 : 380);
-    if (m.titleH > 280) issues.push(`canh ${s.n}: tieu de van tran vung (${m.titleH}px > 280) du da giam co chu`);
+      const ub = u.getBoundingClientRect(), tb = t.getBoundingClientRect();
+      return { size, titleH: t.offsetHeight, lines, subH: u.offsetHeight, subMax, tTop: tb.top, subBottom: ub.bottom };
+    }, [last ? 300 : 380, tMax]);
+    if (m.titleH > tMax) issues.push(`canh ${s.n}: tieu de van tran vung (${m.titleH}px > ${tMax}) du da giam co chu`);
+    if (o.first && (m.tTop < 300 || m.subBottom > 1500)) issues.push(`canh ${s.n}: khung dau co chu ngoai vung an toan bia 3:4 (y 300-1500): tieu de ${Math.round(m.tTop)}, phu de ket thuc ${Math.round(m.subBottom)}`);
     if (m.lines > 3) issues.push(`canh ${s.n}: tieu de ${m.lines} dong (toi da 3)`);
     if (m.size < 72) issues.push(`canh ${s.n}: co chu tieu de ${m.size}px nho; nen rut gon tieu de`);
     if (m.subH > m.subMax) issues.push(`canh ${s.n}: phu de tran vung (${m.subH}px > ${m.subMax})`);
     const f = path.join(fd, `${s.n}.png`); await page.screenshot({ path: f }); files.push(f);
+    if (o.first) { // xem truoc bia TikTok: cat 3:4 giua (y 240-1680)
+      const { PNG } = await import('pngjs'); const im = PNG.sync.read(fs.readFileSync(f)), c = new PNG({ width: 1080, height: 1440 });
+      PNG.bitblt(im, c, 0, 240, 1080, 1440, 0, 0); fs.writeFileSync(path.join(dir, 'cover-3x4-preview.png'), PNG.sync.write(c));
+    }
     s.titleSize = m.size;
   }
   await browser.close();
