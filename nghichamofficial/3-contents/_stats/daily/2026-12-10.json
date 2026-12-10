@@ -1,7 +1,7 @@
 {
  "date": "2026-12-10",
- "collected_at": "2026-12-10T00:24+07:00",
- "meta_collected_at": "2026-12-10T00:24:47+07:00",
+ "collected_at": "2026-12-10T09:51+07:00",
+ "meta_collected_at": "2026-12-10T09:51:54+07:00",
  "channels": {
   "facebook": {
    "followers": null,
@@ -103,7 +103,7 @@
    "post_id": "6b16df0bd2b93f464ce72192",
    "published_at": "2026-12-08T21:31+07:00",
    "url": "https://www.youtube.com/shorts/WLcs3oDnvVI",
-   "views": 25,
+   "views": 34,
    "reach": null,
    "likes": 1,
    "comments": 0,
@@ -112,7 +112,7 @@
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2026-12-10T00:24+07:00",
+   "metrics_at": "2026-12-10T09:51+07:00",
    "metrics_note": "số trực tiếp từ YouTube"
   },
   {
@@ -139,7 +139,7 @@
    "post_id": "6b1758438146f41ca3b4978e",
    "published_at": "2026-12-09T11:30+07:00",
    "url": "https://www.youtube.com/shorts/AdFRVBUAG0I",
-   "views": 283,
+   "views": 376,
    "reach": null,
    "likes": 1,
    "comments": 0,
@@ -148,7 +148,7 @@
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2026-12-10T00:24+07:00",
+   "metrics_at": "2026-12-10T09:51+07:00",
    "metrics_note": "số trực tiếp từ YouTube"
   },
   {
@@ -184,7 +184,7 @@
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2026-12-10T00:24+07:00",
+   "metrics_at": "2026-12-10T09:51+07:00",
    "metrics_note": "số trực tiếp từ YouTube"
   }
  ],
