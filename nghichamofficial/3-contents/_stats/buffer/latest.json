@@ -193,16 +193,16 @@
   {
    "node": {
     "id": "6b18c9129deff8d778e0738e",
-    "status": "scheduled",
+    "status": "sent",
     "channelService": "tiktok",
-    "sentAt": null,
+    "sentAt": "2026-12-10T14:33:12.723Z",
     "dueAt": "2026-12-10T14:30:00.000Z",
     "text": "TAY TỰ CẦM ĐIỆN THOẠI, VÌ SAO\n\nNhiều khi, tay đã cầm máy trước khi bạn kịp nghĩ. Một cách nhìn: tín hiệu, khao khát, phản hồi, phần thưởng. Lần tới, thử dừng một nhịp và hỏi: mình đang tìm gì?\n\nKhông phải lần nào cầm máy cũng giống nhau; đây chỉ là một cách nhìn để bạn tự quan sát.\n\nThời điểm bạn cầm máy nhiều nhất là lúc nào? Viết vào bình luận nhé, Nghĩ Chậm đọc hết!\n\nNguồn: Charles Duhigg mô tả vòng lặp ba bước; James Clear trình bày thành bốn giai đoạn trong Atomic Habits.\n\n#nghicham #phattrienbanthan #thoiquen #atomichabits #dienthoai",
-    "externalLink": null,
+    "externalLink": "https://tiktok.com/@nghichamofficial/video/7717682970441600257",
     "metricsUpdatedAt": "2026-12-09T03:20:50.107Z",
     "assets": [
      {
-      "source": "https://raw.githubusercontent.com/vietnamaiproject/content-hub/main/nghichamofficial/3-contents/2026-12-10-s3-dien-thoai-vong-lap/short_9x16.mp4"
+      "source": "https://buffer-updates-media-backfill-bucket.s3.amazonaws.com/6b166aa54955a120a0963dd6/6b1682b45ead0a865d4267eb/6b18c9129deff8d778e0738e_video.mp4"
      }
     ],
     "metrics": [
@@ -244,13 +244,13 @@
   {
    "node": {
     "id": "6b18c9049deff8d778e06f48",
-    "status": "scheduled",
+    "status": "sent",
     "channelService": "youtube",
-    "sentAt": null,
+    "sentAt": "2026-12-10T14:31:23.941Z",
     "dueAt": "2026-12-10T14:30:00.000Z",
     "text": "TAY TỰ CẦM ĐIỆN THOẠI, VÌ SAO\n\nNhiều khi, tay đã cầm máy trước khi bạn kịp nghĩ. Một cách nhìn: tín hiệu, khao khát, phản hồi, phần thưởng. Lần tới, thử dừng một nhịp và hỏi: mình đang tìm gì?\n\nKhông phải lần nào cầm máy cũng giống nhau; đây chỉ là một cách nhìn để bạn tự quan sát.\n\nThời điểm bạn cầm máy nhiều nhất là lúc nào? Viết vào bình luận nhé, Nghĩ Chậm đọc hết!\n\nNguồn: Charles Duhigg mô tả vòng lặp ba bước; James Clear trình bày thành bốn giai đoạn trong Atomic Habits.\n\n#nghicham #phattrienbanthan #thoiquen #atomichabits #dienthoai #shorts",
-    "externalLink": null,
-    "metricsUpdatedAt": "2026-12-09T03:20:36.329Z",
+    "externalLink": "https://www.youtube.com/shorts/vfrhB6B0D9k",
+    "metricsUpdatedAt": "2026-12-10T14:32:42.124Z",
     "assets": [
      {
       "source": "https://raw.githubusercontent.com/vietnamaiproject/content-hub/main/nghichamofficial/3-contents/2026-12-10-s3-dien-thoai-vong-lap/short_9x16.mp4"
