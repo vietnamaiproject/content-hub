@@ -94,7 +94,7 @@ Quy tắc chung:
 
 Script chạy G2 → G3.1 → G3.2 (G1, G4, G5 làm trong chat). Chạy từng cổng để duyệt:
 - `.\nc.ps1 -Post S7 -Angle A02 -To g2` dừng sau G2 (bảng khung).
-- `.\nc.ps1 -Post S7 -From g3 -To g3.1 -Dir out\S7-<giờ>` dừng sau G3.1 (ảnh nền).
+- `.\nc.ps1 -Post S7 -From g3 -To g3.1 -Dir out\S7-<giờ>` dừng sau G3.1 (ảnh nền); đây chỉ là chỗ dừng kỹ thuật để chạy tiếp hoặc thay ảnh, chưa phải điểm duyệt.
 - `.\nc.ps1 -Post S7 -From g3.2 -Dir out\S7-<giờ>` chạy G3.2 (đặt chữ và logo).
 
 Script đọc `01-g1-concept-brief.md` đã duyệt nếu file có trong repo (nên G1 phải đẩy lên `main` trước), và đọc bảng G2 theo tên cột (cả bảng mới lẫn bảng cũ của S1–S6).
