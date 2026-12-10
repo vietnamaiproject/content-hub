@@ -365,13 +365,13 @@
   {
    "node": {
     "id": "6b177270633bd0885ba6436c",
-    "status": "scheduled",
+    "status": "sent",
     "channelService": "youtube",
-    "sentAt": null,
+    "sentAt": "2026-12-10T04:30:34.109Z",
     "dueAt": "2026-12-10T04:30:00.000Z",
     "text": "Muốn bớt cầm điện thoại trong phòng ngủ? Đôi khi, thay đổi vị trí vài món đồ đã là một khởi đầu tốt.\nXem 6 gợi ý nhỏ để sắp xếp lại không gian trong video nhé.\n\nCòn bạn, tối qua điện thoại của bạn nằm ở đâu? Kể Nghĩ Chậm nghe ở bình luận nhé.\n#nghicham #phattrienbanthan #thoiquen #thietkemoitruong #atomichabits #buoitoi #shorts",
-    "externalLink": null,
-    "metricsUpdatedAt": "2026-12-08T02:58:56.623Z",
+    "externalLink": "https://www.youtube.com/shorts/r_9rmgZ9ZvY",
+    "metricsUpdatedAt": "2026-12-10T04:32:01.379Z",
     "assets": [
      {
       "source": "https://raw.githubusercontent.com/vietnamaiproject/content-hub/main/nghichamofficial/3-contents/2026-12-10-c2-dien-thoai-phong-ngu/short_9x16.mp4"
@@ -400,37 +400,37 @@
   {
    "node": {
     "id": "6b17726fb0e92e6cb1b7707b",
-    "status": "scheduled",
+    "status": "sent",
     "channelService": "tiktok",
-    "sentAt": null,
+    "sentAt": "2026-12-10T04:32:11.233Z",
     "dueAt": "2026-12-10T04:30:00.000Z",
     "text": "Muốn bớt cầm điện thoại trong phòng ngủ? Đôi khi, thay đổi vị trí vài món đồ đã là một khởi đầu tốt.\nBạn lướt xem 6 gợi ý nhỏ để sắp xếp lại không gian nhé 👉\n\nLưu bài lại để tối nay thử một cái. Còn bạn, tối qua điện thoại của bạn nằm ở đâu? Kể Nghĩ Chậm nghe ở bình luận nhé.\n#nghicham #phattrienbanthan #thoiquen #thietkemoitruong #atomichabits #buoitoi",
-    "externalLink": null,
+    "externalLink": "https://tiktok.com/@nghichamofficial/video/7717528042708552978",
     "metricsUpdatedAt": "2026-12-08T02:58:55.867Z",
     "assets": [
      {
-      "source": "https://raw.githubusercontent.com/vietnamaiproject/content-hub/main/nghichamofficial/3-contents/2026-12-10-c2-dien-thoai-phong-ngu/slide_01.jpg"
+      "source": "https://buffer-updates-media-backfill-bucket.s3.amazonaws.com/6b166aa54955a120a0963dd6/6b1682b45ead0a865d4267eb/6b17726fb0e92e6cb1b7707b_photo.jpg"
      },
      {
-      "source": "https://raw.githubusercontent.com/vietnamaiproject/content-hub/main/nghichamofficial/3-contents/2026-12-10-c2-dien-thoai-phong-ngu/slide_02.jpg"
+      "source": "https://buffer-updates-media-backfill-bucket.s3.amazonaws.com/6b166aa54955a120a0963dd6/6b1682b45ead0a865d4267eb/6b17726fb0e92e6cb1b7707b_photo_1.jpg"
      },
      {
-      "source": "https://raw.githubusercontent.com/vietnamaiproject/content-hub/main/nghichamofficial/3-contents/2026-12-10-c2-dien-thoai-phong-ngu/slide_03.jpg"
+      "source": "https://buffer-updates-media-backfill-bucket.s3.amazonaws.com/6b166aa54955a120a0963dd6/6b1682b45ead0a865d4267eb/6b17726fb0e92e6cb1b7707b_photo_2.jpg"
      },
      {
-      "source": "https://raw.githubusercontent.com/vietnamaiproject/content-hub/main/nghichamofficial/3-contents/2026-12-10-c2-dien-thoai-phong-ngu/slide_04.jpg"
+      "source": "https://buffer-updates-media-backfill-bucket.s3.amazonaws.com/6b166aa54955a120a0963dd6/6b1682b45ead0a865d4267eb/6b17726fb0e92e6cb1b7707b_photo_3.jpg"
      },
      {
-      "source": "https://raw.githubusercontent.com/vietnamaiproject/content-hub/main/nghichamofficial/3-contents/2026-12-10-c2-dien-thoai-phong-ngu/slide_05.jpg"
+      "source": "https://buffer-updates-media-backfill-bucket.s3.amazonaws.com/6b166aa54955a120a0963dd6/6b1682b45ead0a865d4267eb/6b17726fb0e92e6cb1b7707b_photo_4.jpg"
      },
      {
-      "source": "https://raw.githubusercontent.com/vietnamaiproject/content-hub/main/nghichamofficial/3-contents/2026-12-10-c2-dien-thoai-phong-ngu/slide_06.jpg"
+      "source": "https://buffer-updates-media-backfill-bucket.s3.amazonaws.com/6b166aa54955a120a0963dd6/6b1682b45ead0a865d4267eb/6b17726fb0e92e6cb1b7707b_photo_5.jpg"
      },
      {
-      "source": "https://raw.githubusercontent.com/vietnamaiproject/content-hub/main/nghichamofficial/3-contents/2026-12-10-c2-dien-thoai-phong-ngu/slide_07.jpg"
+      "source": "https://buffer-updates-media-backfill-bucket.s3.amazonaws.com/6b166aa54955a120a0963dd6/6b1682b45ead0a865d4267eb/6b17726fb0e92e6cb1b7707b_photo_6.jpg"
      },
      {
-      "source": "https://raw.githubusercontent.com/vietnamaiproject/content-hub/main/nghichamofficial/3-contents/2026-12-10-c2-dien-thoai-phong-ngu/slide_08.jpg"
+      "source": "https://buffer-updates-media-backfill-bucket.s3.amazonaws.com/6b166aa54955a120a0963dd6/6b1682b45ead0a865d4267eb/6b17726fb0e92e6cb1b7707b_photo_7.jpg"
      }
     ],
     "metrics": [

@@ -1,7 +1,7 @@
 {
  "date": "2026-12-10",
- "collected_at": "2026-12-10T09:51+07:00",
- "meta_collected_at": "2026-12-10T09:51:54+07:00",
+ "collected_at": "2026-12-10T13:44+07:00",
+ "meta_collected_at": "2026-12-10T13:44:48+07:00",
  "channels": {
   "facebook": {
    "followers": null,
@@ -103,7 +103,7 @@
    "post_id": "6b16df0bd2b93f464ce72192",
    "published_at": "2026-12-08T21:31+07:00",
    "url": "https://www.youtube.com/shorts/WLcs3oDnvVI",
-   "views": 34,
+   "views": 38,
    "reach": null,
    "likes": 1,
    "comments": 0,
@@ -112,7 +112,7 @@
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2026-12-10T09:51+07:00",
+   "metrics_at": "2026-12-10T13:44+07:00",
    "metrics_note": "số trực tiếp từ YouTube"
   },
   {
@@ -139,7 +139,7 @@
    "post_id": "6b1758438146f41ca3b4978e",
    "published_at": "2026-12-09T11:30+07:00",
    "url": "https://www.youtube.com/shorts/AdFRVBUAG0I",
-   "views": 376,
+   "views": 378,
    "reach": null,
    "likes": 1,
    "comments": 0,
@@ -148,7 +148,7 @@
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2026-12-10T09:51+07:00",
+   "metrics_at": "2026-12-10T13:44+07:00",
    "metrics_note": "số trực tiếp từ YouTube"
   },
   {
@@ -184,40 +184,53 @@
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2026-12-10T09:51+07:00",
+   "metrics_at": "2026-12-10T13:44+07:00",
+   "metrics_note": "số trực tiếp từ YouTube"
+  },
+  {
+   "platform": "tiktok",
+   "case": "2026-12-10-c2-dien-thoai-phong-ngu",
+   "post_id": "6b17726fb0e92e6cb1b7707b",
+   "published_at": "2026-12-10T11:32+07:00",
+   "url": "https://tiktok.com/@nghichamofficial/video/7717528042708552978",
+   "views": 0,
+   "reach": 0,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "saves": null,
+   "ret3": null,
+   "avg_watch_s": 0,
+   "watch_min": 0,
+   "metrics_at": "2026-12-08T09:58+07:00",
+   "metrics_note": null
+  },
+  {
+   "platform": "youtube",
+   "case": "2026-12-10-c2-dien-thoai-phong-ngu",
+   "post_id": "6b177270633bd0885ba6436c",
+   "published_at": "2026-12-10T11:30+07:00",
+   "url": "https://www.youtube.com/shorts/r_9rmgZ9ZvY",
+   "views": 4,
+   "reach": null,
+   "likes": 0,
+   "comments": 0,
+   "shares": null,
+   "saves": null,
+   "ret3": null,
+   "avg_watch_s": null,
+   "watch_min": null,
+   "metrics_at": "2026-12-10T13:44+07:00",
    "metrics_note": "số trực tiếp từ YouTube"
   }
  ],
  "alerts": [
   "MUA 3 KHÓA HỌC, SAO VẪN CHƯA GIỎI: hẹn instagram lúc 21:00 09/12 nhưng workflow publish-meta chưa đăng",
+  "Muốn bớt cầm điện thoại trong phòng ngủ? Đôi khi…: hẹn instagram lúc 11:30 10/12 nhưng workflow publish-meta chưa đăng",
   "Lỗi đọc facebook: 400 200: API access blocked.",
   "Lỗi đọc instagram: 400 200: API access blocked."
  ],
  "schedule": [
-  {
-   "case": "2026-12-10-c2-dien-thoai-phong-ngu",
-   "platform": "youtube",
-   "due": "2026-12-10T11:30+07:00",
-   "via": "Buffer"
-  },
-  {
-   "case": "2026-12-10-c2-dien-thoai-phong-ngu",
-   "platform": "tiktok",
-   "due": "2026-12-10T11:30+07:00",
-   "via": "Buffer"
-  },
-  {
-   "case": "2026-12-10-c2-dien-thoai-phong-ngu",
-   "platform": "facebook",
-   "due": "2026-12-10T11:30+07:00",
-   "via": "API (GitHub)"
-  },
-  {
-   "case": "2026-12-10-c2-dien-thoai-phong-ngu",
-   "platform": "instagram",
-   "due": "2026-12-10T11:30+07:00",
-   "via": "API (GitHub)"
-  },
   {
    "case": "2026-12-10-s3-dien-thoai-vong-lap",
    "platform": "tiktok",

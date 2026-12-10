@@ -1,9 +1,9 @@
 {
- "collected_at": "2026-12-10T09:51:54+07:00",
+ "collected_at": "2026-12-10T13:44:48+07:00",
  "token_scopes": null,
  "facebook": {
   "page": {
-   "_error": "400 100: (#100) Object does not exist, cannot be loaded due to missing permission or reviewable feature, or does not support this operation. This endpoint requires the 'pages_read_engagement' permission or the"
+   "_error": "400 200: API access blocked."
   },
   "posts": [],
   "error": "400 200: API access blocked."
