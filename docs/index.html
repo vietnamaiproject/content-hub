@@ -65,6 +65,7 @@ window.dash = {
 .ck .num{font-variant-numeric:tabular-nums;white-space:nowrap}
 .ck-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg)}
 .ck-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0}
+.ck .z{color:var(--color-fg-muted)}
 @media (prefers-reduced-motion:reduce){.ck *{animation:none!important;transition:none!important}}
 </style>
 <div class="ck">
@@ -166,9 +167,9 @@ const detailRows = (ps, type) => {
       published_at: rs.map((r) => r.published_at).filter(Boolean).sort()[0] || null};
     for (const p of PLATS) {
       const x = rs.find((r) => r.platform === p);
-      const e = x ? [x.likes, x.comments, x.shares].filter((v) => v != null) : [];
-      const eng = e.length ? e.reduce((a, b) => a + b, 0) : null;
-      o[p + '_rate'] = eng != null && x.views > 0 ? eng / x.views : null;
+      o[p + '_views'] = x ? x.views : null;
+      const eng = x ? (x.likes || 0) + (x.comments || 0) + (x.shares || 0) : null;
+      o[p + '_rate'] = x && x.views > 0 ? eng / x.views : null;
       o[p + '_avg'] = x ? x.avg_watch_s : null;
       o[p + '_ret3'] = x ? x.ret3 : null;
     }
@@ -290,7 +291,7 @@ dash.calc('live_posts', {title: 'YouTube và TikTok trực tiếp', description:
       for (const f of ['tiktok', 'youtube', 'facebook', 'instagram', 'total']) {
         const td = tr.insertCell();
         if (f === 'total') td.classList.add('tot');
-        if (r[f] == null) { td.classList.add('na'); td.textContent = 'chưa đo'; } else td.textContent = r.pct ? nf(r[f] * 100) + '%' : nf(r[f]);
+        if (r[f] == null) { td.classList.add('na'); td.textContent = 'chưa đo'; } else { td.textContent = r.pct ? nf(r[f] * 100) + '%' : nf(r[f]); if (r[f] === 0) td.classList.add('z'); }
       }
     }
   });
@@ -320,10 +321,10 @@ dash.calc('live_posts', {title: 'YouTube và TikTok trực tiếp', description:
         }
         const v = document.createElement('div'); v.className = 'v';
         if (r[p + '_views'] == null) { const na = document.createElement('span'); na.className = 'muted'; na.textContent = 'chưa đo xem'; v.append(na); }
-        else { const vn = document.createElement('span'); vn.textContent = nf(r[p + '_views']); Object.assign(vn.dataset, {source: 'matrix', field: p + '_views', where: w}); v.append(vn, document.createTextNode(' xem')); }
+        else { const vn = document.createElement('span'); vn.textContent = nf(r[p + '_views']); if (r[p + '_views'] === 0) vn.className = 'z'; Object.assign(vn.dataset, {source: 'matrix', field: p + '_views', where: w}); v.append(vn, document.createTextNode(' xem')); }
         const sm = document.createElement('div'); sm.className = 'muted';
-        const lk = document.createElement('span'); lk.textContent = nf(r[p + '_likes']); Object.assign(lk.dataset, {source: 'matrix', field: p + '_likes', where: w});
-        const cm = document.createElement('span'); cm.textContent = nf(r[p + '_comments']); Object.assign(cm.dataset, {source: 'matrix', field: p + '_comments', where: w});
+        const lk = document.createElement('span'); lk.textContent = nf(r[p + '_likes']); if (r[p + '_likes'] === 0) lk.className = 'z'; Object.assign(lk.dataset, {source: 'matrix', field: p + '_likes', where: w});
+        const cm = document.createElement('span'); cm.textContent = nf(r[p + '_comments']); if (r[p + '_comments'] === 0) cm.className = 'z'; Object.assign(cm.dataset, {source: 'matrix', field: p + '_comments', where: w});
         sm.append(lk, document.createTextNode(' like · '), cm, document.createTextNode(' bình luận'));
         td.append(v, sm);
       }
@@ -345,6 +346,7 @@ dash.calc('live_posts', {title: 'YouTube và TikTok trực tiếp', description:
       for (const [f, , kind] of groups) PLATS.forEach((p, i) => {
         const td = tr.insertCell(); td.className = 'n' + (i ? '' : ' g'); const v = r[p + '_' + f];
         td.textContent = v == null ? '—' : (kind === '%' ? Math.round(v * 100) + '%' : kind === 'p1' ? nf(v * 100) + '%' : nf(v));
+        if (v === 0) td.classList.add('z');
       });
     }
   });
