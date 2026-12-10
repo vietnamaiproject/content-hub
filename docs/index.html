@@ -2,7 +2,7 @@
 <html lang="vi"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nghĩ Chậm — số liệu kênh</title>
+<title>Nghĩ Chậm</title>
 <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
 <style>
 :root{color-scheme:dark;--color-bg:#0E1F1B;--color-panel:#16302A;--color-fg:#F2F0EB;--color-fg-muted:#9FB8B0;--color-border-line:#2A4A42;
@@ -71,7 +71,7 @@ window.dash = {
 <div class="ck">
 
 <header id="tong-quan">
-  <h1>Nghĩ Chậm — số liệu kênh</h1>
+  <h1>Nghĩ Chậm</h1>
   <p class="lead">Số chụp ngày <b data-draw="d_date" data-source="totals" data-field="date">—</b> · <b class="num" data-draw="d_videos" data-source="totals" data-field="videos">—</b> tập đã làm.</p>
   <p class="lead muted" id="ck-viewgap" hidden>Facebook và Instagram chưa có lượt xem: token Meta thiếu quyền đọc insights (read_insights, instagram_manage_insights). Like, bình luận và follower vẫn lấy được.</p>
 </header>
@@ -115,7 +115,7 @@ window.dash = {
 .ck-mx .none{color:var(--ck-red)}
 .ck-mx .due{color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium)}
 .ck-mx .hook{color:var(--color-fg-muted);display:block;max-width:44ch}
-.ck-mx th:first-child,.ck-mx td:first-child{min-width:230px}
+.ck-mx td:nth-child(3){min-width:230px}.ck-mx td:first-child,.ck-mx th:first-child{width:1%;text-align:right}
 .ck h3{font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);margin:var(--cds-gap-md) 0 var(--cds-gap-sm)}
 .ck-det th:first-child,.ck-det td:first-child{min-width:230px}
 </style>
@@ -124,7 +124,7 @@ window.dash = {
   <p class="muted">Mỗi ô: lượt xem, rồi like và bình luận. “Hẹn …” là bài đã lên lịch; “Chưa đăng” là tập chưa có bài cũng chưa có lịch trên nền tảng đó.</p>
   <div class="ck-scroll">
     <table class="ck-mx" data-source="matrix">
-      <thead><tr><th>Tập</th><th style="text-align:right">Facebook</th><th style="text-align:right">Instagram</th><th style="text-align:right">YouTube</th><th style="text-align:right">TikTok</th></tr></thead>
+      <thead><tr><th class="n">STT</th><th>Loại</th><th>Tập</th><th style="text-align:right">Facebook</th><th style="text-align:right">Instagram</th><th style="text-align:right">YouTube</th><th style="text-align:right">TikTok</th></tr></thead>
       <tbody data-draw="matrix"></tbody>
     </table>
   </div>
@@ -134,8 +134,8 @@ window.dash = {
   <h2>CONTENT SCHEDULE</h2>
   <p class="muted">Facebook và Instagram đăng qua API (một tác vụ của Claude kích hoạt đúng giờ); YouTube và TikTok đăng qua Buffer. Cập nhật mỗi sáng cùng số liệu.</p>
   <div class="ck-scroll">
-    <table class="ck-t" data-source="schedule_now" data-row-key="k">
-      <thead><tr><th data-field="published_at">Giờ hẹn</th><th data-field="label">Tập</th><th data-field="platform">Nền tảng</th><th data-field="note">Đăng qua</th><th>Trạng thái</th></tr></thead>
+    <table class="ck-t" data-source="schedule_now" data-row-key="case">
+      <thead><tr><th>Loại</th><th>Tập</th><th>Facebook</th><th>TikTok</th><th>Instagram</th><th>YouTube</th></tr></thead>
       <tbody data-draw="schedule"></tbody>
     </table>
   </div>
@@ -187,7 +187,13 @@ window.dash = {
 <script>
 dash.calc('posts_now', {title: 'Bài đăng, lần chụp mới nhất', description: 'Các bài trong lần chụp số gần nhất.', inputs: ['history'],
   fn: (history) => { const d = history.reduce((m, r) => (r.date > m ? r.date : m), ''); return history.filter((r) => r.kind === 'post' && r.date === d).map((r) => ({...r, k: [r.case || 'x', r.platform, r.published_at].join('_')})); }});
-const isCarousel = (r) => /-c\d+-/.test(r.case || '');
+// Loại bài: C = carousel, S = short video. Lấy từ mã trong tên thư mục (-c2-, -s5-); không có mã thì theo khung giờ (11:30 = C, 21:30 = S).
+const caseType = (id, times) => {
+  const m = String(id || '').match(/-([cs])\d+-/); if (m) return m[1].toUpperCase();
+  const t = (times || []).find((x) => /T\d{2}:\d{2}/.test(x || '')); if (!t) return '—';
+  return t.slice(11, 13) < '16' ? 'C' : 'S';
+};
+const isCarousel = (r) => caseType(r.case, [r.published_at]) === 'C';
 dash.calc('posts_video', {title: 'Video / Short videos', description: 'Bài video ngắn, lần chụp mới nhất.', inputs: ['posts_now'], fn: (ps) => ps.filter((r) => !isCarousel(r))});
 dash.calc('posts_carousel', {title: 'Carousel', description: 'Bài carousel (ảnh), lần chụp mới nhất.', inputs: ['posts_now'], fn: (ps) => ps.filter(isCarousel)});
 dash.calc('channel_now', {title: 'Theo nền tảng', description: 'Follower và tổng chỉ số các bài trên từng nền tảng, lần chụp mới nhất.', inputs: ['history'],
@@ -230,8 +236,10 @@ dash.calc('matrix', {title: 'Tập × nền tảng', description: 'Mỗi tập �
   fn: (history) => {
     const d = history.reduce((m, r) => (r.date > m ? r.date : m), '');
     const ps = history.filter((r) => r.kind === 'post' && r.date === d);
+    const tod = (o) => String(o.case).slice(0, 10) + (o.type === 'C' ? '0' : '1');
     return history.filter((r) => r.kind === 'case' && r.date === d).map((c) => {
       const o = {case: c.case, label: c.label, hook: c.hook};
+      o.type = caseType(c.case, [...ps.filter((r) => r.case === c.case).map((r) => r.published_at), ...history.filter((r) => r.kind === 'schedule' && r.date === d && r.case === c.case).map((r) => r.published_at)]);
       for (const p of ['facebook', 'instagram', 'youtube', 'tiktok']) {
         const rs = ps.filter((r) => r.case === c.case && r.platform === p);
         const sum = (f) => { const v = rs.map((r) => r[f]).filter((x) => x != null); return v.length ? v.reduce((a, b) => a + b, 0) : null; };
@@ -239,8 +247,9 @@ dash.calc('matrix', {title: 'Tập × nền tảng', description: 'Mỗi tập �
         const due = history.filter((r) => r.kind === 'schedule' && r.date === d && r.case === c.case && r.platform === p).map((r) => r.published_at).sort();
         o[p + '_due'] = due.length ? due[0] : null;
       }
+      o.times = [...ps.filter((r) => r.case === c.case).map((r) => r.published_at), ...history.filter((r) => r.kind === 'schedule' && r.date === d && r.case === c.case).map((r) => r.published_at)];
       return o;
-    });
+    }).sort((a, b) => tod(a).localeCompare(tod(b)));
   }});
 dash.calc('trend', {title: 'Diễn biến theo ngày', description: 'Tổng like, bình luận, lượt xem của mỗi nền tảng ở từng lần chụp.', inputs: ['history'],
   fn: (history) => {
@@ -253,12 +262,16 @@ dash.calc('trend', {title: 'Diễn biến theo ngày', description: 'Tổng like
     }
     return out;
   }});
-dash.calc('schedule_now', {title: 'Lịch đăng sắp tới', description: 'Bài đã lên lịch trên cả 4 nền tảng ở lần chụp mới nhất (hàng đợi API cho FB/IG, Buffer cho YouTube/TikTok).', inputs: ['history'],
+dash.calc('schedule_now', {title: 'Lịch đăng sắp tới', description: 'Mỗi tập đã lên lịch một dòng; mỗi nền tảng ghi đăng qua Buffer hay API.', inputs: ['history'],
   fn: (history) => {
     const d = history.reduce((m, r) => (r.date > m ? r.date : m), '');
-    return history.filter((r) => r.kind === 'schedule' && r.date === d)
-      .map((r) => ({k: [r.case || 'x', r.platform, r.published_at].join('_'), published_at: r.published_at, label: r.label, platform: r.platform, note: r.note}))
-      .sort((a, b) => String(a.published_at).localeCompare(String(b.published_at)));
+    const by = {};
+    for (const r of history.filter((r) => r.kind === 'schedule' && r.date === d)) {
+      const o = by[r.case] || (by[r.case] = {case: r.case, label: r.label, due: r.published_at, times: []});
+      o.times.push(r.published_at); if (String(r.published_at) < String(o.due)) o.due = r.published_at;
+      o[r.platform] = /buffer/i.test(r.note || '') ? 'Buffer' : 'API';
+    }
+    return Object.values(by).map((o) => ({...o, type: caseType(o.case, o.times)})).sort((a, b) => String(a.due).localeCompare(String(b.due)));
   }});
 dash.calc('alerts_now', {title: 'Cảnh báo', description: 'Việc cần xử lý ở lần chụp mới nhất (bài hẹn mà chưa lên, lỗi đăng).', inputs: ['history'],
   fn: (history) => { const d = history.reduce((m, r) => (r.date > m ? r.date : m), ''); return history.filter((r) => r.kind === 'alert' && r.date === d).map((r) => ({note: r.note})); }});
@@ -328,10 +341,12 @@ dash.calc('live_posts', {title: 'YouTube và TikTok trực tiếp', description:
   dash.draw('matrix', (tb) => {
     const s = dash.data('matrix');
     tb.replaceChildren();
-    if (s.status !== 'ok') { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = 5; td.textContent = s.status === 'error' ? 'Không tải được' : '—'; return; }
+    if (s.status !== 'ok') { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = 7; td.textContent = s.status === 'error' ? 'Không tải được' : '—'; return; }
+    let stt = 0;
     for (const r of s.data) {
       const tr = tb.insertRow();
-      const th = tr.insertCell(); const b = document.createElement('b'); b.textContent = r.label; const h = document.createElement('span'); h.className = 'hook'; h.textContent = r.hook || ''; th.append(b, h);
+      tr.insertCell().textContent = String(++stt); tr.insertCell().textContent = r.type;
+      const th = tr.insertCell(); const b = document.createElement('b'); b.textContent = r.label; th.append(b);
       for (const p of ['facebook', 'instagram', 'youtube', 'tiktok']) {
         const td = tr.insertCell(); td.className = 'c';
         const w = 'case=' + encodeURIComponent(r.case);
@@ -399,15 +414,11 @@ dash.calc('live_posts', {title: 'YouTube và TikTok trực tiếp', description:
   dash.draw('schedule', (tb) => {
     const s = dash.data('schedule_now');
     tb.replaceChildren();
-    if (s.status !== 'ok') { const td = tb.insertRow().insertCell(); td.colSpan = 5; td.textContent = s.status === 'error' ? 'Không tải được' : '—'; return; }
-    if (!s.data.length) { const td = tb.insertRow().insertCell(); td.colSpan = 5; td.textContent = 'Chưa có bài nào được lên lịch.'; return; }
-    const now = Date.now();
+    if (s.status !== 'ok') { const td = tb.insertRow().insertCell(); td.colSpan = 6; td.textContent = s.status === 'error' ? 'Không tải được' : '—'; return; }
+    if (!s.data.length) { const td = tb.insertRow().insertCell(); td.colSpan = 6; td.textContent = 'Chưa có bài nào được lên lịch.'; return; }
     for (const r of s.data) {
-      const tr = tb.insertRow(); tr.dataset.key = encodeURIComponent(r.k);
-      const past = Date.parse(r.published_at) < now;
-      [dvn(r.published_at), r.label, NAMES[r.platform] || r.platform, r.note || ''].forEach((v) => { const td = tr.insertCell(); td.textContent = v; });
-      const st = tr.insertCell(); st.textContent = past ? 'Đã tới giờ, chờ số liệu sáng mai' : 'Đã hẹn';
-      if (past) tr.style.color = 'var(--color-fg-muted)';
+      const tr = tb.insertRow(); tr.dataset.key = encodeURIComponent(r.case);
+      [r.type, r.label, r.facebook, r.tiktok, r.instagram, r.youtube].forEach((v) => { tr.insertCell().textContent = v || '—'; });
     }
   });
   table('detail_video', 'posts_video', [['label'], ['platform', 'p'], ['published_at', 'd'], ['views', 'n'], ['likes', 'n'], ['comments', 'n'], ['shares', 'n'], ['avg_watch_s', 'n'], ['ret3', '%'], ['note'], ['url', 'u']], 'k');
