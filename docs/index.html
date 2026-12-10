@@ -81,7 +81,7 @@ window.dash = {
 .ck-sc th:first-child,.ck-sc td:first-child{text-align:left}
 .ck-sc thead th{font-size:var(--cds-font-size-caption);font-weight:var(--cds-font-weight-medium)}
 .ck-sc thead a{color:inherit}
-.ck-sc td{font-size:var(--cds-font-size-body)}
+.ck-sc td{font-size:var(--cds-font-size-caption)}
 .ck-sc td.tot,.ck-sc th.tot{background:var(--color-bg);font-weight:var(--cds-font-weight-medium)}
 .ck-sc td.na{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
 </style>
@@ -89,7 +89,7 @@ window.dash = {
   <h2>SUMMARY</h2>
   <div class="ck-scroll">
     <table class="ck-sc" data-source="scorecard" data-row-key="metric">
-      <thead><tr><th data-field="label">Chỉ số</th><th data-field="facebook"><span class="ck-dot" style="background:var(--ck-fb)"></span><a href="https://www.facebook.com/profile.php?id=1512567828603978" title="Facebook">FB</a></th><th data-field="instagram"><span class="ck-dot" style="background:var(--ck-ig)"></span><a href="https://www.instagram.com/nghichamofficial/" title="Instagram">IG</a></th><th data-field="youtube"><span class="ck-dot" style="background:var(--ck-yt)"></span><a href="https://www.youtube.com/channel/UCxIhWAG5qyda1Kr8OzqBBsQ/shorts" title="YouTube">YT</a></th><th data-field="tiktok"><span class="ck-dot" style="background:var(--ck-tt)"></span><a href="https://www.tiktok.com/@nghichamofficial" title="TikTok">TT</a></th><th class="tot" data-field="total">Tổng</th></tr></thead>
+      <thead><tr><th data-field="label">Chỉ số</th><th data-field="tiktok"><span class="ck-dot" style="background:var(--ck-tt)"></span><a href="https://www.tiktok.com/@nghichamofficial" title="TikTok">TT</a></th><th data-field="youtube"><span class="ck-dot" style="background:var(--ck-yt)"></span><a href="https://www.youtube.com/channel/UCxIhWAG5qyda1Kr8OzqBBsQ/shorts" title="YouTube">YT</a></th><th data-field="facebook"><span class="ck-dot" style="background:var(--ck-fb)"></span><a href="https://www.facebook.com/profile.php?id=1512567828603978" title="Facebook">FB</a></th><th data-field="instagram"><span class="ck-dot" style="background:var(--ck-ig)"></span><a href="https://www.instagram.com/nghichamofficial/" title="Instagram">IG</a></th><th class="tot" data-field="total">Tổng</th></tr></thead>
       <tbody data-draw="scorecard"></tbody>
     </table>
   </div>
@@ -114,7 +114,7 @@ window.dash = {
   <h2>CONTENT LOG</h2>
   <div class="ck-scroll">
     <table class="ck-mx" data-source="matrix">
-      <thead><tr><th>Loại</th><th>Tập</th><th style="text-align:right">FB</th><th style="text-align:right">IG</th><th style="text-align:right">YT</th><th style="text-align:right">TT</th></tr></thead>
+      <thead><tr><th>Loại</th><th>Tập</th><th style="text-align:right">TT</th><th style="text-align:right">YT</th><th style="text-align:right">FB</th><th style="text-align:right">IG</th></tr></thead>
       <tbody data-draw="matrix"></tbody>
     </table>
   </div>
@@ -135,7 +135,6 @@ window.dash = {
   <div class="ck-scroll">
     <table class="ck-t ck-det" data-source="details_carousel"><thead></thead><tbody data-draw="detail_carousel"></tbody></table>
   </div>
-  <p class="muted">FB = Facebook, IG = Instagram, TT = TikTok, YT = YouTube. Engagement rate = (like + bình luận + chia sẻ) ÷ lượt xem. “—” là nền tảng chưa có số hoặc không đo được.</p>
 </section>
 
 <style>
@@ -158,7 +157,7 @@ const caseType = (id, times) => {
 dash.calc('posts_now', {title: 'Bài đăng, lần chụp mới nhất', description: 'Các bài trong lần chụp số gần nhất.', inputs: ['history'],
   fn: (history) => { const d = history.reduce((m, r) => (r.date > m ? r.date : m), ''); return history.filter((r) => r.kind === 'post' && r.date === d); }});
 // Chi tiết bài: mỗi tập một dòng, mỗi chỉ số chia theo 4 nền tảng.
-const PLATS = ['facebook', 'instagram', 'tiktok', 'youtube'];
+const PLATS = ['tiktok', 'youtube', 'facebook', 'instagram'];
 const detailRows = (ps, type) => {
   const by = {};
   for (const r of ps) (by[r.case || 'x'] = by[r.case || 'x'] || []).push(r);
@@ -181,7 +180,7 @@ dash.calc('details_carousel', {title: 'Chi tiết carousel', description: 'Mỗi
 dash.calc('channel_now', {title: 'Theo nền tảng', description: 'Follower và tổng chỉ số các bài trên từng nền tảng, lần chụp mới nhất.', inputs: ['history'],
   fn: (history) => {
     const d = history.reduce((m, r) => (r.date > m ? r.date : m), '');
-    return ['facebook', 'instagram', 'youtube', 'tiktok'].map((p) => {
+    return ['tiktok', 'youtube', 'facebook', 'instagram'].map((p) => {
       const ps = history.filter((r) => r.kind === 'post' && r.date === d && r.platform === p);
       const ch = history.find((r) => r.kind === 'channel' && r.date === d && r.platform === p);
       const sum = (f) => { const v = ps.map((r) => r[f]).filter((x) => x != null); return v.length ? v.reduce((a, b) => a + b, 0) : null; };
@@ -191,7 +190,7 @@ dash.calc('channel_now', {title: 'Theo nền tảng', description: 'Follower và
 dash.calc('scorecard', {title: 'Tổng hợp 4 kênh', description: 'Lượt xem, like, bình luận, số bài và follower của từng kênh ở lần chụp mới nhất; cột Tổng cộng các ô có số.', inputs: ['history'],
   fn: (history) => {
     const d = history.reduce((m, r) => (r.date > m ? r.date : m), '');
-    const P = ['facebook', 'instagram', 'youtube', 'tiktok'];
+    const P = ['tiktok', 'youtube', 'facebook', 'instagram'];
     const val = (p, f) => {
       if (f === 'followers') { const ch = history.find((r) => r.kind === 'channel' && r.date === d && r.platform === p); return ch ? ch.followers : null; }
       const ps = history.filter((r) => r.kind === 'post' && r.date === d && r.platform === p);
@@ -229,7 +228,7 @@ dash.calc('matrix', {title: 'Tập × nền tảng', description: 'Mỗi tập �
     return history.filter((r) => r.kind === 'case' && r.date === d).map((c) => {
       const o = {case: c.case, label: c.label, hook: c.hook};
       o.type = caseType(c.case, [...ps.filter((r) => r.case === c.case).map((r) => r.published_at), ...history.filter((r) => r.kind === 'schedule' && r.date === d && r.case === c.case).map((r) => r.published_at)]);
-      for (const p of ['facebook', 'instagram', 'youtube', 'tiktok']) {
+      for (const p of ['tiktok', 'youtube', 'facebook', 'instagram']) {
         const rs = ps.filter((r) => r.case === c.case && r.platform === p);
         const sum = (f) => { const v = rs.map((r) => r[f]).filter((x) => x != null); return v.length ? v.reduce((a, b) => a + b, 0) : null; };
         o[p + '_posts'] = rs.length; o[p + '_views'] = sum('views'); o[p + '_likes'] = sum('likes'); o[p + '_comments'] = sum('comments');
@@ -288,7 +287,7 @@ dash.calc('live_posts', {title: 'YouTube và TikTok trực tiếp', description:
     for (const r of s.data) {
       const tr = tb.insertRow(); tr.dataset.key = encodeURIComponent(r.metric);
       const th = tr.insertCell(); th.textContent = r.label;
-      for (const f of ['facebook', 'instagram', 'youtube', 'tiktok', 'total']) {
+      for (const f of ['tiktok', 'youtube', 'facebook', 'instagram', 'total']) {
         const td = tr.insertCell();
         if (f === 'total') td.classList.add('tot');
         if (r[f] == null) { td.classList.add('na'); td.textContent = 'chưa đo'; } else td.textContent = r.pct ? nf(r[f] * 100) + '%' : nf(r[f]);
@@ -310,7 +309,7 @@ dash.calc('live_posts', {title: 'YouTube và TikTok trực tiếp', description:
       const tr = tb.insertRow();
       tr.insertCell().textContent = r.type;
       const th = tr.insertCell(); const b = document.createElement('b'); b.textContent = r.label; th.append(b);
-      for (const p of ['facebook', 'instagram', 'youtube', 'tiktok']) {
+      for (const p of ['tiktok', 'youtube', 'facebook', 'instagram']) {
         const td = tr.insertCell(); td.className = 'c';
         const w = 'case=' + encodeURIComponent(r.case);
         if (!r[p + '_posts']) {
@@ -330,7 +329,7 @@ dash.calc('live_posts', {title: 'YouTube và TikTok trực tiếp', description:
       }
     }
   });
-  const ABBR = {facebook: 'FB', instagram: 'IG', tiktok: 'TT', youtube: 'YT'};
+  const ABBR = {tiktok: 'TT', youtube: 'YT', facebook: 'FB', instagram: 'IG'};
   const detail = (name, src, groups) => dash.draw(name, (tb) => {
     const s = dash.data(src), tbl = tb.closest('table'), n = groups.length * 4 + 2;
     tb.replaceChildren(); tbl.tHead.replaceChildren();
