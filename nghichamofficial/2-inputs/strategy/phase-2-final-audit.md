@@ -93,6 +93,7 @@ Ngày audit: 07/12/2026. Phạm vi: toàn bộ 7 file chiến lược đã đọ
 | Thói quen dựa trên danh tính | Khung khái niệm ch.2; ví dụ "bỏ thuốc" | Có thể có nghiên cứu về cách tự gọi mình; **chưa đối chiếu** | "Hai câu, hai cách nhìn" | ✘ | Nói là khung của Clear, không hứa dự báo |
 | Mục tiêu so với hệ thống | Ch.1 | Locke & Latham 2002: mục tiêu cụ thể, khó thường tăng hiệu suất khi có cam kết và đủ năng lực | A25 từng nói "càng to càng dễ bỏ" | ✔ | "Mục tiêu cho hướng đi, hệ thống tạo tiến độ"; không nói "mục tiêu vô ích" |
 | Vòng lặp 4 bước | Mở rộng từ Duhigg | Duhigg (3 bước) | | ✔ (Phase 1) | Ghi "mở rộng từ mô hình của Charles Duhigg" |
+| Luật ít nỗ lực nhất, giảm ma sát | Ch.12 (The Law of Least Effort): hành vi nghiêng về cách ít tốn sức nhất; nên giảm bước và chuẩn bị sẵn môi trường (đối chiếu tên chương và tóm tắt trên jamesclear.com, 11/12/2026) | Không có nghiên cứu gốc đi kèm; chưa đối chiếu | Ví dụ nộp hồ sơ và các bước chắn (S7) | ◐ | "James Clear gọi đây là…", "hay", "nhiều khi"; là khung của Clear, không hứa kết quả; không "khoa học chứng minh", không "não"; không nói là nguyên nhân duy nhất của việc hoãn |
 
 **Quy tắc cho Phase 3 trở đi:** mọi con số, tên nghiên cứu hoặc tuyên bố khoa học trong script phải có dòng tương ứng trong sổ này. Dòng ✘ chưa được dùng làm khẳng định.
 
