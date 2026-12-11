@@ -12,11 +12,11 @@ for l in rows:
 SUBS = {
  "01": ["21 ngày tạo thói quen? Chưa chắc."],
  "02": ["Có thể bạn từng nghe: làm đều 21 ngày là có thói quen mới."],
- "03": ["Con số này từ đâu ra?", "Năm 1960, bác sĩ phẫu thuật thẩm mỹ Maxwell Maltz", "quan sát thấy bệnh nhân cần ít nhất 21 ngày", "để làm quen gương mặt mới.", "Đây cũng là con số được dùng phổ biến sau này", "khi nói về số ngày cần thiết", "để một người hình thành thói quen mới."],
+ "03": ["Con số này từ đâu ra?", "Năm 1960, bác sĩ phẫu thuật thẩm mỹ Maxwell Maltz", "quan sát thấy bệnh nhân cần ít nhất 21 ngày", "để làm quen gương mặt mới."],
  "04": ["Còn nghiên cứu thật?", "Bà Lally, ở một trường đại học tại Luân Đôn,", "theo dõi 96 người, mỗi người tự chọn", "một việc đơn giản, làm mỗi ngày."],
  "05": ["Trong đó, 39 người có dữ liệu đủ rõ;", "mốc ở giữa là 66 ngày", "để việc đó gần như không cần nghĩ."],
  "06": ["Trên thực tế, con số này", "không fix cứng cho từng người.", "Ngoài ra, có những việc sẽ có thể mất", "nhiều thời gian để hình thành thói quen hơn,", "ví dụ như việc tập gym."],
- "07": ["Thay vì đếm ngày, hãy chọn một việc nhỏ,", "đánh dấu mỗi lần làm.", "Qua ngày 21 mà chưa quen,", "không phải bạn làm sai.", "Bạn đang giữ thói quen nào?", "Viết vào bình luận nhé."],
+ "07": ["Thay vì đếm ngày, hãy chọn một việc nhỏ,", "đánh dấu mỗi lần làm.", "Bạn đang giữ thói quen nào?", "Viết vào bình luận nhé."],
 }
 SRC = {"03": "Maxwell Maltz, Psycho-Cybernetics, 1960", "04": "Lally và cộng sự, 2010 · University College London"}
 def nb(t):
@@ -25,7 +25,7 @@ DARK = {"01", "03", "05", "07"}
 SIZE = {"01": 80, "02": 84, "03": 88, "04": 84, "05": 76, "06": 80, "07": 88}
 RING = ('<svg width="76" height="76" viewBox="0 0 600 600" style="display:block;flex:none"><path d="M300 50 A250 250 0 1 1 117.2 129.5" '
         'fill="none" stroke="currentColor" stroke-width="54" stroke-linecap="round"/><circle cx="117.2" cy="129.5" r="54" fill="#CBA258"/></svg>')
-def frame(k, chunk=None):
+def frame(k, chunk=None, nosub=False):
     b64 = base64.b64encode((HERE / "bg" / f"s4_{k}.png").read_bytes()).decode()
     dark = k in DARK; fg = WHITE if dark else FOREST
     sub_bg, sub_fg = ("rgba(255,255,255,.94)", FOREST) if dark else ("rgba(30,57,50,.92)", WHITE)
@@ -41,6 +41,7 @@ def frame(k, chunk=None):
     ltop = 300 if first else 100
     logo_top = "" if last else (f'<div class="logo" style="position:absolute;right:100px;top:{ltop}px;font-size:40px;gap:14px">'
             + RING.replace('width="76" height="76"', 'width="46" height="46"') + '<span><b>nghĩ</b> <i>chậm</i></span></div>')
+    if nosub: sub = ""
     return (f'<div class="f" style="background:url(data:image/png;base64,{b64}) center/cover;color:{fg}">'
             f'<div style="position:absolute;left:100px;right:100px;top:{ttop}px;height:{theight}px;display:flex;align-items:{"flex-start" if first else "center"};{"padding-right:0;" if not first else ""}">'
             f'<div style="font-size:{SIZE[k]}px;font-weight:700;line-height:1.15;letter-spacing:-1px">{nb(HEAD[k])}</div></div>{logo}{logo_top}{sub}{src}</div>')
