@@ -1,5 +1,5 @@
 {
- "collected_at": "2026-12-11T21:46:19+07:00",
+ "collected_at": "2026-12-12T00:20:56+07:00",
  "token_scopes": [
   "read_insights",
   "pages_show_list",
@@ -15,8 +15,8 @@
   "page": {
    "id": "1512567828603978",
    "name": "Nghĩ Chậm",
-   "followers_count": 1,
-   "fan_count": 1
+   "followers_count": 2,
+   "fan_count": 2
   },
   "posts": [
    {
@@ -89,15 +89,59 @@
     "url": "https://www.facebook.com/reel/993997420080074/",
     "length_s": 36.8,
     "insights": {
-     "post_video_likes_by_reaction_type": {},
-     "post_video_avg_time_watched": 0,
+     "post_video_likes_by_reaction_type": {
+      "REACTION_LIKE": 1
+     },
+     "post_video_avg_time_watched": 2917,
      "post_video_social_actions": {},
-     "post_video_view_time": 0,
-     "blue_reels_play_count": 3,
-     "fb_reels_total_plays": 6,
-     "fb_reels_replay_count": 3,
-     "post_video_retention_graph": {},
-     "post_video_followers": 0
+     "post_video_view_time": 679766,
+     "blue_reels_play_count": 233,
+     "fb_reels_total_plays": 250,
+     "fb_reels_replay_count": 17,
+     "post_video_retention_graph": {
+      "0": 1,
+      "1": 1,
+      "2": 1,
+      "3": 1,
+      "4": 0.7111,
+      "5": 0.6222,
+      "6": 0.5111,
+      "7": 0.4222,
+      "8": 0.3556,
+      "9": 0.2889,
+      "10": 0.2667,
+      "11": 0.2667,
+      "12": 0.2444,
+      "13": 0.2222,
+      "14": 0.2,
+      "15": 0.2,
+      "16": 0.2222,
+      "17": 0.2222,
+      "18": 0.2222,
+      "19": 0.2222,
+      "20": 0.2,
+      "21": 0.1778,
+      "22": 0.1556,
+      "23": 0.1333,
+      "24": 0.1333,
+      "25": 0.1111,
+      "26": 0.1111,
+      "27": 0.0889,
+      "28": 0.0444,
+      "29": 0.0444,
+      "30": 0.0444,
+      "31": 0.0444,
+      "32": 0.0444,
+      "33": 0.0444,
+      "34": 0.0444,
+      "35": 0.0444,
+      "36": 0.0444,
+      "37": 0.0444,
+      "38": 0.0444,
+      "39": 0.0444,
+      "40": 0.0444
+     },
+     "post_video_followers": 1
     },
     "insights_error": null,
     "likes": 1,
@@ -233,16 +277,37 @@
     "likes": 3,
     "comments": 0
    }
-  ]
+  ],
+  "feed_posts": [],
+  "feed_error": "400 10: (#10) This endpoint requires the 'pages_read_engagement' permission or the 'Page Public Content Access' feature. Refer to https://developers.facebook.com/docs/apps/review/login-permissions#manage-page"
  },
  "instagram": {
   "account": {
    "id": "17841411439927116",
    "followers_count": 1,
-   "media_count": 6,
+   "media_count": 7,
    "username": "nghichamofficial"
   },
   "posts": [
+   {
+    "id": "18138142177775716",
+    "created_time": "2026-12-11T15:40:09+0000",
+    "type": "REELS",
+    "caption": "BỎ CUỘC SAU 3 NGÀY? THỬ KẾ HOẠCH DỰ PHÒNG\n\nNhiều khi, lỗi không nằm ở ý chí. Mà vì kế hoạch chỉ viết cho ngày bạn hăng hái nhất.\n\nHãy viết thêm một phương án dự phòng cho ngày tệ nhất. Ví dụ: kế hoạch",
+    "url": "https://www.instagram.com/reel/Dg0EjnHz5mR/",
+    "likes": 0,
+    "comments": 0,
+    "insights": {
+     "views": 9,
+     "reach": 6,
+     "saved": 0,
+     "shares": 0,
+     "total_interactions": 0,
+     "ig_reels_avg_watch_time": 1258,
+     "ig_reels_video_view_total_time": 8812
+    },
+    "insights_error": null
+   },
    {
     "id": "18115613882233628",
     "created_time": "2026-12-11T05:13:10+0000",
@@ -274,8 +339,8 @@
      "saved": 0,
      "shares": 0,
      "total_interactions": 0,
-     "ig_reels_avg_watch_time": 2801,
-     "ig_reels_video_view_total_time": 8405
+     "ig_reels_avg_watch_time": 2438,
+     "ig_reels_video_view_total_time": 9755
     },
     "insights_error": null
    },
@@ -306,12 +371,12 @@
     "comments": 0,
     "insights": {
      "views": 36,
-     "reach": 27,
+     "reach": 28,
      "saved": 0,
      "shares": 0,
      "total_interactions": 1,
-     "ig_reels_avg_watch_time": 3087,
-     "ig_reels_video_view_total_time": 101894
+     "ig_reels_avg_watch_time": 2931,
+     "ig_reels_video_view_total_time": 102586
     },
     "insights_error": null
    },
