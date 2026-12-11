@@ -365,16 +365,16 @@
   {
    "node": {
     "id": "6b17bf69c8c88b0e2865f271",
-    "status": "scheduled",
+    "status": "sent",
     "channelService": "tiktok",
-    "sentAt": null,
+    "sentAt": "2026-12-11T14:33:34.123Z",
     "dueAt": "2026-12-11T14:30:00.000Z",
     "text": "BỎ CUỘC SAU 3 NGÀY? THỬ KẾ HOẠCH DỰ PHÒNG\n\nNhiều khi, lỗi không nằm ở ý chí. Mà vì kế hoạch chỉ viết cho ngày bạn hăng hái nhất.\n\nHãy viết thêm một phương án dự phòng cho ngày tệ nhất. Ví dụ: kế hoạch chính là chạy 5 km, ngày tệ thì đi bộ 10 phút.\n\nPhương án dự phòng cho ngày tệ của bạn là gì? Viết vào bình luận nhé, Nghĩ Chậm đọc hết!\n\n#nghicham #phattrienbanthan #thoiquen #kehoach #tuhoc",
-    "externalLink": null,
+    "externalLink": "https://tiktok.com/@nghichamofficial/video/7718054161392078132",
     "metricsUpdatedAt": "2026-12-08T08:27:21.168Z",
     "assets": [
      {
-      "source": "https://raw.githubusercontent.com/vietnamaiproject/content-hub/main/nghichamofficial/3-contents/2026-12-11-s1-vi-sao-bo-cuoc/short_9x16.mp4"
+      "source": "https://buffer-updates-media-backfill-bucket.s3.amazonaws.com/6b166aa54955a120a0963dd6/6b1682b45ead0a865d4267eb/6b17bf69c8c88b0e2865f271_video.mp4"
      }
     ],
     "metrics": [
@@ -416,13 +416,13 @@
   {
    "node": {
     "id": "6b17bf689f970713727d1d46",
-    "status": "scheduled",
+    "status": "sent",
     "channelService": "youtube",
-    "sentAt": null,
+    "sentAt": "2026-12-11T14:31:54.659Z",
     "dueAt": "2026-12-11T14:30:00.000Z",
     "text": "Nhiều khi, lỗi không nằm ở ý chí, mà vì kế hoạch chỉ viết cho ngày bạn hăng hái nhất. Hãy viết thêm một phương án dự phòng cho ngày tệ nhất.\n\nPhương án dự phòng cho ngày tệ của bạn là gì?\n\n#nghicham #phattrienbanthan #thoiquen #shorts",
-    "externalLink": null,
-    "metricsUpdatedAt": "2026-12-08T08:27:20.476Z",
+    "externalLink": "https://www.youtube.com/shorts/Akg8TyN0pbk",
+    "metricsUpdatedAt": "2026-12-11T14:33:20.383Z",
     "assets": [
      {
       "source": "https://raw.githubusercontent.com/vietnamaiproject/content-hub/main/nghichamofficial/3-contents/2026-12-11-s1-vi-sao-bo-cuoc/short_9x16.mp4"

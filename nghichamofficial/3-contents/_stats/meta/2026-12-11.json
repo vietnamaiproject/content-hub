@@ -1,5 +1,5 @@
 {
- "collected_at": "2026-12-11T16:46:40+07:00",
+ "collected_at": "2026-12-11T21:46:19+07:00",
  "token_scopes": [
   "read_insights",
   "pages_show_list",
@@ -80,6 +80,27 @@
     },
     "insights_error": null,
     "likes": 0,
+    "comments": 0
+   },
+   {
+    "id": "993997420080074",
+    "created_time": "2026-12-08T15:44:09+0000",
+    "caption": "BỎ CUỘC SAU 3 NGÀY? THỬ KẾ HOẠCH DỰ PHÒNG\n\nNhiều khi, lỗi không nằm ở ý chí. Mà vì kế hoạch chỉ viết cho ngày bạn hăng hái nhất.\n\nHãy viết thêm một phương án dự phòng cho ngày tệ nhất. Ví dụ: kế hoạch",
+    "url": "https://www.facebook.com/reel/993997420080074/",
+    "length_s": 36.8,
+    "insights": {
+     "post_video_likes_by_reaction_type": {},
+     "post_video_avg_time_watched": 0,
+     "post_video_social_actions": {},
+     "post_video_view_time": 0,
+     "blue_reels_play_count": 3,
+     "fb_reels_total_plays": 6,
+     "fb_reels_replay_count": 3,
+     "post_video_retention_graph": {},
+     "post_video_followers": 0
+    },
+    "insights_error": null,
+    "likes": 1,
     "comments": 0
    },
    {
@@ -284,13 +305,13 @@
     "likes": 1,
     "comments": 0,
     "insights": {
-     "views": 31,
-     "reach": 24,
+     "views": 36,
+     "reach": 27,
      "saved": 0,
      "shares": 0,
      "total_interactions": 1,
-     "ig_reels_avg_watch_time": 3389,
-     "ig_reels_video_view_total_time": 98294
+     "ig_reels_avg_watch_time": 3087,
+     "ig_reels_video_view_total_time": 101894
     },
     "insights_error": null
    },
