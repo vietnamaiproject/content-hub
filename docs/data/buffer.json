@@ -89,40 +89,40 @@
   {
    "node": {
     "id": "6b190636485da12a24033a4a",
-    "status": "scheduled",
+    "status": "sent",
     "channelService": "tiktok",
-    "sentAt": null,
+    "sentAt": "2026-12-11T04:32:19.038Z",
     "dueAt": "2026-12-11T04:30:00.000Z",
     "text": "\"Tuần sau mình sẽ tập\" nghe thì ổn, nhưng nó chưa nói rõ khi nào, ở đâu. Đôi khi, chỉ cần viết lại kế hoạch cụ thể hơn một chút.\nBạn lướt xem công thức một câu nhé 👉\n\nLưu bài lại để điền kế hoạch tuần này. Còn bạn, tuần này bạn định làm gì, lúc nào, ở đâu? Kể Nghĩ Chậm nghe ở bình luận nhé.\n#nghicham #phattrienbanthan #thoiquen #kehoach #atomichabits #giaiquyettrihoan",
-    "externalLink": null,
-    "metricsUpdatedAt": "2026-12-09T07:41:42.386Z",
+    "externalLink": "https://tiktok.com/@nghichamofficial/video/7717899159914712328",
+    "metricsUpdatedAt": "2026-12-11T06:00:51.371Z",
     "assets": [
      {
-      "source": "https://raw.githubusercontent.com/vietnamaiproject/content-hub/main/nghichamofficial/3-contents/2026-12-11-tuan-sau-minh-se-tap/slide_01.jpg"
+      "source": "https://buffer-updates-media-backfill-bucket.s3.amazonaws.com/6b166aa54955a120a0963dd6/6b1682b45ead0a865d4267eb/6b190636485da12a24033a4a_photo.jpg"
      },
      {
-      "source": "https://raw.githubusercontent.com/vietnamaiproject/content-hub/main/nghichamofficial/3-contents/2026-12-11-tuan-sau-minh-se-tap/slide_02.jpg"
+      "source": "https://buffer-updates-media-backfill-bucket.s3.amazonaws.com/6b166aa54955a120a0963dd6/6b1682b45ead0a865d4267eb/6b190636485da12a24033a4a_photo_1.jpg"
      },
      {
-      "source": "https://raw.githubusercontent.com/vietnamaiproject/content-hub/main/nghichamofficial/3-contents/2026-12-11-tuan-sau-minh-se-tap/slide_03.jpg"
+      "source": "https://buffer-updates-media-backfill-bucket.s3.amazonaws.com/6b166aa54955a120a0963dd6/6b1682b45ead0a865d4267eb/6b190636485da12a24033a4a_photo_2.jpg"
      },
      {
-      "source": "https://raw.githubusercontent.com/vietnamaiproject/content-hub/main/nghichamofficial/3-contents/2026-12-11-tuan-sau-minh-se-tap/slide_04.jpg"
+      "source": "https://buffer-updates-media-backfill-bucket.s3.amazonaws.com/6b166aa54955a120a0963dd6/6b1682b45ead0a865d4267eb/6b190636485da12a24033a4a_photo_3.jpg"
      },
      {
-      "source": "https://raw.githubusercontent.com/vietnamaiproject/content-hub/main/nghichamofficial/3-contents/2026-12-11-tuan-sau-minh-se-tap/slide_05.jpg"
+      "source": "https://buffer-updates-media-backfill-bucket.s3.amazonaws.com/6b166aa54955a120a0963dd6/6b1682b45ead0a865d4267eb/6b190636485da12a24033a4a_photo_4.jpg"
      },
      {
-      "source": "https://raw.githubusercontent.com/vietnamaiproject/content-hub/main/nghichamofficial/3-contents/2026-12-11-tuan-sau-minh-se-tap/slide_06.jpg"
+      "source": "https://buffer-updates-media-backfill-bucket.s3.amazonaws.com/6b166aa54955a120a0963dd6/6b1682b45ead0a865d4267eb/6b190636485da12a24033a4a_photo_5.jpg"
      },
      {
-      "source": "https://raw.githubusercontent.com/vietnamaiproject/content-hub/main/nghichamofficial/3-contents/2026-12-11-tuan-sau-minh-se-tap/slide_07.jpg"
+      "source": "https://buffer-updates-media-backfill-bucket.s3.amazonaws.com/6b166aa54955a120a0963dd6/6b1682b45ead0a865d4267eb/6b190636485da12a24033a4a_photo_6.jpg"
      }
     ],
     "metrics": [
      {
       "type": "reactions",
-      "value": 0
+      "value": 4
      },
      {
       "type": "comments",
@@ -130,11 +130,11 @@
      },
      {
       "type": "engagementRate",
-      "value": 0
+      "value": 9.52
      },
      {
       "type": "views",
-      "value": 0
+      "value": 42
      },
      {
       "type": "shares",
@@ -146,11 +146,11 @@
      },
      {
       "type": "totalTimeWatched",
-      "value": 0
+      "value": 2.92
      },
      {
       "type": "averageTimeWatched",
-      "value": 0
+      "value": 3.14
      }
     ]
    }
@@ -158,13 +158,13 @@
   {
    "node": {
     "id": "6b1906353b428e50b404f7f4",
-    "status": "scheduled",
+    "status": "sent",
     "channelService": "youtube",
-    "sentAt": null,
+    "sentAt": "2026-12-11T04:30:42.332Z",
     "dueAt": "2026-12-11T04:30:00.000Z",
     "text": "\"Tuần sau mình sẽ tập\" nghe thì ổn, nhưng nó chưa nói rõ khi nào, ở đâu. Đôi khi, chỉ cần viết lại kế hoạch cụ thể hơn một chút.\nXem công thức một câu trong video nhé.\n\nCòn bạn, tuần này bạn định làm gì, lúc nào, ở đâu? Kể Nghĩ Chậm nghe ở bình luận nhé.\n#nghicham #phattrienbanthan #thoiquen #kehoach #atomichabits #giaiquyettrihoan #shorts",
-    "externalLink": null,
-    "metricsUpdatedAt": "2026-12-09T07:41:41.423Z",
+    "externalLink": "https://www.youtube.com/shorts/_wyv6H_G4Yo",
+    "metricsUpdatedAt": "2026-12-11T04:32:00.941Z",
     "assets": [
      {
       "source": "https://raw.githubusercontent.com/vietnamaiproject/content-hub/main/nghichamofficial/3-contents/2026-12-11-tuan-sau-minh-se-tap/short_9x16.mp4"
@@ -197,9 +197,9 @@
     "channelService": "tiktok",
     "sentAt": "2026-12-10T14:33:12.723Z",
     "dueAt": "2026-12-10T14:30:00.000Z",
-    "text": "TAY TỰ CẦM ĐIỆN THOẠI, VÌ SAO\n\nNhiều khi, tay đã cầm máy trước khi bạn kịp nghĩ. Một cách nhìn: tín hiệu, khao khát, phản hồi, phần thưởng. Lần tới, thử dừng một nhịp và hỏi: mình đang tìm gì?\n\nKhông phải lần nào cầm máy cũng giống nhau; đây chỉ là một cách nhìn để bạn tự quan sát.\n\nThời điểm bạn cầm máy nhiều nhất là lúc nào? Viết vào bình luận nhé, Nghĩ Chậm đọc hết!\n\nNguồn: Charles Duhigg mô tả vòng lặp ba bước; James Clear trình bày thành bốn giai đoạn trong Atomic Habits.\n\n#nghicham #phattrienbanthan #thoiquen #atomichabits #dienthoai",
-    "externalLink": "https://tiktok.com/@nghichamofficial/video/7717682970441600257",
-    "metricsUpdatedAt": "2026-12-09T03:20:50.107Z",
+    "text": "TAY TỰ CẦM ĐIỆN THOẠI, VÌ SAO Nhiều khi, tay đã cầm máy trước khi bạn kịp nghĩ. Một cách nhìn: tín hiệu, khao khát, phản hồi, phần thưởng. Lần tới, thử dừng một nhịp và hỏi: mình đang tìm gì? Không phải lần nào cầm máy cũng giống nhau; đây chỉ là một cách nhìn để bạn tự quan sát. Thời điểm bạn cầm máy nhiều nhất là lúc nào? Viết vào bình luận nhé, Nghĩ Chậm đọc hết! Nguồn: Charles Duhigg mô tả vòng lặp ba bước; James Clear trình bày thành bốn giai đoạn trong Atomic Habits. #nghicham #phattrienbanthan #thoiquen #atomichabits #dienthoai",
+    "externalLink": "https://www.tiktok.com/@nghichamofficial/video/7717682970441600257?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
+    "metricsUpdatedAt": "2026-12-11T06:00:51.371Z",
     "assets": [
      {
       "source": "https://buffer-updates-media-backfill-bucket.s3.amazonaws.com/6b166aa54955a120a0963dd6/6b1682b45ead0a865d4267eb/6b18c9129deff8d778e0738e_video.mp4"
@@ -208,7 +208,7 @@
     "metrics": [
      {
       "type": "reactions",
-      "value": 0
+      "value": 2
      },
      {
       "type": "comments",
@@ -216,15 +216,15 @@
      },
      {
       "type": "engagementRate",
-      "value": 0
+      "value": 3.75
      },
      {
       "type": "views",
-      "value": 0
+      "value": 80
      },
      {
       "type": "shares",
-      "value": 0
+      "value": 1
      },
      {
       "type": "reach",
@@ -232,11 +232,11 @@
      },
      {
       "type": "totalTimeWatched",
-      "value": 0
+      "value": 6.07
      },
      {
       "type": "averageTimeWatched",
-      "value": 0
+      "value": 3.44
      }
     ]
    }
@@ -404,9 +404,9 @@
     "channelService": "tiktok",
     "sentAt": "2026-12-10T04:32:11.233Z",
     "dueAt": "2026-12-10T04:30:00.000Z",
-    "text": "Muốn bớt cầm điện thoại trong phòng ngủ? Đôi khi, thay đổi vị trí vài món đồ đã là một khởi đầu tốt.\nBạn lướt xem 6 gợi ý nhỏ để sắp xếp lại không gian nhé 👉\n\nLưu bài lại để tối nay thử một cái. Còn bạn, tối qua điện thoại của bạn nằm ở đâu? Kể Nghĩ Chậm nghe ở bình luận nhé.\n#nghicham #phattrienbanthan #thoiquen #thietkemoitruong #atomichabits #buoitoi",
-    "externalLink": "https://tiktok.com/@nghichamofficial/video/7717528042708552978",
-    "metricsUpdatedAt": "2026-12-10T06:59:34.996Z",
+    "text": "Muốn bớt cầm điện thoại trong phòng ngủ? Đôi khi, thay đổi vị trí vài món đồ đã là một khởi đầu tốt. Bạn lướt xem 6 gợi ý nhỏ để sắp xếp lại không gian nhé 👉 Lưu bài lại để tối nay thử một cái. Còn bạn, tối qua điện thoại của bạn nằm ở đâu? Kể Nghĩ Chậm nghe ở bình luận nhé. #nghicham #phattrienbanthan #thoiquen #thietkemoitruong #atomichabits #buoitoi",
+    "externalLink": "https://www.tiktok.com/@nghichamofficial/video/7717528042708552978?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
+    "metricsUpdatedAt": "2026-12-11T06:00:51.371Z",
     "assets": [
      {
       "source": "https://buffer-updates-media-backfill-bucket.s3.amazonaws.com/6b166aa54955a120a0963dd6/6b1682b45ead0a865d4267eb/6b17726fb0e92e6cb1b7707b_photo.jpg"
@@ -436,7 +436,7 @@
     "metrics": [
      {
       "type": "reactions",
-      "value": 8
+      "value": 20
      },
      {
       "type": "comments",
@@ -444,15 +444,15 @@
      },
      {
       "type": "engagementRate",
-      "value": 12.12
+      "value": 4.81
      },
      {
       "type": "views",
-      "value": 66
+      "value": 437
      },
      {
       "type": "shares",
-      "value": 0
+      "value": 1
      },
      {
       "type": "reach",
@@ -460,11 +460,11 @@
      },
      {
       "type": "totalTimeWatched",
-      "value": 8.38
+      "value": 56.6
      },
      {
       "type": "averageTimeWatched",
-      "value": 5.99
+      "value": 5.84
      }
     ]
    }
@@ -511,9 +511,9 @@
     "channelService": "tiktok",
     "sentAt": "2026-12-09T14:04:57.105Z",
     "dueAt": "2026-12-09T14:00:00.000Z",
-    "text": "MUA 3 KHÓA HỌC, SAO VẪN CHƯA GIỎI\n\nMua khóa học là bước chuẩn bị. Muốn giỏi lên, bạn vẫn phải thực hành.\n\nThử ngay: dành 2 phút nói 3 câu tiếng Anh về ngày hôm nay của bạn.\nXong rồi thì viết 3 câu đó vào bình luận nhé, Nghĩ Chậm đọc hết!\n\n#nghicham #phattrienbanthan #hoctienganh #tienganh #thoiquen #tuhoc",
-    "externalLink": "https://tiktok.com/@nghichamofficial/video/7717304741113384244",
-    "metricsUpdatedAt": "2026-12-10T06:59:34.996Z",
+    "text": "MUA 3 KHÓA HỌC, SAO VẪN CHƯA GIỎI Mua khóa học là bước chuẩn bị. Muốn giỏi lên, bạn vẫn phải thực hành. Thử ngay: dành 2 phút nói 3 câu tiếng Anh về ngày hôm nay của bạn. Xong rồi thì viết 3 câu đó vào bình luận nhé, Nghĩ Chậm đọc hết! #nghicham #phattrienbanthan #hoctienganh #tienganh #thoiquen #tuhoc",
+    "externalLink": "https://www.tiktok.com/@nghichamofficial/video/7717304741113384244?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
+    "metricsUpdatedAt": "2026-12-11T06:00:51.371Z",
     "assets": [
      {
       "source": "https://buffer-updates-media-backfill-bucket.s3.amazonaws.com/6b166aa54955a120a0963dd6/6b1682b45ead0a865d4267eb/6b17658d8f7a00e624e38462_video.mp4"
@@ -522,7 +522,7 @@
     "metrics": [
      {
       "type": "reactions",
-      "value": 10
+      "value": 11
      },
      {
       "type": "comments",
@@ -530,11 +530,11 @@
      },
      {
       "type": "engagementRate",
-      "value": 2.33
+      "value": 2.53
      },
      {
       "type": "views",
-      "value": 429
+      "value": 435
      },
      {
       "type": "shares",
@@ -546,11 +546,11 @@
      },
      {
       "type": "totalTimeWatched",
-      "value": 28.7
+      "value": 29.43
      },
      {
       "type": "averageTimeWatched",
-      "value": 3.06
+      "value": 3.04
      }
     ]
    }
@@ -597,9 +597,9 @@
     "channelService": "tiktok",
     "sentAt": "2026-12-09T04:32:04.904Z",
     "dueAt": "2026-12-09T04:30:00.000Z",
-    "text": "Lỡ quên một ngày chưa phải là thất bại. Điều đáng lo là bỏ luôn những ngày sau đó.\nLần tới lỡ nhịp, bạn lướt xem 4 cách sau nhé 👉\n\nLưu bài lại để dùng khi cần. Còn bạn, lần gần nhất bạn quên là thói quen gì? Kể Nghĩ Chậm nghe ở bình luận nhé.\n#nghicham #phattrienbanthan #thoiquen #xaydungthoiquen #atomichabits #kyluat",
-    "externalLink": "https://tiktok.com/@nghichamofficial/video/7717156943118290184",
-    "metricsUpdatedAt": "2026-12-10T06:59:34.996Z",
+    "text": "Lỡ quên một ngày chưa phải là thất bại. Điều đáng lo là bỏ luôn những ngày sau đó. Lần tới lỡ nhịp, bạn lướt xem 4 cách sau nhé 👉 Lưu bài lại để dùng khi cần. Còn bạn, lần gần nhất bạn quên là thói quen gì? Kể Nghĩ Chậm nghe ở bình luận nhé. #nghicham #phattrienbanthan #thoiquen #xaydungthoiquen #atomichabits #kyluat",
+    "externalLink": "https://www.tiktok.com/@nghichamofficial/video/7717156943118290184?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
+    "metricsUpdatedAt": "2026-12-11T06:00:51.371Z",
     "assets": [
      {
       "source": "https://buffer-updates-media-backfill-bucket.s3.amazonaws.com/6b166aa54955a120a0963dd6/6b1682b45ead0a865d4267eb/6b1756638146f41ca3b325a4_photo.jpg"
@@ -634,11 +634,11 @@
      },
      {
       "type": "engagementRate",
-      "value": 5.51
+      "value": 5.47
      },
      {
       "type": "views",
-      "value": 399
+      "value": 402
      },
      {
       "type": "shares",
@@ -650,11 +650,11 @@
      },
      {
       "type": "totalTimeWatched",
-      "value": 83.75
+      "value": 83.88
      },
      {
       "type": "averageTimeWatched",
-      "value": 8.99
+      "value": 8.89
      }
     ]
    }
@@ -666,9 +666,9 @@
     "channelService": "tiktok",
     "sentAt": "2026-12-08T14:32:58.079Z",
     "dueAt": "2026-12-08T14:30:00.000Z",
-    "text": "Bạn có thật sự lười, hay chỉ ngại việc quá nặng?\n\nThử quy tắc 2 phút: chọn một việc, làm phần nhỏ nhất của nó trong 2 phút.\n• Muốn tập chạy: đi bộ vài bước\n• Muốn học điều mới: nghe một phần bài học\n• Muốn dọn nhà: lau một chiếc bàn\n\nĐây là một mẹo hình thành thói quen của James Clear, tác giả cuốn Atomic Habits.\n\nBước 2 phút của bạn là gì? Kể mình nghe ở bình luận nhé.\n\n#nghicham #thoiquen #atomichabits #phattrienbanthan",
-    "externalLink": "https://tiktok.com/@nghichamofficial/video/7716940703561010452",
-    "metricsUpdatedAt": "2026-12-10T06:59:34.996Z",
+    "text": "Bạn có thật sự lười, hay chỉ ngại việc quá nặng? Thử quy tắc 2 phút: chọn một việc, làm phần nhỏ nhất của nó trong 2 phút. • Muốn tập chạy: đi bộ vài bước • Muốn học điều mới: nghe một phần bài học • Muốn dọn nhà: lau một chiếc bàn Đây là một mẹo hình thành thói quen của James Clear, tác giả cuốn Atomic Habits. Bước 2 phút của bạn là gì? Kể mình nghe ở bình luận nhé. #nghicham #thoiquen #atomichabits #phattrienbanthan",
+    "externalLink": "https://www.tiktok.com/@nghichamofficial/video/7716940703561010452?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
+    "metricsUpdatedAt": "2026-12-11T06:00:51.371Z",
     "assets": [
      {
       "source": "https://buffer-updates-media-backfill-bucket.s3.amazonaws.com/6b166aa54955a120a0963dd6/6b1682b45ead0a865d4267eb/6b16df0ccde26374dda872e1_video.mp4"
@@ -685,11 +685,11 @@
      },
      {
       "type": "engagementRate",
-      "value": 4.35
+      "value": 4.32
      },
      {
       "type": "views",
-      "value": 460
+      "value": 463
      },
      {
       "type": "shares",
@@ -697,15 +697,15 @@
      },
      {
       "type": "reach",
-      "value": 0
+      "value": 446
      },
      {
       "type": "totalTimeWatched",
-      "value": 41.58
+      "value": 41.67
      },
      {
       "type": "averageTimeWatched",
-      "value": 4.12
+      "value": 4.09
      }
     ]
    }
