@@ -1,6 +1,8 @@
-Trạng thái G1: Awaiting Owner Review (11/12/2026)
+Trạng thái G1: Awaiting Owner Review (11/12/2026), bản v2
 
-# S4 · G1 Concept Brief · Short (A17) · v1
+v2 (11/12/2026, theo góp ý ChatGPT): đổi "ai cũng nghe" thành "có thể bạn từng nghe"; đổi câu khép thành "không có nghĩa là bạn làm sai"; rút đoạn nghiên cứu còn hai con số (21 và 66); bỏ gán ý "đánh dấu mỗi lần làm" cho Clear vì sổ chưa có dòng ch.11. Hook đề xuất A giữ nguyên.
+
+# S4 · G1 Concept Brief · Short (A17) · v2
 
 Đọc một mình được: ChatGPT chỉ cần file này cùng `production-flow.md`, `brand-guideline.md`, `learnings.md`. Chưa có script, ảnh, caption hay `post.json`. Lệnh mẫu cho ChatGPT: "Task B (góp ý script) cho S4. Đọc `2-inputs/atomic-habits/S4/01-g1-concept-brief.md` rồi góp ý hook, flow và claim."
 
@@ -34,13 +36,13 @@ Lời đọc cho A: "Hai mươi mốt ngày tạo thói quen? Chưa chắc." Dò
 Nhịp theo playbook mục 3.3 (0–3 giây hook, 3–8 nguồn gốc, 8–24 nghiên cứu thật, 24–36 việc làm ngay, 36–45 khép). Mỗi lúc chỉ hiện một con số.
 
 1. **Hook (0–3 s):** 21 ngày tạo thói quen? Chưa chắc.
-2. **Câu phổ biến (3–8 s):** ai cũng nghe "21 ngày là có thói quen mới". Nhiều người đếm đến ngày 21, thấy vẫn phải gồng, rồi nghĩ mình làm sai.
+2. **Câu phổ biến (3–8 s):** có thể bạn từng nghe: "21 ngày là có thói quen mới". Đếm đến ngày 21 mà vẫn phải gồng thì dễ nghĩ mình làm sai.
 3. **Nguồn gốc con số:** James Clear chỉ ra con số này thường được truy về Maltz, một cách nói được trích lại nhiều lần, không phải kết quả đo (cần đối chiếu ở G2, xem bảng claim).
-4. **Nghiên cứu thật (8–24 s):** Lally và cộng sự (2010) theo dõi một nhóm người tự chọn một hành vi đơn giản mỗi ngày (ăn, uống hoặc vận động) trong 12 tuần. Ở nhóm 39 người khớp mô hình tốt, **trung vị** là 66 ngày để đạt mức gần như tự động. Một con số mỗi lúc: hiện "66" sau khi đã nói "một nhóm nhỏ".
+4. **Nghiên cứu thật (8–24 s), ngắn:** chỉ giữ hai con số, 21 và 66, mỗi lúc một số. Lally và cộng sự (2010) theo dõi một nhóm nhỏ người tự chọn một hành vi đơn giản mỗi ngày trong 12 tuần. Ở nhóm 39 người khớp mô hình tốt, **trung vị** là 66 ngày để đạt mức gần như tự động. Nói rõ 66 là trung vị của nhóm đó, không phải hạn mới cho mọi người. Không nêu 12 tuần, 96 hay 82 người, các loại hành vi hay khoảng 18–254 trong video (chỉ để ở caption nếu cần).
 5. **Lật (khoảnh khắc chấm vàng duy nhất):** mỗi người một khác, và nhiều người mất lâu hơn 21 ngày rất nhiều. Vậy mốc "21 ngày" không phải thước đo mình đạt hay chưa.
 6. **Giới hạn nói thẳng:** đây là một nghiên cứu nhỏ, hành vi đơn giản do người tham gia tự chọn; không có nghĩa mọi thói quen cần 66 ngày, và không áp cho thói quen phức tạp như tập gym hay học ngoại ngữ.
-7. **Việc làm ngay (24–36 s):** thay vì đếm đến 21, chọn một việc nhỏ và đánh dấu mỗi lần làm. Lặp lại mới là thứ cần giữ, không phải ngày "xong" (khung của Clear, ch.11).
-8. **Khép + CTA (36–45 s):** quá ngày 21 mà chưa tự nhiên thì chưa có gì sai. Hỏi người xem đang cố giữ thói quen nào.
+7. **Việc làm ngay (24–36 s):** thay vì đếm đến 21, chọn một việc nhỏ và đánh dấu mỗi lần làm, không đặt ngày "xong". Đây là gợi ý của Nghĩ Chậm, không phải kết luận của nghiên cứu hay lời của Clear.
+8. **Khép + CTA (36–45 s):** quá ngày 21 mà chưa tự nhiên không có nghĩa là bạn làm sai. Hỏi người xem đang cố giữ thói quen nào.
 
 Giọng: tự quan sát, không chê người xem, không "bạn yếu ý chí". Nói "nhiều người", "trong một nghiên cứu nhỏ", không "luôn luôn", không "khoa học chứng minh". Không dùng "nghiện", dopamine, "não".
 
@@ -63,10 +65,10 @@ Sổ claim: `2-inputs/strategy/phase-2-final-audit.md` mục 2.2c, dòng "Thời
 | Lally 2010: nhóm tự chọn một hành vi đơn giản mỗi ngày trong 12 tuần | Lally và cộng sự, *Eur. J. Soc. Psychol.* 2010, DOI 10.1002/ejsp.674 | Bản gốc (CORE), sổ 2.2c | ✔ | "Một nghiên cứu nhỏ", "hành vi đơn giản người tham gia tự chọn" |
 | Trung vị 66 ngày đạt 95% mức tự động hóa tiệm cận | Như trên | Như trên | ✔ | **"Trung vị 66 ngày ở nhóm khớp mô hình tốt"**; nói rõ nhóm nhỏ (39 người). Không "trung bình", không "cần 66 ngày" |
 | Mỗi người một khác, nhiều người lâu hơn 21 ngày rất nhiều | Như trên | Như trên | ✔ | Cách nói của sổ: "Trong một nghiên cứu nhỏ, mỗi người một khác; nhiều người mất lâu hơn 21 ngày rất nhiều." Không nêu khoảng 18–254 ngày trong video (đó là ước tính của mô hình, không phải khoảng chung); nếu muốn dùng thì phải ghi đúng "ước tính của mô hình" |
-| Lặp lại quan trọng hơn thời gian trôi qua; đánh dấu mỗi lần làm | Clear ch.11 (khung của Clear) | Atomic Habits ch.11; sổ có dòng Clear bác "21 ngày" | ◐ phần "đánh dấu mỗi lần làm" là gợi ý của Nghĩ Chậm | "James Clear nhấn mạnh số lần lặp hơn số ngày"; việc đánh dấu nói là gợi ý, không hứa kết quả. Cần kiểm lại với sổ ở G2, nếu sổ chưa có dòng ch.11 thì bỏ cụm này |
+| Đánh dấu mỗi lần làm, không đặt ngày "xong" | Nghĩ Chậm | Không (sổ chưa có dòng Clear ch.11 về số lần lặp) | Gợi ý, diễn giải | Nói là gợi ý của Nghĩ Chậm, không gán cho Clear hay nghiên cứu, không hứa kết quả. Chỉ gán cho Clear khi sổ có dòng tương ứng |
 | Ví dụ uống một cốc nước sau khi thức dậy | Nghĩ Chậm | Không | Minh họa | Ngôi "bạn"; không nói là số liệu |
 
-**Không dùng:** "66 ngày cho mọi người", "trung bình 66 ngày", "18–254 ngày là thời gian ai cũng cần", áp 66 ngày cho thói quen phức tạp (tập gym, học ngoại ngữ), con số "tập luyện lâu hơn khoảng 1,5 lần" (BPS), khác biệt theo loại hành vi (ăn 65, uống 59, vận động 91; p = 0,328 không có ý nghĩa), dopamine, "não", "nghiện", "khoa học chứng minh", "bí quyết". Không gắn việc giữ thói quen với sức khỏe tâm thần.
+**Không dùng:** "ai cũng nghe" (khái quát quá rộng), "66 ngày cho mọi người", "trung bình 66 ngày", "18–254 ngày là thời gian ai cũng cần", áp 66 ngày cho thói quen phức tạp (tập gym, học ngoại ngữ), con số "tập luyện lâu hơn khoảng 1,5 lần" (BPS), khác biệt theo loại hành vi (ăn 65, uống 59, vận động 91; p = 0,328 không có ý nghĩa), dopamine, "não", "nghiện", "khoa học chứng minh", "bí quyết". Không gắn việc giữ thói quen với sức khỏe tâm thần.
 
 Dòng giới hạn cho caption: "Một nghiên cứu nhỏ, hành vi đơn giản tự chọn; không áp cho mọi thói quen." Dòng nguồn caption: "Nguồn: Lally và cộng sự (2010); ý từ James Clear."
 
