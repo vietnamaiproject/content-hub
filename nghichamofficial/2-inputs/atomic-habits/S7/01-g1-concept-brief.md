@@ -59,14 +59,14 @@ Sổ claim: `2-inputs/strategy/phase-2-final-audit.md` mục 2.2c. Quy tắc: m�
 
 | Ý trong video | Ai nói | Nguồn | Trạng thái | Cách nói |
 | --- | --- | --- | --- | --- |
-| Người ta nghiêng về cách ít tốn sức nhất (Luật ít nỗ lực nhất) | Clear | Atomic Habits ch.12; đối chiếu mục lục và tóm tắt chương trên jamesclear.com 11/12/2026 | **Sổ chưa có dòng**; không có nghiên cứu gốc đi kèm; coi là ◐ | "James Clear gọi đây là…"; "nhiều khi"; không "khoa học chứng minh", không "não" |
+| Người ta nghiêng về cách ít tốn sức nhất (Luật ít nỗ lực nhất) | Clear | Atomic Habits ch.12; đối chiếu mục lục và tóm tắt chương trên jamesclear.com 11/12/2026 | **Sổ đã có dòng (ghi 11/12/2026, `phase-2-final-audit.md` mục 2.2c)**; không có nghiên cứu gốc đi kèm; ◐ | "James Clear gọi đây là…"; "hay"; "nhiều khi"; không "khoa học chứng minh", không "não" |
 | Giảm bước, chuẩn bị sẵn môi trường thì bắt đầu dễ hơn | Clear (giảm ma sát, chuẩn bị môi trường, cùng ch.12) | Như trên | Như trên | Là khung của Clear, không hứa kết quả |
 | Ví dụ nộp hồ sơ và các bước chắn | Nghĩ Chậm | Không | Diễn giải | Ngôi "bạn", không nhân vật có tên, không nói là số liệu |
 | "20 phút" và "2 tiếng" | Nghĩ Chậm | Không | Minh họa | Caption có dòng giới hạn: con số chỉ để hình dung |
 
 Không dùng: dopamine, "não" (✘ trong sổ), Lally, phần trăm, "nghiên cứu cho thấy". Không gắn việc hoãn với trầm cảm, ADHD hay sức khỏe tinh thần.
 
-**Đề xuất thêm một dòng vào sổ 2.2c** (chưa sửa file đó, chờ duyệt): "Luật ít nỗ lực nhất, giảm ma sát | Clear ch.12 | Không có nghiên cứu gốc đi kèm | Ví dụ nộp hồ sơ | ◐ | Nói là khung của Clear, 'nhiều khi', không hứa kết quả".
+**Đã thêm một dòng vào sổ 2.2c (11/12/2026)**: "Luật ít nỗ lực nhất, giảm ma sát | Clear ch.12 | Không có nghiên cứu gốc đi kèm | Ví dụ nộp hồ sơ | ◐ | Nói là khung của Clear, 'nhiều khi', không hứa kết quả".
 
 ## Gợi ý cho G2 (không ràng buộc)
 
@@ -75,7 +75,7 @@ Không dùng: dopamine, "não" (✘ trong sổ), Lally, phần trăm, "nghiên c
 
 ## Đã duyệt (11/12/2026)
 
-Hook như trên; "còn lại ok" cho mục 2–5 bên dưới. Dòng sổ claim chưa ghi vào `phase-2-final-audit.md`; ghi trước khi duyệt G2. Mục 6 (carousel đi cặp) chưa được trả lời, chưa làm gì.
+Hook như trên; "còn lại ok" cho mục 2–5 bên dưới. Dòng sổ claim đã ghi vào `phase-2-final-audit.md` (11/12/2026). Mục 6 (carousel đi cặp) chưa được trả lời, chưa làm gì.
 
 ## Các mục đã trình duyệt
 
