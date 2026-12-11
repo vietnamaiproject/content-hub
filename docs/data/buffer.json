@@ -2,6 +2,92 @@
  "edges": [
   {
    "node": {
+    "id": "6b1bb51fe7ce130975e3738a",
+    "status": "scheduled",
+    "channelService": "youtube",
+    "sentAt": null,
+    "dueAt": "2026-12-12T03:30:00.000Z",
+    "text": "BƯỚC CHẮN LÀ THỨ KHIẾN VIỆC NHỎ CŨNG HOÃN\n\nBạn cần nộp một bộ hồ sơ online? Điền chỉ mất khoảng 20 phút, nhưng nhiều khi bắt đầu lại mất lâu hơn, vì phải tìm giấy tờ, đăng nhập, dọn bàn.\n\nHôm nay, thử chọn một bước để bỏ hoặc làm sẵn. Bước nào đang chắn bạn nhất? Viết vào bình luận nhé.\n\nCon số chỉ để hình dung; việc hoãn còn nhiều nguyên nhân khác.\nÝ tưởng từ Atomic Habits của James Clear (ch.12, Luật ít nỗ lực nhất).\n\n#nghicham #phattrienbanthan #thoiquen #shorts",
+    "externalLink": null,
+    "metricsUpdatedAt": "2026-12-11T08:32:31.102Z",
+    "assets": [
+     {
+      "source": "https://raw.githubusercontent.com/vietnamaiproject/content-hub/main/nghichamofficial/3-contents/2026-12-12-s7-luat-it-no-luc/short_9x16.mp4"
+     }
+    ],
+    "metrics": [
+     {
+      "type": "reactions",
+      "value": 0
+     },
+     {
+      "type": "comments",
+      "value": 0
+     },
+     {
+      "type": "engagementRate",
+      "value": 0
+     },
+     {
+      "type": "views",
+      "value": 0
+     }
+    ]
+   }
+  },
+  {
+   "node": {
+    "id": "6b1bb51f2157cbf4de6eeb1e",
+    "status": "scheduled",
+    "channelService": "tiktok",
+    "sentAt": null,
+    "dueAt": "2026-12-12T03:30:00.000Z",
+    "text": "BƯỚC CHẮN LÀ THỨ KHIẾN VIỆC NHỎ CŨNG HOÃN\n\nBạn cần nộp một bộ hồ sơ online? Điền chỉ mất khoảng 20 phút, nhưng nhiều khi bắt đầu lại mất lâu hơn, vì phải tìm giấy tờ, đăng nhập, dọn bàn.\n\nHôm nay, thử chọn một bước để bỏ hoặc làm sẵn. Bước nào đang chắn bạn nhất? Viết vào bình luận nhé.\n\nCon số chỉ để hình dung; việc hoãn còn nhiều nguyên nhân khác.\nÝ tưởng từ Atomic Habits của James Clear (ch.12, Luật ít nỗ lực nhất).\n\n#nghicham #phattrienbanthan #thoiquen",
+    "externalLink": null,
+    "metricsUpdatedAt": "2026-12-11T08:32:31.664Z",
+    "assets": [
+     {
+      "source": "https://raw.githubusercontent.com/vietnamaiproject/content-hub/main/nghichamofficial/3-contents/2026-12-12-s7-luat-it-no-luc/short_9x16.mp4"
+     }
+    ],
+    "metrics": [
+     {
+      "type": "reactions",
+      "value": 0
+     },
+     {
+      "type": "comments",
+      "value": 0
+     },
+     {
+      "type": "engagementRate",
+      "value": 0
+     },
+     {
+      "type": "views",
+      "value": 0
+     },
+     {
+      "type": "shares",
+      "value": 0
+     },
+     {
+      "type": "reach",
+      "value": 0
+     },
+     {
+      "type": "totalTimeWatched",
+      "value": 0
+     },
+     {
+      "type": "averageTimeWatched",
+      "value": 0
+     }
+    ]
+   }
+  },
+  {
+   "node": {
     "id": "6b1963dae73876e5f12c62eb",
     "status": "scheduled",
     "channelService": "tiktok",
