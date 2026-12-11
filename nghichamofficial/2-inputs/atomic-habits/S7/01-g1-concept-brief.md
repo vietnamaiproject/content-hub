@@ -1,6 +1,8 @@
-Trạng thái G1: Awaiting Owner Review (11/12/2026)
+Trạng thái G1: Owner Approved (chủ dự án, 11/12/2026), bản v2
 
-# S7 · G1 Concept Brief · Short (A02) · v1
+# S7 · G1 Concept Brief · Short (A02) · v2
+
+v2 (11/12/2026): chủ dự án chốt hook là **VIỆC 20' SAO MẤT 2 TIẾNG ĐỂ BẮT ĐẦU?** và duyệt phần còn lại của v1 (A02 làm short riêng, ví dụ nộp hồ sơ online, việc làm ngay, dòng sổ claim đề xuất). Phương án hook A và C bị loại.
 
 Đọc một mình được: ChatGPT chỉ cần file này cùng `production-flow.md`, `brand-guideline.md`, `learnings.md`. Chưa có script, ảnh, caption hay `post.json`.
 
@@ -19,19 +21,21 @@ Trạng thái G1: Awaiting Owner Review (11/12/2026)
 
 ## Hook (một hook cho mọi nền tảng)
 
+**Đã chốt (chủ dự án, 11/12/2026): VIỆC 20' SAO MẤT 2 TIẾNG ĐỂ BẮT ĐẦU?** Chữ hiển thị giữ đúng như vậy; lời đọc: "Việc hai mươi phút, sao mất hai tiếng để bắt đầu?" (11 âm tiết, ước tính ~3,1 s, vượt mốc 3 s một chút như S6; đo lại theo giọng thật ở G4.2). Bảng dưới là các phương án đã xét ở v1.
+
 Lời đọc và chữ trên màn hình trùng nhau. Số âm tiết đếm trên chữ, chưa đọc thành tiếng (nhịp 3,6 âm tiết/giây).
 
 | | Chữ hiển thị | Âm tiết | Ước tính | Nhận xét |
 | --- | --- | --- | --- | --- |
-| **A (đề xuất)** | VIỆC 20 PHÚT. 2 TIẾNG MỚI BẮT ĐẦU. | 9 | ~2,5 s | Hai vế đối nhau, nằm gọn trong 3 giây, không dấu hỏi nên dùng thẳng được làm dòng đầu caption |
-| B | VIỆC 20 PHÚT, SAO MẤT 2 TIẾNG ĐỂ BẮT ĐẦU? | 11 | ~3,1 s | Sát hook gốc của angle; vượt mốc 3 s một chút |
+| A | VIỆC 20 PHÚT. 2 TIẾNG MỚI BẮT ĐẦU. | 9 | ~2,5 s | Hai vế đối nhau, nằm gọn trong 3 giây, không dấu hỏi nên dùng thẳng được làm dòng đầu caption |
+| **B (chốt, chữ hiển thị viết VIỆC 20' …)** | VIỆC 20 PHÚT, SAO MẤT 2 TIẾNG ĐỂ BẮT ĐẦU? | 11 | ~3,1 s | Sát hook gốc của angle; vượt mốc 3 s một chút |
 | C | 20 PHÚT LÀ XONG. SAO CHƯA BẮT ĐẦU? | 10 | ~2,8 s | Hỏi thẳng người xem, hơi giống hook Y của S2 |
 
 Hook không dựa vào "đọc sách", không dùng "37 lần". "20 phút" và "2 tiếng" chỉ để hình dung, không phải số liệu (xem mục Claim).
 
 ## Ý chính (khung sườn; lời đọc và bảng khung viết ở G2)
 
-1. **Hook:** việc 20 phút, hai tiếng mới bắt đầu.
+1. **Hook:** việc 20 phút, sao mất hai tiếng để bắt đầu?
 2. **Tình huống:** hồ sơ chỉ cần 20 phút điền. Nhưng trước đó phải tìm giấy tờ, tìm file ảnh, đăng nhập (quên mật khẩu), rồi tự thêm: dọn bàn, pha cà phê cho "đủ tỉnh táo". Mỗi bước nghe nhỏ.
 3. **Gọi tên:** nhiều khi việc không khó, mà đường tới việc có quá nhiều chỗ để dừng. James Clear gọi ý này là Luật ít nỗ lực nhất: người ta hay nghiêng về cách tốn ít sức nhất. Thêm một bước chắn là thêm một chỗ để hoãn.
 4. **Lật:** vậy đừng cố thêm động lực. Hãy bớt bước trước cửa. Việc chính không đổi, chỉ có đường vào ngắn đi. (Khoảnh khắc lật niềm tin, nơi đặt chấm vàng duy nhất.)
@@ -69,7 +73,11 @@ Không dùng: dopamine, "não" (✘ trong sổ), Lally, phần trăm, "nghiên c
 - Khung đầu: chữ trong y 300–1500, khối hook căn giữa, minh họa nhỏ dưới chữ (brand-guideline mục 5). Chấm vàng chỉ một lần, ở cảnh lật (ý 4).
 - Khoảng 8 cảnh, dưới 60 giây; hook trong 3 giây đầu.
 
-## Cần chủ dự án duyệt
+## Đã duyệt (11/12/2026)
+
+Hook như trên; "còn lại ok" cho mục 2–5 bên dưới. Dòng sổ claim chưa ghi vào `phase-2-final-audit.md`; ghi trước khi duyệt G2. Mục 6 (carousel đi cặp) chưa được trả lời, chưa làm gì.
+
+## Các mục đã trình duyệt
 
 1. Chọn hook A, B hay C, hoặc tự viết.
 2. Đồng ý làm A02 thành short riêng với cách tách khỏi S2 như trên, hay đổi angle.
