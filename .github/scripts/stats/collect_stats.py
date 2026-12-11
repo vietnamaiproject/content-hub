@@ -67,7 +67,44 @@ def facebook(tok):
             "likes": (eng.get("likes") or {}).get("summary", {}).get("total_count"),
             "comments": (eng.get("comments") or {}).get("summary", {}).get("total_count"),
         })
+    res["feed_posts"], res["feed_error"] = facebook_feed(tok, {p["id"] for p in res["posts"]})
     return res
+
+
+FEED_METRICS = ("post_media_view", "post_total_media_view_unique", "post_impressions", "post_impressions_unique", "post_clicks")
+
+
+def facebook_feed(tok, reel_ids):
+    """Bài thường trên trang (carousel = bài nhiều ảnh), không nằm trong danh sách reels. Mỗi metric gọi riêng,
+    metric nào Meta không còn hỗ trợ thì bỏ qua, không làm hỏng cả bài."""
+    posts = get(f"{PAGE_ID}/published_posts", tok,
+                fields="id,created_time,message,permalink_url,attachments{media_type},shares,"
+                       "likes.summary(true).limit(0),comments.summary(true).limit(0)", limit=50)
+    if "_error" in posts:
+        return [], posts["_error"]
+    out = []
+    for v in posts.get("data", []):
+        if v["id"] in reel_ids:
+            continue
+        types = {a.get("media_type") for a in ((v.get("attachments") or {}).get("data") or [])}
+        if "video" in types:  # reels/video đã có ở danh sách video_reels
+            continue
+        ins, errs = {}, []
+        for m in FEED_METRICS:
+            r = get(f"{v['id']}/insights", tok, metric=m)
+            if "_error" in r:
+                errs.append(f"{m}: {r['_error']}")
+            else:
+                ins.update(flat_insights(r))
+        out.append({
+            "id": v["id"], "created_time": v.get("created_time"), "caption": (v.get("message") or "")[:200],
+            "url": v.get("permalink_url"), "media_types": sorted(t for t in types if t),
+            "insights": ins, "insights_error": "; ".join(errs) if errs and not ins else None,
+            "likes": (v.get("likes") or {}).get("summary", {}).get("total_count"),
+            "comments": (v.get("comments") or {}).get("summary", {}).get("total_count"),
+            "shares": (v.get("shares") or {}).get("count", 0),
+        })
+    return out, None
 
 
 def instagram(tok):
@@ -107,6 +144,7 @@ def main():
             json.dump(out, f, ensure_ascii=False, indent=1)
     fb, ig = out["facebook"], out["instagram"]
     print("FB:", fb.get("error") or f"{len(fb['posts'])} reels, followers {fb['page'].get('followers_count')}")
+    print("FB feed (carousel):", fb.get("feed_error") or f"{len(fb.get('feed_posts', []))} bài thường")
     print("IG:", ig.get("error") or f"{len(ig['posts'])} media, followers {ig['account'].get('followers_count')}")
     for p in fb.get("posts", []) + ig.get("posts", []):
         if p.get("insights_error"):

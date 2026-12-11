@@ -73,11 +73,15 @@ def match_text(text, cases):
 def meta_rows(meta, cases):
     by_fb = {c["fb_id"]: c["case"] for c in cases if c["fb_id"]}
     by_ig = {c["ig_id"]: c["case"] for c in cases if c["ig_id"]}
+    by_publish = {c["case"]: c["publish_at"] for c in cases if c["publish_at"]}
     rows = []
     for p in meta.get("facebook", {}).get("posts", []):
         i = p.get("insights") or {}
-        rows.append({"platform": "facebook", "case": by_fb.get(p["id"]) or match_text(p.get("caption"), cases),
-                     "post_id": p["id"], "published_at": iso_vn(p.get("created_time")), "url": p.get("url"),
+        case = by_fb.get(p["id"]) or match_text(p.get("caption"), cases)
+        # created_time của reel hẹn giờ là lúc tạo lịch, không phải lúc đăng: ưu tiên giờ hẹn trong post.json
+        pub = iso_vn(by_publish[case]) if case in by_publish else iso_vn(p.get("created_time"))
+        rows.append({"platform": "facebook", "case": case,
+                     "post_id": p["id"], "published_at": pub, "url": p.get("url"),
                      "views": num(i.get("fb_reels_total_plays") or i.get("blue_reels_play_count")),
                      "reach": num(i.get("post_impressions_unique")),
                      "likes": num(p.get("likes")), "comments": num(p.get("comments")),
@@ -86,6 +90,17 @@ def meta_rows(meta, cases):
                      "avg_watch_s": (i["post_video_avg_time_watched"] / 1000) if num(i.get("post_video_avg_time_watched")) else None,
                      "watch_min": (i["post_video_view_time"] / 60000) if num(i.get("post_video_view_time")) else None,
                      "metrics_note": "chưa đọc được insights FB" if p.get("insights_error") else None})
+    for p in meta.get("facebook", {}).get("feed_posts", []):
+        i = p.get("insights") or {}
+        rows.append({"platform": "facebook", "case": by_fb.get(p["id"]) or match_text(p.get("caption"), cases),
+                     "post_id": p["id"], "published_at": iso_vn(p.get("created_time")), "url": p.get("url"),
+                     "views": num(i.get("post_media_view") if i.get("post_media_view") is not None else i.get("post_impressions")),
+                     "reach": num(i.get("post_total_media_view_unique") if i.get("post_total_media_view_unique") is not None
+                                  else i.get("post_impressions_unique")),
+                     "likes": num(p.get("likes")), "comments": num(p.get("comments")),
+                     "shares": num(p.get("shares")), "saves": None, "ret3": None,
+                     "avg_watch_s": None, "watch_min": None,
+                     "metrics_note": "chưa đọc được insights bài thường FB" if p.get("insights_error") else None})
     for p in meta.get("instagram", {}).get("posts", []):
         i = p.get("insights") or {}
         rows.append({"platform": "instagram", "case": by_ig.get(p["id"]) or match_text(p.get("caption"), cases),
@@ -212,6 +227,8 @@ def main():
     for k, v in (("facebook", fb), ("instagram", ig)):
         if v.get("error"):
             alerts.append(f"Lỗi đọc {k}: {v['error']}")
+    if fb.get("feed_error"):
+        alerts.append(f"Lỗi đọc bài thường facebook (carousel): {fb['feed_error']}")
     if meta.get("collected_at", "")[:10] != date:
         alerts.append(f"Số FB/IG là của lần chụp {meta.get('collected_at', 'chưa có')}, không phải hôm nay")
     ig_user = (ig.get("account") or {}).get("username")
