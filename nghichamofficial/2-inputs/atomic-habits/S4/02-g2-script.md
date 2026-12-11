@@ -1,6 +1,6 @@
 # S4 · G2 Script · Short (A17) · v5
 
-**Trạng thái G2: Awaiting Owner Review (11/12/2026), bản v5.**
+**Trạng thái G2: Owner Approved (chủ dự án, 11/12/2026, "duyệt G2"), bản v5. Bảng đã khóa; sửa nội dung làm đổi ý nghĩa hoặc hình thì duyệt lại phần bị ảnh hưởng.**
 
 v5 (11/12/2026, chủ dự án tự viết lại lời đọc khung 3, 4, 5, 6, 8; bỏ hẳn khung "66 không phải hạn chung"; còn 7 khung). Lời đọc trong bảng giữ chữ số như chủ dự án viết (phụ đề hiển thị); `02-g2-voice-script.txt` viết số thành chữ để giọng đọc không đọc sai. Claude chỉ sửa chính tả (bác sĩ, phẫu thuật, "một người").
 
