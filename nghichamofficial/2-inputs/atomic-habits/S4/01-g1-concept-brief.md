@@ -1,6 +1,6 @@
-Trạng thái G1: Awaiting Owner Review (11/12/2026), bản v2
+Trạng thái G1: Awaiting Owner Review (11/12/2026), bản v2.1 (làm rõ 21, 66 và 39 người; bỏ 12 tuần khỏi lời thoại)
 
-v2 (11/12/2026, theo góp ý ChatGPT): đổi "ai cũng nghe" thành "có thể bạn từng nghe"; đổi câu khép thành "không có nghĩa là bạn làm sai"; rút đoạn nghiên cứu còn hai con số (21 và 66); bỏ gán ý "đánh dấu mỗi lần làm" cho Clear vì sổ chưa có dòng ch.11. Hook đề xuất A giữ nguyên.
+v2 (11/12/2026, theo góp ý ChatGPT): đổi "ai cũng nghe" thành "có thể bạn từng nghe"; đổi câu khép thành "không có nghĩa là bạn làm sai"; rút đoạn nghiên cứu còn hai con số chính (21 và 66), 39 người chỉ là cỡ nhóm; bỏ gán ý "đánh dấu mỗi lần làm" cho Clear vì sổ chưa có dòng ch.11. Hook đề xuất A giữ nguyên.
 
 # S4 · G1 Concept Brief · Short (A17) · v2
 
@@ -38,7 +38,7 @@ Nhịp theo playbook mục 3.3 (0–3 giây hook, 3–8 nguồn gốc, 8–24 ng
 1. **Hook (0–3 s):** 21 ngày tạo thói quen? Chưa chắc.
 2. **Câu phổ biến (3–8 s):** có thể bạn từng nghe: "21 ngày là có thói quen mới". Đếm đến ngày 21 mà vẫn phải gồng thì dễ nghĩ mình làm sai.
 3. **Nguồn gốc con số:** James Clear chỉ ra con số này thường được truy về Maltz, một cách nói được trích lại nhiều lần, không phải kết quả đo (cần đối chiếu ở G2, xem bảng claim).
-4. **Nghiên cứu thật (8–24 s), ngắn:** chỉ giữ hai con số, 21 và 66, mỗi lúc một số. Lally và cộng sự (2010) theo dõi một nhóm nhỏ người tự chọn một hành vi đơn giản mỗi ngày trong 12 tuần. Ở nhóm 39 người khớp mô hình tốt, **trung vị** là 66 ngày để đạt mức gần như tự động. Nói rõ 66 là trung vị của nhóm đó, không phải hạn mới cho mọi người. Không nêu 12 tuần, 96 hay 82 người, các loại hành vi hay khoảng 18–254 trong video (chỉ để ở caption nếu cần).
+4. **Nghiên cứu thật (8–24 s), ngắn:** hai con số chính là 21 và 66, mỗi lúc một số; "39 người" chỉ nêu như cỡ nhóm để giới hạn kết quả, không phải con số thứ ba để nhấn. Lally và cộng sự (2010) theo dõi một nhóm nhỏ người tự chọn một hành vi đơn giản mỗi ngày. Ở nhóm 39 người khớp mô hình tốt, **trung vị** là 66 ngày để đạt mức gần như tự động. Nói rõ 66 là trung vị của nhóm đó, không phải hạn mới cho mọi người. Lời thoại không nêu 12 tuần, 96 hay 82 người, các loại hành vi hay khoảng 18–254; những chi tiết này chỉ là ghi chú nguồn hoặc caption nếu cần.
 5. **Lật (khoảnh khắc chấm vàng duy nhất):** mỗi người một khác, và nhiều người mất lâu hơn 21 ngày rất nhiều. Vậy mốc "21 ngày" không phải thước đo mình đạt hay chưa.
 6. **Giới hạn nói thẳng:** đây là một nghiên cứu nhỏ, hành vi đơn giản do người tham gia tự chọn; không có nghĩa mọi thói quen cần 66 ngày, và không áp cho thói quen phức tạp như tập gym hay học ngoại ngữ.
 7. **Việc làm ngay (24–36 s):** thay vì đếm đến 21, chọn một việc nhỏ và đánh dấu mỗi lần làm, không đặt ngày "xong". Đây là gợi ý của Nghĩ Chậm, không phải kết luận của nghiên cứu hay lời của Clear.
