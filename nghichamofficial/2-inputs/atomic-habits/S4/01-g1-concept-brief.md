@@ -1,4 +1,4 @@
-Trạng thái G1: Awaiting Owner Review (11/12/2026), bản v2.1 (làm rõ 21, 66 và 39 người; bỏ 12 tuần khỏi lời thoại)
+Trạng thái G1: Owner Approved (chủ dự án, 11/12/2026, "duyệt G1"), bản v2.1 (làm rõ 21, 66 và 39 người; bỏ 12 tuần khỏi lời thoại)
 
 v2 (11/12/2026, theo góp ý ChatGPT): đổi "ai cũng nghe" thành "có thể bạn từng nghe"; đổi câu khép thành "không có nghĩa là bạn làm sai"; rút đoạn nghiên cứu còn hai con số chính (21 và 66), 39 người chỉ là cỡ nhóm; bỏ gán ý "đánh dấu mỗi lần làm" cho Clear vì sổ chưa có dòng ch.11. Hook đề xuất A giữ nguyên.
 
@@ -88,3 +88,7 @@ Dòng giới hạn cho caption: "Một nghiên cứu nhỏ, hành vi đơn giả
 5. Có nêu con số 66 (trung vị, nhóm 39 người) trong video, hay chỉ nói "nhiều người mất lâu hơn 21 ngày rất nhiều" mà không nêu số. Đề xuất: nêu, vì sổ cho phép và con số làm myth check có sức nặng.
 6. Theo mẻ 09/12/2026 mỗi angle làm cả carousel và short: có làm carousel đi cặp với A17 không (chưa làm gì ở G1 này).
 7. Lịch: kéo S4 lên slot short 13/12 21:30 (thay vì Day 19), hay giữ chỗ khác. Quyết ở G5.
+
+## Đã duyệt (11/12/2026)
+
+Chủ dự án nói "duyệt G1" (15:55): hiểu là duyệt theo đề xuất: mục 1 hook A ("21 NGÀY TẠO THÓI QUEN? CHƯA CHẮC."), mục 2 short, mục 3 ví dụ, mục 4 việc làm ngay, mục 5 nêu con số 66 (trung vị, nhóm 39 người). Mục 6 (carousel đi cặp với A17) và mục 7 (lịch 13/12 21:30 hay chỗ khác) chưa được trả lời, chưa làm gì; lịch quyết ở G5.
