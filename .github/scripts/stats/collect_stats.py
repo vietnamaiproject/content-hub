@@ -74,6 +74,20 @@ def facebook(tok):
 FEED_METRICS = ("post_media_view", "post_total_media_view_unique", "post_impressions", "post_impressions_unique", "post_clicks")
 
 
+def feed_ids_from_status():
+    """Id bài thường (dạng PAGEID_POSTID) mà publish_meta.py ghi trong 3-contents/<tập>/status.json."""
+    import glob
+    ids = []
+    for f in glob.glob(os.path.join(STATS, "..", "*", "status.json")):
+        try:
+            i = (json.load(open(f, encoding="utf-8")).get("facebook") or {}).get("id") or ""
+        except Exception:
+            continue
+        if "_" in i:
+            ids.append(i)
+    return ids
+
+
 def facebook_feed(tok, reel_ids):
     """Bài thường trên trang (carousel = bài nhiều ảnh), không nằm trong danh sách reels. Mỗi metric gọi riêng,
     metric nào Meta không còn hỗ trợ thì bỏ qua, không làm hỏng cả bài."""
@@ -81,7 +95,14 @@ def facebook_feed(tok, reel_ids):
                 fields="id,created_time,message,permalink_url,attachments{media_type},shares,"
                        "likes.summary(true).limit(0),comments.summary(true).limit(0)", limit=50)
     if "_error" in posts:
-        return [], posts["_error"]
+        # /published_posts đòi quyền Page Public Content Access: thử đọc từng bài theo id trong status.json
+        items = [get(i, tok, fields="id,created_time,message,permalink_url,attachments{media_type},shares,"
+                                    "likes.summary(true).limit(0),comments.summary(true).limit(0)")
+                 for i in feed_ids_from_status()]
+        items = [v for v in items if "_error" not in v]
+        if not items:
+            return [], posts["_error"]
+        posts = {"data": items}
     out = []
     for v in posts.get("data", []):
         if v["id"] in reel_ids:
