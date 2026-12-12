@@ -1,7 +1,7 @@
 {
  "date": "2026-12-12",
- "collected_at": "2026-12-12T00:21+07:00",
- "meta_collected_at": "2026-12-12T00:20:56+07:00",
+ "collected_at": "2026-12-12T07:12+07:00",
+ "meta_collected_at": "2026-12-12T07:12:26+07:00",
  "channels": {
   "facebook": {
    "followers": 2,
@@ -12,7 +12,7 @@
    "url": "https://www.instagram.com/nghichamofficial/"
   },
   "youtube": {
-   "followers": null,
+   "followers": 2,
    "url": "https://www.youtube.com/channel/UCxIhWAG5qyda1Kr8OzqBBsQ/shorts"
   },
   "tiktok": {
@@ -153,7 +153,7 @@
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2026-12-12T00:21+07:00",
+   "metrics_at": "2026-12-12T07:12+07:00",
    "metrics_note": "số trực tiếp từ YouTube"
   },
   {
@@ -206,7 +206,7 @@
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2026-12-12T00:21+07:00",
+   "metrics_at": "2026-12-12T07:12+07:00",
    "metrics_note": "số trực tiếp từ YouTube"
   },
   {
@@ -276,7 +276,7 @@
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2026-12-12T00:21+07:00",
+   "metrics_at": "2026-12-12T07:12+07:00",
    "metrics_note": "số trực tiếp từ YouTube"
   },
   {
@@ -320,7 +320,7 @@
    "post_id": "6b177270633bd0885ba6436c",
    "published_at": "2026-12-10T11:30+07:00",
    "url": "https://www.youtube.com/shorts/r_9rmgZ9ZvY",
-   "views": 23,
+   "views": 24,
    "reach": null,
    "likes": 0,
    "comments": 0,
@@ -329,7 +329,7 @@
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2026-12-12T00:21+07:00",
+   "metrics_at": "2026-12-12T07:12+07:00",
    "metrics_note": "số trực tiếp từ YouTube"
   },
   {
@@ -399,7 +399,7 @@
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2026-12-12T00:21+07:00",
+   "metrics_at": "2026-12-12T07:12+07:00",
    "metrics_note": "số trực tiếp từ YouTube"
   },
   {
@@ -408,15 +408,15 @@
    "post_id": "993997420080074",
    "published_at": "2026-12-11T21:30+07:00",
    "url": "https://www.facebook.com/reel/993997420080074/",
-   "views": 250,
+   "views": 253,
    "reach": null,
    "likes": 1,
    "comments": 0,
    "shares": 0,
    "saves": null,
    "ret3": 1,
-   "avg_watch_s": 2.917,
-   "watch_min": 11.329433333333334,
+   "avg_watch_s": 2.9,
+   "watch_min": 11.407983333333334,
    "metrics_note": null
   },
   {
@@ -425,15 +425,15 @@
    "post_id": "18138142177775716",
    "published_at": "2026-12-11T22:40+07:00",
    "url": "https://www.instagram.com/reel/Dg0EjnHz5mR/",
-   "views": 9,
-   "reach": 6,
+   "views": 11,
+   "reach": 8,
    "likes": 0,
    "comments": 0,
    "shares": 0,
    "saves": 0,
    "ret3": null,
-   "avg_watch_s": 1.258,
-   "watch_min": 0.14686666666666667,
+   "avg_watch_s": 1.415,
+   "watch_min": 0.28303333333333336,
    "metrics_note": null
   },
   {
@@ -460,16 +460,16 @@
    "post_id": "6b17bf689f970713727d1d46",
    "published_at": "2026-12-11T21:31+07:00",
    "url": "https://www.youtube.com/shorts/Akg8TyN0pbk",
-   "views": 95,
+   "views": 152,
    "reach": null,
-   "likes": 1,
+   "likes": 3,
    "comments": 0,
    "shares": null,
    "saves": null,
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2026-12-12T00:21+07:00",
+   "metrics_at": "2026-12-12T07:12+07:00",
    "metrics_note": "số trực tiếp từ YouTube"
   },
   {
@@ -513,7 +513,7 @@
    "post_id": "6b1906353b428e50b404f7f4",
    "published_at": "2026-12-11T11:30+07:00",
    "url": "https://www.youtube.com/shorts/_wyv6H_G4Yo",
-   "views": 7,
+   "views": 6,
    "reach": null,
    "likes": 0,
    "comments": 0,
@@ -522,7 +522,7 @@
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2026-12-12T00:21+07:00",
+   "metrics_at": "2026-12-12T07:12+07:00",
    "metrics_note": "số trực tiếp từ YouTube"
   }
  ],
