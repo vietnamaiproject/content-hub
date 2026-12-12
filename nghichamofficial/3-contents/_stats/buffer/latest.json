@@ -54,16 +54,16 @@
   {
    "node": {
     "id": "6b1963dae73876e5f12c62eb",
-    "status": "scheduled",
+    "status": "sent",
     "channelService": "tiktok",
-    "sentAt": null,
+    "sentAt": "2026-12-12T14:33:04.487Z",
     "dueAt": "2026-12-12T14:30:00.000Z",
     "text": "1% MỖI NGÀY: ĐÚNG LÝ THUYẾT, SAI THỰC TẾ\n\nPhép tính 1% mỗi ngày của James Clear đúng về toán. Nhưng đời không chạy thẳng: có tuần bạn tiến nhanh, có tuần chỉ đứng yên. Không tiến đều không có nghĩa là bạn làm sai.\n\nĐây là cách nhìn của Nghĩ Chậm, không phải kết luận của sách.\n\nHôm nay bạn sẽ chọn việc nhỏ nào? Viết vào bình luận nhé, Nghĩ Chậm đọc hết!\n\nNguồn: James Clear, Atomic Habits.\n\n#nghicham #phattrienbanthan #thoiquen #atomichabits #tientunho",
-    "externalLink": null,
+    "externalLink": "https://tiktok.com/@nghichamofficial/video/7718425112768302356",
     "metricsUpdatedAt": "2026-12-09T14:21:14.090Z",
     "assets": [
      {
-      "source": "https://raw.githubusercontent.com/vietnamaiproject/content-hub/main/nghichamofficial/3-contents/2026-12-12-s6-1-phan-tram/short_9x16.mp4"
+      "source": "https://buffer-updates-media-backfill-bucket.s3.amazonaws.com/6b166aa54955a120a0963dd6/6b1682b45ead0a865d4267eb/6b1963dae73876e5f12c62eb_video.mp4"
      }
     ],
     "metrics": [
@@ -105,13 +105,13 @@
   {
    "node": {
     "id": "6b1963d93d4cbb6b7bdca296",
-    "status": "scheduled",
+    "status": "sent",
     "channelService": "youtube",
-    "sentAt": null,
+    "sentAt": "2026-12-12T14:31:18.389Z",
     "dueAt": "2026-12-12T14:30:00.000Z",
     "text": "1% MỖI NGÀY: ĐÚNG LÝ THUYẾT, SAI THỰC TẾ\n\nPhép tính 1% mỗi ngày của James Clear đúng về toán. Nhưng đời không chạy thẳng: có tuần bạn tiến nhanh, có tuần chỉ đứng yên. Không tiến đều không có nghĩa là bạn làm sai.\n\nĐây là cách nhìn của Nghĩ Chậm, không phải kết luận của sách.\n\nHôm nay bạn sẽ chọn việc nhỏ nào? Viết vào bình luận nhé, Nghĩ Chậm đọc hết!\n\nNguồn: James Clear, Atomic Habits.\n\n#nghicham #phattrienbanthan #thoiquen #atomichabits #tientunho #shorts",
-    "externalLink": null,
-    "metricsUpdatedAt": "2026-12-09T14:21:13.583Z",
+    "externalLink": "https://www.youtube.com/shorts/7ahxdQtWRM0",
+    "metricsUpdatedAt": "2026-12-12T14:32:42.608Z",
     "assets": [
      {
       "source": "https://raw.githubusercontent.com/vietnamaiproject/content-hub/main/nghichamofficial/3-contents/2026-12-12-s6-1-phan-tram/short_9x16.mp4"

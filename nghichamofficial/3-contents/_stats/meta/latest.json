@@ -1,5 +1,5 @@
 {
- "collected_at": "2026-12-12T21:24:11+07:00",
+ "collected_at": "2026-12-13T00:01:08+07:00",
  "token_scopes": [
   "read_insights",
   "pages_show_list",
@@ -82,6 +82,27 @@
     },
     "insights_error": null,
     "likes": 2,
+    "comments": 0
+   },
+   {
+    "id": "4645144189135140",
+    "created_time": "2026-12-09T11:28:08+0000",
+    "caption": "1% MỖI NGÀY: ĐÚNG LÝ THUYẾT, SAI THỰC TẾ\n\nPhép tính 1% mỗi ngày của James Clear đúng về toán. Nhưng đời không chạy thẳng: có tuần bạn tiến nhanh, có tuần chỉ đứng yên. Không tiến đều không có nghĩa là",
+    "url": "https://www.facebook.com/reel/4645144189135140/",
+    "length_s": 46.944,
+    "insights": {
+     "post_video_likes_by_reaction_type": {},
+     "post_video_avg_time_watched": 1874,
+     "post_video_social_actions": {},
+     "post_video_view_time": 1874,
+     "blue_reels_play_count": 1,
+     "fb_reels_total_plays": 1,
+     "fb_reels_replay_count": 0,
+     "post_video_retention_graph": {},
+     "post_video_followers": 0
+    },
+    "insights_error": null,
+    "likes": 0,
     "comments": 0
    },
    {
@@ -350,10 +371,29 @@
   "account": {
    "id": "17841411439927116",
    "followers_count": 1,
-   "media_count": 8,
+   "media_count": 9,
    "username": "nghichamofficial"
   },
   "posts": [
+   {
+    "id": "18226744963346805",
+    "created_time": "2026-12-12T15:01:26+0000",
+    "type": "REELS",
+    "caption": "1% MỖI NGÀY: ĐÚNG LÝ THUYẾT, SAI THỰC TẾ\n\nPhép tính 1% mỗi ngày của James Clear đúng về toán. Nhưng đời không chạy thẳng: có tuần bạn tiến nhanh, có tuần chỉ đứng yên. Không tiến đều không có nghĩa là",
+    "url": "https://www.instagram.com/reel/Dg2k5lapMVO/",
+    "likes": 0,
+    "comments": 0,
+    "insights": {
+     "views": 17,
+     "reach": 13,
+     "saved": 0,
+     "shares": 0,
+     "total_interactions": 0,
+     "ig_reels_avg_watch_time": 4567,
+     "ig_reels_video_view_total_time": 63941
+    },
+    "insights_error": null
+   },
    {
     "id": "18120499478519962",
     "created_time": "2026-12-12T04:48:38+0000",
@@ -382,13 +422,13 @@
     "likes": 0,
     "comments": 0,
     "insights": {
-     "views": 11,
-     "reach": 8,
+     "views": 108,
+     "reach": 103,
      "saved": 0,
      "shares": 0,
      "total_interactions": 0,
-     "ig_reels_avg_watch_time": 1415,
-     "ig_reels_video_view_total_time": 16982
+     "ig_reels_avg_watch_time": 898,
+     "ig_reels_video_view_total_time": 96151
     },
     "insights_error": null
    },
