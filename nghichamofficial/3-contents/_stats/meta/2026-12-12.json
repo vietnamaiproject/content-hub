@@ -1,5 +1,5 @@
 {
- "collected_at": "2026-12-12T09:50:04+07:00",
+ "collected_at": "2026-12-12T13:25:10+07:00",
  "token_scopes": [
   "read_insights",
   "pages_show_list",
@@ -20,6 +20,71 @@
   },
   "posts": [
    {
+    "id": "1218985767748262",
+    "created_time": "2026-12-11T08:58:33+0000",
+    "caption": "BƯỚC CHẮN LÀ THỨ KHIẾN VIỆC NHỎ CŨNG HOÃN\n\nBạn cần nộp một bộ hồ sơ online? Điền chỉ mất khoảng 20 phút, nhưng nhiều khi bắt đầu lại mất lâu hơn, vì phải tìm giấy tờ, đăng nhập, dọn bàn.\n\nHôm nay, thử",
+    "url": "https://www.facebook.com/reel/1218985767748262/",
+    "length_s": 53.544,
+    "insights": {
+     "post_video_likes_by_reaction_type": {
+      "REACTION_LIKE": 2
+     },
+     "post_video_avg_time_watched": 2819,
+     "post_video_social_actions": {},
+     "post_video_view_time": 211479,
+     "blue_reels_play_count": 105,
+     "fb_reels_total_plays": 109,
+     "fb_reels_replay_count": 4,
+     "post_video_retention_graph": {
+      "0": 1,
+      "1": 1,
+      "2": 1,
+      "3": 0.6087,
+      "4": 0.3913,
+      "5": 0.2609,
+      "6": 0.1739,
+      "7": 0.1739,
+      "8": 0.1739,
+      "9": 0.1739,
+      "10": 0.1304,
+      "11": 0.1304,
+      "12": 0.1304,
+      "13": 0.087,
+      "14": 0,
+      "15": 0,
+      "16": 0,
+      "17": 0,
+      "18": 0,
+      "19": 0,
+      "20": 0,
+      "21": 0,
+      "22": 0,
+      "23": 0,
+      "24": 0,
+      "25": 0,
+      "26": 0,
+      "27": 0,
+      "28": 0,
+      "29": 0,
+      "30": 0,
+      "31": 0,
+      "32": 0,
+      "33": 0,
+      "34": 0,
+      "35": 0,
+      "36": 0,
+      "37": 0,
+      "38": 0,
+      "39": 0,
+      "40": 0
+     },
+     "post_video_followers": 0
+    },
+    "insights_error": null,
+    "likes": 2,
+    "comments": 0
+   },
+   {
     "id": "1864108411295301",
     "created_time": "2026-12-09T03:25:39+0000",
     "caption": "TAY TỰ CẦM ĐIỆN THOẠI, VÌ SAO\n\nNhiều khi, tay đã cầm máy trước khi bạn kịp nghĩ. Một cách nhìn: tín hiệu, khao khát, phản hồi, phần thưởng. Lần tới, thử dừng một nhịp và hỏi: mình đang tìm gì?\n\nKhông ",
@@ -27,11 +92,11 @@
     "length_s": 56.088,
     "insights": {
      "post_video_likes_by_reaction_type": {},
-     "post_video_avg_time_watched": 3433,
+     "post_video_avg_time_watched": 3418,
      "post_video_social_actions": {},
-     "post_video_view_time": 659175,
-     "blue_reels_play_count": 192,
-     "fb_reels_total_plays": 207,
+     "post_video_view_time": 659690,
+     "blue_reels_play_count": 193,
+     "fb_reels_total_plays": 208,
      "fb_reels_replay_count": 15,
      "post_video_retention_graph": {
       "0": 1,
@@ -92,12 +157,12 @@
      "post_video_likes_by_reaction_type": {
       "REACTION_LIKE": 1
      },
-     "post_video_avg_time_watched": 2881,
+     "post_video_avg_time_watched": 2869,
      "post_video_social_actions": {},
-     "post_video_view_time": 688597,
-     "blue_reels_play_count": 239,
-     "fb_reels_total_plays": 256,
-     "fb_reels_replay_count": 17,
+     "post_video_view_time": 691504,
+     "blue_reels_play_count": 241,
+     "fb_reels_total_plays": 259,
+     "fb_reels_replay_count": 18,
      "post_video_retention_graph": {
       "0": 1,
       "1": 1,
@@ -285,10 +350,29 @@
   "account": {
    "id": "17841411439927116",
    "followers_count": 1,
-   "media_count": 7,
+   "media_count": 8,
    "username": "nghichamofficial"
   },
   "posts": [
+   {
+    "id": "18120499478519962",
+    "created_time": "2026-12-12T04:48:38+0000",
+    "type": "REELS",
+    "caption": "BƯỚC CHẮN LÀ THỨ KHIẾN VIỆC NHỎ CŨNG HOÃN\n\nBạn cần nộp một bộ hồ sơ online? Điền chỉ mất khoảng 20 phút, nhưng nhiều khi bắt đầu lại mất lâu hơn, vì phải tìm giấy tờ, đăng nhập, dọn bàn.\n\nHôm nay, thử",
+    "url": "https://www.instagram.com/reel/Dg1exZltT2u/",
+    "likes": 0,
+    "comments": 0,
+    "insights": {
+     "views": 10,
+     "reach": 7,
+     "saved": 1,
+     "shares": 0,
+     "total_interactions": 1,
+     "ig_reels_avg_watch_time": 5727,
+     "ig_reels_video_view_total_time": 40093
+    },
+    "insights_error": null
+   },
    {
     "id": "18138142177775716",
     "created_time": "2026-12-11T15:40:09+0000",

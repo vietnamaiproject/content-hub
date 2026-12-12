@@ -2,58 +2,23 @@
  "edges": [
   {
    "node": {
-    "id": "6b1bb51fe7ce130975e3738a",
-    "status": "scheduled",
-    "channelService": "youtube",
-    "sentAt": null,
-    "dueAt": "2026-12-12T03:30:00.000Z",
-    "text": "BƯỚC CHẮN LÀ THỨ KHIẾN VIỆC NHỎ CŨNG HOÃN\n\nBạn cần nộp một bộ hồ sơ online? Điền chỉ mất khoảng 20 phút, nhưng nhiều khi bắt đầu lại mất lâu hơn, vì phải tìm giấy tờ, đăng nhập, dọn bàn.\n\nHôm nay, thử chọn một bước để bỏ hoặc làm sẵn. Bước nào đang chắn bạn nhất? Viết vào bình luận nhé.\n\nCon số chỉ để hình dung; việc hoãn còn nhiều nguyên nhân khác.\nÝ tưởng từ Atomic Habits của James Clear (ch.12, Luật ít nỗ lực nhất).\n\n#nghicham #phattrienbanthan #thoiquen #shorts",
-    "externalLink": null,
-    "metricsUpdatedAt": "2026-12-11T08:32:31.102Z",
-    "assets": [
-     {
-      "source": "https://raw.githubusercontent.com/vietnamaiproject/content-hub/main/nghichamofficial/3-contents/2026-12-12-s7-luat-it-no-luc/short_9x16.mp4"
-     }
-    ],
-    "metrics": [
-     {
-      "type": "reactions",
-      "value": 0
-     },
-     {
-      "type": "comments",
-      "value": 0
-     },
-     {
-      "type": "engagementRate",
-      "value": 0
-     },
-     {
-      "type": "views",
-      "value": 0
-     }
-    ]
-   }
-  },
-  {
-   "node": {
     "id": "6b1bb51f2157cbf4de6eeb1e",
-    "status": "scheduled",
+    "status": "sent",
     "channelService": "tiktok",
-    "sentAt": null,
+    "sentAt": "2026-12-12T03:31:53.682Z",
     "dueAt": "2026-12-12T03:30:00.000Z",
     "text": "BƯỚC CHẮN LÀ THỨ KHIẾN VIỆC NHỎ CŨNG HOÃN\n\nBạn cần nộp một bộ hồ sơ online? Điền chỉ mất khoảng 20 phút, nhưng nhiều khi bắt đầu lại mất lâu hơn, vì phải tìm giấy tờ, đăng nhập, dọn bàn.\n\nHôm nay, thử chọn một bước để bỏ hoặc làm sẵn. Bước nào đang chắn bạn nhất? Viết vào bình luận nhé.\n\nCon số chỉ để hình dung; việc hoãn còn nhiều nguyên nhân khác.\nÝ tưởng từ Atomic Habits của James Clear (ch.12, Luật ít nỗ lực nhất).\n\n#nghicham #phattrienbanthan #thoiquen",
-    "externalLink": null,
-    "metricsUpdatedAt": "2026-12-11T08:32:31.664Z",
+    "externalLink": "https://tiktok.com/@nghichamofficial/video/7718254785102892309",
+    "metricsUpdatedAt": "2026-12-12T05:01:40.911Z",
     "assets": [
      {
-      "source": "https://raw.githubusercontent.com/vietnamaiproject/content-hub/main/nghichamofficial/3-contents/2026-12-12-s7-luat-it-no-luc/short_9x16.mp4"
+      "source": "https://buffer-updates-media-backfill-bucket.s3.amazonaws.com/6b166aa54955a120a0963dd6/6b1682b45ead0a865d4267eb/6b1bb51f2157cbf4de6eeb1e_video.mp4"
      }
     ],
     "metrics": [
      {
       "type": "reactions",
-      "value": 0
+      "value": 5
      },
      {
       "type": "comments",
@@ -61,11 +26,11 @@
      },
      {
       "type": "engagementRate",
-      "value": 0
+      "value": 9.09
      },
      {
       "type": "views",
-      "value": 0
+      "value": 55
      },
      {
       "type": "shares",
@@ -77,11 +42,11 @@
      },
      {
       "type": "totalTimeWatched",
-      "value": 0
+      "value": 3.87
      },
      {
       "type": "averageTimeWatched",
-      "value": 0
+      "value": 4.02
      }
     ]
    }
@@ -181,7 +146,7 @@
     "dueAt": "2026-12-11T04:30:00.000Z",
     "text": "\"Tuần sau mình sẽ tập\" nghe thì ổn, nhưng nó chưa nói rõ khi nào, ở đâu. Đôi khi, chỉ cần viết lại kế hoạch cụ thể hơn một chút.\nBạn lướt xem công thức một câu nhé 👉\n\nLưu bài lại để điền kế hoạch tuần này. Còn bạn, tuần này bạn định làm gì, lúc nào, ở đâu? Kể Nghĩ Chậm nghe ở bình luận nhé.\n#nghicham #phattrienbanthan #thoiquen #kehoach #atomichabits #giaiquyettrihoan",
     "externalLink": "https://tiktok.com/@nghichamofficial/video/7717899159914712328",
-    "metricsUpdatedAt": "2026-12-11T06:00:51.371Z",
+    "metricsUpdatedAt": "2026-12-12T05:01:40.911Z",
     "assets": [
      {
       "source": "https://buffer-updates-media-backfill-bucket.s3.amazonaws.com/6b166aa54955a120a0963dd6/6b1682b45ead0a865d4267eb/6b190636485da12a24033a4a_photo.jpg"
@@ -208,7 +173,7 @@
     "metrics": [
      {
       "type": "reactions",
-      "value": 4
+      "value": 6
      },
      {
       "type": "comments",
@@ -216,11 +181,11 @@
      },
      {
       "type": "engagementRate",
-      "value": 9.52
+      "value": 7.06
      },
      {
       "type": "views",
-      "value": 42
+      "value": 85
      },
      {
       "type": "shares",
@@ -232,11 +197,11 @@
      },
      {
       "type": "totalTimeWatched",
-      "value": 2.92
+      "value": 14.72
      },
      {
       "type": "averageTimeWatched",
-      "value": 3.14
+      "value": 7.62
      }
     ]
    }
@@ -285,7 +250,7 @@
     "dueAt": "2026-12-10T14:30:00.000Z",
     "text": "TAY TỰ CẦM ĐIỆN THOẠI, VÌ SAO Nhiều khi, tay đã cầm máy trước khi bạn kịp nghĩ. Một cách nhìn: tín hiệu, khao khát, phản hồi, phần thưởng. Lần tới, thử dừng một nhịp và hỏi: mình đang tìm gì? Không phải lần nào cầm máy cũng giống nhau; đây chỉ là một cách nhìn để bạn tự quan sát. Thời điểm bạn cầm máy nhiều nhất là lúc nào? Viết vào bình luận nhé, Nghĩ Chậm đọc hết! Nguồn: Charles Duhigg mô tả vòng lặp ba bước; James Clear trình bày thành bốn giai đoạn trong Atomic Habits. #nghicham #phattrienbanthan #thoiquen #atomichabits #dienthoai",
     "externalLink": "https://www.tiktok.com/@nghichamofficial/video/7717682970441600257?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
-    "metricsUpdatedAt": "2026-12-11T06:00:51.371Z",
+    "metricsUpdatedAt": "2026-12-12T05:01:40.911Z",
     "assets": [
      {
       "source": "https://buffer-updates-media-backfill-bucket.s3.amazonaws.com/6b166aa54955a120a0963dd6/6b1682b45ead0a865d4267eb/6b18c9129deff8d778e0738e_video.mp4"
@@ -302,11 +267,11 @@
      },
      {
       "type": "engagementRate",
-      "value": 3.75
+      "value": 3.7
      },
      {
       "type": "views",
-      "value": 80
+      "value": 81
      },
      {
       "type": "shares",
@@ -318,11 +283,11 @@
      },
      {
       "type": "totalTimeWatched",
-      "value": 6.07
+      "value": 6.2
      },
      {
       "type": "averageTimeWatched",
-      "value": 3.44
+      "value": 3.45
      }
     ]
    }
@@ -371,7 +336,7 @@
     "dueAt": "2026-12-11T14:30:00.000Z",
     "text": "BỎ CUỘC SAU 3 NGÀY? THỬ KẾ HOẠCH DỰ PHÒNG\n\nNhiều khi, lỗi không nằm ở ý chí. Mà vì kế hoạch chỉ viết cho ngày bạn hăng hái nhất.\n\nHãy viết thêm một phương án dự phòng cho ngày tệ nhất. Ví dụ: kế hoạch chính là chạy 5 km, ngày tệ thì đi bộ 10 phút.\n\nPhương án dự phòng cho ngày tệ của bạn là gì? Viết vào bình luận nhé, Nghĩ Chậm đọc hết!\n\n#nghicham #phattrienbanthan #thoiquen #kehoach #tuhoc",
     "externalLink": "https://tiktok.com/@nghichamofficial/video/7718054161392078132",
-    "metricsUpdatedAt": "2026-12-08T08:27:21.168Z",
+    "metricsUpdatedAt": "2026-12-12T05:01:40.911Z",
     "assets": [
      {
       "source": "https://buffer-updates-media-backfill-bucket.s3.amazonaws.com/6b166aa54955a120a0963dd6/6b1682b45ead0a865d4267eb/6b17bf69c8c88b0e2865f271_video.mp4"
@@ -380,7 +345,7 @@
     "metrics": [
      {
       "type": "reactions",
-      "value": 0
+      "value": 8
      },
      {
       "type": "comments",
@@ -388,15 +353,15 @@
      },
      {
       "type": "engagementRate",
-      "value": 0
+      "value": 13.04
      },
      {
       "type": "views",
-      "value": 0
+      "value": 92
      },
      {
       "type": "shares",
-      "value": 0
+      "value": 4
      },
      {
       "type": "reach",
@@ -404,11 +369,11 @@
      },
      {
       "type": "totalTimeWatched",
-      "value": 0
+      "value": 14.48
      },
      {
       "type": "averageTimeWatched",
-      "value": 0
+      "value": 7.3
      }
     ]
    }
@@ -492,7 +457,7 @@
     "dueAt": "2026-12-10T04:30:00.000Z",
     "text": "Muốn bớt cầm điện thoại trong phòng ngủ? Đôi khi, thay đổi vị trí vài món đồ đã là một khởi đầu tốt. Bạn lướt xem 6 gợi ý nhỏ để sắp xếp lại không gian nhé 👉 Lưu bài lại để tối nay thử một cái. Còn bạn, tối qua điện thoại của bạn nằm ở đâu? Kể Nghĩ Chậm nghe ở bình luận nhé. #nghicham #phattrienbanthan #thoiquen #thietkemoitruong #atomichabits #buoitoi",
     "externalLink": "https://www.tiktok.com/@nghichamofficial/video/7717528042708552978?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
-    "metricsUpdatedAt": "2026-12-11T06:00:51.371Z",
+    "metricsUpdatedAt": "2026-12-12T05:01:40.911Z",
     "assets": [
      {
       "source": "https://buffer-updates-media-backfill-bucket.s3.amazonaws.com/6b166aa54955a120a0963dd6/6b1682b45ead0a865d4267eb/6b17726fb0e92e6cb1b7707b_photo.jpg"
@@ -530,11 +495,11 @@
      },
      {
       "type": "engagementRate",
-      "value": 4.81
+      "value": 4.76
      },
      {
       "type": "views",
-      "value": 437
+      "value": 441
      },
      {
       "type": "shares",
@@ -546,11 +511,11 @@
      },
      {
       "type": "totalTimeWatched",
-      "value": 56.6
+      "value": 56.67
      },
      {
       "type": "averageTimeWatched",
-      "value": 5.84
+      "value": 5.8
      }
     ]
    }
@@ -599,7 +564,7 @@
     "dueAt": "2026-12-09T14:00:00.000Z",
     "text": "MUA 3 KHÓA HỌC, SAO VẪN CHƯA GIỎI Mua khóa học là bước chuẩn bị. Muốn giỏi lên, bạn vẫn phải thực hành. Thử ngay: dành 2 phút nói 3 câu tiếng Anh về ngày hôm nay của bạn. Xong rồi thì viết 3 câu đó vào bình luận nhé, Nghĩ Chậm đọc hết! #nghicham #phattrienbanthan #hoctienganh #tienganh #thoiquen #tuhoc",
     "externalLink": "https://www.tiktok.com/@nghichamofficial/video/7717304741113384244?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
-    "metricsUpdatedAt": "2026-12-11T06:00:51.371Z",
+    "metricsUpdatedAt": "2026-12-12T05:01:40.911Z",
     "assets": [
      {
       "source": "https://buffer-updates-media-backfill-bucket.s3.amazonaws.com/6b166aa54955a120a0963dd6/6b1682b45ead0a865d4267eb/6b17658d8f7a00e624e38462_video.mp4"
@@ -628,7 +593,7 @@
      },
      {
       "type": "reach",
-      "value": 0
+      "value": 101
      },
      {
       "type": "totalTimeWatched",
@@ -685,7 +650,7 @@
     "dueAt": "2026-12-09T04:30:00.000Z",
     "text": "Lỡ quên một ngày chưa phải là thất bại. Điều đáng lo là bỏ luôn những ngày sau đó. Lần tới lỡ nhịp, bạn lướt xem 4 cách sau nhé 👉 Lưu bài lại để dùng khi cần. Còn bạn, lần gần nhất bạn quên là thói quen gì? Kể Nghĩ Chậm nghe ở bình luận nhé. #nghicham #phattrienbanthan #thoiquen #xaydungthoiquen #atomichabits #kyluat",
     "externalLink": "https://www.tiktok.com/@nghichamofficial/video/7717156943118290184?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
-    "metricsUpdatedAt": "2026-12-11T06:00:51.371Z",
+    "metricsUpdatedAt": "2026-12-12T05:01:40.911Z",
     "assets": [
      {
       "source": "https://buffer-updates-media-backfill-bucket.s3.amazonaws.com/6b166aa54955a120a0963dd6/6b1682b45ead0a865d4267eb/6b1756638146f41ca3b325a4_photo.jpg"
@@ -720,11 +685,11 @@
      },
      {
       "type": "engagementRate",
-      "value": 5.47
+      "value": 5.46
      },
      {
       "type": "views",
-      "value": 402
+      "value": 403
      },
      {
       "type": "shares",
@@ -732,7 +697,7 @@
      },
      {
       "type": "reach",
-      "value": 0
+      "value": 400
      },
      {
       "type": "totalTimeWatched",
@@ -740,7 +705,7 @@
      },
      {
       "type": "averageTimeWatched",
-      "value": 8.89
+      "value": 8.88
      }
     ]
    }
@@ -754,7 +719,7 @@
     "dueAt": "2026-12-08T14:30:00.000Z",
     "text": "Bạn có thật sự lười, hay chỉ ngại việc quá nặng? Thử quy tắc 2 phút: chọn một việc, làm phần nhỏ nhất của nó trong 2 phút. • Muốn tập chạy: đi bộ vài bước • Muốn học điều mới: nghe một phần bài học • Muốn dọn nhà: lau một chiếc bàn Đây là một mẹo hình thành thói quen của James Clear, tác giả cuốn Atomic Habits. Bước 2 phút của bạn là gì? Kể mình nghe ở bình luận nhé. #nghicham #thoiquen #atomichabits #phattrienbanthan",
     "externalLink": "https://www.tiktok.com/@nghichamofficial/video/7716940703561010452?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
-    "metricsUpdatedAt": "2026-12-11T06:00:51.371Z",
+    "metricsUpdatedAt": "2026-12-12T05:01:40.911Z",
     "assets": [
      {
       "source": "https://buffer-updates-media-backfill-bucket.s3.amazonaws.com/6b166aa54955a120a0963dd6/6b1682b45ead0a865d4267eb/6b16df0ccde26374dda872e1_video.mp4"
@@ -771,11 +736,11 @@
      },
      {
       "type": "engagementRate",
-      "value": 4.32
+      "value": 4.25
      },
      {
       "type": "views",
-      "value": 463
+      "value": 471
      },
      {
       "type": "shares",
@@ -783,15 +748,15 @@
      },
      {
       "type": "reach",
-      "value": 446
+      "value": 460
      },
      {
       "type": "totalTimeWatched",
-      "value": 41.67
+      "value": 50.58
      },
      {
       "type": "averageTimeWatched",
-      "value": 4.09
+      "value": 4.93
      }
     ]
    }
