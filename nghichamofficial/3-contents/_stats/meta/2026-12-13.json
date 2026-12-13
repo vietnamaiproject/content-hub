@@ -1,5 +1,5 @@
 {
- "collected_at": "2026-12-13T09:42:58+07:00",
+ "collected_at": "2026-12-13T14:00:21+07:00",
  "token_scopes": [
   "read_insights",
   "pages_show_list",
@@ -384,13 +384,13 @@
     "likes": 0,
     "comments": 0,
     "insights": {
-     "views": 23,
-     "reach": 21,
+     "views": 24,
+     "reach": 23,
      "saved": 0,
      "shares": 0,
      "total_interactions": 0,
-     "ig_reels_avg_watch_time": 3305,
-     "ig_reels_video_view_total_time": 76026
+     "ig_reels_avg_watch_time": 3204,
+     "ig_reels_video_view_total_time": 76897
     },
     "insights_error": null
    },
@@ -403,13 +403,13 @@
     "likes": 0,
     "comments": 0,
     "insights": {
-     "views": 18,
-     "reach": 17,
+     "views": 19,
+     "reach": 18,
      "saved": 1,
      "shares": 0,
      "total_interactions": 1,
-     "ig_reels_avg_watch_time": 3230,
-     "ig_reels_video_view_total_time": 61379
+     "ig_reels_avg_watch_time": 3093,
+     "ig_reels_video_view_total_time": 61873
     },
     "insights_error": null
    },
