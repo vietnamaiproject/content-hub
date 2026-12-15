@@ -1,5 +1,5 @@
 {
- "collected_at": "2026-12-15T00:32:10+07:00",
+ "collected_at": "2026-12-15T07:22:00+07:00",
  "token_scopes": [
   "read_insights",
   "pages_show_list",
@@ -459,7 +459,7 @@
     "comments": 0,
     "insights": {
      "views": 2,
-     "reach": 2,
+     "reach": 3,
      "saved": 0,
      "shares": 0,
      "total_interactions": 0,
@@ -477,8 +477,8 @@
     "likes": 0,
     "comments": 0,
     "insights": {
-     "views": 0,
-     "reach": 0,
+     "views": 1,
+     "reach": 1,
      "saved": 0,
      "shares": 0,
      "total_interactions": 0
@@ -495,7 +495,7 @@
     "comments": 0,
     "insights": {
      "views": 36,
-     "reach": 28,
+     "reach": 29,
      "saved": 0,
      "shares": 0,
      "total_interactions": 1,
