@@ -1,7 +1,7 @@
 {
  "date": "2026-12-15",
- "collected_at": "2026-12-15T00:32+07:00",
- "meta_collected_at": "2026-12-15T00:32:10+07:00",
+ "collected_at": "2026-12-15T09:40+07:00",
+ "meta_collected_at": "2026-12-15T09:40:23+07:00",
  "channels": {
   "facebook": {
    "followers": 2,
@@ -135,7 +135,7 @@
    "ret3": null,
    "avg_watch_s": 4.89,
    "watch_min": 50.9,
-   "metrics_at": "2026-12-14T10:03+07:00",
+   "metrics_at": "2026-12-15T09:04+07:00",
    "metrics_note": null
   },
   {
@@ -153,7 +153,7 @@
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2026-12-15T00:32+07:00",
+   "metrics_at": "2026-12-15T09:40+07:00",
    "metrics_note": "số trực tiếp từ YouTube"
   },
   {
@@ -179,16 +179,16 @@
    "post_id": "6b1756638146f41ca3b325a4",
    "published_at": "2026-12-09T11:32+07:00",
    "url": "https://www.tiktok.com/@nghichamofficial/video/7717156943118290184?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
-   "views": 13944,
+   "views": 13951,
    "reach": 405,
-   "likes": 250,
+   "likes": 251,
    "comments": 2,
    "shares": 4,
    "saves": null,
    "ret3": null,
    "avg_watch_s": 2.29,
-   "watch_min": 392,
-   "metrics_at": "2026-12-14T10:03+07:00",
+   "watch_min": 392.25,
+   "metrics_at": "2026-12-15T09:04+07:00",
    "metrics_note": null
   },
   {
@@ -206,7 +206,7 @@
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2026-12-15T00:32+07:00",
+   "metrics_at": "2026-12-15T09:40+07:00",
    "metrics_note": "số trực tiếp từ YouTube"
   },
   {
@@ -233,7 +233,7 @@
    "published_at": "2026-12-10T18:34+07:00",
    "url": "https://www.instagram.com/reel/DgxDrzuBciQ/",
    "views": 36,
-   "reach": 28,
+   "reach": 29,
    "likes": 1,
    "comments": 0,
    "shares": 0,
@@ -258,7 +258,7 @@
    "ret3": null,
    "avg_watch_s": 3.03,
    "watch_min": 29.53,
-   "metrics_at": "2026-12-14T10:03+07:00",
+   "metrics_at": "2026-12-15T09:04+07:00",
    "metrics_note": null
   },
   {
@@ -276,7 +276,7 @@
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2026-12-15T00:32+07:00",
+   "metrics_at": "2026-12-15T09:40+07:00",
    "metrics_note": "số trực tiếp từ YouTube"
   },
   {
@@ -285,8 +285,8 @@
    "post_id": "18114328232182107",
    "published_at": "2026-12-10T20:02+07:00",
    "url": "https://www.instagram.com/p/DgxNt5jIIJu/",
-   "views": 0,
-   "reach": 0,
+   "views": 1,
+   "reach": 1,
    "likes": 0,
    "comments": 0,
    "shares": 0,
@@ -302,16 +302,16 @@
    "post_id": "6b17726fb0e92e6cb1b7707b",
    "published_at": "2026-12-10T11:32+07:00",
    "url": "https://www.tiktok.com/@nghichamofficial/video/7717528042708552978?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
-   "views": 445,
+   "views": 449,
    "reach": 443,
    "likes": 19,
    "comments": 0,
    "shares": 1,
    "saves": null,
    "ret3": null,
-   "avg_watch_s": 5.89,
-   "watch_min": 58.35,
-   "metrics_at": "2026-12-14T10:03+07:00",
+   "avg_watch_s": 5.85,
+   "watch_min": 58.45,
+   "metrics_at": "2026-12-15T09:04+07:00",
    "metrics_note": null
   },
   {
@@ -329,7 +329,7 @@
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2026-12-15T00:32+07:00",
+   "metrics_at": "2026-12-15T09:40+07:00",
    "metrics_note": "số trực tiếp từ YouTube"
   },
   {
@@ -356,7 +356,7 @@
    "published_at": "2026-12-10T21:31+07:00",
    "url": "https://www.instagram.com/reel/DgxX7XoiFQ-/",
    "views": 2,
-   "reach": 2,
+   "reach": 3,
    "likes": 0,
    "comments": 0,
    "shares": 0,
@@ -381,7 +381,7 @@
    "ret3": null,
    "avg_watch_s": 3.38,
    "watch_min": 6.25,
-   "metrics_at": "2026-12-14T10:03+07:00",
+   "metrics_at": "2026-12-15T09:04+07:00",
    "metrics_note": null
   },
   {
@@ -399,7 +399,7 @@
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2026-12-15T00:32+07:00",
+   "metrics_at": "2026-12-15T09:40+07:00",
    "metrics_note": "số trực tiếp từ YouTube"
   },
   {
@@ -441,9 +441,9 @@
    "case": "2026-12-11-s1-vi-sao-bo-cuoc",
    "post_id": "6b17bf69c8c88b0e2865f271",
    "published_at": "2026-12-11T21:33+07:00",
-   "url": "https://tiktok.com/@nghichamofficial/video/7718054161392078132",
+   "url": "https://www.tiktok.com/@nghichamofficial/video/7718054161392078132?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
    "views": 95,
-   "reach": 88,
+   "reach": 94,
    "likes": 8,
    "comments": 0,
    "shares": 4,
@@ -451,7 +451,7 @@
    "ret3": null,
    "avg_watch_s": 6.79,
    "watch_min": 14.82,
-   "metrics_at": "2026-12-14T10:03+07:00",
+   "metrics_at": "2026-12-15T09:04+07:00",
    "metrics_note": null
   },
   {
@@ -469,7 +469,7 @@
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2026-12-15T00:32+07:00",
+   "metrics_at": "2026-12-15T09:40+07:00",
    "metrics_note": "số trực tiếp từ YouTube"
   },
   {
@@ -494,7 +494,7 @@
    "case": "2026-12-11-tuan-sau-minh-se-tap",
    "post_id": "6b190636485da12a24033a4a",
    "published_at": "2026-12-11T11:32+07:00",
-   "url": "https://tiktok.com/@nghichamofficial/video/7717899159914712328",
+   "url": "https://www.tiktok.com/@nghichamofficial/video/7717899159914712328?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
    "views": 85,
    "reach": 85,
    "likes": 6,
@@ -504,7 +504,7 @@
    "ret3": null,
    "avg_watch_s": 7.33,
    "watch_min": 14.78,
-   "metrics_at": "2026-12-14T10:03+07:00",
+   "metrics_at": "2026-12-15T09:04+07:00",
    "metrics_note": null
   },
   {
@@ -522,7 +522,7 @@
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2026-12-15T00:32+07:00",
+   "metrics_at": "2026-12-15T09:40+07:00",
    "metrics_note": "số trực tiếp từ YouTube"
   },
   {
@@ -564,17 +564,17 @@
    "case": "2026-12-12-s6-1-phan-tram",
    "post_id": "6b1963dae73876e5f12c62eb",
    "published_at": "2026-12-12T21:33+07:00",
-   "url": "https://tiktok.com/@nghichamofficial/video/7718425112768302356",
-   "views": 104,
+   "url": "https://www.tiktok.com/@nghichamofficial/video/7718425112768302356?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
+   "views": 105,
    "reach": 101,
    "likes": 9,
    "comments": 0,
    "shares": 0,
    "saves": null,
    "ret3": null,
-   "avg_watch_s": 6.82,
-   "watch_min": 14.55,
-   "metrics_at": "2026-12-14T10:03+07:00",
+   "avg_watch_s": 6.73,
+   "watch_min": 14.57,
+   "metrics_at": "2026-12-15T09:04+07:00",
    "metrics_note": null
   },
   {
@@ -592,7 +592,7 @@
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2026-12-15T00:32+07:00",
+   "metrics_at": "2026-12-15T09:40+07:00",
    "metrics_note": "số trực tiếp từ YouTube"
   },
   {
@@ -634,17 +634,17 @@
    "case": "2026-12-12-s7-luat-it-no-luc",
    "post_id": "6b1bb51f2157cbf4de6eeb1e",
    "published_at": "2026-12-12T10:31+07:00",
-   "url": "https://tiktok.com/@nghichamofficial/video/7718254785102892309",
-   "views": 93,
+   "url": "https://www.tiktok.com/@nghichamofficial/video/7718254785102892309?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
+   "views": 94,
    "reach": 93,
    "likes": 10,
    "comments": 0,
    "shares": 0,
    "saves": null,
    "ret3": null,
-   "avg_watch_s": 4.3,
-   "watch_min": 9.67,
-   "metrics_at": "2026-12-14T10:03+07:00",
+   "avg_watch_s": 4.27,
+   "watch_min": 9.68,
+   "metrics_at": "2026-12-15T09:04+07:00",
    "metrics_note": null
   }
  ],
