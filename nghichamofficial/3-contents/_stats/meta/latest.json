@@ -1,5 +1,5 @@
 {
- "collected_at": "2026-12-17T08:48:03+07:00",
+ "collected_at": "2026-12-17T12:39:17+07:00",
  "token_scopes": [
   "read_insights",
   "pages_show_list",
@@ -370,7 +370,7 @@
  "instagram": {
   "account": {
    "id": "17841411439927116",
-   "followers_count": 1,
+   "followers_count": 2,
    "media_count": 9,
    "username": "nghichamofficial"
   },
@@ -513,8 +513,8 @@
     "likes": 0,
     "comments": 0,
     "insights": {
-     "views": 0,
-     "reach": 0,
+     "views": 4,
+     "reach": 1,
      "saved": 0,
      "shares": 0,
      "total_interactions": 0
