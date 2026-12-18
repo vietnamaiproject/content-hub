@@ -1,5 +1,5 @@
 {
- "collected_at": "2026-12-18T12:37:45+07:00",
+ "collected_at": "2026-12-18T15:45:03+07:00",
  "token_scopes": [
   "read_insights",
   "pages_show_list",
@@ -441,8 +441,8 @@
     "likes": 0,
     "comments": 0,
     "insights": {
-     "views": 1,
-     "reach": 1,
+     "views": 2,
+     "reach": 2,
      "saved": 0,
      "shares": 0,
      "total_interactions": 0
@@ -513,7 +513,7 @@
     "likes": 0,
     "comments": 0,
     "insights": {
-     "views": 4,
+     "views": 5,
      "reach": 1,
      "saved": 0,
      "shares": 0,
