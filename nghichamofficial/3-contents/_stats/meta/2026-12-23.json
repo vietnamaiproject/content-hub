@@ -1,5 +1,5 @@
 {
- "collected_at": "2026-12-23T12:44:15+07:00",
+ "collected_at": "2026-12-23T15:49:47+07:00",
  "token_scopes": [
   "read_insights",
   "pages_show_list",
@@ -29,12 +29,12 @@
      "post_video_likes_by_reaction_type": {
       "REACTION_LIKE": 2
      },
-     "post_video_avg_time_watched": 3119,
+     "post_video_avg_time_watched": 3126,
      "post_video_social_actions": {},
-     "post_video_view_time": 611511,
-     "blue_reels_play_count": 196,
-     "fb_reels_total_plays": 210,
-     "fb_reels_replay_count": 14,
+     "post_video_view_time": 615850,
+     "blue_reels_play_count": 197,
+     "fb_reels_total_plays": 212,
+     "fb_reels_replay_count": 15,
      "post_video_retention_graph": {
       "0": 1,
       "1": 1,
@@ -92,9 +92,9 @@
     "length_s": 46.944,
     "insights": {
      "post_video_likes_by_reaction_type": {},
-     "post_video_avg_time_watched": 4803,
+     "post_video_avg_time_watched": 3828,
      "post_video_social_actions": {},
-     "post_video_view_time": 14409,
+     "post_video_view_time": 15314,
      "blue_reels_play_count": 4,
      "fb_reels_total_plays": 4,
      "fb_reels_replay_count": 0,
