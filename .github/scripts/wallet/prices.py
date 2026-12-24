@@ -1,4 +1,4 @@
-"""Lấy giá bán ra vàng miếng SJC (sjc.com.vn) và bạc miếng 999 1 lượng (giabac.vn), ghi theo ngày vào docs/wallet/prices.json.
+"""Lấy giá bán ra vàng miếng SJC (banggia.phuquygroup.vn) và bạc miếng 999 1 lượng (giabac.vn), ghi theo ngày vào docs/wallet/prices.json.
 App wallet dùng giá của ngày gần nhất TRƯỚC hôm nay."""
 import datetime, html, json, re, sys, unicodedata, urllib.request
 
@@ -16,22 +16,30 @@ def iso(d, m, y):
     return '%04d-%02d-%02d' % (int(y), int(m), int(d))
 
 
+def text(url):
+    t = html.unescape(re.sub(r'<[^>]+>', ' ', re.sub(r'(?is)<(script|style).*?</\1>', ' ', get(url))))
+    return re.sub(r'\s+', ' ', unicodedata.normalize('NFC', t))
+
+
+def table(url, label):
+    """Trả về (ngày niêm yết, giá bán ra) của dòng bắt đầu bằng label: cột 1 mua vào, cột 2 bán ra."""
+    t = text(url)
+    m = re.search(label + r'\D{0,40}?([\d.,]{7,})\s+([\d.,]{7,})', t, re.I)
+    day = re.search(r'(\d{1,2})/(\d{1,2})/(20\d{2})', t)
+    if not m or not day:
+        raise ValueError('không đọc được bảng giá: ' + t[:400])
+    return iso(*day.groups()), int(re.sub(r'\D', '', m.group(2))), t
+
+
 def gold():
-    j = json.loads(get('https://sjc.com.vn/GoldPrice/Services/PriceService.ashx'))
-    row = next(x for x in j['data'] if x['TypeName'].startswith('Vàng SJC 1L') and 'Hồ Chí Minh' in x['BranchName'])
-    day = re.search(r'(\d{1,2})/(\d{1,2})/(\d{4})', j['latestDate'])
-    return iso(*day.groups()), round(float(row['SellValue']))
+    day, v, t = table('https://banggia.phuquygroup.vn/', 'Vàng miếng SJC')
+    if not re.search(r'BÁN LẺ \(Đơn vị: Đồng/Chỉ\)', t, re.I):
+        raise ValueError('đơn vị trên bảng giá đã đổi')
+    return day, v * 10  # đồng/chỉ -> đồng/lượng
 
 
 def silver():
-    t = html.unescape(re.sub(r'<[^>]+>', ' ', re.sub(r'(?is)<(script|style).*?</\1>', ' ', get('https://giabac.vn/'))))
-    t = re.sub(r'\s+', ' ', unicodedata.normalize('NFC', t))
-    m = re.search(r'BẠC MIẾNG PHÚ QUÝ 999\s*,?\s*1 LƯỢNG\D{0,40}?([\d.,]{7,})\s+([\d.,]{7,})', t, re.I)
-    if not m:
-        raise ValueError('không thấy dòng bạc miếng 1 lượng: ' + t[:600])
-    day = re.search(r'(\d{1,2})/(\d{1,2})/(20\d{2})', t)
-    date = iso(*day.groups()) if day else datetime.datetime.now(VN).date().isoformat()
-    return date, int(re.sub(r'\D', '', m.group(2)))
+    return table('https://giabac.vn/', r'BẠC MIẾNG PHÚ QUÝ 999\s*,?\s*1 LƯỢNG')[:2]
 
 
 def main():
