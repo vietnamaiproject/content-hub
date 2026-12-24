@@ -192,7 +192,7 @@ function trend(title,type,map,pick){
     var head=type==='asset'?'<div class="big">'+short(cur[D.dash.month-1],bn)+'</div><div class="s">'+unit+' · '+(f.c?'current value':'assets minus debt')+'</div>'
       :'<div class="two"><div><div class="s">this month · '+MON[D.dash.month-1]+'</div><div class="big">'+short(cur[D.dash.month-1],bn)+'</div></div><div><div class="s">'+y+' to date</div><div class="big">'+short(sum(cur),bn)+'</div></div></div><div class="s">'+unit+' · full '+(y-1)+': '+short(sum(prev),bn)+'</div>'+same(sum(cur),bn);
     body.innerHTML=head+(v.some(function(x){return x;})?chart(cur,prev,bn,pick):'<div class="s" style="margin-top:8px">no data yet</div>');
-    if(pick)body.querySelectorAll('.hit').forEach(function(r){r.onclick=function(){pick.m=+r.dataset.m;draw();pick.go();};});
+    if(pick)body.querySelectorAll('.hit').forEach(function(r){r.onclick=r.onmouseenter=function(){var m=+r.dataset.m;if(m===pick.m)return;pick.m=m;draw();pick.go();};});
   }
   function same(now,bn){
     var m=D.dash.samePeriod[type],p=0,span=MON[0]+' 1–'+MON[D.dash.month-1]+' '+D.dash.day;
@@ -202,8 +202,8 @@ function trend(title,type,map,pick){
     return '<div class="s" style="margin-top:2px"><b style="color:#F3F2EE">'+(c>0?'▲':c<0?'▼':'')+Math.abs(c)+'%</b> to date vs '+span+', '+(D.dash.year-1)+': '+short(p,bn)+'</div>';
   }
   sel[0].innerHTML=opts(uniqNames(tree.map(function(x){return x.category;})),'all categories',f.c);subs();draw();
-  sel[0].onchange=function(){f.c=this.value;f.s='';subs();draw();};
-  sel[1].onchange=function(){f.s=this.value;draw();};
+  sel[0].onchange=function(){f.c=this.value;f.s='';subs();draw();if(pick)pick.go();};
+  sel[1].onchange=function(){f.s=this.value;draw();if(pick)pick.go();};
   return card;
 }
 function dayCard(title,day){
@@ -217,9 +217,12 @@ function dayCard(title,day){
   return card;
 }
 function pieCard(m){
-  var d=D.dash,items=Object.keys(d.expense).map(function(k){var q=k.split('|');return{name:q[0]+(q[1]?' · '+q[1]:''),v:d.expense[k][12+m]};}).filter(function(x){return x.v>0;}).sort(function(a,b){return b.v-a.v;});
+  // theo đúng tháng đang chọn và bộ lọc của Monthly expense
+  var d=D.dash,f=F.expense,items=Object.keys(d.expense).map(function(k){var q=k.split('|');return{c:q[0],s:q[1],name:f.c?(q[1]||q[0]):q[0]+(q[1]?' · '+q[1]:''),v:d.expense[k][12+m]};})
+    .filter(function(x){return x.v>0&&(!f.c||x.c===f.c)&&(!f.s||x.s===f.s);}).sort(function(a,b){return b.v-a.v;});
   var top=items.slice(0,6),rest=items.slice(6).reduce(function(a,x){return a+x.v;},0);if(rest>0)top.push({name:'rest',v:rest});
-  return '<h2>Expense by subcategory</h2><div class="s" style="margin:-8px 0 8px">'+MON[m]+' '+d.year+' · VND million · tap a month above to change</div>'+pie(top);
+  var total=items.reduce(function(a,x){return a+x.v;},0);
+  return '<h2>Expense by subcategory</h2><div style="margin:-6px 0 2px"><b>'+MON[m]+' '+d.year+' · '+(f.c?esc(f.c+(f.s?' · '+f.s:'')):'all categories')+'</b></div><div class="s" style="margin-bottom:8px">VND million · total '+mil(total)+' · tap a month above to change</div>'+pie(top);
 }
 function renderDash(){
   var d=D.dash,v=$('v0'),box=el('<div class="c"></div>');
