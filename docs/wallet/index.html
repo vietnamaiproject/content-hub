@@ -24,7 +24,7 @@ input,select{font-family:inherit;font-size:16px;background:#1A1A1C;color:#F3F2EE
 #q{font-size:18px;border:2px solid #F3F2EE;padding:16px;margin-top:14px}
 label{display:block;margin-top:10px;font-size:12px;color:#9A9A9A}
 .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.ask{border-color:#C9241B}
-.hit{cursor:pointer}#st{position:fixed;top:0;left:0;right:0;z-index:5;text-align:center;font-size:11px;color:#F3F2EE;background:#2A2A2D;padding:calc(4px + env(safe-area-inset-top)) 12px 5px}#st:empty{display:none}#st.bad{background:#8E1B16}button.undo{background:#F3F2EE;color:#141414;border:0;border-radius:20px;font:inherit;font-weight:700;padding:7px 14px;margin-left:12px}.hide{display:none}.err{color:#FF6B61;margin-top:10px}
+.hit{cursor:pointer}#st{position:fixed;top:0;left:0;right:0;z-index:5;text-align:center;font-size:11px;color:#F3F2EE;background:#2A2A2D;padding:calc(4px + env(safe-area-inset-top)) 12px 5px}#st:empty{display:none}#st.bad{background:#8E1B16}button.undo{background:#F3F2EE;color:#141414;border:0;border-radius:20px;font:inherit;font-weight:700;padding:7px 14px;margin-left:12px}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 4px}.two>div+div{border-left:1px solid #2E2E31;padding-left:14px}.hide{display:none}.err{color:#FF6B61;margin-top:10px}
 </style></head><body>
 <div id="st" role="status"></div>
 <div class="p">
@@ -190,7 +190,7 @@ function trend(title,type,map,pick){
     var v=series(map,f),prev=v.slice(0,12),cur=v.slice(12),sum=function(l){return l.reduce(function(a,x){return a+x;},0);};
     var bn=Math.max.apply(null,v.map(Math.abs))>=1e9,unit=bn?'VND billion':'VND million',y=D.dash.year;
     var head=type==='asset'?'<div class="big">'+short(cur[D.dash.month-1],bn)+'</div><div class="s">'+unit+' · '+(f.c?'current value':'assets minus debt')+'</div>'
-      :'<div class="big">'+short(sum(cur),bn)+'</div><div class="s">'+unit+' · '+y+' to date · full '+(y-1)+': '+short(sum(prev),bn)+'</div>'+same(sum(cur),bn);
+      :'<div class="two"><div><div class="s">this month · '+MON[D.dash.month-1]+'</div><div class="big">'+short(cur[D.dash.month-1],bn)+'</div></div><div><div class="s">'+y+' to date</div><div class="big">'+short(sum(cur),bn)+'</div></div></div><div class="s">'+unit+' · full '+(y-1)+': '+short(sum(prev),bn)+'</div>'+same(sum(cur),bn);
     body.innerHTML=head+(v.some(function(x){return x;})?chart(cur,prev,bn,pick):'<div class="s" style="margin-top:8px">no data yet</div>');
     if(pick)body.querySelectorAll('.hit').forEach(function(r){r.onclick=function(){pick.m=+r.dataset.m;draw();pick.go();};});
   }
@@ -199,7 +199,7 @@ function trend(title,type,map,pick){
     Object.keys(m).forEach(function(k){var q=k.split('|');if((!f.c||q[0]===f.c)&&(!f.s||q[1]===f.s))p+=m[k];});
     if(p<=0)return '';
     var c=Math.round((now/p-1)*100);
-    return '<div class="s" style="margin-top:2px"><b style="color:#F3F2EE">'+(c>0?'▲':c<0?'▼':'')+Math.abs(c)+'%</b> vs same period '+(D.dash.year-1)+' ('+span+'): '+short(p,bn)+'</div>';
+    return '<div class="s" style="margin-top:2px"><b style="color:#F3F2EE">'+(c>0?'▲':c<0?'▼':'')+Math.abs(c)+'%</b> to date vs '+span+', '+(D.dash.year-1)+': '+short(p,bn)+'</div>';
   }
   sel[0].innerHTML=opts(uniqNames(tree.map(function(x){return x.category;})),'all categories',f.c);subs();draw();
   sel[0].onchange=function(){f.c=this.value;f.s='';subs();draw();};
