@@ -28,7 +28,7 @@ label{display:block;margin-top:10px;font-size:12px;color:#9A9A9A}
 </style></head><body>
 <div id="st" role="status"></div>
 <div class="p">
-<section id="v4" class="hide"><h1>wallet</h1><div class="s">open the personal-finance file, tab connect, copy cell A2 and paste it here (one time only)</div><form id="cf"><input id="cv" placeholder="connection code" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" style="margin-top:14px"><button class="go">Connect</button></form><div id="ce" class="err"></div></section>
+<section id="v4" class="hide"><h1>wallet</h1><div class="s">open the personal-finance file, tab connect, copy cell A3 and paste it here (one time only)</div><form id="cf"><input id="cv" placeholder="connection code" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" style="margin-top:14px"><button class="go">Connect</button></form><div id="ce" class="err"></div></section>
 <section id="v0"><div class="s">loading…</div></section>
 <section id="v1" class="hide">
   <h1>New transaction</h1><div class="s">type, or tap the microphone on your keyboard</div>
@@ -46,7 +46,13 @@ function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp
 function el(html){var d=document.createElement('div');d.innerHTML=html;return d.firstElementChild;}
 var CONN=null,KEY_NAME='wallet.conn',DATA='wallet.data',PM=null,SEQ=0,LAST=0,UT=null;
 function status(t,bad){$('st').textContent=t||'';$('st').className=bad?'bad':'';}
-function parseConn(t){var m=/^(https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec)\|([0-9a-f]{32})$/.exec(String(t||'').trim());return m?{url:m[1],key:m[2]}:null;}
+// địa chỉ máy chủ không phải bí mật, mã 32 ký tự mới là chìa khoá
+var API='https://script.google.com/macros/s/AKfycbw0O1HBKnJZJjKgzkJp64JzOy2YZY_AolV1XNTWpQCTdO4EjtL2WlmkndaoVEreTzo0iQ/exec';
+function parseConn(t){
+  t=String(t||'').replace(/%7c/gi,'|').replace(/[\s\u200b-\u200f\u2060\ufeff]/g,'');
+  var u=/https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec/.exec(t),rest=u?t.replace(u[0],' '):t,k=/(?:^|[^0-9a-z])([0-9a-f]{32})(?![0-9a-z])/i.exec(rest);
+  return k?{url:u?u[0]:API,key:k[1].toLowerCase()}:null;
+}
 function setup(msg){
   CONN=null;D=null;SEQ++;status('');try{localStorage.removeItem(KEY_NAME);localStorage.removeItem(DATA);}catch(e){}
   [0,1,2,3].forEach(function(k){$('v'+k).className='hide';});$('v4').className='';document.querySelector('.nav').style.display='none';$('ce').textContent=msg||'';
@@ -59,7 +65,7 @@ function call(name,args,ok,fail){
   if(write&&!RID[sig])RID[sig]=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12)+'x';
   fetch(CONN.url,{method:'POST',body:JSON.stringify({k:CONN.key,fn:name,args:args,rid:write?RID[sig]:''}),credentials:'omit'})
     .then(function(r){return r.json();})
-    .then(function(j){if(!/^still saving/.test(j.error||''))delete RID[sig];if(j.ok)ok(j.data);else if(j.error==='bad code')setup('wrong code, copy cell A2 again');else f(j.error);},
+    .then(function(j){if(!/^still saving/.test(j.error||''))delete RID[sig];if(j.ok)ok(j.data);else if(j.error==='bad code')setup('wrong code, copy cell A3 again');else f(j.error);},
           function(){f('cannot connect, check your network and try again');});
 }
 function full(v){return Math.round(v).toLocaleString('en-US');}
@@ -277,8 +283,8 @@ function renderAssets(){
 [0,1,2].forEach(function(i){$('n'+i).onclick=function(){show(i);};});
 $('cf').onsubmit=function(e){
   e.preventDefault();var c=parseConn($('cv').value);
-  if(!c){$('ce').textContent='invalid code, copy the whole cell A2';return;}
-  CONN=c;try{localStorage.setItem(KEY_NAME,$('cv').value.trim());}catch(x){}
+  if(!c){$('ce').textContent=/script\.google/.test($('cv').value)?'only the link was copied, the code is missing. copy cell A3 instead':'invalid code, copy cell A3 (32 characters)';return;}
+  CONN=c;try{localStorage.setItem(KEY_NAME,c.url+'|'+c.key);}catch(x){}
   $('cv').value='';$('v4').className='hide';document.querySelector('.nav').style.display='';$('v0').innerHTML='<div class="s">loading…</div>';show(0);reload();
 };
 try{CONN=parseConn(localStorage.getItem(KEY_NAME));}catch(e){}
