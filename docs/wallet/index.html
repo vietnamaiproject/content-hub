@@ -230,6 +230,8 @@ function renderDash(){
   pick.go();v.appendChild(box);
   v.appendChild(trend('Monthly income','income',d.income));
   v.appendChild(trend('Monthly NAV','asset',navHistory()));
+  var n=nav();
+  v.appendChild(el('<div class="c"><h2>Assets by category</h2><div class="s" style="margin:-8px 0 8px">VND million · total '+mil(n.assets)+' · before debt</div>'+(n.missing?'<div class="up">gold or silver price unavailable, not counted</div>':'')+pie(n.cats.slice().sort(function(x,y){return y.v-x.v;}))+'</div>'));
   v.appendChild(dayCard('Today',d.days[0]));v.appendChild(dayCard('Yesterday',d.days[1]));
   var other=el('<div class="c"><h2>Another day</h2><input type="date"><div></div></div>');
   other.querySelector('input').onchange=function(){var iso=this.value,box=other.lastElementChild;if(!iso)return;box.innerHTML='<div class="s">loading…</div>';
