@@ -54,10 +54,14 @@ function parseConn(t){
   return k?{url:u?u[0]:API,key:k[1].toLowerCase()}:null;
 }
 function setup(msg){
-  CONN=null;D=null;SEQ++;status('');try{localStorage.removeItem(KEY_NAME);localStorage.removeItem(DATA);}catch(e){}
+  CONN=null;lock(false);D=null;SEQ++;status('');try{localStorage.removeItem(KEY_NAME);localStorage.removeItem(DATA);}catch(e){}
   [0,1,2,3].forEach(function(k){$('v'+k).className='hide';});$('v4').className='';document.querySelector('.nav').style.display='none';$('ce').textContent=msg||'';
 }
-var RID={};
+var RID={},BUSY=false,TEXT='',DONE={};
+// chống ghi trùng: khoá nhập khi đang lưu, và hỏi lại nếu gửi đúng câu vừa lưu trong 10 phút
+function lock(on){BUSY=on;$('saveBtn').disabled=on;$('q').readOnly=on;$('saveBtn').textContent=on?'saving…':'Save';}
+function norm(t){return t.toLowerCase().replace(/\s+/g,' ').trim();}
+
 function call(name,args,ok,fail){
   var f=fail||function(m){alert(m);};
   if(!CONN){setup();return;}
@@ -214,11 +218,11 @@ function result(r){
   if(r.status==='need_amount'){out.innerHTML='<div class="err">no amount found. try: 45k cafe</div>';return;}
   if(r.status==='message'){out.innerHTML='<div class="err">'+esc(r.message)+'</div>';return;}
   if(r.status==='ask'){ask(r);return;}
-  $('q').value='';clearInterval(UT);
+  $('q').value='';clearInterval(UT);var said=TEXT;DONE[said]=Date.now();
   function undoBtn(b,fn,args,after){
     var left=5;b.className='undo';b.textContent='Undo (5)';
     UT=setInterval(function(){left--;if(left>0)b.textContent='Undo ('+left+')';else{clearInterval(UT);after(b);}},1000);
-    b.onclick=function(){clearInterval(UT);b.disabled=true;b.textContent='undoing…';call(fn,args,function(){out.innerHTML='<div class="s" style="margin-top:12px">undone</div>';reload();},function(m){b.disabled=false;after(b);alert(m);});};
+    b.onclick=function(){clearInterval(UT);b.disabled=true;b.textContent='undoing…';call(fn,args,function(){delete DONE[said];out.innerHTML='<div class="s" style="margin-top:12px">undone</div>';reload();},function(m){b.disabled=false;after(b);alert(m);});};
   }
   if(r.status==='saved'){
     var t=r.tx,card=el('<div class="c"><div class="r"><b>Saved</b><span><button class="link">edit</button><button class="link">delete</button></span></div><div class="r" style="margin-top:8px"><span>'+name(t)+'<br><span class="s">'+dm(t.date)+' '+esc(t.hashtags)+'</span></span><b>'+full(t.amount)+'</b></div></div>');
@@ -233,12 +237,18 @@ function result(r){
   reload();
 }
 function ask(r){
-  var p=r.draft,out=$('out');
+  var p=r.draft,out=$('out');$('q').value='';$('q').blur();
   out.innerHTML='<div class="c ask"><h2>Not sure, pick one</h2><div>"'+esc(p.note||'(no note)')+'" · <b>'+full(p.amount)+(p.unit==='usd'?' usd':'')+'</b></div><div class="opts"></div><label><input type="checkbox" id="rem" checked style="width:auto"> remember for next time</label></div>';
   var box=out.querySelector('.opts');
   function pick(choice){
-    var remember=$('rem').checked&&!!p.note;out.querySelectorAll('button,select').forEach(function(x){x.disabled=true;});
-    call('apiSave',[p,{type:choice.type,category:choice.category,subcategory:choice.subcategory},r.action,remember],result,function(m){out.innerHTML='<div class="err">'+esc(m)+'</div>';});
+    if(BUSY)return;
+    var remember=$('rem').checked&&!!p.note,err=out.querySelector('.err');if(err)err.remove();
+    lock(true);out.querySelectorAll('button,select,input').forEach(function(x){x.disabled=true;});
+    call('apiSave',[p,{type:choice.type,category:choice.category,subcategory:choice.subcategory},r.action,remember],function(x){lock(false);result(x);},function(m){
+      lock(false);DONE[TEXT]=Date.now();
+      out.querySelectorAll('button,select,input').forEach(function(x){x.disabled=false;});var s=out.querySelector('select');if(s)s.value='';
+      out.firstElementChild.appendChild(el('<div class="err">'+esc(m)+'. pick the same choice again, it will not be saved twice</div>'));
+    });
   }
   function all(){
     var tree=r.hint==='income'?D.tree.filter(function(x){return x.type==='income';}):D.tree;
@@ -251,10 +261,11 @@ function ask(r){
   var more=el('<button class="btn">other…</button>');more.onclick=function(){more.remove();all();};box.appendChild(more);
 }
 $('f').onsubmit=function(e){
-  e.preventDefault();var t=$('q').value.trim();if(!t||!D)return;
-  var b=$('saveBtn');b.disabled=true;b.textContent='saving…';
-  function back(){b.disabled=false;b.textContent='Save';}
-  call('apiAdd',[t],function(r){back();result(r);},function(m){back();$('out').innerHTML='<div class="err">'+esc(m)+'</div>';});
+  e.preventDefault();var t=$('q').value.trim();if(!t||!D||BUSY)return;
+  var n=norm(t);
+  if(DONE[n]&&Date.now()-DONE[n]<600000&&!confirm('You just saved "'+t+'". Save it one more time?')){$('q').value='';return;}
+  TEXT=n;lock(true);
+  call('apiAdd',[t],function(r){lock(false);result(r);},function(m){lock(false);$('out').innerHTML='<div class="err">'+esc(m)+'</div>';});
 };
 
 function renderAssets(){
