@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://raw.githubusercontent.com https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="wallet"><meta name="theme-color" content="#0F0F10"><meta name="referrer" content="no-referrer">
 <link rel="apple-touch-icon" href="icon.png"><title>wallet</title>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -38,7 +38,7 @@ label{display:block;margin-top:10px;font-size:12px;color:#9A9A9A}
 <section id="v2" class="hide"></section>
 <section id="v3" class="hide"></section>
 </div>
-<div class="nav"><button id="n0" class="on">Overview</button><button id="n1" class="add">＋ Add</button><button id="n2">Assets</button></div>
+<div class="nav"><button id="n0" class="on">Overview</button><button id="n1" class="add">＋ Add</button><button id="n2">NAV</button></div>
 <script>
 var SMALL=0.06,D=null,COL=['#C9241B','#F3F2EE','#8E1B16','#9A9A9E','#FF6B61','#55555A','#F2A39E'],view=0,pending=null,F={expense:{c:'',s:''},income:{c:'',s:''},asset:{c:'',s:''}},MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 function $(i){return document.getElementById(i);}
@@ -77,15 +77,53 @@ function mil(v){if(!v)return '0';return (v/1e6).toLocaleString('en-US',{minimumF
 function name(t){return esc(t.category+(t.subcategory?' · '+t.subcategory:''));}
 function dm(iso){return iso.slice(8)+'/'+iso.slice(5,7);}
 function show(i){view=i;[0,1,2].forEach(function(k){$('v'+k).className=k===i?'':'hide';$('n'+k).className=(k===1?'add':(k===i?'on':''));});$('v3').className='hide';window.scrollTo(0,0);if(i===1)$('q').focus();}
+// giá vàng SJC, bạc: GitHub tự lấy mỗi ngày; app dùng giá của ngày gần nhất trước hôm nay
+var P=null,PKEY='wallet.prices',PAT=0;
+try{P=JSON.parse(localStorage.getItem(PKEY));}catch(e){}
+function prices(){
+  if(P&&Date.now()-PAT<1800000)return;
+  function get(u){return fetch(u,{credentials:'omit',cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json();});}
+  get('https://raw.githubusercontent.com/vietnamaiproject/content-hub/main/docs/wallet/prices.json').catch(function(){return get('prices.json');}).then(function(p){
+    if(!p.gold||!p.silver)return;
+    var same=JSON.stringify(p)===JSON.stringify(P);P=p;PAT=Date.now();try{localStorage.setItem(PKEY,JSON.stringify(p));}catch(e){}
+    if(D&&!same){if(view===2&&$('af')&&$('af').innerHTML)renderDash();else draw();}
+  }).catch(function(){});
+}
+function price(kind,before){
+  var l=P&&P[kind]?Object.keys(P[kind]).sort():[],b=l.filter(function(d){return d<before;}),d=b.length?b[b.length-1]:l[0];
+  return d?{d:d,v:P[kind][d]}:null;
+}
+// giá trị tiền của từng tài sản, NAV = tài sản - nợ
+function nav(){
+  var a=D.assets,o={cats:[],debt:{v:0,subs:[]},assets:0,missing:false};
+  a.items.forEach(function(x){
+    var p=x.kind==='gold'||x.kind==='silver'?price(x.kind,D.today):null,v=x.raw*(x.kind==='usd'?a.rate:x.kind?(p?p.v:0):1),s={name:x.name,raw:x.raw,kind:x.kind,p:p,v:v};
+    if(x.kind&&x.kind!=='usd'&&!p&&x.raw)o.missing=true;
+    if(x.category==='debt'){o.debt.v+=v;o.debt.subs.push(s);return;}
+    var c=o.cats.filter(function(y){return y.name===x.category;})[0];if(!c){c={name:x.category,v:0,subs:[]};o.cats.push(c);}
+    c.v+=v;c.subs.push(s);o.assets+=v;
+  });
+  o.nav=o.assets-o.debt.v;return o;
+}
+function navHistory(){
+  var out={},h=D.assets.history;
+  Object.keys(h).forEach(function(k){
+    var kind=k==='materials|gold'?'gold':k==='materials|silver'?'silver':'';
+    out[k]=!kind?h[k]:h[k].map(function(q,i){if(!q)return 0;var m=D.dash.months[i],p=price(kind,m===D.today.slice(0,7)?D.today:m+'-32');return p?q*p.v:0;});
+  });
+  return out;
+}
+function kg(q){return q.toLocaleString('en-US',{maximumFractionDigits:4});}
 function draw(){var y=window.scrollY;renderDash();renderAssets();window.scrollTo(0,y);}
 function reload(quiet){
   var n=++SEQ;if(quiet===true)status('updating…');
+  prices();
   call('apiLoad',[],function(d){
     if(n!==SEQ)return;
     var busy=quiet===true&&view===2&&$('af')&&$('af').innerHTML;
     if(D&&D.today!==d.today)PM=null;
     D=d;LAST=Date.now();status('');
-    try{localStorage.setItem(DATA,JSON.stringify({v:1,d:d}));}catch(e){}
+    try{localStorage.setItem(DATA,JSON.stringify({v:2,d:d}));}catch(e){}
     if(busy)renderDash();else draw();
   },function(m){
     if(n!==SEQ)return;
@@ -117,7 +155,7 @@ function pie(items){
 function uniqNames(list){var out=[];list.forEach(function(x){if(x&&out.indexOf(x)<0)out.push(x);});return out;}
 function series(map,f){
   var out=D.dash.months.map(function(){return 0;});
-  Object.keys(map).forEach(function(k){var p=k.split('|');if((f.c&&p[0]!==f.c)||(f.s&&p[1]!==f.s))return;map[k].forEach(function(v,i){out[i]+=v;});});
+  Object.keys(map).forEach(function(k){var p=k.split('|');if((f.c&&p[0]!==f.c)||(f.s&&p[1]!==f.s))return;var g=p[0]==='debt'&&f.c!=='debt'?-1:1;map[k].forEach(function(v,i){out[i]+=g*v;});});
   return out;
 }
 function short(v,bn){
@@ -125,13 +163,13 @@ function short(v,bn){
   return x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
 }
 function chart(cur,prev,bn,pick){
-  var W=336,left=26,step=(W-left)/12,base=118,mx=Math.max.apply(null,cur.concat(prev,[1])),s='',pts=[],now=D.dash.month-1,y=D.dash.year;
-  function yy(v){return base-Math.max(0,v)/mx*108;}
+  var W=336,left=26,step=(W-left)/12,mx=Math.max.apply(null,cur.concat(prev,[0])),mn=Math.min.apply(null,cur.concat(prev,[0])),span=(mx-mn)||1,base=10+108*mx/span,s='',pts=[],now=D.dash.month-1,y=D.dash.year;
+  function yy(v){return base-v/span*108;}
   function cell(x,yp,t,col,w){return '<text x="'+x+'" y="'+yp+'" text-anchor="middle" font-size="8.5" font-weight="'+(w||400)+'" fill="'+col+'">'+t+'</text>';}
   cur.forEach(function(v,i){
     var x=left+i*step,c=x+step/2,t=yy(v),on=pick&&i===pick.m;
     if(on)s+='<rect x="'+x+'" y="2" width="'+step+'" height="164" rx="4" fill="#2E2E31"/>';
-    if(v>0)s+='<rect x="'+(x+4)+'" y="'+Math.min(t,base-2)+'" width="'+(step-8)+'" height="'+Math.max(2,base-t)+'" rx="2" fill="#C9241B"/>';
+    if(v)s+='<rect x="'+(x+4)+'" y="'+(v>0?Math.min(t,base-2):base)+'" width="'+(step-8)+'" height="'+Math.max(2,Math.abs(base-t))+'" rx="2" fill="#C9241B"/>';
     s+=cell(c,132,MON[i],i===now?'#F3F2EE':'#9A9A9A',i===now?700:400);
     s+=cell(c,147,i>now?'':v?short(v,bn):'0','#FF6B61',700)+cell(c,161,prev[i]?short(prev[i],bn):'–','#C9C9C6');
     pts.push([c,yy(prev[i])]);
@@ -150,8 +188,8 @@ function trend(title,type,map,pick){
   function subs(){var list=uniqNames(tree.filter(function(x){return x.category===f.c;}).map(function(x){return x.subcategory;}));sel[1].innerHTML=opts(list,'all subs',f.s);sel[1].disabled=!list.length;}
   function draw(){
     var v=series(map,f),prev=v.slice(0,12),cur=v.slice(12),sum=function(l){return l.reduce(function(a,x){return a+x;},0);};
-    var bn=Math.max.apply(null,v)>=1e9,unit=bn?'VND billion':'VND million',y=D.dash.year;
-    var head=type==='asset'?'<div class="big">'+short(cur[D.dash.month-1],bn)+'</div><div class="s">'+unit+' · current value</div>'
+    var bn=Math.max.apply(null,v.map(Math.abs))>=1e9,unit=bn?'VND billion':'VND million',y=D.dash.year;
+    var head=type==='asset'?'<div class="big">'+short(cur[D.dash.month-1],bn)+'</div><div class="s">'+unit+' · '+(f.c?'current value':'assets minus debt')+'</div>'
       :'<div class="big">'+short(sum(cur),bn)+'</div><div class="s">'+unit+' · '+y+' to date · full '+(y-1)+': '+short(sum(prev),bn)+'</div>'+same(sum(cur),bn);
     body.innerHTML=head+(v.some(function(x){return x;})?chart(cur,prev,bn,pick):'<div class="s" style="margin-top:8px">no data yet</div>');
     if(pick)body.querySelectorAll('.hit').forEach(function(r){r.onclick=function(){pick.m=+r.dataset.m;draw();pick.go();};});
@@ -191,7 +229,7 @@ function renderDash(){
   v.appendChild(trend('Monthly expense','expense',d.expense,pick));
   pick.go();v.appendChild(box);
   v.appendChild(trend('Monthly income','income',d.income));
-  v.appendChild(trend('Monthly assets','asset',D.assets.history));
+  v.appendChild(trend('Monthly NAV','asset',navHistory()));
   v.appendChild(dayCard('Today',d.days[0]));v.appendChild(dayCard('Yesterday',d.days[1]));
   var other=el('<div class="c"><h2>Another day</h2><input type="date"><div></div></div>');
   other.querySelector('input').onchange=function(){var iso=this.value,box=other.lastElementChild;if(!iso)return;box.innerHTML='<div class="s">loading…</div>';
@@ -200,7 +238,7 @@ function renderDash(){
 }
 
 function options(tree,sel){return tree.map(function(o,i){var on=sel&&o.type===sel.type&&o.category===sel.category&&o.subcategory===sel.subcategory;
-  return '<option value="'+i+'"'+(on?' selected':'')+'>'+o.type+' · '+name(o)+'</option>';}).join('');}
+  return '<option value="'+i+'"'+(on?' selected':'')+'>'+(o.type==='asset'?'NAV':o.type)+' · '+name(o)+'</option>';}).join('');}
 function edit(t){
   var tree=D.tree.filter(function(x){return x.type!=='asset';}),v=$('v3');
   v.innerHTML='<h1>Edit transaction</h1><div class="c"><label>date</label><input id="ed" type="date" value="'+t.date+'"><label>category</label><select id="ec">'+options(tree,t)+'</select><label>amount (VND)</label><input id="ea" value="'+full(Math.abs(t.amount))+'"><label>note</label><input id="en" value="'+esc(t.note)+'"><label>hashtag</label><input id="eh" value="'+esc(t.hashtags)+'">'+
@@ -231,14 +269,14 @@ function result(r){
       x.onclick=function(){if(confirm('Delete this transaction?'))call('apiDelete',[t.id],function(){out.innerHTML='<div class="s" style="margin-top:12px">deleted</div>';reload();});};});
     out.innerHTML='';out.appendChild(card);
   }else{
-    var a=r.item;out.innerHTML='<div class="c"><div class="r"><b>Asset saved</b><button></button></div><div class="r" style="margin-top:8px"><span>'+esc(a.action)+' · '+name(a)+'</span><b>'+full(a.amount)+(a.usd?' usd':'')+'</b></div><div class="s">wrong? delete it in the Assets tab</div></div>';
+    var a=r.item;out.innerHTML='<div class="c"><div class="r"><b>NAV updated</b><button></button></div><div class="r" style="margin-top:8px"><span>'+esc(a.action)+' · '+name(a)+'</span><b>'+(a.metal?kg(a.amount)+' lượng':full(a.amount)+(a.usd?' usd':''))+'</b></div><div class="s">wrong? delete it in the NAV tab</div></div>';
     undoBtn(out.querySelector('button'),'apiAssetDelete',[r.undo,r.learned||''],function(x){x.remove();});
   }
   reload();
 }
 function ask(r){
   var p=r.draft,out=$('out');$('q').value='';$('q').blur();
-  out.innerHTML='<div class="c ask"><h2>Not sure, pick one</h2><div>"'+esc(p.note||'(no note)')+'" · <b>'+full(p.amount)+(p.unit==='usd'?' usd':'')+'</b></div><div class="opts"></div><label><input type="checkbox" id="rem" checked style="width:auto"> remember for next time</label></div>';
+  out.innerHTML='<div class="c ask"><h2>Not sure, pick one</h2><div>"'+esc(p.note||'(no note)')+'" · <b>'+(p.amount?full(p.amount)+(p.unit==='usd'?' usd':''):kg(p.weight)+' lượng')+'</b></div><div class="opts"></div><label><input type="checkbox" id="rem" checked style="width:auto"> remember for next time</label></div>';
   var box=out.querySelector('.opts');
   function pick(choice){
     if(BUSY)return;
@@ -251,7 +289,7 @@ function ask(r){
     });
   }
   function all(){
-    var tree=r.hint==='income'?D.tree.filter(function(x){return x.type==='income';}):D.tree;
+    var tree=r.hint==='income'?D.tree.filter(function(x){return x.type==='income';}):D.tree.filter(function(x){return x.category!=='debt'||r.action;});
     var s=el('<select><option value="">choose a category…</option>'+options(tree)+'</select>');
     s.onchange=function(){if(this.value!=='')pick(tree[this.value]);};box.appendChild(s);
   }
@@ -269,24 +307,38 @@ $('f').onsubmit=function(e){
 };
 
 function renderAssets(){
-  var a=D.assets,v=$('v2'),old=!a.lastUpdate||(Date.parse(D.today)-Date.parse(a.lastUpdate))/864e5>31;
-  v.innerHTML='<h1>Assets</h1><div class="s">VND million · total '+mil(a.total)+'</div><div class="'+(old?'up':'s')+'">'+(a.lastUpdate?'last value update: '+dm(a.lastUpdate):'values not updated yet')+(old&&a.lastUpdate?' · update due':'')+'</div>'+
-    a.cats.map(function(c){return '<div class="c"><div class="r"><h2 style="margin:0">'+esc(c.name)+'</h2><b>'+mil(c.v)+'</b></div>'+c.subs.filter(function(s){return s.name;}).map(function(s){return '<div class="r tx" style="margin-top:6px;cursor:default"><span>'+esc(s.name)+(s.usd&&s.raw?' <span class="s">'+full(s.raw)+' usd'+(a.rate?' × '+full(a.rate):' · exchange rate unavailable')+'</span>':'')+'</span><span>'+mil(s.v)+'</span></div>';}).join('')+'</div>';}).join('')+
+  var a=D.assets,n=nav(),v=$('v2'),old=!a.lastUpdate||(Date.parse(D.today)-Date.parse(a.lastUpdate))/864e5>31;
+  function m1(x){return (x/1e6).toLocaleString('en-US',{maximumFractionDigits:Math.abs(x)>=100e6||!x?0:1});}
+  function detail(s){
+    if(s.kind==='usd')return s.raw?full(s.raw)+' usd × '+full(a.rate):'';
+    if(!s.kind)return '';
+    return kg(s.raw)+' lượng'+(s.p?' × '+full(s.p.v)+' · '+(s.kind==='gold'?'SJC':'Phú Quý')+' '+dm(s.p.d):' · price unavailable');
+  }
+  function card(title,total,subs){return '<div class="c"><div class="r"><h2 style="margin:0">'+title+'</h2><b>'+m1(total)+'</b></div>'+subs.filter(function(s){return s.name;}).map(function(s){var d=detail(s);
+    return '<div class="r tx" style="margin-top:6px;cursor:default"><span>'+esc(s.name)+(d?'<br><span class="s">'+d+'</span>':'')+'</span><span>'+m1(s.v)+'</span></div>';}).join('')+'</div>';}
+  v.innerHTML='<h1>NAV</h1><div class="big" style="margin-top:6px">'+m1(n.nav)+'</div><div class="s">VND million · assets '+m1(n.assets)+' − debt '+m1(n.debt.v)+'</div>'+
+    (n.missing?'<div class="up">gold or silver price unavailable, not counted</div>':'')+
+    '<div class="'+(old?'up':'s')+'">'+(a.lastUpdate?'last value update: '+dm(a.lastUpdate):'values not updated yet')+(old&&a.lastUpdate?' · update due':'')+'</div>'+
+    n.cats.map(function(c){return card(esc(c.name),c.v,c.subs);}).join('')+card('DEBT',n.debt.v,n.debt.subs)+
     '<div class="opts"><button class="btn" id="bv" style="flex:1">Update values</button><button class="btn" id="bm" style="flex:1">Add · Subtract</button></div><div id="af"></div>';
   if(a.recent.length){
-    var card=el('<div class="c"><h2>Recent changes</h2><div class="s">tap a row to delete</div></div>');
-    a.recent.forEach(function(x){var row=el('<div class="r tx" style="margin-top:6px"><span>'+esc(x.label)+' · '+name(x)+'<br><span class="s">'+dm(x.date)+' '+esc(x.note)+'</span></span><b>'+full(x.amount)+(x.category==='deposits'&&x.subcategory==='usd'?' usd':'')+'</b></div>');
-      row.onclick=function(){if(confirm('Delete '+x.label+' '+full(x.amount)+'?'))call('apiAssetDelete',[x],reload);};card.appendChild(row);});
-    v.appendChild(card);
+    var box=el('<div class="c"><h2>Recent changes</h2><div class="s">tap a row to delete</div></div>');
+    a.recent.forEach(function(x){
+      var amt=x.metal?kg(x.quantity)+' lượng':full(x.amount)+(x.category==='deposits'&&x.subcategory==='usd'?' usd':''),ignored=x.category==='materials'&&/^(gold|silver)$/.test(x.subcategory)&&!x.metal;
+      var row=el('<div class="r tx" style="margin-top:6px"><span>'+esc(x.label)+' · '+name(x)+'<br><span class="s">'+dm(x.date)+' '+esc(x.note)+(ignored?' old VND value, ignored':'')+'</span></span><b>'+amt+'</b></div>');
+      row.onclick=function(){if(confirm('Delete '+x.label+' '+amt+'?'))call('apiAssetDelete',[x],reload);};box.appendChild(row);});
+    v.appendChild(box);
   }
   var tree=D.tree.filter(function(x){return x.type==='asset';});
+  function unit(x){return x.category==='materials'&&/^(gold|silver)$/.test(x.subcategory)?' (lượng)':x.category==='deposits'&&x.subcategory==='usd'?' (usd)':'';}
   $('bv').onclick=function(){
-    $('af').innerHTML='<div class="c"><h2>Current values</h2><div class="s">fill only what changed, e.g. 400tr, 1.2 tỷ; usd in usd</div>'+tree.map(function(x,i){return '<label>'+name(x)+'</label><input class="av" data-i="'+i+'">';}).join('')+'<button class="go" id="as">Save values</button></div>';
+    $('af').innerHTML='<div class="c"><h2>Current values</h2><div class="s">fill only what changed, e.g. 400tr, 1.2 tỷ. gold and silver: number of lượng, e.g. 2.5 or 5 chỉ</div>'+tree.map(function(x,i){return '<label>'+name(x)+unit(x)+'</label><input class="av" data-i="'+i+'">';}).join('')+'<button class="go" id="as">Save values</button></div>';
     $('as').onclick=function(){var b=this,list=[];document.querySelectorAll('.av').forEach(function(i){if(i.value.trim())list.push({category:tree[i.dataset.i].category,subcategory:tree[i.dataset.i].subcategory,text:i.value});});
       if(!list.length)return;b.disabled=true;call('apiAssetValues',[list],reload,function(m){b.disabled=false;alert(m);});};
   };
   $('bm').onclick=function(){
-    $('af').innerHTML='<div class="c"><label>action</label><select id="ma"><option>add</option><option>subtract</option></select><label>asset</label><select id="mc">'+tree.map(function(x,i){return '<option value="'+i+'">'+name(x)+'</option>';}).join('')+'</select><label>amount (usd for usd deposits)</label><input id="mm"><label>note</label><input id="mn"><button class="go" id="ms">Save</button></div>';
+    $('af').innerHTML='<div class="c"><label>action</label><select id="ma"><option>add</option><option>subtract</option></select><label>item</label><select id="mc">'+tree.map(function(x,i){return '<option value="'+i+'">'+name(x)+'</option>';}).join('')+'</select><label id="ml">amount</label><input id="mm"><label>note</label><input id="mn"><button class="go" id="ms">Save</button></div>';
+    $('mc').onchange=function(){$('ml').textContent='amount'+unit(tree[this.value]);};
     $('ms').onclick=function(){var b=this,x=tree[$('mc').value];b.disabled=true;
       call('apiAssetMove',[$('ma').value,x.category,x.subcategory,$('mm').value,$('mn').value],function(r){if(r.status==='message'){b.disabled=false;alert(r.message);}else reload();},function(m){b.disabled=false;alert(m);});};
   };
@@ -300,7 +352,7 @@ $('cf').onsubmit=function(e){
 };
 try{CONN=parseConn(localStorage.getItem(KEY_NAME));}catch(e){}
 if(CONN){
-  try{var c=JSON.parse(localStorage.getItem(DATA));if(c&&c.v===1&&c.d.dash.samePeriod){D=c.d;draw();}}catch(e){D=null;}
+  try{var c=JSON.parse(localStorage.getItem(DATA));if(c&&c.v===2){D=c.d;draw();}}catch(e){D=null;}
   reload(!!D);
 }else setup();
 </script></body></html>
