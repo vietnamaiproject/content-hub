@@ -1,7 +1,8 @@
 {
  "unit": "VND/lượng, giá bán ra; vàng miếng SJC (banggia.phuquygroup.vn), bạc miếng 999 1 lượng (giabac.vn)",
  "gold": {
-  "2026-12-23": 134500000
+  "2026-12-23": 134500000,
+  "2026-12-24": 135500000
  },
  "silver": {
   "2026-12-23": 1559000,
