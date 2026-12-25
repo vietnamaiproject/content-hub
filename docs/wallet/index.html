@@ -89,15 +89,15 @@ function prices(){
     if(D&&!same){if(view===2&&$('af')&&$('af').innerHTML)renderDash();else draw();}
   }).catch(function(){});
 }
-function price(kind,before){
-  var l=P&&P[kind]?Object.keys(P[kind]).sort():[],b=l.filter(function(d){return d<before;}),d=b.length?b[b.length-1]:l[0];
-  return d?{d:d,v:P[kind][d]}:null;
+function price(kind,name,before){
+  var t=P?(kind==='stock'?(P.stock||{})[name]:P[kind]):null,l=t?Object.keys(t).sort():[],b=l.filter(function(d){return d<before;}),d=b.length?b[b.length-1]:l[0];
+  return d?{d:d,v:t[d]}:null;
 }
 // giá trị tiền của từng tài sản, NAV = tài sản - nợ
 function nav(){
   var a=D.assets,o={cats:[],debt:{v:0,subs:[]},assets:0,missing:false};
   a.items.forEach(function(x){
-    var p=x.kind==='gold'||x.kind==='silver'?price(x.kind,D.today):null,v=x.raw*(x.kind==='usd'?a.rate:x.kind?(p?p.v:0):1),s={name:x.name,raw:x.raw,kind:x.kind,p:p,v:v};
+    var p=x.kind&&x.kind!=='usd'?price(x.kind,x.name,D.today):null,v=x.raw*(x.kind==='usd'?a.rate:x.kind?(p?p.v:0):1),s={name:x.name,raw:x.raw,kind:x.kind,p:p,v:v};
     if(x.kind&&x.kind!=='usd'&&!p&&x.raw)o.missing=true;
     if(x.category==='debt'){o.debt.v+=v;o.debt.subs.push(s);return;}
     var c=o.cats.filter(function(y){return y.name===x.category;})[0];if(!c){c={name:x.category,v:0,subs:[]};o.cats.push(c);}
@@ -108,11 +108,13 @@ function nav(){
 function navHistory(){
   var out={},h=D.assets.history;
   Object.keys(h).forEach(function(k){
-    var kind=k==='materials|gold'?'gold':k==='materials|silver'?'silver':'';
-    out[k]=!kind?h[k]:h[k].map(function(q,i){if(!q)return 0;var m=D.dash.months[i],p=price(kind,m===D.today.slice(0,7)?D.today:m+'-32');return p?q*p.v:0;});
+    var q0=k.split('|'),kind=kindOf(q0[0],q0[1]);if(kind==='usd')kind='';
+    out[k]=!kind?h[k]:h[k].map(function(q,i){if(!q)return 0;var m=D.dash.months[i],p=price(kind,q0[1],m===D.today.slice(0,7)?D.today:m+'-32');return p?q*p.v:0;});
   });
   return out;
 }
+function kindOf(c,s){var x=D.assets.items.filter(function(i){return i.category===c&&i.name===s;})[0];return x?x.kind:'';}
+function qname(kind){return kind==='gold'||kind==='silver'?'lượng':kind==='stock'?'shares':'';}
 function kg(q){return q.toLocaleString('en-US',{maximumFractionDigits:4});}
 function draw(){var y=window.scrollY;renderDash();renderAssets();window.scrollTo(0,y);}
 function reload(quiet){
@@ -234,7 +236,7 @@ function renderDash(){
   v.appendChild(trend('Monthly income','income',d.income));
   v.appendChild(trend('Monthly NAV','asset',navHistory()));
   var n=nav();
-  v.appendChild(el('<div class="c"><h2>Assets by category</h2><div class="s" style="margin:-8px 0 8px">VND million · total '+mil(n.assets)+' · before debt</div>'+(n.missing?'<div class="up">gold or silver price unavailable, not counted</div>':'')+pie(n.cats.slice().sort(function(x,y){return y.v-x.v;}))+'</div>'));
+  v.appendChild(el('<div class="c"><h2>Assets by category</h2><div class="s" style="margin:-8px 0 8px">VND million · total '+mil(n.assets)+' · before debt</div>'+(n.missing?'<div class="up">some prices unavailable, not counted</div>':'')+pie(n.cats.slice().sort(function(x,y){return y.v-x.v;}))+'</div>'));
   v.appendChild(dayCard('Today',d.days[0]));v.appendChild(dayCard('Yesterday',d.days[1]));
   var other=el('<div class="c"><h2>Another day</h2><input type="date"><div></div></div>');
   other.querySelector('input').onchange=function(){var iso=this.value,box=other.lastElementChild;if(!iso)return;box.innerHTML='<div class="s">loading…</div>';
@@ -274,14 +276,14 @@ function result(r){
       x.onclick=function(){if(confirm('Delete this transaction?'))call('apiDelete',[t.id],function(){out.innerHTML='<div class="s" style="margin-top:12px">deleted</div>';reload();});};});
     out.innerHTML='';out.appendChild(card);
   }else{
-    var a=r.item;out.innerHTML='<div class="c"><div class="r"><b>NAV updated</b><button></button></div><div class="r" style="margin-top:8px"><span>'+esc(a.action)+' · '+name(a)+'</span><b>'+(a.metal?kg(a.amount)+' lượng':full(a.amount)+(a.usd?' usd':''))+'</b></div><div class="s">wrong? delete it in the NAV tab</div></div>';
+    var a=r.item;out.innerHTML='<div class="c"><div class="r"><b>NAV updated</b><button></button></div><div class="r" style="margin-top:8px"><span>'+esc(a.action)+' · '+name(a)+'</span><b>'+(a.qunit||a.metal?kg(a.amount)+' '+(a.qunit||'lượng'):full(a.amount)+(a.usd?' usd':''))+'</b></div><div class="s">wrong? delete it in the NAV tab</div></div>';
     undoBtn(out.querySelector('button'),'apiAssetDelete',[r.undo,r.learned||''],function(x){x.remove();});
   }
   reload();
 }
 function ask(r){
   var p=r.draft,out=$('out');$('q').value='';$('q').blur();
-  out.innerHTML='<div class="c ask"><h2>Not sure, pick one</h2><div>"'+esc(p.note||'(no note)')+'" · <b>'+(p.amount?full(p.amount)+(p.unit==='usd'?' usd':''):kg(p.weight)+' lượng')+'</b></div><div class="opts"></div><label><input type="checkbox" id="rem" checked style="width:auto"> remember for next time</label></div>';
+  out.innerHTML='<div class="c ask"><h2>Not sure, pick one</h2><div>"'+esc(p.note||'(no note)')+'" · <b>'+(p.amount?full(p.amount)+(p.unit==='usd'?' usd':''):p.weight?kg(p.weight)+' lượng':kg(p.shares)+' shares')+'</b></div><div class="opts"></div><label><input type="checkbox" id="rem" checked style="width:auto"> remember for next time</label></div>';
   var box=out.querySelector('.opts');
   function pick(choice){
     if(BUSY)return;
@@ -317,27 +319,27 @@ function renderAssets(){
   function detail(s){
     if(s.kind==='usd')return s.raw?full(s.raw)+' usd × '+full(a.rate):'';
     if(!s.kind)return '';
-    return kg(s.raw)+' lượng'+(s.p?' × '+full(s.p.v)+' · '+(s.kind==='gold'?'SJC':'Phú Quý')+' '+dm(s.p.d):' · price unavailable');
+    return kg(s.raw)+' '+qname(s.kind)+(s.p?' × '+full(s.p.v)+' · '+(s.kind==='gold'?'SJC':s.kind==='silver'?'Phú Quý':'close')+' '+dm(s.p.d):' · price unavailable');
   }
   function card(title,total,subs){return '<div class="c"><div class="r"><h2 style="margin:0">'+title+'</h2><b>'+m1(total)+'</b></div>'+subs.filter(function(s){return s.name;}).map(function(s){var d=detail(s);
     return '<div class="r tx" style="margin-top:6px;cursor:default"><span>'+esc(s.name)+(d?'<br><span class="s">'+d+'</span>':'')+'</span><span>'+m1(s.v)+'</span></div>';}).join('')+'</div>';}
   v.innerHTML='<h1>NAV</h1><div class="big" style="margin-top:6px">'+m1(n.nav)+'</div><div class="s">VND million · assets '+m1(n.assets)+' − debt '+m1(n.debt.v)+'</div>'+
-    (n.missing?'<div class="up">gold or silver price unavailable, not counted</div>':'')+
+    (n.missing?'<div class="up">some prices unavailable, not counted</div>':'')+
     '<div class="'+(old?'up':'s')+'">'+(a.lastUpdate?'last value update: '+dm(a.lastUpdate):'values not updated yet')+(old&&a.lastUpdate?' · update due':'')+'</div>'+
     n.cats.map(function(c){return card(esc(c.name),c.v,c.subs);}).join('')+card('DEBT',n.debt.v,n.debt.subs)+
     '<div class="opts"><button class="btn" id="bv" style="flex:1">Update values</button><button class="btn" id="bm" style="flex:1">Add · Subtract</button></div><div id="af"></div>';
   if(a.recent.length){
     var box=el('<div class="c"><h2>Recent changes</h2><div class="s">tap a row to delete</div></div>');
     a.recent.forEach(function(x){
-      var amt=x.metal?kg(x.quantity)+' lượng':full(x.amount)+(x.category==='deposits'&&x.subcategory==='usd'?' usd':''),ignored=x.category==='materials'&&/^(gold|silver)$/.test(x.subcategory)&&!x.metal;
+      var qk=qname(kindOf(x.category,x.subcategory)),qd=x.qunit||x.metal,amt=qd?kg(x.quantity)+' '+qk:full(x.amount)+(x.category==='deposits'&&x.subcategory==='usd'?' usd':''),ignored=qk&&!qd;
       var row=el('<div class="r tx" style="margin-top:6px"><span>'+esc(x.label)+' · '+name(x)+'<br><span class="s">'+dm(x.date)+' '+esc(x.note)+(ignored?' old VND value, ignored':'')+'</span></span><b>'+amt+'</b></div>');
       row.onclick=function(){if(confirm('Delete '+x.label+' '+amt+'?'))call('apiAssetDelete',[x],reload);};box.appendChild(row);});
     v.appendChild(box);
   }
   var tree=D.tree.filter(function(x){return x.type==='asset';});
-  function unit(x){return x.category==='materials'&&/^(gold|silver)$/.test(x.subcategory)?' (lượng)':x.category==='deposits'&&x.subcategory==='usd'?' (usd)':'';}
+  function unit(x){var k=kindOf(x.category,x.subcategory);return k==='usd'?' (usd)':qname(k)?' ('+qname(k)+')':'';}
   $('bv').onclick=function(){
-    $('af').innerHTML='<div class="c"><h2>Current values</h2><div class="s">fill only what changed, e.g. 400tr, 1.2 tỷ. gold and silver: number of lượng, e.g. 2.5 or 5 chỉ</div>'+tree.map(function(x,i){return '<label>'+name(x)+unit(x)+'</label><input class="av" data-i="'+i+'">';}).join('')+'<button class="go" id="as">Save values</button></div>';
+    $('af').innerHTML='<div class="c"><h2>Current values</h2><div class="s">fill only what changed, e.g. 400tr, 1.2 tỷ. gold and silver: number of lượng, e.g. 2.5 or 5 chỉ'+(D.assets.items.some(function(x){return x.kind==='stock';})?'. stocks: number of shares, e.g. 1,500':'')+'</div>'+tree.map(function(x,i){return '<label>'+name(x)+unit(x)+'</label><input class="av" data-i="'+i+'">';}).join('')+'<button class="go" id="as">Save values</button></div>';
     $('as').onclick=function(){var b=this,list=[];document.querySelectorAll('.av').forEach(function(i){if(i.value.trim())list.push({category:tree[i.dataset.i].category,subcategory:tree[i.dataset.i].subcategory,text:i.value});});
       if(!list.length)return;b.disabled=true;call('apiAssetValues',[list],reload,function(m){b.disabled=false;alert(m);});};
   };

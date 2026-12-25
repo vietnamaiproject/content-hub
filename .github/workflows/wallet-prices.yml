@@ -1,4 +1,4 @@
-name: Wallet gold and silver prices (read-only)
+name: Wallet gold, silver and stock prices (read-only)
 
 on:
   schedule:
@@ -19,7 +19,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - name: Lấy giá vàng SJC và bạc
+      - name: Lấy giá vàng SJC, bạc và cổ phiếu
         id: get
         continue-on-error: true
         run: python3 .github/scripts/wallet/prices.py

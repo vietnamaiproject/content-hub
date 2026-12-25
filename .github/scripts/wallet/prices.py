@@ -1,9 +1,11 @@
-"""Lấy giá bán ra vàng miếng SJC (banggia.phuquygroup.vn) và bạc miếng 999 1 lượng (giabac.vn), ghi theo ngày vào docs/wallet/prices.json.
+"""Lấy giá bán ra vàng miếng SJC (banggia.phuquygroup.vn) và bạc miếng 999 1 lượng (giabac.vn), giá đóng cửa cổ phiếu
+(24hmoney.vn), ghi theo ngày vào docs/wallet/prices.json. Thêm mã cổ phiếu mới: thêm vào TICKERS.
 App wallet dùng giá của ngày gần nhất TRƯỚC hôm nay."""
 import datetime, html, json, re, sys, unicodedata, urllib.request
 
 OUT = 'docs/wallet/prices.json'
 UA = {'User-Agent': 'Mozilla/5.0 (wallet-prices; github.com/vietnamaiproject/content-hub)'}
+TICKERS = ['FPT', 'ACB']
 VN = datetime.timezone(datetime.timedelta(hours=7))
 
 
@@ -42,6 +44,22 @@ def silver():
     return table('https://giabac.vn/', r'BẠC MIẾNG PHÚ QUÝ 999\s*,?\s*1 LƯỢNG')[:2]
 
 
+def stock(ticker):
+    """{ngày: giá đóng cửa, đồng/cổ phiếu}. Phiên hôm nay chỉ lấy sau 15:00, khi đã đóng cửa."""
+    t = text('https://24hmoney.vn/stock/%s/transactions' % ticker)
+    if not re.search(r'\b%s \((HOSE|HNX|UPCOM)\)' % ticker, t):
+        raise ValueError('không đúng trang của mã')
+    now, out = datetime.datetime.now(VN), {}
+    part = t[t.index('KLGD Thoả thuận'):]
+    for d, m, v in re.findall(r'(\d{2})/(\d{2}) ([\d.,]+) [+-]?[\d.,]+ [+-]?[\d.,]+%', part):
+        day = iso(d, m, now.year - (int(m) > now.month))
+        if day < now.date().isoformat() or (day == now.date().isoformat() and now.hour >= 15):
+            out[day] = round(float(v.replace(',', '')) * 1000)
+    if not out:
+        raise ValueError('không đọc được bảng giá: ' + part[:300])
+    return out
+
+
 def main():
     data = json.load(open(OUT, encoding='utf-8'))
     bad = 0
@@ -59,8 +77,24 @@ def main():
         except Exception as e:  # một nguồn lỗi thì vẫn lưu nguồn kia
             bad += 1
             print('::error::%s: %s' % (name, e))
+    stocks = data.setdefault('stock', {})
+    for tk in TICKERS:
+        try:
+            days = stocks.get(tk.lower(), {})
+            for day, v in sorted(stock(tk).items()):
+                last = days[max(days)] if days else v
+                if not 500 < v < 2e6 or not 0.4 < v / last < 1.7:
+                    raise ValueError('giá bất thường %s %s (gần nhất %s)' % (day, v, last))
+                days.setdefault(day, v)  # không sửa giá đã lưu
+            stocks[tk.lower()] = dict(sorted(days.items()))
+            print(tk, max(days), days[max(days)])
+        except Exception as e:
+            bad += 1
+            print('::error::%s: %s' % (tk, e))
     for name in ('gold', 'silver'):
         data[name] = dict(sorted(data[name].items()))
+    data['unit'] = ('gold, silver: VND/lượng, giá bán ra, vàng miếng SJC (banggia.phuquygroup.vn), bạc miếng 999 1 lượng (giabac.vn); '
+                    'stock: VND/cổ phiếu, giá đóng cửa (24hmoney.vn)')
     json.dump(data, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     return bad
 
