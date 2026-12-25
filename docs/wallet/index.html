@@ -341,7 +341,7 @@ function renderAssets(){
     (n.missing?'<div class="up">some prices unavailable, not counted</div>':'')+
     '<div class="'+(old?'up':'s')+'">'+(a.lastUpdate?'last value update: '+dm(a.lastUpdate):'values not updated yet')+(old&&a.lastUpdate?' · update due':'')+'</div>'+
     n.cats.map(function(c){return card(esc(c.name),c.v,c.subs);}).join('')+card('DEBT',n.debt.v,n.debt.subs)+
-    '<div class="opts"><button class="btn" id="bv" style="flex:1">Update values</button><button class="btn" id="bm" style="flex:1">Add · Subtract</button></div><div id="af"></div>';
+    '<div class="opts"><button class="btn" id="bv" style="flex:1">Update values</button></div><div id="af"></div>';
   if(a.recent.length){
     var box=el('<div class="c"><h2>Recent changes</h2><div class="s">tap a row to delete</div></div>');
     a.recent.forEach(function(x){
@@ -383,15 +383,6 @@ function renderAssets(){
         if(!k.trim()||!q){alert('enter both the stock code and the number of shares');return true;}
         var c=ticker(k);if(!c)return true;list.push({category:'stock',subcategory:c,text:q});return false;});
       if(bad||!list.length)return;var was=b.textContent;b.disabled=true;b.textContent='saving…';call('apiAssetValues',[list],reload,function(m){b.disabled=false;b.textContent=was;alert(m);});};
-  };
-  $('bm').onclick=function(){
-    $('af').innerHTML='<div class="c"><label>action</label><select id="ma"><option>add</option><option>subtract</option></select><label>item</label><select id="mc">'+tree.map(function(x,i){return sold(x)?'':'<option value="'+i+'">'+name(x)+'</option>';}).join('')+'<option value="new">stock · another code…</option></select><div id="mtb" class="hide"><label>stock code</label><input id="mt" placeholder="e.g. HPG" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="8"></div><label id="ml">amount</label><input id="mm"><label>note</label><input id="mn"><button class="go" id="ms">Save</button></div>';
-    $('mc').onchange=function(){var nw=this.value==='new';$('mtb').className=nw?'':'hide';$('ml').textContent=nw?'amount (shares)':'amount'+unit(tree[this.value]);};
-    $('mc').onchange();
-    $('ms').onclick=function(){var b=this,x=tree[$('mc').value];
-      if($('mc').value==='new'){var c=ticker($('mt').value);if(!c)return;x={category:'stock',subcategory:c};}
-      b.disabled=true;b.textContent='saving…';
-      call('apiAssetMove',[$('ma').value,x.category,x.subcategory,$('mm').value,$('mn').value],function(r){if(r.status==='message'){b.disabled=false;b.textContent='Save';alert(r.message);}else reload();},function(m){b.disabled=false;b.textContent='Save';alert(m);});};
   };
 }
 [0,1,2].forEach(function(i){$('n'+i).onclick=function(){show(i);};});
