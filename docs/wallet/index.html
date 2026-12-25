@@ -83,14 +83,21 @@ try{P=JSON.parse(localStorage.getItem(PKEY));}catch(e){}
 function prices(){
   if(P&&Date.now()-PAT<1800000)return;
   function get(u){return fetch(u,{credentials:'omit',cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json();});}
-  get('https://raw.githubusercontent.com/vietnamaiproject/content-hub/main/docs/wallet/prices.json').catch(function(){return get('prices.json');}).then(function(p){
-    if(!p.gold||!p.silver)return;
+  function file(f){return get('https://raw.githubusercontent.com/vietnamaiproject/content-hub/main/docs/wallet/'+f).catch(function(){return get(f);});}
+  Promise.all([file('prices.json'),file('stocks.json').catch(function(){return null;})]).then(function(r){
+    var p=r[0];if(!p.gold||!p.silver)return;
+    p.stock=r[1]&&r[1].close?r[1]:(P&&P.stock)||null;
     var same=JSON.stringify(p)===JSON.stringify(P);P=p;PAT=Date.now();try{localStorage.setItem(PKEY,JSON.stringify(p));}catch(e){}
     if(D&&!same){if(view===2&&$('af')&&$('af').innerHTML)renderDash();else draw();}
   }).catch(function(){});
 }
+// stocks.json: {dates:[...],close:{MÃ:[giá theo ngày, 0 = không có]}}
+function closes(code){
+  var st=P&&P.stock,c=st&&st.close&&st.close[code.toUpperCase()],o={};
+  if(!c)return null;st.dates.forEach(function(d,i){if(c[i])o[d]=c[i];});return o;
+}
 function price(kind,name,before){
-  var t=P?(kind==='stock'?(P.stock||{})[name]:P[kind]):null,l=t?Object.keys(t).sort():[],b=l.filter(function(d){return d<before;}),d=b.length?b[b.length-1]:l[0];
+  var t=P?(kind==='stock'?closes(name):P[kind]):null,l=t?Object.keys(t).sort():[],b=l.filter(function(d){return d<before;}),d=b.length?b[b.length-1]:l[0];
   return d?{d:d,v:t[d]}:null;
 }
 // giá trị tiền của từng tài sản, NAV = tài sản - nợ
@@ -328,7 +335,7 @@ function renderAssets(){
     if(!s.kind)return '';
     return kg(s.raw)+' '+qname(s.kind)+(s.p?' × '+full(s.p.v)+' · '+(s.kind==='gold'?'SJC':s.kind==='silver'?'Phú Quý':'close')+' '+dm(s.p.d):' · price unavailable');
   }
-  function card(title,total,subs){return '<div class="c"><div class="r"><h2 style="margin:0">'+title+'</h2><b>'+m1(total)+'</b></div>'+subs.filter(function(s){return s.name;}).map(function(s){var d=detail(s);
+  function card(title,total,subs){return '<div class="c"><div class="r"><h2 style="margin:0">'+title+'</h2><b>'+m1(total)+'</b></div>'+subs.filter(function(s){return s.name&&!(s.kind==='stock'&&!s.raw);}).map(function(s){var d=detail(s);
     return '<div class="r tx" style="margin-top:6px;cursor:default"><span>'+esc(s.name)+(d?'<br><span class="s">'+d+'</span>':'')+'</span><span>'+m1(s.v)+'</span></div>';}).join('')+'</div>';}
   v.innerHTML='<h1>NAV</h1><div class="big" style="margin-top:6px">'+m1(n.nav)+'</div><div class="s">VND million · assets '+m1(n.assets)+' − debt '+m1(n.debt.v)+'</div>'+
     (n.missing?'<div class="up">some prices unavailable, not counted</div>':'')+
@@ -344,24 +351,46 @@ function renderAssets(){
     v.appendChild(box);
   }
   var tree=D.tree.filter(function(x){return x.type==='asset';});
+  function sold(x){var i=a.items.filter(function(y){return y.category===x.category&&y.name===x.subcategory;})[0];return !!i&&i.kind==='stock'&&!i.raw;}
+  // mã cổ phiếu gõ tay: trả về mã viết thường, hoặc báo lỗi
+  function ticker(s){
+    var c=s.trim().toLowerCase();
+    if(!/^[a-z0-9]{3,8}$/.test(c)||c==='others'){alert('"'+s+'" is not a stock code, e.g. HPG');return '';}
+    if(P&&P.stock&&!closes(c)){alert('no price for '+c.toUpperCase()+', check the code');return '';}
+    return c;
+  }
   function unit(x){var k=kindOf(x.category,x.subcategory);return k==='usd'?' (usd)':qname(k)?' ('+qname(k)+')':'';}
   $('bv').onclick=function(){
-    var HINT={stock:a.items.some(function(y){return y.kind==='stock';})?'number of shares, e.g. 1,500':'',materials:'gold and silver: number of lượng, e.g. 2.5 or 5 chỉ',deposits:'e.g. 400tr, 1.2 tỷ; usd in usd'};
+    var HINT={stock:'number of shares you hold now; 0 removes the stock',materials:'gold and silver: number of lượng, e.g. 2.5 or 5 chỉ',deposits:'e.g. 400tr, 1.2 tỷ; usd in usd'};
     function now(x){var i=a.items.filter(function(y){return y.category===x.category&&y.name===x.subcategory;})[0];if(!i)return '';var k=qname(i.kind);return 'now '+(k?kg(i.raw)+' '+k:full(i.raw)+(i.kind==='usd'?' usd':''));}
     $('af').innerHTML='<div class="c"><h2>Current values</h2><label>asset type</label><select id="at"><option value="">choose an asset type…</option>'+uniqNames(tree.map(function(x){return x.category;})).map(function(c){return '<option value="'+esc(c)+'">'+esc(c)+'</option>';}).join('')+'</select><div class="s" id="ah" style="margin-top:8px"></div>'+
-      tree.map(function(x,i){return '<div class="af1 hide" data-c="'+esc(x.category)+'"><label>'+esc(x.subcategory||x.category)+unit(x)+'</label><input class="av" data-i="'+i+'" placeholder="'+esc(now(x))+'"></div>';}).join('')+'<button class="go hide" id="as">Save</button></div>';
+      tree.map(function(x,i){return sold(x)?'':'<div class="af1 hide" data-c="'+esc(x.category)+'"><label>'+esc(x.subcategory||x.category)+unit(x)+'</label><input class="av" data-i="'+i+'" placeholder="'+esc(now(x))+'"></div>';}).join('')+
+      '<div class="af1 hide" data-c="stock"><div id="nt"></div><button class="link" id="na" type="button">+ another stock</button></div><button class="go hide" id="as">Save</button></div>';
     var boxes=document.querySelectorAll('.af1'),inputs=document.querySelectorAll('.av');
+    function newRow(){
+      var r=el('<div class="nr" style="display:flex;gap:8px"><div style="flex:1"><label>stock code</label><input class="nk" placeholder="e.g. HPG" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="8"></div><div style="flex:1"><label>shares</label><input class="nq" inputmode="numeric" placeholder="e.g. 1,500"></div></div>');
+      r.querySelectorAll('input').forEach(function(i){i.oninput=count;});$('nt').appendChild(r);
+    }
+    function fresh(){return Array.prototype.filter.call(document.querySelectorAll('.nr'),function(r){return r.querySelector('.nk').value.trim()||r.querySelector('.nq').value.trim();});}
     // đổi loại tài sản không mất số đã gõ; nút Save ghi rõ sẽ lưu mấy mục
-    function count(){var n=0;inputs.forEach(function(i){if(i.value.trim())n++;});$('as').textContent=n?'Save '+n+(n>1?' values':' value'):'Save';$('as').disabled=!n;$('as').className=$('at').value||n?'go':'go hide';}
+    function count(){var n=fresh().length;inputs.forEach(function(i){if(i.value.trim())n++;});$('as').textContent=n?'Save '+n+(n>1?' values':' value'):'Save';$('as').disabled=!n;$('as').className=$('at').value||n?'go':'go hide';}
     inputs.forEach(function(i){i.oninput=count;});
+    newRow();$('na').onclick=newRow;
     $('at').onchange=function(){var c=this.value;boxes.forEach(function(d){d.className=d.dataset.c===c?'af1':'af1 hide';});$('ah').textContent=c?'fill only what changed. '+(HINT[c]||'e.g. 400tr, 1.2 tỷ'):'';count();};
     $('as').onclick=function(){var b=this,list=[];inputs.forEach(function(i){if(i.value.trim())list.push({category:tree[i.dataset.i].category,subcategory:tree[i.dataset.i].subcategory,text:i.value});});
-      if(!list.length)return;var was=b.textContent;b.disabled=true;b.textContent='saving…';call('apiAssetValues',[list],reload,function(m){b.disabled=false;b.textContent=was;alert(m);});};
+      var bad=fresh().some(function(r){
+        var k=r.querySelector('.nk').value,q=r.querySelector('.nq').value.trim();
+        if(!k.trim()||!q){alert('enter both the stock code and the number of shares');return true;}
+        var c=ticker(k);if(!c)return true;list.push({category:'stock',subcategory:c,text:q});return false;});
+      if(bad||!list.length)return;var was=b.textContent;b.disabled=true;b.textContent='saving…';call('apiAssetValues',[list],reload,function(m){b.disabled=false;b.textContent=was;alert(m);});};
   };
   $('bm').onclick=function(){
-    $('af').innerHTML='<div class="c"><label>action</label><select id="ma"><option>add</option><option>subtract</option></select><label>item</label><select id="mc">'+tree.map(function(x,i){return '<option value="'+i+'">'+name(x)+'</option>';}).join('')+'</select><label id="ml">amount</label><input id="mm"><label>note</label><input id="mn"><button class="go" id="ms">Save</button></div>';
-    $('mc').onchange=function(){$('ml').textContent='amount'+unit(tree[this.value]);};
-    $('ms').onclick=function(){var b=this,x=tree[$('mc').value];b.disabled=true;b.textContent='saving…';
+    $('af').innerHTML='<div class="c"><label>action</label><select id="ma"><option>add</option><option>subtract</option></select><label>item</label><select id="mc">'+tree.map(function(x,i){return sold(x)?'':'<option value="'+i+'">'+name(x)+'</option>';}).join('')+'<option value="new">stock · another code…</option></select><div id="mtb" class="hide"><label>stock code</label><input id="mt" placeholder="e.g. HPG" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="8"></div><label id="ml">amount</label><input id="mm"><label>note</label><input id="mn"><button class="go" id="ms">Save</button></div>';
+    $('mc').onchange=function(){var nw=this.value==='new';$('mtb').className=nw?'':'hide';$('ml').textContent=nw?'amount (shares)':'amount'+unit(tree[this.value]);};
+    $('mc').onchange();
+    $('ms').onclick=function(){var b=this,x=tree[$('mc').value];
+      if($('mc').value==='new'){var c=ticker($('mt').value);if(!c)return;x={category:'stock',subcategory:c};}
+      b.disabled=true;b.textContent='saving…';
       call('apiAssetMove',[$('ma').value,x.category,x.subcategory,$('mm').value,$('mn').value],function(r){if(r.status==='message'){b.disabled=false;b.textContent='Save';alert(r.message);}else reload();},function(m){b.disabled=false;b.textContent='Save';alert(m);});};
   };
 }
