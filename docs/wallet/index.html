@@ -339,7 +339,7 @@ function renderAssets(){
   var tree=D.tree.filter(function(x){return x.type==='asset';});
   function unit(x){var k=kindOf(x.category,x.subcategory);return k==='usd'?' (usd)':qname(k)?' ('+qname(k)+')':'';}
   $('bv').onclick=function(){
-    var HINT={stock:'number of shares, e.g. 1,500',materials:'gold and silver: number of lượng, e.g. 2.5 or 5 chỉ',deposits:'e.g. 400tr, 1.2 tỷ; usd in usd'};
+    var HINT={stock:a.items.some(function(y){return y.kind==='stock';})?'number of shares, e.g. 1,500':'',materials:'gold and silver: number of lượng, e.g. 2.5 or 5 chỉ',deposits:'e.g. 400tr, 1.2 tỷ; usd in usd'};
     function now(x){var i=a.items.filter(function(y){return y.category===x.category&&y.name===x.subcategory;})[0];if(!i)return '';var k=qname(i.kind);return 'now '+(k?kg(i.raw)+' '+k:full(i.raw)+(i.kind==='usd'?' usd':''));}
     $('af').innerHTML='<div class="c"><h2>Current values</h2><label>asset type</label><select id="at"><option value="">choose an asset type…</option>'+uniqNames(tree.map(function(x){return x.category;})).map(function(c){return '<option value="'+esc(c)+'">'+esc(c)+'</option>';}).join('')+'</select><div class="s" id="ah" style="margin-top:8px"></div>'+
       tree.map(function(x,i){return '<div class="af1 hide" data-c="'+esc(x.category)+'"><label>'+esc(x.subcategory||x.category)+unit(x)+'</label><input class="av" data-i="'+i+'" placeholder="'+esc(now(x))+'"></div>';}).join('')+'<button class="go hide" id="as">Save</button></div>';
