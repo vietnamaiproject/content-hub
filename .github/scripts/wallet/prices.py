@@ -51,7 +51,8 @@ def fetch_stocks(now):
     out, page, pages = {}, 1, 1
     while page <= pages:
         r = json.loads(get('%s?sort=date&q=type:STOCK,ETF~date:gte:%s&size=5000&page=%d' % (API, since, page)))
-        pages = r['totalPages']
+        print('DEBUG', {k: (v if k != 'data' else v[:2]) for k, v in r.items()}.__repr__()[:700], len(r.get('data', [])))
+        pages = r.get('totalPages', 1)
         for x in r['data']:
             day, v = x['date'], round((x.get('close') or 0) * 1000)
             if v > 0 and (day < now.date().isoformat() or (day == now.date().isoformat() and now.hour >= 15)):
