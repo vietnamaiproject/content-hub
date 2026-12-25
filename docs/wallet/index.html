@@ -57,7 +57,7 @@ function setup(msg){
   CONN=null;lock(false);D=null;SEQ++;status('');try{localStorage.removeItem(KEY_NAME);localStorage.removeItem(DATA);}catch(e){}
   [0,1,2,3].forEach(function(k){$('v'+k).className='hide';});$('v4').className='';document.querySelector('.nav').style.display='none';$('ce').textContent=msg||'';
 }
-var RID={},BUSY=false,TEXT='',DONE={};
+var FRESH={apiEdit:1,apiAssetValues:1,apiAssetMove:1,apiAssetDelete:1},GOT=false,RID={},BUSY=false,TEXT='',DONE={};
 // chống ghi trùng: khoá nhập khi đang lưu, và hỏi lại nếu gửi đúng câu vừa lưu trong 10 phút
 function lock(on){BUSY=on;$('saveBtn').disabled=on;$('q').readOnly=on;$('saveBtn').textContent=on?'saving…':'Save';}
 function norm(t){return t.toLowerCase().replace(/\s+/g,' ').trim();}
@@ -67,9 +67,9 @@ function call(name,args,ok,fail){
   if(!CONN){setup();return;}
   var sig=name+JSON.stringify(args),write=name!=='apiLoad'&&name!=='apiDay';
   if(write&&!RID[sig])RID[sig]=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12)+'x';
-  fetch(CONN.url,{method:'POST',body:JSON.stringify({k:CONN.key,fn:name,args:args,rid:write?RID[sig]:''}),credentials:'omit'})
+  fetch(CONN.url,{method:'POST',body:JSON.stringify({k:CONN.key,fn:name,args:args,rid:write?RID[sig]:'',fresh:!!FRESH[name]}),credentials:'omit'})
     .then(function(r){return r.json();})
-    .then(function(j){if(!/^still saving/.test(j.error||''))delete RID[sig];if(j.ok)ok(j.data);else if(j.error==='bad code')setup('wrong code, copy cell A3 again');else f(j.error);},
+    .then(function(j){if(!/^still saving/.test(j.error||''))delete RID[sig];if(j.ok){if(j.load){accept(j.load);GOT=true;}try{ok(j.data);}finally{GOT=false;}}else if(j.error==='bad code')setup('wrong code, copy cell A3 again');else f(j.error);},
           function(){f('cannot connect, check your network and try again');});
 }
 function full(v){return Math.round(v).toLocaleString('en-US');}
@@ -117,7 +117,14 @@ function kindOf(c,s){var x=D.assets.items.filter(function(i){return i.category==
 function qname(kind){return kind==='gold'||kind==='silver'?'lượng':kind==='stock'?'shares':'';}
 function kg(q){return q.toLocaleString('en-US',{maximumFractionDigits:4});}
 function draw(){var y=window.scrollY;renderDash();renderAssets();window.scrollTo(0,y);}
+function accept(d){
+  SEQ++;if(D&&D.today!==d.today)PM=null;
+  D=d;LAST=Date.now();status('');
+  try{localStorage.setItem(DATA,JSON.stringify({v:2,d:d}));}catch(e){}
+  prices();draw();
+}
 function reload(quiet){
+  if(GOT)return; // lượt lưu vừa trả luôn số mới
   var n=++SEQ;if(quiet===true)status('updating…');
   prices();
   call('apiLoad',[],function(d){
@@ -349,13 +356,13 @@ function renderAssets(){
     inputs.forEach(function(i){i.oninput=count;});
     $('at').onchange=function(){var c=this.value;boxes.forEach(function(d){d.className=d.dataset.c===c?'af1':'af1 hide';});$('ah').textContent=c?'fill only what changed. '+(HINT[c]||'e.g. 400tr, 1.2 tỷ'):'';count();};
     $('as').onclick=function(){var b=this,list=[];inputs.forEach(function(i){if(i.value.trim())list.push({category:tree[i.dataset.i].category,subcategory:tree[i.dataset.i].subcategory,text:i.value});});
-      if(!list.length)return;b.disabled=true;call('apiAssetValues',[list],reload,function(m){b.disabled=false;alert(m);});};
+      if(!list.length)return;var was=b.textContent;b.disabled=true;b.textContent='saving…';call('apiAssetValues',[list],reload,function(m){b.disabled=false;b.textContent=was;alert(m);});};
   };
   $('bm').onclick=function(){
     $('af').innerHTML='<div class="c"><label>action</label><select id="ma"><option>add</option><option>subtract</option></select><label>item</label><select id="mc">'+tree.map(function(x,i){return '<option value="'+i+'">'+name(x)+'</option>';}).join('')+'</select><label id="ml">amount</label><input id="mm"><label>note</label><input id="mn"><button class="go" id="ms">Save</button></div>';
     $('mc').onchange=function(){$('ml').textContent='amount'+unit(tree[this.value]);};
-    $('ms').onclick=function(){var b=this,x=tree[$('mc').value];b.disabled=true;
-      call('apiAssetMove',[$('ma').value,x.category,x.subcategory,$('mm').value,$('mn').value],function(r){if(r.status==='message'){b.disabled=false;alert(r.message);}else reload();},function(m){b.disabled=false;alert(m);});};
+    $('ms').onclick=function(){var b=this,x=tree[$('mc').value];b.disabled=true;b.textContent='saving…';
+      call('apiAssetMove',[$('ma').value,x.category,x.subcategory,$('mm').value,$('mn').value],function(r){if(r.status==='message'){b.disabled=false;b.textContent='Save';alert(r.message);}else reload();},function(m){b.disabled=false;b.textContent='Save';alert(m);});};
   };
 }
 [0,1,2].forEach(function(i){$('n'+i).onclick=function(){show(i);};});
