@@ -18,7 +18,7 @@ h1{font-size:26px;font-weight:800}h2{font-size:15px;font-weight:800;margin-botto
 .nav button.add{background:#C9241B;color:#fff;font-weight:800;border-radius:30px;padding:14px 26px;font-size:15px;border:0}
 .sw{display:inline-block;width:8px;height:8px;margin-right:4px}
 button.btn,button.go{font-family:inherit;font-weight:700;border-radius:8px;padding:10px 14px;color:#F3F2EE;background:#242427;border:2px solid #F3F2EE;font-size:14px}
-button.go{background:#C9241B;border-color:#C9241B;width:100%;border-radius:30px;padding:13px;margin-top:10px;font-weight:800}
+button.go:disabled{opacity:.45}button.go{background:#C9241B;border-color:#C9241B;width:100%;border-radius:30px;padding:13px;margin-top:10px;font-weight:800}
 button.link{background:none;border:0;color:#9A9A9A;font:inherit;padding:4px 0 4px 10px}
 input,select{font-family:inherit;font-size:16px;background:#1A1A1C;color:#F3F2EE;border:1px solid #55555A;border-radius:8px;padding:10px;width:100%;color-scheme:dark}
 #q{font-size:18px;border:2px solid #F3F2EE;padding:16px;margin-top:14px}
@@ -339,8 +339,16 @@ function renderAssets(){
   var tree=D.tree.filter(function(x){return x.type==='asset';});
   function unit(x){var k=kindOf(x.category,x.subcategory);return k==='usd'?' (usd)':qname(k)?' ('+qname(k)+')':'';}
   $('bv').onclick=function(){
-    $('af').innerHTML='<div class="c"><h2>Current values</h2><div class="s">fill only what changed, e.g. 400tr, 1.2 tỷ. gold and silver: number of lượng, e.g. 2.5 or 5 chỉ'+(D.assets.items.some(function(x){return x.kind==='stock';})?'. stocks: number of shares, e.g. 1,500':'')+'</div>'+tree.map(function(x,i){return '<label>'+name(x)+unit(x)+'</label><input class="av" data-i="'+i+'">';}).join('')+'<button class="go" id="as">Save values</button></div>';
-    $('as').onclick=function(){var b=this,list=[];document.querySelectorAll('.av').forEach(function(i){if(i.value.trim())list.push({category:tree[i.dataset.i].category,subcategory:tree[i.dataset.i].subcategory,text:i.value});});
+    var HINT={stock:'number of shares, e.g. 1,500',materials:'gold and silver: number of lượng, e.g. 2.5 or 5 chỉ',deposits:'e.g. 400tr, 1.2 tỷ; usd in usd'};
+    function now(x){var i=a.items.filter(function(y){return y.category===x.category&&y.name===x.subcategory;})[0];if(!i)return '';var k=qname(i.kind);return 'now '+(k?kg(i.raw)+' '+k:full(i.raw)+(i.kind==='usd'?' usd':''));}
+    $('af').innerHTML='<div class="c"><h2>Current values</h2><label>asset type</label><select id="at"><option value="">choose an asset type…</option>'+uniqNames(tree.map(function(x){return x.category;})).map(function(c){return '<option value="'+esc(c)+'">'+esc(c)+'</option>';}).join('')+'</select><div class="s" id="ah" style="margin-top:8px"></div>'+
+      tree.map(function(x,i){return '<div class="af1 hide" data-c="'+esc(x.category)+'"><label>'+esc(x.subcategory||x.category)+unit(x)+'</label><input class="av" data-i="'+i+'" placeholder="'+esc(now(x))+'"></div>';}).join('')+'<button class="go hide" id="as">Save</button></div>';
+    var boxes=document.querySelectorAll('.af1'),inputs=document.querySelectorAll('.av');
+    // đổi loại tài sản không mất số đã gõ; nút Save ghi rõ sẽ lưu mấy mục
+    function count(){var n=0;inputs.forEach(function(i){if(i.value.trim())n++;});$('as').textContent=n?'Save '+n+(n>1?' values':' value'):'Save';$('as').disabled=!n;$('as').className=$('at').value||n?'go':'go hide';}
+    inputs.forEach(function(i){i.oninput=count;});
+    $('at').onchange=function(){var c=this.value;boxes.forEach(function(d){d.className=d.dataset.c===c?'af1':'af1 hide';});$('ah').textContent=c?'fill only what changed. '+(HINT[c]||'e.g. 400tr, 1.2 tỷ'):'';count();};
+    $('as').onclick=function(){var b=this,list=[];inputs.forEach(function(i){if(i.value.trim())list.push({category:tree[i.dataset.i].category,subcategory:tree[i.dataset.i].subcategory,text:i.value});});
       if(!list.length)return;b.disabled=true;call('apiAssetValues',[list],reload,function(m){b.disabled=false;alert(m);});};
   };
   $('bm').onclick=function(){
