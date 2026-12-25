@@ -47,17 +47,16 @@ def silver():
 
 def fetch_stocks(now):
     """{ngày: {mã: giá đóng cửa, đồng/cổ phiếu}} của 12 ngày gần nhất. Phiên hôm nay chỉ lấy sau 15:00."""
-    since = (now.date() - datetime.timedelta(days=12)).isoformat()
-    out, page, pages = {}, 1, 1
-    while page <= pages:
-        r = json.loads(get('%s?sort=date&q=type:STOCK,ETF~date:gte:%s&size=5000&page=%d' % (API, since, page)))
-        print('DEBUG', {k: (v if k != 'data' else v[:2]) for k, v in r.items()}.__repr__()[:700], len(r.get('data', [])))
-        pages = r.get('totalPages', 1)
-        for x in r['data']:
-            day, v = x['date'], round((x.get('close') or 0) * 1000)
-            if v > 0 and (day < now.date().isoformat() or (day == now.date().isoformat() and now.hour >= 15)):
+    out = {}
+    for back in range(12):  # hỏi từng ngày: phân trang theo nhiều ngày bị sót mã
+        day = (now.date() - datetime.timedelta(days=back)).isoformat()
+        if back == 0 and now.hour < 15:
+            continue
+        r = json.loads(get('%s?q=type:STOCK,ETF~date:%s&size=5000' % (API, day)))
+        for x in r.get('data') or []:
+            v = round((x.get('close') or 0) * 1000)
+            if x['date'] == day and v > 0:
                 out.setdefault(day, {})[x['code'].upper()] = v
-        page += 1
     out = {d: m for d, m in out.items() if len(m) > 500}  # ngày thiếu dữ liệu thì bỏ
     if not out:
         raise ValueError('không đọc được giá cổ phiếu')
