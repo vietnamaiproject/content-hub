@@ -34,6 +34,7 @@ label{display:block;margin-top:10px;font-size:12px;color:#9A9A9A}
   <h1>New transaction</h1><div class="s">type, or tap the microphone on your keyboard</div>
   <form id="f"><input id="q" placeholder="45k cafe Highlands" autocomplete="off" enterkeyhint="done"><button class="go" id="saveBtn">Save</button></form>
   <div id="out"></div>
+  <div id="up"></div>
 </section>
 <section id="v2" class="hide"></section>
 <section id="v3" class="hide"></section>
@@ -57,7 +58,7 @@ function setup(msg){
   CONN=null;lock(false);D=null;SEQ++;status('');try{localStorage.removeItem(KEY_NAME);localStorage.removeItem(DATA);}catch(e){}
   [0,1,2,3].forEach(function(k){$('v'+k).className='hide';});$('v4').className='';document.querySelector('.nav').style.display='none';$('ce').textContent=msg||'';
 }
-var FRESH={apiEdit:1,apiAssetValues:1,apiAssetMove:1,apiAssetDelete:1},GOT=false,RID={},BUSY=false,TEXT='',DONE={};
+var FRESH={apiPlan:1,apiPlanDelete:1,apiEdit:1,apiAssetValues:1,apiAssetMove:1,apiAssetDelete:1},GOT=false,RID={},BUSY=false,TEXT='',DONE={};
 // chống ghi trùng: khoá nhập khi đang lưu, và hỏi lại nếu gửi đúng câu vừa lưu trong 10 phút
 function lock(on){BUSY=on;$('saveBtn').disabled=on;$('q').readOnly=on;$('saveBtn').textContent=on?'saving…':'Save';}
 function norm(t){return t.toLowerCase().replace(/\s+/g,' ').trim();}
@@ -106,6 +107,7 @@ function nav(){
   a.items.forEach(function(x){
     var p=x.kind&&x.kind!=='usd'?price(x.kind,x.name,D.today):null,v=x.raw*(x.kind==='usd'?a.rate:x.kind?(p?p.v:0):1),s={name:x.name,raw:x.raw,kind:x.kind,p:p,v:v};
     if(x.kind&&x.kind!=='usd'&&!p&&x.raw)o.missing=true;
+    if(x.category==='debt'&&x.name==='credit card'&&a.plan&&a.plan.now){s.plan=a.plan.now;v+=a.plan.now;s.v=v;}
     if(x.category==='debt'){o.debt.v+=v;o.debt.subs.push(s);return;}
     var c=o.cats.filter(function(y){return y.name===x.category;})[0];if(!c){c={name:x.category,v:0,subs:[]};o.cats.push(c);}
     c.v+=v;c.subs.push(s);o.assets+=v;
@@ -118,12 +120,23 @@ function navHistory(){
     var q0=k.split('|'),kind=kindOf(q0[0],q0[1]);if(kind==='usd')kind='';
     out[k]=!kind?h[k]:h[k].map(function(q,i){if(!q)return 0;var m=D.dash.months[i],p=price(kind,q0[1],m===D.today.slice(0,7)?D.today:m+'-32');return p?q*p.v:0;});
   });
+  var ph=D.assets.plan&&D.assets.plan.history;
+  if(ph&&ph.some(function(v){return v;})){var cc=out['debt|credit card']||ph.map(function(){return 0;});out['debt|credit card']=cc.map(function(v,i){return v+ph[i];});}
   return out;
 }
 function kindOf(c,s){var x=D.assets.items.filter(function(i){return i.category===c&&i.name===s;})[0];return x?x.kind:'';}
 function qname(kind){return kind==='gold'||kind==='silver'?'lượng':kind==='stock'?'shares':'';}
 function kg(q){return q.toLocaleString('en-US',{maximumFractionDigits:4});}
-function draw(){var y=window.scrollY;renderDash();renderAssets();window.scrollTo(0,y);}
+function renderUpcoming(){
+  var l=D.upcoming||[],box=$('up');box.innerHTML='';if(!l.length)return;
+  var c=el('<div class="c"><h2>Upcoming</h2><div class="s">tap a row to delete the payments left</div></div>');
+  l.forEach(function(p){
+    var row=el('<div class="r tx" style="margin-top:6px"><span>'+name(p)+'<br><span class="s">'+esc(p.note.replace(/ \(\d+\/\d+\)$/,''))+' · '+p.left+' of '+p.total+' left · next '+dm(p.next)+'/'+p.next.slice(0,4)+'</span></span><b>'+full(p.amount)+'</b></div>');
+    row.onclick=function(){if(confirm('Delete the '+p.left+' payments not yet due? Past ones stay.'))call('apiPlanDelete',[p.id,false,''],reload);};c.appendChild(row);
+  });
+  box.appendChild(c);
+}
+function draw(){var y=window.scrollY;renderDash();renderAssets();renderUpcoming();window.scrollTo(0,y);}
 function accept(d){
   SEQ++;if(D&&D.today!==d.today)PM=null;
   D=d;LAST=Date.now();status('');
@@ -277,13 +290,18 @@ function result(r){
   if(r.status==='need_amount'){out.innerHTML='<div class="err">no amount found. try: 45k cafe</div>';return;}
   if(r.status==='message'){out.innerHTML='<div class="err">'+esc(r.message)+'</div>';return;}
   if(r.status==='ask'){ask(r);return;}
+  if(r.status==='plan'){planCard(r);return;}
   $('q').value='';clearInterval(UT);var said=TEXT;DONE[said]=Date.now();
   function undoBtn(b,fn,args,after){
     var left=5;b.className='undo';b.textContent='Undo (5)';
     UT=setInterval(function(){left--;if(left>0)b.textContent='Undo ('+left+')';else{clearInterval(UT);after(b);}},1000);
     b.onclick=function(){clearInterval(UT);b.disabled=true;b.textContent='undoing…';call(fn,args,function(){delete DONE[said];out.innerHTML='<div class="s" style="margin-top:12px">undone</div>';reload();},function(m){b.disabled=false;after(b);alert(m);});};
   }
-  if(r.status==='saved'){
+  if(r.status==='saved_plan'){
+    var q=r.plan,pc=el('<div class="c"><div class="r"><b>Saved</b><button class="link">undo</button></div><div class="r" style="margin-top:8px"><span>'+name(q)+'<br><span class="s">'+q.n+' payments, '+dm(q.first)+'/'+q.first.slice(0,4)+' → '+dm(q.last)+'/'+q.last.slice(0,4)+'</span></span><b>'+full(q.amount)+'</b></div></div>');
+    out.innerHTML='';out.appendChild(pc);
+    undoBtn(pc.querySelector('button'),'apiPlanDelete',[q.id,true,r.learned||''],function(x){x.remove();});
+  }else if(r.status==='saved'){
     var t=r.tx,card=el('<div class="c"><div class="r"><b>Saved</b><span><button class="link">edit</button><button class="link">delete</button></span></div><div class="r" style="margin-top:8px"><span>'+name(t)+'<br><span class="s">'+dm(t.date)+' '+esc(t.hashtags)+'</span></span><b>'+full(t.amount)+'</b></div></div>');
     var b=card.querySelectorAll('button');b[0].onclick=function(){edit(t);};
     undoBtn(b[1],'apiDelete',[t.id,r.learned||''],function(x){x.className='link';x.textContent='delete';
@@ -295,9 +313,17 @@ function result(r){
   }
   reload();
 }
+// trả góp: cho xem lịch các kỳ rồi mới lưu
+function planCard(r){
+  var p=r.draft,n=r.dates.length,out=$('out');$('q').blur();
+  out.innerHTML='<div class="c"><h2>Installment, check before saving</h2><div>'+name(r.choice)+'<br><span class="s">"'+esc(p.note)+'"</span></div><div style="margin:8px 0"><b>'+n+' × '+full(p.amount)+' = '+full(n*p.amount)+'</b></div><div class="s">'+r.dates.map(function(d){return dm(d)+'/'+d.slice(0,4);}).join(' · ')+'</div><div class="opts"><button class="btn" id="pk" style="flex:1">Save '+n+' payments</button><button class="btn" id="pc">Cancel</button></div></div>';
+  $('pc').onclick=function(){out.innerHTML='';};
+  $('pk').onclick=function(){var b=this;if(BUSY)return;lock(true);b.disabled=true;
+    call('apiPlan',[p,r.choice,r.remember],function(x){lock(false);result(x);},function(m){lock(false);b.disabled=false;alert(m);});};
+}
 function ask(r){
   var p=r.draft,out=$('out');$('q').value='';$('q').blur();
-  out.innerHTML='<div class="c ask"><h2>Not sure, pick one</h2><div>"'+esc(p.note||'(no note)')+'" · <b>'+(p.amount?full(p.amount)+(p.unit==='usd'?' usd':''):p.weight?kg(p.weight)+' lượng':kg(p.shares)+' shares')+'</b></div><div class="opts"></div><label><input type="checkbox" id="rem" checked style="width:auto"> remember for next time</label></div>';
+  out.innerHTML='<div class="c ask"><h2>Not sure, pick one</h2><div>"'+esc(p.note||'(no note)')+'" · <b>'+(p.amount?full(p.amount)+(p.unit==='usd'?' usd':''):p.weight?kg(p.weight)+' lượng':kg(p.shares)+' shares')+(p.plan?' × '+p.plan.months+' months':'')+'</b></div><div class="opts"></div><label><input type="checkbox" id="rem" checked style="width:auto"> remember for next time</label></div>';
   var box=out.querySelector('.opts');
   function pick(choice){
     if(BUSY)return;
@@ -310,7 +336,7 @@ function ask(r){
     });
   }
   function all(){
-    var tree=r.hint==='income'?D.tree.filter(function(x){return x.type==='income';}):D.tree.filter(function(x){return x.category!=='debt'||r.action;});
+    var tree=p.plan?D.tree.filter(function(x){return x.type==='expense';}):r.hint==='income'?D.tree.filter(function(x){return x.type==='income';}):D.tree.filter(function(x){return x.category!=='debt'||r.action;});
     var s=el('<select><option value="">choose a category…</option>'+options(tree)+'</select>');
     s.onchange=function(){if(this.value!=='')pick(tree[this.value]);};box.appendChild(s);
   }
@@ -331,6 +357,7 @@ function renderAssets(){
   var a=D.assets,n=nav(),v=$('v2'),old=!a.lastUpdate||(Date.parse(D.today)-Date.parse(a.lastUpdate))/864e5>31;
   function m1(x){return (x/1e6).toLocaleString('en-US',{maximumFractionDigits:Math.abs(x)>=100e6||!x?0:1});}
   function detail(s){
+    if(s.plan)return 'incl. '+full(s.plan)+' installments left';
     if(s.kind==='usd')return s.raw?full(s.raw)+' usd × '+full(a.rate):'';
     if(!s.kind)return '';
     return kg(s.raw)+' '+qname(s.kind)+(s.p?' × '+full(s.p.v)+' · '+(s.kind==='gold'?'SJC':s.kind==='silver'?'Phú Quý':'close')+' '+dm(s.p.d):' · price unavailable');
