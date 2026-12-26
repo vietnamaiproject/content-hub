@@ -143,6 +143,18 @@ function accept(d){
   try{localStorage.setItem(DATA,JSON.stringify({v:2,d:d}));}catch(e){}
   prices();draw();
 }
+var TRY=0,RT=0,UPAT=0;
+// có bản app mới thì tự tải lại; bỏ qua khi đang nhập dở để không mất chữ
+function update(){
+  if(Date.now()-UPAT<60000)return;UPAT=Date.now();
+  var me=document.scripts[0].textContent,u=location.pathname;
+  fetch(u,{cache:'reload',credentials:'omit'}).then(function(x){return x.ok?x.text():'';}).then(function(t){
+    if(t.indexOf('function update()')<0||t.indexOf(me)>=0)return;
+    if(BUSY||$('q').value.trim()||$('out').innerHTML||($('af')&&$('af').innerHTML)||!$('v3').classList.contains('hide')){UPAT=0;return;}
+    try{var k=String(t.length);if(sessionStorage.getItem('wallet.up')===k)return;sessionStorage.setItem('wallet.up',k);}catch(e){return;}
+    location.reload();
+  }).catch(function(){});
+}
 function reload(quiet){
   if(GOT)return; // lượt lưu vừa trả luôn số mới
   var n=++SEQ;if(quiet===true)status('updating…');
@@ -151,18 +163,24 @@ function reload(quiet){
     if(n!==SEQ)return;
     var busy=quiet===true&&view===2&&$('af')&&$('af').innerHTML;
     if(D&&D.today!==d.today)PM=null;
-    D=d;LAST=Date.now();status('');
+    D=d;LAST=Date.now();TRY=0;status('');
     try{localStorage.setItem(DATA,JSON.stringify({v:2,d:d}));}catch(e){}
     if(busy)renderDash();else draw();
   },function(m){
     if(n!==SEQ)return;
-    if(D){status('offline, showing saved numbers from '+dm(D.today),true);return;}
+    if(D){
+      // iPhone vừa mở lại app hay rớt mạng vài giây: thử lại 2 lần rồi mới báo, sau đó cứ 30 giây thử tiếp
+      var net=/^cannot connect/.test(m);
+      if(TRY>=2||!net)status((net?'offline':m)+', showing saved numbers from '+dm(D.today),true);
+      if(net){clearTimeout(RT);RT=setTimeout(function(){if(n===SEQ&&!BUSY&&document.visibilityState==='visible')reload(TRY<=2);},TRY===0?2000:TRY===1?5000:30000);TRY++;}
+      return;
+    }
     $('v0').innerHTML='<div class="err">'+esc(m)+'</div><button class="go">Try again</button>';$('v0').querySelector('button').onclick=function(){$('v0').innerHTML='<div class="s">loading…</div>';reload();};
   });
 }
 // mở lại app sau hơn 1 phút thì lấy số mới
 function wake(){if(document.visibilityState==='visible'&&CONN&&D&&Date.now()-LAST>60000){LAST=Date.now();reload(true);}}
-document.addEventListener('visibilitychange',wake);window.addEventListener('pageshow',wake);window.addEventListener('online',function(){LAST=0;wake();});
+document.addEventListener('visibilitychange',function(){wake();if(document.visibilityState==='visible')update();});window.addEventListener('pageshow',wake);window.addEventListener('online',function(){LAST=0;wake();});
 
 function pie(items){
   var t=items.reduce(function(a,x){return a+x.v;},0);if(t<=0)return '<div class="s">no data yet</div>';
@@ -449,6 +467,6 @@ $('cf').onsubmit=function(e){
 try{CONN=parseConn(localStorage.getItem(KEY_NAME));}catch(e){}
 if(CONN){
   try{var c=JSON.parse(localStorage.getItem(DATA));if(c&&c.v===2){D=c.d;draw();}}catch(e){D=null;}
-  reload(!!D);
+  reload(!!D);update();
 }else setup();
 </script></body></html>
