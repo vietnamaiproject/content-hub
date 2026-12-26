@@ -191,8 +191,8 @@ function short(v,bn){
   if(!v)return '0';var x=v/(bn?1e9:1e6),d=bn?(Math.abs(x)<10?2:1):(Math.abs(x)>=100?0:1);
   return x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
 }
-function chart(cur,prev,bn,pick){
-  var W=336,left=26,step=(W-left)/12,mx=Math.max.apply(null,cur.concat(prev,[0])),mn=Math.min.apply(null,cur.concat(prev,[0])),span=(mx-mn)||1,base=10+108*mx/span,s='',pts=[],now=D.dash.month-1,y=D.dash.year;
+function chart(cur,prev,bn,pick,bud){
+  var W=336,left=26,step=(W-left)/12,mx=Math.max.apply(null,cur.concat(prev,[0,bud||0])),mn=Math.min.apply(null,cur.concat(prev,[0])),span=(mx-mn)||1,base=10+108*mx/span,s='',pts=[],now=D.dash.month-1,y=D.dash.year;
   function yy(v){return base-v/span*108;}
   function cell(x,yp,t,col,w){return '<text x="'+x+'" y="'+yp+'" text-anchor="middle" font-size="8.5" font-weight="'+(w||400)+'" fill="'+col+'">'+t+'</text>';}
   cur.forEach(function(v,i){
@@ -206,9 +206,10 @@ function chart(cur,prev,bn,pick){
   s+='<line x1="'+left+'" y1="'+(base+.5)+'" x2="'+W+'" y2="'+(base+.5)+'" stroke="#2E2E31"/>';
   if(prev.some(function(v){return v;}))s+='<polyline points="'+pts.map(function(p){return p.join(',');}).join(' ')+'" fill="none" stroke="#F3F2EE" stroke-width="1.8" stroke-linejoin="round"/>'+
     pts.map(function(p){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="2.4" fill="#F3F2EE" stroke="#1A1A1C" stroke-width="1"/>';}).join('');
+  if(bud)s+='<line x1="'+left+'" x2="'+W+'" y1="'+yy(bud)+'" y2="'+yy(bud)+'" stroke="#9A9A9E" stroke-width="1.4" stroke-dasharray="4 3"/><text x="'+(left-4)+'" y="'+(yy(bud)+3)+'" text-anchor="end" font-size="8.5" fill="#C9C9C6">'+short(bud,bn).replace(/\.0$/,'')+'</text>';
   if(pick)cur.forEach(function(v,i){if(i<=now)s+='<rect class="hit" data-m="'+i+'" x="'+(left+i*step)+'" y="0" width="'+step+'" height="166" fill="transparent"/>';});
   s+='<text x="0" y="147" font-size="8.5" font-weight="700" fill="#FF6B61">'+y+'</text><text x="0" y="161" font-size="8.5" fill="#C9C9C6">'+(y-1)+'</text>';
-  return '<div class="s" style="display:flex;gap:14px;margin-top:10px"><span><i class="sw" style="background:#C9241B"></i>'+y+'</span><span><i class="sw" style="height:2px;width:14px;background:#F3F2EE;vertical-align:middle"></i>'+(y-1)+'</span></div><svg class="chart" viewBox="0 0 '+W+' 166">'+s+'</svg>';
+  return '<div class="s" style="display:flex;gap:14px;margin-top:10px"><span><i class="sw" style="background:#C9241B"></i>'+y+'</span><span><i class="sw" style="height:2px;width:14px;background:#F3F2EE;vertical-align:middle"></i>'+(y-1)+'</span>'+(bud?'<span><i class="sw" style="height:0;width:14px;border-top:2px dashed #9A9A9E;vertical-align:middle"></i>budget</span>':'')+'</div><svg class="chart" viewBox="0 0 '+W+' 166">'+s+'</svg>';
 }
 function trend(title,type,map,pick){
   var card=el('<div class="c"><h2>'+title+'</h2><div class="filters"><select aria-label="category"></select><select aria-label="subcategory"></select></div><div></div></div>');
@@ -220,7 +221,7 @@ function trend(title,type,map,pick){
     var bn=Math.max.apply(null,v.map(Math.abs))>=1e9,unit=bn?'VND billion':'VND million',y=D.dash.year;
     var head=type==='asset'?'<div class="big">'+short(cur[D.dash.month-1],bn)+'</div><div class="s">'+unit+' · '+(f.c?'current value':'assets minus debt')+'</div>'
       :'<div class="two"><div><div class="s">this month · '+MON[D.dash.month-1]+'</div><div class="big">'+short(cur[D.dash.month-1],bn)+'</div></div><div><div class="s">'+y+' to date</div><div class="big">'+short(sum(cur),bn)+'</div></div></div><div class="s">'+unit+' · full '+(y-1)+': '+short(sum(prev),bn)+'</div>'+same(sum(cur),bn);
-    body.innerHTML=head+(v.some(function(x){return x;})?chart(cur,prev,bn,pick):'<div class="s" style="margin-top:8px">no data yet</div>');
+    body.innerHTML=head+(v.some(function(x){return x;})?chart(cur,prev,bn,pick,type==='expense'&&!f.s?budgetOf(f.c):0):'<div class="s" style="margin-top:8px">no data yet</div>');
     if(pick)body.querySelectorAll('.hit').forEach(function(r){r.onclick=r.onmouseenter=function(){var m=+r.dataset.m;if(m===pick.m)return;pick.m=m;draw();pick.go();};});
   }
   function same(now,bn){
@@ -245,6 +246,31 @@ function dayCard(title,day){
   });
   return card;
 }
+// mức chi mỗi tháng nằm ở tab budget của Google Sheet, không để trong file này vì repo công khai
+var BM=null,BUDGET_FROM='2026-01';
+function budgetOf(c){var b=D.budget||{};return c?b[c]||0:Object.keys(b).reduce(function(a,k){return a+b[k];},0);}
+function budgetCard(){
+  var d=D.dash,now=11+d.month,box=el('<div class="c"></div>'),lo=0;
+  while(lo<now&&d.months[lo]<BUDGET_FROM)lo++;
+  function m1(v){return (v/1e6).toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1});}
+  function b1(v){return (v/1e6).toLocaleString('en-US',{maximumFractionDigits:1});}
+  // làm tròn trước khi so, để không hiện "0.0 over"
+  function gap(a,b){var x=Math.round((b-a)/1e5)/10;return x<0?'<span class="up">'+m1(-x*1e6)+' over</span>':m1(x*1e6)+' left';}
+  function bar(a,b,h,pace){var over=Math.round((a-b)/1e5)>0;
+    return '<div style="position:relative;height:'+h+'px;border-radius:9px;background:#2E2E31;margin-top:7px"><div style="width:'+(b?Math.max(0,Math.min(100,a/b*100)):a>0?100:0)+'%;height:100%;border-radius:9px;background:'+(over?'#C9241B':'#F3F2EE')+'"></div>'+(pace?'<i style="position:absolute;left:'+pace+'%;top:-4px;bottom:-4px;width:2px;margin-left:-2px;background:#9A9A9E"></i>':'')+'</div>';}
+  function draw(){
+    var i=BM===null?now:Math.max(lo,Math.min(now,BM)),ym=d.months[i],sum={},cur=i===now;
+    Object.keys(d.expense).forEach(function(k){var c=k.split('|')[0];sum[c]=(sum[c]||0)+d.expense[k][i];});
+    var names=Object.keys(D.budget);Object.keys(sum).forEach(function(c){if(sum[c]>0&&names.indexOf(c)<0)names.push(c);});
+    var a=names.reduce(function(t,c){return t+(sum[c]||0);},0),b=budgetOf(''),days=new Date(Date.UTC(+ym.slice(0,4),+ym.slice(5),0)).getUTCDate(),pace=cur?Math.round(d.day/days*100):0,rest=days-d.day;
+    box.innerHTML='<div class="r" style="align-items:center"><h2 style="margin:0">Budget vs actual</h2><span style="white-space:nowrap;margin:-8px -8px -8px 0"><button class="link bp" aria-label="previous month" style="padding:8px 12px;font-size:20px;color:'+(i>lo?'#F3F2EE':'#55555A')+'"'+(i>lo?'':' disabled')+'>‹</button>'+MON[+ym.slice(5)-1]+(ym.slice(0,4)===String(d.year)?'':' '+ym.slice(0,4))+'<button class="link bn" aria-label="next month" style="padding:8px 12px;font-size:20px;color:'+(cur?'#55555A':'#F3F2EE')+'"'+(cur?' disabled':'')+'>›</button></span></div>'+
+      '<div class="r" style="margin-top:8px"><div><span class="big">'+m1(a)+'</span> <span class="s" style="font-size:15px">/ '+b1(b)+'</span></div><div style="text-align:right"><b>'+gap(a,b)+'</b>'+(cur?'<div class="s">'+(rest?rest+(rest>1?' days':' day')+' to go':'last day')+'</div>':'')+'</div></div>'+bar(a,b,12,pace)+
+      '<div class="r s" style="margin-top:8px"><span>VND million · '+Math.round(a/b*100)+'% used</span>'+(cur?'<span><i style="display:inline-block;width:2px;height:11px;background:#9A9A9E;margin-right:6px;vertical-align:-1px"></i>today: '+pace+'% of month</span>':'')+'</div><div style="border-top:1px solid #2E2E31;margin-top:14px"></div>'+
+      names.map(function(c){var x=sum[c]||0,y=D.budget[c]||0;return '<div style="margin-top:15px"><div class="r"><span>'+esc(c)+'</span><span><b>'+m1(x)+'</b> <span class="s">/ '+b1(y)+'</span></span></div>'+bar(x,y,8)+'<div class="s" style="margin-top:5px;text-align:right">'+gap(x,y)+'</div></div>';}).join('');
+    box.querySelector('.bp').onclick=function(){BM=i-1;draw();};box.querySelector('.bn').onclick=function(){BM=i+1>=now?null:i+1;draw();};
+  }
+  draw();return box;
+}
 function pieCard(m){
   // theo đúng tháng đang chọn và bộ lọc của Monthly expense
   var d=D.dash,f=F.expense,items=Object.keys(d.expense).map(function(k){var q=k.split('|');return{c:q[0],s:q[1],name:f.c?(q[1]||q[0]):q[0]+(q[1]?' · '+q[1]:''),v:d.expense[k][12+m]};})
@@ -258,6 +284,7 @@ function renderDash(){
   if(PM===null||PM>d.month-1)PM=d.month-1;
   var pick={m:PM,go:function(){PM=pick.m;box.innerHTML=pieCard(PM);}};
   v.innerHTML='<h1>Overview</h1><div class="s">'+MON[d.month-1]+' '+d.year+'</div>';
+  if(budgetOf(''))v.appendChild(budgetCard());
   v.appendChild(trend('Monthly expense','expense',d.expense,pick));
   pick.go();v.appendChild(box);
   v.appendChild(trend('Monthly income','income',d.income));
