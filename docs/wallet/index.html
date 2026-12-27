@@ -36,7 +36,7 @@ label{display:block;margin-top:10px;font-size:12px;color:#9A9A9A}
   <form id="f"><input id="q" placeholder="45k cafe Highlands" autocomplete="off" enterkeyhint="done"><button class="go" id="saveBtn">Save</button></form>
   <div class="opts" id="qk"><button class="btn" type="button">ăn sáng</button><button class="btn" type="button">ăn trưa</button><button class="btn" type="button">ăn tối</button><button class="btn" type="button">cafe</button><button class="btn" type="button">grab</button><button class="btn" type="button">xăng</button><button class="btn" type="button">siêu thị</button><button class="btn" type="button">shopee</button></div>
   <div id="out"></div>
-  <div class="c" id="cards"><h2>Which card to use</h2><table class="cards"><thead><tr><th>Card</th><th>Use for</th><th>Cashback</th><th>Max/month</th></tr></thead><tbody><tr><td><b>CAKE</b></td><td>E-commerce, supermarket, car/bike</td><td><b>20%</b><i>max 50k/txn</i></td><td><b>600k</b></td></tr><tr><td><b>Diamond</b></td><td>Meals, fashion (2nd choice)</td><td><b>5%</b><i>10% if ≥30tr</i></td><td><b>500k</b><i>1tr if ≥30tr</i></td></tr><tr><td><b>Spark</b></td><td>Flights, hotels, fashion</td><td><b>8%</b><i>12% with L+</i></td><td><b>500k</b><i>1tr with L+</i></td></tr><tr><td><b>Everyday</b></td><td>Foreign subs, online ≥200k</td><td><b>5%</b><i>8% foreign</i></td><td><b>500k</b><i>700k if ≥30tr</i></td></tr></tbody></table><div class="s" style="margin-top:8px">L+ = Lương+ from 40tr. CAKE needs ≥5tr/cycle, Diamond ≥4tr.</div></div>
+  <div id="cards"></div>
   <div id="up"></div>
 </section>
 <section id="v2" class="hide"></section>
@@ -58,7 +58,7 @@ function parseConn(t){
   return k?{url:u?u[0]:API,key:k[1].toLowerCase()}:null;
 }
 function setup(msg){
-  CONN=null;lock(false);D=null;SEQ++;status('');try{localStorage.removeItem(KEY_NAME);localStorage.removeItem(DATA);}catch(e){}
+  CONN=null;lock(false);D=null;SEQ++;$('cards').innerHTML='';status('');try{localStorage.removeItem(KEY_NAME);localStorage.removeItem(DATA);}catch(e){}
   [0,1,2,3].forEach(function(k){$('v'+k).className='hide';});$('v4').className='';document.querySelector('.nav').style.display='none';$('ce').textContent=msg||'';
 }
 var FRESH={apiPlan:1,apiPlanDelete:1,apiEdit:1,apiAssetValues:1,apiAssetMove:1,apiAssetDelete:1},GOT=false,RID={},BUSY=false,TEXT='',DONE={};
@@ -139,7 +139,17 @@ function renderUpcoming(){
   });
   box.appendChild(c);
 }
-function draw(){var y=window.scrollY;renderDash();renderAssets();renderUpcoming();window.scrollTo(0,y);}
+// bảng chọn thẻ nằm ở tab cards của Google Sheet, không để trong file này vì repo công khai
+function renderCards(){
+  var a=(D&&D.cards)||[],note='',t='';
+  a.forEach(function(r){
+    if(r[0]==='note'){note+='<div class="s" style="margin-top:8px">'+esc(r[1])+'</div>';return;}
+    function two(b,i){return '<td><b>'+esc(b)+'</b>'+(i?'<i>'+esc(i)+'</i>':'')+'</td>';}
+    t+='<tr><td><b>'+esc(r[0])+'</b></td><td>'+esc(r[1])+'</td>'+two(r[2],r[3])+two(r[4],r[5])+'</tr>';
+  });
+  $('cards').innerHTML=t?'<div class="c"><h2>Which card to use</h2><table class="cards"><thead><tr><th>Card</th><th>Use for</th><th>Cashback</th><th>Max/month</th></tr></thead><tbody>'+t+'</tbody></table>'+note+'</div>':'';
+}
+function draw(){var y=window.scrollY;renderDash();renderAssets();renderUpcoming();renderCards();window.scrollTo(0,y);}
 function accept(d){
   SEQ++;if(D&&D.today!==d.today)PM=null;
   D=d;LAST=Date.now();status('');
