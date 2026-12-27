@@ -25,6 +25,7 @@ input,select{font-family:inherit;font-size:16px;background:#1A1A1C;color:#F3F2EE
 label{display:block;margin-top:10px;font-size:12px;color:#9A9A9A}
 .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.ask{border-color:#C9241B}
 .hit{cursor:pointer}#st{position:fixed;top:0;left:0;right:0;z-index:5;text-align:center;font-size:11px;color:#F3F2EE;background:#2A2A2D;padding:calc(4px + env(safe-area-inset-top)) 12px 5px}#st:empty{display:none}#st.bad{background:#8E1B16}button.undo{background:#F3F2EE;color:#141414;border:0;border-radius:20px;font:inherit;font-weight:700;padding:7px 14px;margin-left:12px}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 4px}.two>div+div{border-left:1px solid #2E2E31;padding-left:14px}.hide{display:none}.err{color:#FF6B61;margin-top:10px}
+.cards{width:100%;border-collapse:collapse;font-size:12px;line-height:1.4}.cards th{color:#9A9A9A;font-weight:400;text-align:left;padding:0 8px 6px 0}.cards td{border-top:1px solid #2E2E31;padding:9px 8px 9px 0;vertical-align:top}.cards th:last-child,.cards td:last-child{padding-right:0}.cards b{font-size:13px;font-weight:800;color:#F3F2EE}.cards td:nth-child(3) b,.cards td:nth-child(4) b{display:block}.cards i{font-style:normal;color:#9A9A9A}
 </style></head><body>
 <div id="st" role="status"></div>
 <div class="p">
@@ -35,6 +36,7 @@ label{display:block;margin-top:10px;font-size:12px;color:#9A9A9A}
   <form id="f"><input id="q" placeholder="45k cafe Highlands" autocomplete="off" enterkeyhint="done"><button class="go" id="saveBtn">Save</button></form>
   <div class="opts" id="qk"><button class="btn" type="button">ăn sáng</button><button class="btn" type="button">ăn trưa</button><button class="btn" type="button">ăn tối</button><button class="btn" type="button">cafe</button><button class="btn" type="button">grab</button><button class="btn" type="button">xăng</button><button class="btn" type="button">siêu thị</button><button class="btn" type="button">shopee</button></div>
   <div id="out"></div>
+  <div class="c" id="cards"><h2>Which card to use</h2><table class="cards"><thead><tr><th>Card</th><th>Use for</th><th>Cashback</th><th>Max/month</th></tr></thead><tbody><tr><td><b>CAKE</b></td><td>E-commerce, supermarket, car/bike</td><td><b>20%</b><i>max 50k/txn</i></td><td><b>600k</b></td></tr><tr><td><b>Diamond</b></td><td>Meals, fashion (2nd choice)</td><td><b>5%</b><i>10% if ≥30tr</i></td><td><b>500k</b><i>1tr if ≥30tr</i></td></tr><tr><td><b>Spark</b></td><td>Flights, hotels, fashion</td><td><b>8%</b><i>12% with L+</i></td><td><b>500k</b><i>1tr with L+</i></td></tr><tr><td><b>Everyday</b></td><td>Foreign subs, online ≥200k</td><td><b>5%</b><i>8% foreign</i></td><td><b>500k</b><i>700k if ≥30tr</i></td></tr></tbody></table><div class="s" style="margin-top:8px">L+ = Lương+ from 40tr. CAKE needs ≥5tr/cycle, Diamond ≥4tr.</div></div>
   <div id="up"></div>
 </section>
 <section id="v2" class="hide"></section>
