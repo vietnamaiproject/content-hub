@@ -1,4 +1,4 @@
-name: Wallet gold, silver and stock prices (read-only)
+name: Pandora gold, silver and stock prices (read-only)
 
 on:
   schedule:
@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: wallet-prices
+  group: pandora-prices
   cancel-in-progress: false
 
 jobs:
@@ -22,13 +22,13 @@ jobs:
       - name: Lấy giá vàng SJC, bạc và cổ phiếu
         id: get
         continue-on-error: true
-        run: python3 .github/scripts/wallet/prices.py
+        run: python3 .github/scripts/pandora/prices.py
       - name: Lưu vào repo
         run: |
-          git add docs/wallet/prices.json docs/wallet/stocks.json
+          git add docs/pandora/prices.json docs/pandora/stocks.json
           if ! git diff --cached --quiet; then
-            git config user.name "wallet-bot"; git config user.email "actions@users.noreply.github.com"
-            git commit -m "wallet: prices $(TZ=Asia/Ho_Chi_Minh date +%F)"
+            git config user.name "pandora-bot"; git config user.email "actions@users.noreply.github.com"
+            git commit -m "pandora: prices $(TZ=Asia/Ho_Chi_Minh date +%F)"
             git pull --rebase && git push
           fi
       - name: Báo lỗi nếu thiếu nguồn

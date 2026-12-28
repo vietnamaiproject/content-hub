@@ -1,12 +1,12 @@
 """Lấy giá bán ra vàng miếng SJC (banggia.phuquygroup.vn) và bạc miếng 999 1 lượng (giabac.vn), giá đóng cửa cổ phiếu
-(toàn bộ mã, VNDirect), ghi vào docs/wallet/prices.json và stocks.json.
-App wallet dùng giá của ngày gần nhất TRƯỚC hôm nay."""
+(toàn bộ mã, VNDirect), ghi vào docs/pandora/prices.json và stocks.json.
+App pandora dùng giá của ngày gần nhất TRƯỚC hôm nay."""
 import datetime, html, json, re, sys, unicodedata, urllib.request
 
-OUT = 'docs/wallet/prices.json'
-STOCKS = 'docs/wallet/stocks.json'
+OUT = 'docs/pandora/prices.json'
+STOCKS = 'docs/pandora/stocks.json'
 API = 'https://api-finfo.vndirect.com.vn/v4/stock_prices'
-UA = {'User-Agent': 'Mozilla/5.0 (wallet-prices; github.com/vietnamaiproject/content-hub)'}
+UA = {'User-Agent': 'Mozilla/5.0 (pandora-prices; github.com/vietnamaiproject/content-hub)'}
 VN = datetime.timezone(datetime.timedelta(hours=7))
 
 
