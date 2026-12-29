@@ -2,19 +2,27 @@
 <html lang="vi"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nghĩ Chậm</title>
+<title>Số Liệu Nhà Đất: dashboard</title>
+<link rel="icon" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<meta name="theme-color" content="#C80A08">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap">
 <style>
-:root{color-scheme:dark;--color-bg:#0E1F1B;--color-panel:#16302A;--color-fg:#F2F0EB;--color-fg-muted:#9FB8B0;--color-border-line:#2A4A42;
---font-anthropic-sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--font-anthropic-serif:Georgia,"Times New Roman",serif;
+:root{color-scheme:light;--color-bg:#EDEDEF;--color-panel:#FFFFFF;--color-fg:#1C1C1C;--color-fg-muted:#5C5C61;--color-border-line:#DADADD;
+--font-anthropic-sans:Lexend,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 --cds-gap-xs:4px;--cds-gap-sm:8px;--cds-gap-md:12px;--cds-gap-lg:16px;--cds-pad-sm:6px;--cds-pad-md:12px;--cds-pad-lg:16px;
---cds-font-size-title:28px;--cds-font-size-heading:16px;--cds-font-size-body:14px;--cds-font-size-caption:12px;--cds-font-weight-medium:600;
---cds-radius:10px;--cds-text-secondary:#F2F0EB;--cds-chart-axis:#6F8A82;--cds-chart-grid:#21403A;--cds-surface-popover:#1E3932;--cds-border:#2A4A42;
---cds-shadow-popover:0 2px 10px rgba(0,0,0,.45)}
+--cds-font-size-title:32px;--cds-font-size-heading:16px;--cds-font-size-body:14px;--cds-font-size-caption:12px;--cds-font-weight-medium:600;
+--cds-radius:10px}
 body{margin:0;padding:16px;background:var(--color-bg);color:var(--color-fg)}
 .ck{max-width:980px;margin:0 auto}
-.ck h1{color:var(--color-fg);border-bottom:3px solid #CBA258;display:inline-block;padding-bottom:4px}
-.ck-card{background:var(--color-panel);border-top:4px solid #7FB8A4}
-.dash-select{font:inherit;padding:4px 8px}
+.ck-head{display:flex;gap:16px;align-items:center;border-bottom:6px solid #1C1C1C;padding-bottom:16px}
+.ck-head img{width:72px;height:72px;border-radius:16px;flex:none}
+.ck h1 span{color:#C00000}
+.ck-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.ck-tabs button{font:inherit;font-size:14px;min-height:40px;padding:8px 16px;border-radius:10px;border:1px solid #C9C9CE;background:#FFFFFF;color:#1C1C1C;cursor:pointer}
+.ck-tabs button[aria-pressed="true"]{background:#1C1C1C;border-color:#1C1C1C;color:#FFFFFF}
+.ck-tabs button:focus-visible{outline:3px solid #C00000;outline-offset:2px}
+.ck-card{background:var(--color-panel);border-top:4px solid #C00000}
 </style>
 <script>
 window.dash = {
@@ -27,6 +35,16 @@ window.dash = {
   _paint(name) { const fn = this._draws[name]; if (!fn) return;
     document.querySelectorAll('[data-draw="' + name + '"]').forEach((el) => fn(el)); },
   _paintAll() { Object.keys(this._draws).forEach((n) => this._paint(n)); this._subs.forEach((f) => f()); },
+  // Kênh đổi từ Nghĩ Chậm sang Số Liệu Nhà Đất ngày 29/12/2026: tách bài theo ngày đầu tên thư mục.
+  era: 'new', SWITCH: '2026-12-29',
+  _filter(rows) { return rows.filter((r) => !r.case || (String(r.case).slice(0, 10) >= this.SWITCH) === (this.era === 'new')); },
+  setEra(era) {
+    this.era = era;
+    for (const n of Object.keys(this._calcs)) delete this._cache[n];
+    if (this._raw) this._cache.history = {status: 'ok', data: this._filter(this._raw)};
+    for (const n of Object.keys(this._calcs)) this._calc(n);
+    this._paintAll();
+  },
   _calc(name) {
     if (this._cache[name]) return this._cache[name];
     const c = this._calcs[name];
@@ -45,8 +63,8 @@ window.dash = {
         this._cache[name] = {status: 'ok', data: o.fn ? o.fn({answer: null, items: [j]}) : j};
       } catch (e) { this._cache[name] = {status: 'error', data: null, error: String(e)}; }
     }));
-    for (const name of Object.keys(this._calcs)) this._calc(name);
-    this._paintAll();
+    if (this._cache.history.status === 'ok') this._raw = this._cache.history.data;
+    this.setEra(this.era);
   }
 };
 </script>
@@ -56,9 +74,9 @@ window.dash = {
 <meta name="dash-form" content="dashboard">
 <style>
 /* VOICE: báo cáo kênh, gọn, số trước lời sau. IDEA: bảng phân vai CASE × nền tảng như lịch đăng của toà soạn.
-   COLOUR: đen/đỏ #BB1A12/xám của kênh, không xanh. TYPE: Anthropic sans, số serif. LAYOUT: tóm tắt → 4 thẻ kênh → cảnh báo → ma trận → xu hướng → live Buffer → chi tiết. */
-.ck{--ck-red:#CBA258;--ck-fb:#4FB58A;--ck-ig:#CBA258;--ck-yt:#D4E9E2;--ck-tt:#7FB8A4;display:grid;gap:var(--cds-gap-lg);font-family:var(--font-anthropic-sans)}
-.ck h1{font-weight:var(--cds-font-weight-medium);font-size:var(--cds-font-size-title);margin:0;line-height:1.1}
+   COLOUR: đỏ #C00000, đen #1C1C1C, xám, trắng của Số Liệu Nhà Đất. TYPE: Lexend. LAYOUT: tóm tắt → 4 thẻ kênh → cảnh báo → ma trận → xu hướng → live Buffer → chi tiết. */
+.ck{--ck-red:#C00000;--ck-tt:#1C1C1C;--ck-yt:#C00000;--ck-fb:#6B6B70;--ck-ig:#B4B4B9;display:grid;gap:var(--cds-gap-lg);font-family:var(--font-anthropic-sans)}
+.ck h1{font-weight:700;font-size:var(--cds-font-size-title);margin:0;line-height:1.1}
 .ck h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-sm)}
 .ck .lead{font-size:var(--cds-font-size-body);max-width:72ch;margin:var(--cds-gap-sm) 0 0}
 .ck .muted{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
@@ -71,9 +89,11 @@ window.dash = {
 <div class="ck">
 
 <header id="tong-quan">
-  <h1>Nghĩ Chậm</h1>
+  <div class="ck-head"><img src="logo.png" alt=""><div><h1>Số Liệu <span>Nhà Đất</span></h1>
+  <p class="lead">Hiểu thị trường BĐS bằng dữ liệu</p></div></div>
   <p class="lead muted">Cập nhật lần cuối trên GitHub: <b class="num" id="ck-upd">—</b></p>
   <p class="lead muted" id="ck-viewgap" hidden>FB và IG chưa có lượt xem: token Meta thiếu quyền đọc insights (read_insights, instagram_manage_insights). Like, bình luận và follower vẫn lấy được.</p>
+  <div class="ck-tabs" role="group" aria-label="Chọn nhóm bài"><button type="button" data-era="new" aria-pressed="true">Số Liệu Nhà Đất</button><button type="button" data-era="old" aria-pressed="false">Bài Nghĩ Chậm cũ</button></div>
 </header>
 
 <style>
@@ -90,11 +110,11 @@ window.dash = {
   <h2>SUMMARY</h2>
   <div class="ck-scroll">
     <table class="ck-sc" data-source="scorecard" data-row-key="metric">
-      <thead><tr><th data-field="label">Chỉ số</th><th data-field="tiktok"><span class="ck-dot" style="background:var(--ck-tt)"></span><a href="https://www.tiktok.com/@nghichamofficial" title="TikTok">TT</a></th><th data-field="youtube"><span class="ck-dot" style="background:var(--ck-yt)"></span><a href="https://www.youtube.com/channel/UCxIhWAG5qyda1Kr8OzqBBsQ/shorts" title="YouTube">YT</a></th><th data-field="facebook"><span class="ck-dot" style="background:var(--ck-fb)"></span><a href="https://www.facebook.com/profile.php?id=1512567828603978" title="Facebook">FB</a></th><th data-field="instagram"><span class="ck-dot" style="background:var(--ck-ig)"></span><a href="https://www.instagram.com/nghichamofficial/" title="Instagram">IG</a></th><th class="tot" data-field="total">Tổng</th></tr></thead>
+      <thead><tr><th data-field="label">Chỉ số</th><th data-field="tiktok"><span class="ck-dot" style="background:var(--ck-tt)"></span><a href="https://www.tiktok.com/@solieunhadat" title="TikTok">TT</a></th><th data-field="youtube"><span class="ck-dot" style="background:var(--ck-yt)"></span><a href="https://www.youtube.com/channel/UCxIhWAG5qyda1Kr8OzqBBsQ/videos" title="YouTube">YT</a></th><th data-field="facebook"><span class="ck-dot" style="background:var(--ck-fb)"></span><a href="https://www.facebook.com/profile.php?id=1512567828603978" title="Facebook">FB</a></th><th data-field="instagram"><span class="ck-dot" style="background:var(--ck-ig)"></span><a href="https://www.instagram.com/solieunhadat/" title="Instagram">IG</a></th><th class="tot" data-field="total">Tổng</th></tr></thead>
       <tbody data-draw="scorecard"></tbody>
     </table>
   </div>
-  <p class="muted">“Chưa đo” là số nền tảng không trả về: follower YT và TT Buffer không cung cấp. Lượt xem FB là tổng lượt phát reel (gồm cả xem lại). Tổng chỉ cộng các ô có số. Tỷ lệ tương tác = (like + bình luận + chia sẻ) ÷ lượt xem.</p>
+  <p class="muted">“Chưa đo” là số nền tảng không trả về: follower TT Buffer không cung cấp. Lượt xem FB là tổng lượt phát (reel gồm cả xem lại). Tổng chỉ cộng các ô có số. Tỷ lệ tương tác = (like + bình luận + chia sẻ) ÷ lượt xem.</p>
 </section>
 
 
@@ -105,7 +125,7 @@ window.dash = {
 .ck-mx td.c{text-align:right;min-width:92px}
 .ck-mx .v{font-size:var(--cds-font-size-body);font-variant-numeric:tabular-nums}
 .ck-mx .none{color:var(--ck-red)}
-.ck-mx .due{color:#4FB58A;font-weight:var(--cds-font-weight-medium)}
+.ck-mx .due{color:#1C1C1C;font-weight:var(--cds-font-weight-medium)}
 .ck-mx .hook{color:var(--color-fg-muted);display:block;max-width:44ch}
 .ck-mx td:nth-child(2){min-width:230px}.ck-mx td:first-child{width:1%}
 .ck h3{font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);margin:var(--cds-gap-md) 0 var(--cds-gap-sm)}
@@ -149,7 +169,7 @@ window.dash = {
 
 </div>
 <script>
-// Loại bài: C = carousel, S = short video. Lấy từ mã trong tên thư mục (-c2-, -s5-); không có mã thì theo khung giờ (11:30 = C, 21:30 = S).
+// Loại bài: C = carousel, S = video. Ưu tiên cột type trong history.json (theo post.json); dữ liệu cũ lấy từ mã trong tên thư mục (-c2-, -s5-); không có mã thì theo khung giờ (11:30 = C, 21:30 = S).
 const caseType = (id, times) => {
   const m = String(id || '').match(/-([cs])\d+-/); if (m) return m[1].toUpperCase();
   const t = (times || []).find((x) => /T\d{2}:\d{2}/.test(x || '')); if (!t) return '—';
@@ -163,7 +183,7 @@ const detailRows = (ps, type) => {
   const by = {};
   for (const r of ps) (by[r.case || 'x'] = by[r.case || 'x'] || []).push(r);
   return Object.entries(by).map(([c, rs]) => {
-    const o = {case: c, label: rs[0].label, type: caseType(c, rs.map((r) => r.published_at)),
+    const o = {case: c, label: rs[0].label, type: rs[0].type || caseType(c, rs.map((r) => r.published_at)),
       published_at: rs.map((r) => r.published_at).filter(Boolean).sort()[0] || null};
     for (const p of PLATS) {
       const x = rs.find((r) => r.platform === p);
@@ -228,7 +248,7 @@ dash.calc('matrix', {title: 'Tập × nền tảng', description: 'Mỗi tập �
     const tod = (o) => String(o.case).slice(0, 10) + (o.type === 'C' ? '0' : '1');
     return history.filter((r) => r.kind === 'case' && r.date === d).map((c) => {
       const o = {case: c.case, label: c.label, hook: c.hook};
-      o.type = caseType(c.case, [...ps.filter((r) => r.case === c.case).map((r) => r.published_at), ...history.filter((r) => r.kind === 'schedule' && r.date === d && r.case === c.case).map((r) => r.published_at)]);
+      o.type = c.type || caseType(c.case, [...ps.filter((r) => r.case === c.case).map((r) => r.published_at), ...history.filter((r) => r.kind === 'schedule' && r.date === d && r.case === c.case).map((r) => r.published_at)]);
       for (const p of ['tiktok', 'youtube', 'facebook', 'instagram']) {
         const rs = ps.filter((r) => r.case === c.case && r.platform === p);
         const sum = (f) => { const v = rs.map((r) => r[f]).filter((x) => x != null); return v.length ? v.reduce((a, b) => a + b, 0) : null; };
@@ -306,6 +326,7 @@ dash.calc('live_posts', {title: 'YouTube và TikTok trực tiếp', description:
     const s = dash.data('matrix');
     tb.replaceChildren();
     if (s.status !== 'ok') { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = 6; td.textContent = s.status === 'error' ? 'Không tải được' : '—'; return; }
+    if (!s.data.length) { const td = tb.insertRow().insertCell(); td.colSpan = 6; td.textContent = 'Chưa có bài.'; return; }
     for (const r of s.data) {
       const tr = tb.insertRow();
       tr.insertCell().textContent = r.type;
@@ -360,5 +381,11 @@ dash.calc('live_posts', {title: 'YouTube và TikTok trực tiếp', description:
 }
 </script>
 
-<script>dash.load();</script>
+<script>
+document.querySelectorAll('[data-era]').forEach((b) => b.addEventListener('click', () => {
+  document.querySelectorAll('[data-era]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  dash.setEra(b.dataset.era);
+}));
+dash.load();
+</script>
 </body></html>

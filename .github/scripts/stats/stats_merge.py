@@ -18,9 +18,9 @@ STATS = os.path.join(NC, "3-contents", "_stats")
 VN = dt.timezone(dt.timedelta(hours=7))
 CHANNELS = {
     "facebook": "https://www.facebook.com/profile.php?id=1512567828603978",
-    "instagram": "https://www.instagram.com/nghichamofficial/",
-    "youtube": "https://www.youtube.com/channel/UCxIhWAG5qyda1Kr8OzqBBsQ/shorts",
-    "tiktok": "https://www.tiktok.com/@nghichamofficial",
+    "instagram": "https://www.instagram.com/solieunhadat/",
+    "youtube": "https://www.youtube.com/channel/UCxIhWAG5qyda1Kr8OzqBBsQ/videos",
+    "tiktok": "https://www.tiktok.com/@solieunhadat",
 }
 BUFFER_SERVICES = ("youtube", "tiktok")
 
@@ -36,6 +36,15 @@ def iso_vn(s):
 
 def num(v):
     return v if isinstance(v, (int, float)) and not isinstance(v, bool) else None
+
+
+def first_num(d, *keys):
+    """Số đầu tiên có trong d: reels và video thường của Facebook dùng tên chỉ số khác nhau."""
+    return next((num(d[k]) for k in keys if num(d.get(k)) is not None), None)
+
+
+def per(v, unit):
+    return v / unit if v else None
 
 
 def first_line(t):
@@ -58,7 +67,8 @@ def load_cases():
                       "companies": hook,
                       "fb_id": (st.get("facebook") or {}).get("id"), "ig_id": (st.get("instagram") or {}).get("id"),
                       "fb_scheduled": (st.get("facebook") or {}).get("state") == "scheduled",
-                      "publish_at": p.get("publish_at"), "spec": p})
+                      "publish_at": p.get("publish_at"), "spec": p,
+                      "type": "S" if p.get("video") else "C" if p.get("images") else None})
     return cases
 
 
@@ -80,19 +90,19 @@ def meta_rows(meta, cases):
         case = by_fb.get(p["id"]) or match_text(p.get("caption"), cases)
         # created_time của reel hẹn giờ là lúc tạo lịch, không phải lúc đăng: ưu tiên giờ hẹn trong post.json
         pub = iso_vn(by_publish[case]) if case in by_publish else iso_vn(p.get("created_time"))
-        rows.append({"platform": "facebook", "case": case,
+        rows.append({"text": p.get("caption"), "platform": "facebook", "case": case,
                      "post_id": p["id"], "published_at": pub, "url": p.get("url"),
-                     "views": num(i.get("fb_reels_total_plays") or i.get("blue_reels_play_count")),
-                     "reach": num(i.get("post_impressions_unique")),
+                     "views": first_num(i, "fb_reels_total_plays", "blue_reels_play_count", "total_video_views"),
+                     "reach": first_num(i, "post_impressions_unique", "total_video_views_unique"),
                      "likes": num(p.get("likes")), "comments": num(p.get("comments")),
                      "shares": num((i.get("post_video_social_actions") or {}).get("SHARE", 0)) if i else None, "saves": None,
                      "ret3": num((i.get("post_video_retention_graph") or {}).get("3")),
-                     "avg_watch_s": (i["post_video_avg_time_watched"] / 1000) if num(i.get("post_video_avg_time_watched")) else None,
-                     "watch_min": (i["post_video_view_time"] / 60000) if num(i.get("post_video_view_time")) else None,
+                     "avg_watch_s": per(first_num(i, "post_video_avg_time_watched", "total_video_avg_time_watched"), 1000),
+                     "watch_min": per(first_num(i, "post_video_view_time", "total_video_view_total_time"), 60000),
                      "metrics_note": "chưa đọc được insights FB" if p.get("insights_error") else None})
     for p in meta.get("facebook", {}).get("feed_posts", []):
         i = p.get("insights") or {}
-        rows.append({"platform": "facebook", "case": by_fb.get(p["id"]) or match_text(p.get("caption"), cases),
+        rows.append({"is_carousel": True, "text": p.get("caption"), "platform": "facebook", "case": by_fb.get(p["id"]) or match_text(p.get("caption"), cases),
                      "post_id": p["id"], "published_at": iso_vn(p.get("created_time")), "url": p.get("url"),
                      "views": num(i.get("post_media_view") if i.get("post_media_view") is not None else i.get("post_impressions")),
                      "reach": num(i.get("post_total_media_view_unique") if i.get("post_total_media_view_unique") is not None
@@ -103,7 +113,7 @@ def meta_rows(meta, cases):
                      "metrics_note": "chưa đọc được insights bài thường FB" if p.get("insights_error") else None})
     for p in meta.get("instagram", {}).get("posts", []):
         i = p.get("insights") or {}
-        rows.append({"platform": "instagram", "case": by_ig.get(p["id"]) or match_text(p.get("caption"), cases),
+        rows.append({"is_carousel": p.get("type") == "FEED", "text": p.get("caption"), "platform": "instagram", "case": by_ig.get(p["id"]) or match_text(p.get("caption"), cases),
                      "post_id": p["id"], "published_at": iso_vn(p.get("created_time")), "url": p.get("url"),
                      "views": num(i.get("views")), "reach": num(i.get("reach")),
                      "likes": num(p.get("likes")), "comments": num(p.get("comments")),
@@ -136,7 +146,7 @@ def buffer_rows(buf, cases):
         if plat not in BUFFER_SERVICES or n.get("status") != "sent":
             continue
         m = {x["type"]: x.get("value") for x in n.get("metrics") or []}
-        rows.append({"platform": plat, "case": buffer_case(n, cases), "post_id": n["id"],
+        rows.append({"text": n.get("text"), "platform": plat, "case": buffer_case(n, cases), "post_id": n["id"],
                      "published_at": iso_vn(n.get("sentAt") or n.get("dueAt")),
                      "url": n.get("externalLink") or links.get(n["id"]) or CHANNELS[plat],
                      "views": num(m.get("views")), "reach": num(m.get("reach")),
@@ -153,11 +163,13 @@ def load_youtube(path):
     return None
 
 
-def apply_youtube(rows, buf, yt):
-    """Ghi đè số YouTube của Buffer (trễ ~1-3 ngày) bằng số trực tiếp từ YouTube. Gắn video theo giờ đăng, dự phòng theo caption."""
+def apply_youtube(rows, buf, yt, cases):
+    """Ghi đè số YouTube của Buffer (trễ ~1-3 ngày) bằng số trực tiếp từ YouTube. Gắn video theo giờ đăng, dự phòng theo caption.
+    Video đăng thẳng trong YouTube Studio (không qua Buffer) được thêm thành dòng mới."""
     if not yt or not yt.get("videos"):
         return
     sent = {n["id"]: n for n in buffer_nodes(buf) if n.get("channelService") == "youtube"}
+    used = set()
     for r in rows:
         if r["platform"] != "youtube":
             continue
@@ -176,12 +188,47 @@ def apply_youtube(rows, buf, yt):
                 best = v
                 break
         if best:
+            used.add(best["id"])
             for k in ("views", "likes", "comments"):
                 if best.get(k) is not None:
                     r[k] = best[k]
             r["url"] = f"https://www.youtube.com/shorts/{best['id']}"
             r["metrics_at"] = iso_vn(yt.get("collected_at"))
             r["metrics_note"] = "số trực tiếp từ YouTube"
+    for v in yt["videos"]:
+        if v["id"] in used:
+            continue
+        text = (v.get("description") or "") + "\n" + (v.get("title") or "")
+        rows.append({"text": v.get("title"), "platform": "youtube", "case": match_text(text, cases), "post_id": v["id"],
+                     "published_at": iso_vn(v.get("published_at")), "url": f"https://www.youtube.com/watch?v={v['id']}",
+                     "views": num(v.get("views")), "reach": None, "likes": num(v.get("likes")),
+                     "comments": num(v.get("comments")), "shares": None, "saves": None, "ret3": None,
+                     "avg_watch_s": None, "watch_min": None, "metrics_at": iso_vn(yt.get("collected_at")),
+                     "metrics_note": "số trực tiếp từ YouTube"})
+
+
+def near(a, b, minutes=45):
+    return bool(a and b) and abs((dt.datetime.fromisoformat(a) - dt.datetime.fromisoformat(b)).total_seconds()) <= minutes * 60
+
+
+def adopt_orphans(rows, cases):
+    """Bài đã đăng mà chưa gắn được với thư mục nào vẫn phải hiện trên dashboard: gắn theo giờ hẹn trong post.json,
+    không có thì tự tạo một tập mới, gộp các nền tảng có cùng dòng đầu hoặc đăng cách nhau dưới 45 phút."""
+    auto = []
+    for r in sorted((r for r in rows if not r["case"]), key=lambda r: r["published_at"] or ""):
+        line, at = first_line(r.get("text")), r["published_at"]
+        taken = {x["case"] for x in rows if x["platform"] == r["platform"] and x["case"]}
+        c = next((c for c in cases if c["case"] not in taken and near(iso_vn(c["publish_at"]), at)), None)
+        c = c or next((c for c in auto if c["case"] not in taken
+                       and ((line and line.upper() == c["hook"].upper()) or near(c["publish_at"], at))), None)
+        if not c:
+            c = {"case": f"{(at or '')[:10]}-auto-{r['post_id']}", "label": line[:80] or "Bài chưa có tiêu đề",
+                 "made": (at or "")[:10], "hook": line[:140], "companies": line[:140], "publish_at": at, "type": None}
+            auto.append(c)
+        r["case"] = c["case"]
+        if c in auto:  # thẻ is_carousel chỉ có ở FB/IG; carousel lên YT/TT dưới dạng short video
+            c["type"] = "C" if r.get("is_carousel") else c["type"] or "S"
+    return auto
 
 
 def schedules(buf, cases, now):
@@ -220,15 +267,21 @@ def main():
     buf = json.load(open(a.buffer, encoding="utf-8"))
     rows = meta_rows(meta, cases) + buffer_rows(buf, cases)
     yt = load_youtube(a.youtube)
-    apply_youtube(rows, buf, yt)
-    rows.sort(key=lambda r: (r["case"] or "zz", r["platform"]))
+    apply_youtube(rows, buf, yt, cases)
     sched, alerts = schedules(buf, cases, now)
+    cases += adopt_orphans(rows, cases)
+    for r in rows:
+        r.pop("text", None)
+        r.pop("is_carousel", None)
+    rows.sort(key=lambda r: (r["case"] or "zz", r["platform"]))
     fb, ig = meta.get("facebook", {}), meta.get("instagram", {})
     for k, v in (("facebook", fb), ("instagram", ig)):
         if v.get("error"):
             alerts.append(f"Lỗi đọc {k}: {v['error']}")
     if fb.get("feed_error"):
         alerts.append(f"Lỗi đọc bài thường facebook (carousel): {fb['feed_error']}")
+    if fb.get("videos_error"):
+        alerts.append(f"Lỗi đọc video thường facebook: {fb['videos_error']}")
     if meta.get("collected_at", "")[:10] != date:
         alerts.append(f"Số FB/IG là của lần chụp {meta.get('collected_at', 'chưa có')}, không phải hôm nay")
     ig_user = (ig.get("account") or {}).get("username")
@@ -241,7 +294,7 @@ def main():
             "youtube": {"followers": (yt or {}).get("subscribers"), "url": CHANNELS["youtube"]},
             "tiktok": {"followers": None, "url": CHANNELS["tiktok"]},
         },
-        "cases": [{k: c[k] for k in ("case", "label", "made", "hook", "companies")} for c in cases],
+        "cases": [{k: c[k] for k in ("case", "label", "made", "hook", "companies", "type")} for c in cases],
         "posts": rows, "alerts": alerts, "schedule": sched,
     }
     d = os.path.join(STATS, "daily")
