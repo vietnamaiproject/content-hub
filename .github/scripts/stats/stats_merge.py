@@ -43,6 +43,15 @@ def first_num(d, *keys):
     return next((num(d[k]) for k in keys if num(d.get(k)) is not None), None)
 
 
+def fb_shares(kind, i):
+    """Reels và video thường ghi lượt chia sẻ ở hai chỉ số khác nhau; không có thì để trống, không ghi 0."""
+    if not i:
+        return None
+    if kind == "video":
+        return num((i.get("total_video_stories_by_action_type") or {}).get("share"))
+    return num((i.get("post_video_social_actions") or {}).get("SHARE", 0))
+
+
 def per(v, unit):
     return v / unit if v else None
 
@@ -95,7 +104,8 @@ def meta_rows(meta, cases):
                      "views": first_num(i, "fb_reels_total_plays", "blue_reels_play_count", "total_video_views"),
                      "reach": first_num(i, "post_impressions_unique", "total_video_views_unique"),
                      "likes": num(p.get("likes")), "comments": num(p.get("comments")),
-                     "shares": num((i.get("post_video_social_actions") or {}).get("SHARE", 0)) if i else None, "saves": None,
+                     "shares": fb_shares(p.get("kind"), i), "saves": None,
+                     "new_followers": num(i.get("post_video_followers")),
                      "ret3": num((i.get("post_video_retention_graph") or {}).get("3")),
                      "avg_watch_s": per(first_num(i, "post_video_avg_time_watched", "total_video_avg_time_watched"), 1000),
                      "watch_min": per(first_num(i, "post_video_view_time", "total_video_view_total_time"), 60000),
@@ -125,6 +135,7 @@ def meta_rows(meta, cases):
                      "views": num(i.get("views")), "reach": num(i.get("reach")),
                      "likes": num(p.get("likes")), "comments": num(p.get("comments")),
                      "shares": num(i.get("shares")), "saves": num(i.get("saved")), "ret3": None,
+                     "skip_rate": num(i.get("reels_skip_rate")),
                      "avg_watch_s": (i["ig_reels_avg_watch_time"] / 1000) if num(i.get("ig_reels_avg_watch_time")) else None,
                      "watch_min": (i["ig_reels_video_view_total_time"] / 60000) if num(i.get("ig_reels_video_view_total_time")) else None,
                      "metrics_note": "chưa đọc được insights IG (thiếu instagram_manage_insights?)" if p.get("insights_error") else None})
@@ -303,8 +314,11 @@ def main():
     snap = {
         "date": date, "collected_at": now.isoformat(timespec="minutes"), "meta_collected_at": meta.get("collected_at"),
         "channels": {
-            "facebook": {"followers": num((fb.get("page") or {}).get("followers_count")), "url": CHANNELS["facebook"]},
+            "facebook": {"followers": num((fb.get("page") or {}).get("followers_count")), "url": CHANNELS["facebook"],
+                         "profile_views": num((fb.get("daily") or {}).get("page_views_total"))},
             "instagram": {"followers": num((ig.get("account") or {}).get("followers_count")),
+                          "profile_views": num((ig.get("daily") or {}).get("profile_views")),
+                          "link_taps": num((ig.get("daily") or {}).get("profile_links_taps")),
                           "url": f"https://www.instagram.com/{ig_user}/" if ig_user else CHANNELS["instagram"]},
             "youtube": {"followers": (yt or {}).get("subscribers"), "url": CHANNELS["youtube"]},
             "tiktok": {"followers": None, "url": CHANNELS["tiktok"]},

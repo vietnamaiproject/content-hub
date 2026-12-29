@@ -48,8 +48,22 @@ def page_token(user_token):
     return r.get("access_token") or user_token
 
 
+def account_day(node, tok, metrics, **extra):
+    """Số cấp trang/tài khoản của ngày gần nhất. Lỗi thì để trống, không làm hỏng phần còn lại."""
+    r = get(f"{node}/insights", tok, metric=metrics, period="day", **extra)
+    if "_error" in r:
+        print("  insights tài khoản lỗi:", r["_error"])
+        return {}
+    out = {}
+    for m in r.get("data", []):
+        vals = m.get("values") or []
+        out[m.get("name")] = vals[-1].get("value") if vals else (m.get("total_value") or {}).get("value")
+    return out
+
+
 def facebook(tok):
-    res = {"page": get(PAGE_ID, tok, fields="id,name,followers_count,fan_count"), "posts": []}
+    res = {"page": get(PAGE_ID, tok, fields="id,name,followers_count,fan_count"), "posts": [],
+           "daily": account_day(PAGE_ID, tok, "page_views_total")}
     reels = get(f"{PAGE_ID}/video_reels", tok, fields="id,description,created_time,length,permalink_url", limit=50)
     if "_error" in reels:
         res["error"] = reels["_error"]
@@ -144,7 +158,8 @@ def facebook_feed(tok, reel_ids):
 
 
 def instagram(tok):
-    res = {"account": get(IG_ID, tok, fields="id,username,followers_count,media_count"), "posts": []}
+    res = {"account": get(IG_ID, tok, fields="id,username,followers_count,media_count"), "posts": [],
+           "daily": account_day(IG_ID, tok, "profile_views,profile_links_taps", metric_type="total_value")}
     media = get(f"{IG_ID}/media", tok, fields="id,caption,media_product_type,timestamp,permalink,like_count,comments_count", limit=50)
     if "_error" in media:
         res["error"] = media["_error"]
@@ -152,7 +167,7 @@ def instagram(tok):
     for m in media.get("data", []):
         metric = "views,reach,saved,shares,total_interactions"
         if m.get("media_product_type") == "REELS":
-            metric += ",ig_reels_avg_watch_time,ig_reels_video_view_total_time"
+            metric += ",ig_reels_avg_watch_time,ig_reels_video_view_total_time,reels_skip_rate"
         ins = get(f"{m['id']}/insights", tok, metric=metric)
         res["posts"].append({
             "id": m["id"], "created_time": m.get("timestamp"), "type": m.get("media_product_type"),
