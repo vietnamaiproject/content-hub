@@ -1,7 +1,7 @@
 {
  "date": "2026-12-29",
- "collected_at": "2026-12-29T10:40+07:00",
- "meta_collected_at": "2026-12-29T10:40:16+07:00",
+ "collected_at": "2026-12-29T11:51+07:00",
+ "meta_collected_at": "2026-12-29T11:50:59+07:00",
  "channels": {
   "facebook": {
    "followers": 2,
@@ -92,6 +92,14 @@
    "hook": "BƯỚC CHẮN LÀ THỨ KHIẾN VIỆC NHỎ CŨNG HOÃN",
    "companies": "BƯỚC CHẮN LÀ THỨ KHIẾN VIỆC NHỎ CŨNG HOÃN",
    "type": "S"
+  },
+  {
+   "case": "2026-12-29-auto-1924216085557844",
+   "label": "TÓM TẮT BÁO CÁO THỊ TRƯỜNG BĐS Q4/2026 (P.1)",
+   "made": "2026-12-29",
+   "hook": "TÓM TẮT BÁO CÁO THỊ TRƯỜNG BĐS Q4/2026 (P.1)",
+   "companies": "TÓM TẮT BÁO CÁO THỊ TRƯỜNG BĐS Q4/2026 (P.1)",
+   "type": "S"
   }
  ],
  "posts": [
@@ -125,8 +133,8 @@
    "shares": 0,
    "saves": 1,
    "ret3": null,
-   "avg_watch_s": 4.546,
-   "watch_min": 7.123583333333333,
+   "avg_watch_s": 4.54,
+   "watch_min": 7.18855,
    "metrics_note": null
   },
   {
@@ -162,8 +170,8 @@
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2026-12-29T10:40+07:00",
-   "metrics_note": "số trực tiếp từ YouTube"
+   "metrics_at": "2026-12-29T10:30+07:00",
+   "metrics_note": null
   },
   {
    "platform": "facebook",
@@ -232,7 +240,7 @@
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2026-12-29T10:40+07:00",
+   "metrics_at": "2026-12-29T11:51+07:00",
    "metrics_note": "số trực tiếp từ YouTube"
   },
   {
@@ -240,34 +248,17 @@
    "case": "2026-12-09-s5-ba-khoa-tieng-anh",
    "post_id": "1173098048806590",
    "published_at": "2026-12-09T21:00+07:00",
-   "url": "https://www.facebook.com/reel/1173098048806590/",
-   "views": 229,
+   "url": "https://www.facebook.com/1173098048806590",
+   "views": null,
    "reach": null,
-   "likes": 1,
-   "comments": 0,
-   "shares": 0,
+   "likes": null,
+   "comments": null,
+   "shares": null,
    "saves": null,
-   "ret3": 0.96,
-   "avg_watch_s": 3.017,
-   "watch_min": 10.56075,
-   "metrics_note": null
-  },
-  {
-   "platform": "instagram",
-   "case": "2026-12-09-s5-ba-khoa-tieng-anh",
-   "post_id": "18073586441630628",
-   "published_at": "2026-12-10T18:34+07:00",
-   "url": "https://www.instagram.com/reel/DgxDrzuBciQ/",
-   "views": 36,
-   "reach": 29,
-   "likes": 1,
-   "comments": 0,
-   "shares": 0,
-   "saves": 0,
    "ret3": null,
-   "avg_watch_s": 2.931,
-   "watch_min": 1.7097666666666667,
-   "metrics_note": null
+   "avg_watch_s": null,
+   "watch_min": null,
+   "metrics_note": "Meta chưa cho đọc số bài này"
   },
   {
    "platform": "tiktok",
@@ -302,7 +293,7 @@
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2026-12-29T10:40+07:00",
+   "metrics_at": "2026-12-29T11:51+07:00",
    "metrics_note": "số trực tiếp từ YouTube"
   },
   {
@@ -372,7 +363,7 @@
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2026-12-29T10:40+07:00",
+   "metrics_at": "2026-12-29T11:51+07:00",
    "metrics_note": "số trực tiếp từ YouTube"
   },
   {
@@ -390,23 +381,6 @@
    "ret3": 0.5942,
    "avg_watch_s": 3.407,
    "watch_min": 11.0742,
-   "metrics_note": null
-  },
-  {
-   "platform": "instagram",
-   "case": "2026-12-10-s3-dien-thoai-vong-lap",
-   "post_id": "18101933423440483",
-   "published_at": "2026-12-10T21:31+07:00",
-   "url": "https://www.instagram.com/reel/DgxX7XoiFQ-/",
-   "views": 3,
-   "reach": 3,
-   "likes": 0,
-   "comments": 0,
-   "shares": 0,
-   "saves": 0,
-   "ret3": null,
-   "avg_watch_s": 1.882,
-   "watch_min": 0.18826666666666667,
    "metrics_note": null
   },
   {
@@ -442,7 +416,7 @@
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2026-12-29T10:40+07:00",
+   "metrics_at": "2026-12-29T11:51+07:00",
    "metrics_note": "số trực tiếp từ YouTube"
   },
   {
@@ -512,7 +486,7 @@
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2026-12-29T10:40+07:00",
+   "metrics_at": "2026-12-29T11:51+07:00",
    "metrics_note": "số trực tiếp từ YouTube"
   },
   {
@@ -582,7 +556,7 @@
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2026-12-29T10:40+07:00",
+   "metrics_at": "2026-12-29T11:51+07:00",
    "metrics_note": "số trực tiếp từ YouTube"
   },
   {
@@ -590,17 +564,17 @@
    "case": "2026-12-12-s6-1-phan-tram",
    "post_id": "4645144189135140",
    "published_at": "2026-12-12T21:30+07:00",
-   "url": "https://www.facebook.com/reel/4645144189135140/",
-   "views": 4,
+   "url": "https://www.facebook.com/4645144189135140",
+   "views": null,
    "reach": null,
-   "likes": 0,
-   "comments": 0,
-   "shares": 0,
+   "likes": null,
+   "comments": null,
+   "shares": null,
    "saves": null,
-   "ret3": 1,
-   "avg_watch_s": 3.828,
-   "watch_min": 0.2552333333333333,
-   "metrics_note": null
+   "ret3": null,
+   "avg_watch_s": null,
+   "watch_min": null,
+   "metrics_note": "Meta chưa cho đọc số bài này"
   },
   {
    "platform": "instagram",
@@ -652,7 +626,7 @@
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2026-12-29T10:40+07:00",
+   "metrics_at": "2026-12-29T11:51+07:00",
    "metrics_note": "số trực tiếp từ YouTube"
   },
   {
@@ -673,23 +647,6 @@
    "metrics_note": null
   },
   {
-   "platform": "instagram",
-   "case": "2026-12-12-s7-luat-it-no-luc",
-   "post_id": "18120499478519962",
-   "published_at": "2026-12-12T11:48+07:00",
-   "url": "https://www.instagram.com/reel/Dg1exZltT2u/",
-   "views": 21,
-   "reach": 20,
-   "likes": 0,
-   "comments": 0,
-   "shares": 0,
-   "saves": 1,
-   "ret3": null,
-   "avg_watch_s": 3.791,
-   "watch_min": 1.3902,
-   "metrics_note": null
-  },
-  {
    "platform": "tiktok",
    "case": "2026-12-12-s7-luat-it-no-luc",
    "post_id": "6b1bb51f2157cbf4de6eeb1e",
@@ -706,17 +663,62 @@
    "watch_min": 6.73,
    "metrics_at": "2026-12-29T10:26+07:00",
    "metrics_note": null
+  },
+  {
+   "platform": "facebook",
+   "case": "2026-12-29-auto-1924216085557844",
+   "post_id": "1924216085557844",
+   "published_at": "2026-12-29T10:21+07:00",
+   "url": "https://www.facebook.com/reel/1924216085557844/",
+   "views": 0,
+   "reach": null,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "saves": null,
+   "ret3": null,
+   "avg_watch_s": null,
+   "watch_min": null,
+   "metrics_note": null
+  },
+  {
+   "platform": "instagram",
+   "case": "2026-12-29-auto-1924216085557844",
+   "post_id": "17871673431675758",
+   "published_at": "2026-12-29T11:31+07:00",
+   "url": "https://www.instagram.com/reel/DhhOQUFBdeM/",
+   "views": 0,
+   "reach": 0,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "saves": 0,
+   "ret3": null,
+   "avg_watch_s": null,
+   "watch_min": null,
+   "metrics_note": null
+  },
+  {
+   "platform": "tiktok",
+   "case": "2026-12-29-auto-1924216085557844",
+   "post_id": "6b3328bc2e0f5d2fa04e85de",
+   "published_at": "2026-12-29T11:31+07:00",
+   "url": "https://tiktok.com/@solieunhadat/video/7724578585503206676",
+   "views": 0,
+   "reach": 0,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "saves": null,
+   "ret3": null,
+   "avg_watch_s": 0,
+   "watch_min": 0,
+   "metrics_at": "2026-12-29T10:27+07:00",
+   "metrics_note": null
   }
  ],
  "alerts": [
   "Chưa đọc được số của carousel trên Facebook: Meta chưa cấp quyền đọc bài ảnh của trang cho app. Video và Reels không bị ảnh hưởng."
  ],
- "schedule": [
-  {
-   "case": null,
-   "platform": "tiktok",
-   "due": "2026-12-29T11:30+07:00",
-   "via": "Buffer"
-  }
- ]
+ "schedule": []
 }
