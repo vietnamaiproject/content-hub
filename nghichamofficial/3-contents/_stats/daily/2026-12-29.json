@@ -1,14 +1,17 @@
 {
  "date": "2026-12-29",
- "collected_at": "2026-12-29T13:21+07:00",
- "meta_collected_at": "2026-12-29T13:21:14+07:00",
+ "collected_at": "2026-12-29T15:15+07:00",
+ "meta_collected_at": "2026-12-29T15:15:13+07:00",
  "channels": {
   "facebook": {
    "followers": 2,
-   "url": "https://www.facebook.com/profile.php?id=1512567828603978"
+   "url": "https://www.facebook.com/profile.php?id=1512567828603978",
+   "profile_views": 0
   },
   "instagram": {
    "followers": 2,
+   "profile_views": 0,
+   "link_taps": 0,
    "url": "https://www.instagram.com/solieunhadat/"
   },
   "youtube": {
@@ -115,6 +118,7 @@
    "comments": 0,
    "shares": 0,
    "saves": null,
+   "new_followers": 0,
    "ret3": 0.6061,
    "avg_watch_s": 2.509,
    "watch_min": 9.07515,
@@ -133,6 +137,7 @@
    "shares": 0,
    "saves": 1,
    "ret3": null,
+   "skip_rate": 84.3,
    "avg_watch_s": 4.54,
    "watch_min": 7.18855,
    "metrics_note": null
@@ -203,6 +208,7 @@
    "shares": 0,
    "saves": 0,
    "ret3": null,
+   "skip_rate": null,
    "avg_watch_s": null,
    "watch_min": null,
    "metrics_note": null
@@ -240,7 +246,7 @@
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2026-12-29T13:21+07:00",
+   "metrics_at": "2026-12-29T15:15+07:00",
    "metrics_note": "số trực tiếp từ YouTube"
   },
   {
@@ -293,7 +299,7 @@
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2026-12-29T13:21+07:00",
+   "metrics_at": "2026-12-29T15:15+07:00",
    "metrics_note": "số trực tiếp từ YouTube"
   },
   {
@@ -326,6 +332,7 @@
    "shares": 0,
    "saves": 0,
    "ret3": null,
+   "skip_rate": null,
    "avg_watch_s": null,
    "watch_min": null,
    "metrics_note": null
@@ -363,7 +370,7 @@
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2026-12-29T13:21+07:00",
+   "metrics_at": "2026-12-29T15:15+07:00",
    "metrics_note": "số trực tiếp từ YouTube"
   },
   {
@@ -378,6 +385,7 @@
    "comments": 0,
    "shares": 0,
    "saves": null,
+   "new_followers": 0,
    "ret3": 0.5942,
    "avg_watch_s": 3.407,
    "watch_min": 11.0742,
@@ -416,7 +424,7 @@
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2026-12-29T13:21+07:00",
+   "metrics_at": "2026-12-29T15:15+07:00",
    "metrics_note": "số trực tiếp từ YouTube"
   },
   {
@@ -431,6 +439,7 @@
    "comments": 0,
    "shares": 0,
    "saves": null,
+   "new_followers": 1,
    "ret3": 1,
    "avg_watch_s": 2.767,
    "watch_min": 11.71525,
@@ -449,6 +458,7 @@
    "shares": 0,
    "saves": 0,
    "ret3": null,
+   "skip_rate": 99.1,
    "avg_watch_s": 0.892,
    "watch_min": 1.6060166666666666,
    "metrics_note": null
@@ -486,7 +496,7 @@
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2026-12-29T13:21+07:00",
+   "metrics_at": "2026-12-29T15:15+07:00",
    "metrics_note": "số trực tiếp từ YouTube"
   },
   {
@@ -519,6 +529,7 @@
    "shares": 0,
    "saves": 0,
    "ret3": null,
+   "skip_rate": null,
    "avg_watch_s": null,
    "watch_min": null,
    "metrics_note": null
@@ -556,7 +567,7 @@
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2026-12-29T13:21+07:00",
+   "metrics_at": "2026-12-29T15:15+07:00",
    "metrics_note": "số trực tiếp từ YouTube"
   },
   {
@@ -589,6 +600,7 @@
    "shares": 0,
    "saves": 0,
    "ret3": null,
+   "skip_rate": 83.3,
    "avg_watch_s": 3.227,
    "watch_min": 1.34485,
    "metrics_note": null
@@ -626,7 +638,7 @@
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2026-12-29T13:21+07:00",
+   "metrics_at": "2026-12-29T15:15+07:00",
    "metrics_note": "số trực tiếp từ YouTube"
   },
   {
@@ -641,6 +653,7 @@
    "comments": 0,
    "shares": 0,
    "saves": null,
+   "new_followers": 0,
    "ret3": 0.7,
    "avg_watch_s": 3.121,
    "watch_min": 10.299766666666667,
@@ -670,15 +683,16 @@
    "post_id": "1924216085557844",
    "published_at": "2026-12-29T11:31+07:00",
    "url": "https://www.facebook.com/reel/1924216085557844/",
-   "views": 0,
+   "views": 122,
    "reach": null,
    "likes": 0,
    "comments": 0,
    "shares": 0,
    "saves": null,
-   "ret3": null,
-   "avg_watch_s": null,
-   "watch_min": null,
+   "new_followers": 0,
+   "ret3": 0,
+   "avg_watch_s": 1.563,
+   "watch_min": 2.917866666666667,
    "metrics_note": null
   },
   {
@@ -694,6 +708,7 @@
    "shares": 0,
    "saves": 0,
    "ret3": null,
+   "skip_rate": 100,
    "avg_watch_s": 4.839,
    "watch_min": 0.1613,
    "metrics_note": null
@@ -720,5 +735,12 @@
  "alerts": [
   "Chưa đọc được số của carousel trên Facebook: Meta chưa cấp quyền đọc bài ảnh của trang cho app. Video và Reels không bị ảnh hưởng."
  ],
- "schedule": []
+ "schedule": [
+  {
+   "case": null,
+   "platform": "youtube",
+   "due": "2026-12-29T20:30+07:00",
+   "via": "Buffer"
+  }
+ ]
 }
