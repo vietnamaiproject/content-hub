@@ -1,5 +1,5 @@
 {
- "collected_at": "2026-12-29T15:41:51+07:00",
+ "collected_at": "2026-12-29T15:50:51+07:00",
  "token_scopes": [
   "read_insights",
   "pages_show_list",
@@ -28,11 +28,11 @@
     "length_s": 247.8,
     "insights": {
      "post_video_likes_by_reaction_type": {},
-     "post_video_avg_time_watched": 1594,
+     "post_video_avg_time_watched": 1626,
      "post_video_social_actions": {},
-     "post_video_view_time": 180189,
-     "blue_reels_play_count": 115,
-     "fb_reels_total_plays": 124,
+     "post_video_view_time": 186998,
+     "blue_reels_play_count": 118,
+     "fb_reels_total_plays": 127,
      "fb_reels_replay_count": 9,
      "post_video_retention_graph": {
       "0": 1,
@@ -80,7 +80,7 @@
      "post_video_followers": 0
     },
     "insights_error": null,
-    "likes": 0,
+    "likes": 1,
     "comments": 0
    },
    {
@@ -366,14 +366,14 @@
     "type": "REELS",
     "caption": "TÓM TẮT BÁO CÁO THỊ TRƯỜNG BĐS Q4/2026 (P.1)\n\nHà Nội và TP.HCM học được gì từ Thượng Hải và Seoul? 5 ý chính:\n\n1. Hà Nội và TP.HCM chỉ chiếm ~22% dân số nhưng tạo ra 35,5% GDP cả nước\n2. Khi thị trườn",
     "url": "https://www.instagram.com/reel/DhhOQUFBdeM/",
-    "likes": 0,
+    "likes": 1,
     "comments": 0,
     "insights": {
      "views": 2,
      "reach": 1,
      "saved": 0,
      "shares": 0,
-     "total_interactions": 0,
+     "total_interactions": 1,
      "ig_reels_avg_watch_time": 4839,
      "ig_reels_video_view_total_time": 9678,
      "reels_skip_rate": 100
