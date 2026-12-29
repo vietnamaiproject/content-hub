@@ -1,5 +1,5 @@
 {
- "collected_at": "2026-12-29T23:43:18+07:00",
+ "collected_at": "2026-12-30T06:45:09+07:00",
  "token_scopes": [
   "read_insights",
   "pages_show_list",
@@ -30,12 +30,12 @@
      "post_video_likes_by_reaction_type": {
       "REACTION_LIKE": 2
      },
-     "post_video_avg_time_watched": 2115,
+     "post_video_avg_time_watched": 2093,
      "post_video_social_actions": {},
-     "post_video_view_time": 416805,
-     "blue_reels_play_count": 199,
-     "fb_reels_total_plays": 212,
-     "fb_reels_replay_count": 13,
+     "post_video_view_time": 420753,
+     "blue_reels_play_count": 201,
+     "fb_reels_total_plays": 215,
+     "fb_reels_replay_count": 14,
      "post_video_retention_graph": {
       "0": 1,
       "1": 0.2069,
