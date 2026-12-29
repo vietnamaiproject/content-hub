@@ -45,6 +45,8 @@ def call(url, token=None, form=None, body=None):
 def access_token(key, secret):
     form = {"client_key": key, "client_secret": secret}
     code = os.environ.get("TIKTOK_AUTH_CODE", "").strip()
+    if "code=" in code:  # dán cả địa chỉ trang callback cũng được
+        code = urllib.parse.parse_qs(urllib.parse.urlsplit(code).query)["code"][0]
     if code:
         form |= {"grant_type": "authorization_code", "code": urllib.parse.unquote(code), "redirect_uri": REDIRECT,
                  "code_verifier": os.environ.get("TIKTOK_CODE_VERIFIER", "").strip()}
