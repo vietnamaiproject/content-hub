@@ -175,6 +175,24 @@ def buffer_rows(buf, cases):
     return rows
 
 
+def sync_status(rows, meta, yt, tt=None):
+    """Lần đồng bộ gần nhất của từng nền tảng. pending = có bài đăng sau lần nền tảng trả số (Buffer đồng bộ trễ)."""
+    out = {}
+    for plat in ("facebook", "instagram"):
+        ok = not (meta.get(plat) or {}).get("error")
+        out[plat] = {"synced_at": meta.get("collected_at") if ok else None, "pending": 0}
+    for plat in BUFFER_SERVICES:
+        rs = [r for r in rows if r["platform"] == plat]
+        at = [r["metrics_at"] for r in rs if r.get("metrics_at")]
+        if plat == "youtube" and yt and yt.get("collected_at"):
+            at.append(iso_vn(yt["collected_at"]))
+        pending = sum(1 for r in rs if r.get("published_at") and (r.get("metrics_at") or "") < r["published_at"])
+        out[plat] = {"synced_at": max(at) if at else None, "pending": pending}
+    if tt:
+        out["tiktok"] = {"synced_at": iso_vn(tt["collected_at"]), "pending": 0}
+    return out
+
+
 def load_youtube(path):
     if path and os.path.exists(path):
         return json.load(open(path, encoding="utf-8"))
@@ -223,6 +241,35 @@ def apply_youtube(rows, buf, yt, cases):
                      "comments": num(v.get("comments")), "shares": None, "saves": None, "ret3": None,
                      "avg_watch_s": None, "watch_min": None, "metrics_at": iso_vn(yt.get("collected_at")),
                      "metrics_note": "số trực tiếp từ YouTube"})
+
+
+def apply_tiktok(rows, tt, cases):
+    """Số trực tiếp từ TikTok thay số Buffer (Buffer đồng bộ trễ). Gắn theo id video trong link, dự phòng theo giờ đăng."""
+    if not tt:
+        return
+    used = set()
+    for r in rows:
+        if r["platform"] != "tiktok":
+            continue
+        v = next((v for v in tt["videos"] if v["id"] in (r.get("url") or "")), None)
+        v = v or next((v for v in tt["videos"] if v["id"] not in used and near(iso_vn(v["published_at"]), r["published_at"], 20)), None)
+        if not v:
+            continue
+        used.add(v["id"])
+        for k in ("views", "likes", "comments", "shares"):
+            if v.get(k) is not None:
+                r[k] = v[k]
+        r["url"] = v.get("url") or r["url"]
+        r["metrics_at"] = iso_vn(tt["collected_at"])
+        r["metrics_note"] = "số trực tiếp từ TikTok"
+    for v in tt["videos"]:
+        if v["id"] in used:
+            continue
+        rows.append({"text": v["title"], "platform": "tiktok", "case": match_text(v["title"], cases), "post_id": v["id"],
+                     "published_at": iso_vn(v["published_at"]), "url": v.get("url"), "views": num(v.get("views")), "reach": None,
+                     "likes": num(v.get("likes")), "comments": num(v.get("comments")), "shares": num(v.get("shares")),
+                     "saves": None, "ret3": None, "avg_watch_s": None, "watch_min": None,
+                     "metrics_at": iso_vn(tt["collected_at"]), "metrics_note": "số trực tiếp từ TikTok"})
 
 
 def near(a, b, minutes=45):
@@ -283,6 +330,7 @@ def main():
     ap.add_argument("--buffer", required=True)
     ap.add_argument("--meta", default=os.path.join(STATS, "meta", "latest.json"))
     ap.add_argument("--youtube", default=os.path.join(STATS, "youtube", "latest.json"))
+    ap.add_argument("--tiktok", default=os.path.join(STATS, "tiktok", "latest.json"))
     ap.add_argument("--date")
     a = ap.parse_args()
     now = dt.datetime.now(VN)
@@ -293,6 +341,8 @@ def main():
     rows = meta_rows(meta, cases) + buffer_rows(buf, cases)
     yt = load_youtube(a.youtube)
     apply_youtube(rows, buf, yt, cases)
+    tt = load_youtube(a.tiktok)
+    apply_tiktok(rows, tt, cases)
     sched, alerts = schedules(buf, cases, now)
     cases += adopt_orphans(rows, cases)
     for r in rows:
@@ -321,11 +371,13 @@ def main():
                           "link_taps": num((ig.get("daily") or {}).get("profile_links_taps")),
                           "url": f"https://www.instagram.com/{ig_user}/" if ig_user else CHANNELS["instagram"]},
             "youtube": {"followers": (yt or {}).get("subscribers"), "url": CHANNELS["youtube"]},
-            "tiktok": {"followers": None, "url": CHANNELS["tiktok"]},
+            "tiktok": {"followers": (tt or {}).get("followers"), "url": CHANNELS["tiktok"]},
         },
         "cases": [{k: c[k] for k in ("case", "label", "made", "hook", "companies", "type")} for c in cases],
         "posts": rows, "alerts": alerts, "schedule": sched,
     }
+    for plat, s in sync_status(rows, meta, yt, tt).items():
+        snap["channels"][plat].update(s)
     d = os.path.join(STATS, "daily")
     os.makedirs(d, exist_ok=True)
     path = os.path.join(d, f"{date}.json")

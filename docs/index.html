@@ -116,7 +116,7 @@ window.dash = {
       <tbody data-draw="scorecard"></tbody>
     </table>
   </div>
-  <p class="muted">“Chưa đo” là số nền tảng không trả về: follower TT Buffer không cung cấp. Lượt xem FB là tổng lượt phát (reel gồm cả xem lại). Tổng chỉ cộng các ô có số. Tỷ lệ tương tác = (like + bình luận + chia sẻ) ÷ lượt xem. <span class="key">Màu đỏ</span>: tổng lượt xem, follower, tỷ lệ tương tác, và bài cao nhất trên mỗi nền tảng.</p>
+  <p class="muted">“Chưa đo” là số nền tảng không trả về: ví dụ follower của một kênh chưa được cấp quyền. Lượt xem FB là tổng lượt phát (reel gồm cả xem lại). Tổng chỉ cộng các ô có số. Tỷ lệ tương tác = (like + bình luận + chia sẻ) ÷ lượt xem. <span class="key">Màu đỏ</span>: tổng lượt xem, follower, tỷ lệ tương tác, và bài cao nhất trên mỗi nền tảng.</p>
 </section>
 
 
@@ -178,7 +178,7 @@ window.dash = {
   <div class="ck-scroll"><table class="ck-t ck-det" data-source="daily"><thead></thead><tbody data-draw="growth_day"></tbody></table></div>
   <h3>Theo từng video</h3>
   <div class="ck-scroll"><table class="ck-t ck-det" data-source="posts_all"><thead></thead><tbody data-draw="growth_post"></tbody></table></div>
-  <p class="muted">Follower là số tại cuối mỗi ngày. TikTok không trả số follower.</p>
+  <p class="muted">Follower là số tại cuối mỗi ngày.</p>
 </section>
 
 <section id="quan-tam" class="ck-card">
@@ -197,6 +197,11 @@ window.dash = {
   <h2>BACKLOGS</h2>
   <ul data-draw="alerts"></ul>
 </section>
+
+<footer id="dong-bo" class="ck-card">
+  <h2>ĐỒNG BỘ GẦN NHẤT</h2>
+  <p class="muted" id="ck-sync">—</p>
+</footer>
 
 </div>
 <script>
@@ -369,6 +374,19 @@ dash.calc('live_posts', {title: 'YouTube và TikTok trực tiếp', description:
     if (!s.data.length) { const li = document.createElement('li'); li.textContent = 'Không có việc tồn đọng ở lần chụp gần nhất.'; ul.append(li); return; }
     s.data.forEach((r, i) => { const li = document.createElement('li'); li.textContent = abbr(r.note); li.dataset.source = 'alerts_now'; li.dataset.field = 'note'; li.dataset.row = String(i); ul.append(li); });
   });
+  // Ghi chú cuối trang: lần đồng bộ gần nhất của từng nền tảng (lấy từ lần chụp mới nhất, không theo tab).
+  dash.onData(() => {
+    const el = document.getElementById('ck-sync'), s = dash.data('history');
+    if (s.status !== 'ok') { el.textContent = s.status === 'error' ? 'Không tải được' : '—'; return; }
+    const d = s.data.reduce((m, r) => (r.date > m ? r.date : m), '');
+    el.replaceChildren();
+    for (const [p, name] of [['tiktok', 'TikTok'], ['youtube', 'YouTube'], ['facebook', 'Facebook'], ['instagram', 'Instagram']]) {
+      const c = s.data.find((r) => r.kind === 'channel' && r.date === d && r.platform === p) || {};
+      const line = document.createElement('div');
+      line.textContent = name + ': ' + (!c.synced_at ? 'chưa đồng bộ' : c.pending ? 'chưa đồng bộ bài mới nhất (lần gần nhất ' + dvn(c.synced_at) + ')' : dvn(c.synced_at));
+      el.append(line);
+    }
+  });
   dash.draw('matrix', (tb) => {
     const s = dash.data('matrix');
     tb.replaceChildren();
@@ -444,7 +462,7 @@ dash.calc('live_posts', {title: 'YouTube và TikTok trực tiếp', description:
     ['ret3', 'Còn xem ở giây 3', ['facebook'], '%'], ['skip', 'Lướt qua', ['instagram'], '%']]);
   grouped('spread', 'posts_all', post, [['reach', 'Người tiếp cận', ['tiktok', 'instagram']], ['saves', 'Lượt lưu', ['instagram']], ['shares', 'Chia sẻ', ['tiktok', 'facebook', 'instagram']]]);
   grouped('growth_post', 'posts_all', post, [['new_followers', 'Follower mới từ bài', ['facebook']]]);
-  grouped('growth_day', 'daily', day, [['followers', 'Follower', ['youtube', 'facebook', 'instagram']]]);
+  grouped('growth_day', 'daily', day, [['followers', 'Follower', ['tiktok', 'youtube', 'facebook', 'instagram']]]);
   grouped('interest', 'daily', day, [['profile_views', 'Lượt vào trang', ['facebook', 'instagram']], ['link_taps', 'Bấm link', ['instagram']]]);
   (async () => {
     const el = document.getElementById('ck-upd'); const ok = (iso) => { el.textContent = dvn(iso); };

@@ -1,5 +1,5 @@
 {
- "collected_at": "2026-12-29T15:15:13+07:00",
+ "collected_at": "2026-12-29T21:26:08+07:00",
  "token_scopes": [
   "read_insights",
   "pages_show_list",
@@ -27,16 +27,18 @@
     "url": "https://www.facebook.com/reel/1924216085557844/",
     "length_s": 247.8,
     "insights": {
-     "post_video_likes_by_reaction_type": {},
-     "post_video_avg_time_watched": 1563,
+     "post_video_likes_by_reaction_type": {
+      "REACTION_LIKE": 2
+     },
+     "post_video_avg_time_watched": 1815,
      "post_video_social_actions": {},
-     "post_video_view_time": 175072,
-     "blue_reels_play_count": 113,
-     "fb_reels_total_plays": 122,
-     "fb_reels_replay_count": 9,
+     "post_video_view_time": 301342,
+     "blue_reels_play_count": 169,
+     "fb_reels_total_plays": 180,
+     "fb_reels_replay_count": 11,
      "post_video_retention_graph": {
       "0": 1,
-      "1": 0,
+      "1": 0.1304,
       "2": 0,
       "3": 0,
       "4": 0,
@@ -80,7 +82,7 @@
      "post_video_followers": 0
     },
     "insights_error": null,
-    "likes": 0,
+    "likes": 2,
     "comments": 0
    },
    {
@@ -366,16 +368,16 @@
     "type": "REELS",
     "caption": "TÓM TẮT BÁO CÁO THỊ TRƯỜNG BĐS Q4/2026 (P.1)\n\nHà Nội và TP.HCM học được gì từ Thượng Hải và Seoul? 5 ý chính:\n\n1. Hà Nội và TP.HCM chỉ chiếm ~22% dân số nhưng tạo ra 35,5% GDP cả nước\n2. Khi thị trườn",
     "url": "https://www.instagram.com/reel/DhhOQUFBdeM/",
-    "likes": 0,
+    "likes": 1,
     "comments": 0,
     "insights": {
      "views": 2,
      "reach": 1,
      "saved": 0,
      "shares": 0,
-     "total_interactions": 0,
-     "ig_reels_avg_watch_time": 4839,
-     "ig_reels_video_view_total_time": 9678,
+     "total_interactions": 1,
+     "ig_reels_avg_watch_time": 4748,
+     "ig_reels_video_view_total_time": 14244,
      "reels_skip_rate": 100
     },
     "insights_error": null

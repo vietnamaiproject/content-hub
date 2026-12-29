@@ -4,6 +4,13 @@ on:
   schedule:
     - cron: "0 1,5,8,13,16 * * *"   # 08:00, 12:00, 15:00, 20:00, 23:00 GMT+7 (GitHub có thể trễ vài phút)
   workflow_dispatch:
+    inputs:
+      tiktok_code:
+        description: "Địa chỉ trang 127.0.0.1 sau khi cấp quyền TikTok (chỉ dùng lần đầu)"
+        required: false
+      tiktok_verifier:
+        description: "code_verifier đi kèm mã"
+        required: false
 
 permissions:
   contents: write
@@ -31,6 +38,14 @@ jobs:
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: python3 .github/scripts/stats/collect_youtube.py
+      - name: Lấy số TikTok trực tiếp (TikTok Display API)
+        continue-on-error: true
+        env:
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_AUTH_CODE: ${{ inputs.tiktok_code }}
+          TIKTOK_CODE_VERIFIER: ${{ inputs.tiktok_verifier }}
+        run: python3 .github/scripts/stats/collect_tiktok.py
       - name: Gộp số 4 kênh và cập nhật lịch sử
         run: |
           python3 .github/scripts/stats/stats_merge.py --buffer nghichamofficial/3-contents/_stats/buffer/latest.json

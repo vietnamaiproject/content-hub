@@ -50,7 +50,7 @@ function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp
 function el(html){var d=document.createElement('div');d.innerHTML=html;return d.firstElementChild;}
 // tên cũ của app là wallet: chuyển dữ liệu đã lưu trên máy sang tên mới, khỏi dán lại mã
 try{['conn','data','prices'].forEach(function(k){var v=localStorage.getItem('wallet.'+k);if(v===null)return;if(localStorage.getItem('pandora.'+k)===null)localStorage.setItem('pandora.'+k,v);localStorage.removeItem('wallet.'+k);});}catch(e){}
-var CONN=null,KEY_NAME='pandora.conn',DATA='pandora.data',PM=null,SEQ=0,LAST=0,UT=null;
+var CONN=null,KEY_NAME='pandora.conn',DATA='pandora.data',PM=null,IM=null,SEQ=0,LAST=0,UT=null;
 function status(t,bad){$('st').textContent=t||'';$('st').className=bad?'bad':'';}
 // địa chỉ máy chủ không phải bí mật, mã 32 ký tự mới là chìa khoá
 var API='https://script.google.com/macros/s/AKfycbw0O1HBKnJZJjKgzkJp64JzOy2YZY_AolV1XNTWpQCTdO4EjtL2WlmkndaoVEreTzo0iQ/exec';
@@ -153,7 +153,7 @@ function renderCards(){
 }
 function draw(){var y=window.scrollY;renderDash();renderAssets();renderUpcoming();renderCards();window.scrollTo(0,y);}
 function accept(d){
-  SEQ++;if(D&&D.today!==d.today)PM=null;
+  SEQ++;if(D&&D.today!==d.today)PM=IM=null;
   D=d;LAST=Date.now();status('');
   try{localStorage.setItem(DATA,JSON.stringify({v:2,d:d}));}catch(e){}
   prices();draw();
@@ -177,7 +177,7 @@ function reload(quiet){
   call('apiLoad',[],function(d){
     if(n!==SEQ)return;
     var busy=quiet===true&&view===2&&$('af')&&$('af').innerHTML;
-    if(D&&D.today!==d.today)PM=null;
+    if(D&&D.today!==d.today)PM=IM=null;
     D=d;LAST=Date.now();TRY=0;status('');
     try{localStorage.setItem(DATA,JSON.stringify({v:2,d:d}));}catch(e){}
     if(busy)renderDash();else draw();
@@ -341,23 +341,27 @@ function budgetCard(){
   }
   draw();return box;
 }
-function pieCard(m){
-  // theo đúng tháng đang chọn và bộ lọc của Monthly expense
-  var d=D.dash,f=F.expense,items=Object.keys(d.expense).map(function(k){var q=k.split('|');return{c:q[0],s:q[1],name:f.c.length===1?(q[1]||q[0]):q[0]+(q[1]?' · '+q[1]:''),v:d.expense[k][12+m]};})
+function pieCard(type,m){
+  // theo đúng tháng đang chọn và bộ lọc của biểu đồ Monthly ngay phía trên
+  var d=D.dash,f=F[type],map=d[type],items=Object.keys(map).map(function(k){var q=k.split('|');return{c:q[0],s:q[1],name:f.c.length===1?(q[1]||q[0]):q[0]+(q[1]?' · '+q[1]:''),v:map[k][12+m]};})
     .filter(function(x){return x.v>0&&hit(f,x.c+'|'+x.s);}).sort(function(a,b){return b.v-a.v;});
   var top=items.slice(0,6),rest=items.slice(6).reduce(function(a,x){return a+x.v;},0);if(rest>0)top.push({name:'rest',v:rest});
   var total=items.reduce(function(a,x){return a+x.v;},0);
-  return '<h2>Expense by subcategory</h2><div style="margin:-6px 0 2px"><b>'+MON[m]+' '+d.year+' · '+(f.s.length?esc(f.s.length>2?f.s.length+' subcategories':f.s.map(function(k){return k.replace('|',' · ');}).join(', ')):f.c.length?esc(f.c.length>2?f.c.length+' categories':f.c.join(', ')):'all categories')+'</b></div><div class="s" style="margin-bottom:8px">VND million · total '+mil(total)+' · tap a month above to change</div>'+pie(top);
+  return '<h2>'+(type==='income'?'Income':'Expense')+' by subcategory</h2><div style="margin:-6px 0 2px"><b>'+MON[m]+' '+d.year+' · '+(f.s.length?esc(f.s.length>2?f.s.length+' subcategories':f.s.map(function(k){return k.replace('|',' · ');}).join(', ')):f.c.length?esc(f.c.length>2?f.c.length+' categories':f.c.join(', ')):'all categories')+'</b></div><div class="s" style="margin-bottom:8px">VND million · total '+mil(total)+' · tap a month above to change</div>'+pie(top);
 }
 function renderDash(){
   var d=D.dash,v=$('v0'),box=el('<div class="c"></div>');
   if(PM===null||PM>d.month-1)PM=d.month-1;
-  var pick={m:PM,go:function(){PM=pick.m;box.innerHTML=pieCard(PM);}};
+  var pick={m:PM,go:function(){PM=pick.m;box.innerHTML=pieCard('expense',PM);}};
+  var inBox=el('<div class="c"></div>');
+  if(IM===null||IM>d.month-1)IM=d.month-1;
+  var inPick={m:IM,go:function(){IM=inPick.m;inBox.innerHTML=pieCard('income',IM);}};
   v.innerHTML='<h1>Overview</h1><div class="s">'+MON[d.month-1]+' '+d.year+'</div>';
   if(Object.keys(D.budget||{}).length)v.appendChild(budgetCard());
   v.appendChild(trend('Monthly expense','expense',d.expense,pick));
   pick.go();v.appendChild(box);
-  v.appendChild(trend('Monthly income','income',d.income));
+  v.appendChild(trend('Monthly income','income',d.income,inPick));
+  inPick.go();v.appendChild(inBox);
   v.appendChild(trend('Monthly NAV','asset',navHistory()));
   var n=nav();
   v.appendChild(el('<div class="c"><h2>Assets by category</h2><div class="s" style="margin:-8px 0 8px">VND million · total '+mil(n.assets)+' · before debt</div>'+(n.missing?'<div class="up">some prices unavailable, not counted</div>':'')+pie(n.cats.slice().sort(function(x,y){return y.v-x.v;}))+'</div>'));
