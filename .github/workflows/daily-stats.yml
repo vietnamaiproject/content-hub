@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       tiktok_code:
-        description: "Mã cấp quyền TikTok (chỉ dùng lần đầu)"
+        description: "Địa chỉ trang 127.0.0.1 sau khi cấp quyền TikTok (chỉ dùng lần đầu)"
         required: false
       tiktok_verifier:
         description: "code_verifier đi kèm mã"
