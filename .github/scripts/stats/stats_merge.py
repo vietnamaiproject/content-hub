@@ -111,6 +111,13 @@ def meta_rows(meta, cases):
                      "shares": num(p.get("shares")), "saves": None, "ret3": None,
                      "avg_watch_s": None, "watch_min": None,
                      "metrics_note": "chưa đọc được insights bài thường FB" if p.get("insights_error") else None})
+    got = {r["case"] for r in rows}
+    for c in cases:  # bài FB đã đăng theo status.json nhưng Meta không cho đọc: vẫn hiện, không ghi nhầm "Chưa đăng"
+        if c["fb_id"] and c["case"] not in got and not (c["publish_at"] and dt.datetime.fromisoformat(c["publish_at"]) > dt.datetime.now(VN)):
+            rows.append({"platform": "facebook", "case": c["case"], "post_id": c["fb_id"], "published_at": iso_vn(c["publish_at"]),
+                         "url": f"https://www.facebook.com/{c['fb_id']}", **dict.fromkeys(
+                             ("views", "reach", "likes", "comments", "shares", "saves", "ret3", "avg_watch_s", "watch_min")),
+                         "metrics_note": "Meta chưa cho đọc số bài này"})
     for p in meta.get("instagram", {}).get("posts", []):
         i = p.get("insights") or {}
         rows.append({"is_carousel": p.get("type") == "FEED", "text": p.get("caption"), "platform": "instagram", "case": by_ig.get(p["id"]) or match_text(p.get("caption"), cases),
@@ -279,7 +286,8 @@ def main():
         if v.get("error"):
             alerts.append(f"Lỗi đọc {k}: {v['error']}")
     if fb.get("feed_error"):
-        alerts.append(f"Lỗi đọc bài thường facebook (carousel): {fb['feed_error']}")
+        print("feed_error:", fb["feed_error"])
+        alerts.append("Chưa đọc được số của carousel trên Facebook: Meta chưa cấp quyền đọc bài ảnh của trang cho app. Video và Reels không bị ảnh hưởng.")
     if fb.get("videos_error"):
         alerts.append(f"Lỗi đọc video thường facebook: {fb['videos_error']}")
     if meta.get("collected_at", "")[:10] != date:

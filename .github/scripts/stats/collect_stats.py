@@ -65,6 +65,10 @@ def facebook(tok):
     for v, kind in items:
         ins = get(f"{v['id']}/video_insights", tok)
         eng = get(v["id"], tok, fields="likes.summary(true).limit(0),comments.summary(true).limit(0)")
+        if kind == "video":
+            print("  video thường", v["id"], "published =", v.get("published"), "| like/bình luận:", eng.get("_error") or "đọc được")
+            if not v.get("description") and not (flat_insights(ins).get("total_video_views") or 0):
+                continue  # video nháp / rác không caption, không lượt xem
         link = v.get("permalink_url") or ""
         res["posts"].append({
             "id": v["id"], "kind": kind, "created_time": v.get("created_time"),
