@@ -1,5 +1,5 @@
 {
- "collected_at": "2026-12-29T13:21:14+07:00",
+ "collected_at": "2026-12-29T15:15:13+07:00",
  "token_scopes": [
   "read_insights",
   "pages_show_list",
@@ -28,13 +28,55 @@
     "length_s": 247.8,
     "insights": {
      "post_video_likes_by_reaction_type": {},
-     "post_video_avg_time_watched": 0,
+     "post_video_avg_time_watched": 1563,
      "post_video_social_actions": {},
-     "post_video_view_time": 0,
-     "blue_reels_play_count": 0,
-     "fb_reels_total_plays": 0,
-     "fb_reels_replay_count": 0,
-     "post_video_retention_graph": {},
+     "post_video_view_time": 175072,
+     "blue_reels_play_count": 113,
+     "fb_reels_total_plays": 122,
+     "fb_reels_replay_count": 9,
+     "post_video_retention_graph": {
+      "0": 1,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0,
+      "8": 0,
+      "9": 0,
+      "10": 0,
+      "11": 0,
+      "12": 0,
+      "13": 0,
+      "14": 0,
+      "15": 0,
+      "16": 0,
+      "17": 0,
+      "18": 0,
+      "19": 0,
+      "20": 0,
+      "21": 0,
+      "22": 0,
+      "23": 0,
+      "24": 0,
+      "25": 0,
+      "26": 0,
+      "27": 0,
+      "28": 0,
+      "29": 0,
+      "30": 0,
+      "31": 0,
+      "32": 0,
+      "33": 0,
+      "34": 0,
+      "35": 0,
+      "36": 0,
+      "37": 0,
+      "38": 0,
+      "39": 0,
+      "40": 0
+     },
      "post_video_followers": 0
     },
     "insights_error": null,
@@ -304,6 +346,9 @@
     "comments": 0
    }
   ],
+  "daily": {
+   "page_views_total": 0
+  },
   "feed_posts": [],
   "feed_error": "400 10: (#10) This endpoint requires the 'pages_read_engagement' permission or the 'Page Public Content Access' feature. Refer to https://developers.facebook.com/docs/apps/review/login-permissions#manage-page"
  },
@@ -330,7 +375,8 @@
      "shares": 0,
      "total_interactions": 0,
      "ig_reels_avg_watch_time": 4839,
-     "ig_reels_video_view_total_time": 9678
+     "ig_reels_video_view_total_time": 9678,
+     "reels_skip_rate": 100
     },
     "insights_error": null
    },
@@ -349,7 +395,8 @@
      "shares": 0,
      "total_interactions": 0,
      "ig_reels_avg_watch_time": 3227,
-     "ig_reels_video_view_total_time": 80691
+     "ig_reels_video_view_total_time": 80691,
+     "reels_skip_rate": 83.3
     },
     "insights_error": null
    },
@@ -368,7 +415,8 @@
      "shares": 0,
      "total_interactions": 0,
      "ig_reels_avg_watch_time": 892,
-     "ig_reels_video_view_total_time": 96361
+     "ig_reels_video_view_total_time": 96361,
+     "reels_skip_rate": 99.1
     },
     "insights_error": null
    },
@@ -438,10 +486,15 @@
      "shares": 0,
      "total_interactions": 3,
      "ig_reels_avg_watch_time": 4540,
-     "ig_reels_video_view_total_time": 431313
+     "ig_reels_video_view_total_time": 431313,
+     "reels_skip_rate": 84.3
     },
     "insights_error": null
    }
-  ]
+  ],
+  "daily": {
+   "profile_views": 0,
+   "profile_links_taps": 0
+  }
  }
 }
