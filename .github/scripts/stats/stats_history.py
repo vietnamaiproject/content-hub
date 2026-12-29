@@ -8,7 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.a
 CHANNEL = os.environ.get("CHANNEL", "nghichamofficial")
 
 COLS = ["kind", "date", "case", "label", "platform", "published_at", "views", "reach", "likes", "comments",
-        "shares", "saves", "avg_watch_s", "watch_min", "ret3", "followers", "note", "hook", "companies", "url"]
+        "shares", "saves", "avg_watch_s", "watch_min", "ret3", "followers", "note", "hook", "companies", "url", "type"]
 
 
 def row(**kw):
@@ -20,10 +20,11 @@ def main():
     for path in sorted(glob.glob(os.path.join(ROOT, CHANNEL, "3-contents", "_stats", "daily", "*.json"))):
         s = json.load(open(path, encoding="utf-8"))
         d = s["date"]
+        types = {c["case"]: c.get("type") for c in s.get("cases", [])}
         labels = {c["case"]: c["label"] for c in s.get("cases", [])}
         for c in s.get("cases", []):
             out.append(row(kind="case", date=d, case=c["case"], label=c["label"], hook=c.get("hook"),
-                           companies=c.get("companies"), note=c.get("made")))
+                           companies=c.get("companies"), note=c.get("made"), type=c.get("type")))
         for plat, ch in s.get("channels", {}).items():
             out.append(row(kind="channel", date=d, platform=plat, followers=ch.get("followers"), url=ch.get("url")))
         for p in s.get("posts", []):
@@ -31,7 +32,8 @@ def main():
                            platform=p["platform"], published_at=p.get("published_at"), views=p.get("views"),
                            reach=p.get("reach"), likes=p.get("likes"), comments=p.get("comments"),
                            shares=p.get("shares"), saves=p.get("saves"), avg_watch_s=p.get("avg_watch_s"),
-                           watch_min=p.get("watch_min"), ret3=p.get("ret3"), note=p.get("metrics_note"), url=p.get("url")))
+                           watch_min=p.get("watch_min"), ret3=p.get("ret3"), note=p.get("metrics_note"), url=p.get("url"),
+                           type=types.get(p.get("case"))))
         for r in s.get("schedule", []):
             out.append(row(kind="schedule", date=d, case=r.get("case"), label=labels.get(r.get("case"), "Khác"),
                            platform=r["platform"], published_at=r.get("due"), note=r.get("via")))

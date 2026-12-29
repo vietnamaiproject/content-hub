@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Thu số liệu Facebook Reels + Instagram của kênh Nghĩ Chậm qua Graph API. CHỈ ĐỌC, không đăng gì.
+"""Thu số liệu Facebook (Reels, video thường, bài ảnh) + Instagram của kênh Số Liệu Nhà Đất qua Graph API. CHỈ ĐỌC, không đăng gì.
 Chạy trong GitHub Actions (workflow collect-stats). Token: secret META_STATS_TOKEN (token user dài hạn
 có read_insights + instagram_manage_insights); script đổi ra page token khi chạy.
 
@@ -54,12 +54,24 @@ def facebook(tok):
     if "_error" in reels:
         res["error"] = reels["_error"]
         return res
-    for v in reels.get("data", []):
+    items = [(v, "reel") for v in reels.get("data", [])]
+    # Video dài hơn 90 giây đăng dạng video thường (facebook.type = "video"), không có trong video_reels.
+    seen = {v["id"] for v, _ in items}
+    videos = get(f"{PAGE_ID}/videos", tok, fields="id,description,created_time,length,permalink_url,published",
+                 type="uploaded", limit=50)
+    if "_error" in videos:
+        res["videos_error"] = videos["_error"]
+    items += [(v, "video") for v in videos.get("data", []) if v["id"] not in seen and v.get("published") is not False]
+    for v, kind in items:
         ins = get(f"{v['id']}/video_insights", tok)
         eng = get(v["id"], tok, fields="likes.summary(true).limit(0),comments.summary(true).limit(0)")
+        if kind == "video":
+            print("  video thường", v["id"], "published =", v.get("published"), "| like/bình luận:", eng.get("_error") or "đọc được")
+            if not v.get("description") and not (flat_insights(ins).get("total_video_views") or 0):
+                continue  # video nháp / rác không caption, không lượt xem
         link = v.get("permalink_url") or ""
         res["posts"].append({
-            "id": v["id"], "created_time": v.get("created_time"),
+            "id": v["id"], "kind": kind, "created_time": v.get("created_time"),
             "caption": (v.get("description") or "")[:200],
             "url": "https://www.facebook.com" + link if link.startswith("/") else link,
             "length_s": v.get("length"),
@@ -99,6 +111,9 @@ def facebook_feed(tok, reel_ids):
         items = [get(i, tok, fields="id,created_time,message,permalink_url,attachments{media_type},shares,"
                                     "likes.summary(true).limit(0),comments.summary(true).limit(0)")
                  for i in feed_ids_from_status()]
+        for v in items:
+            if "_error" in v:
+                print("  đọc từng bài lỗi:", v["_error"])
         items = [v for v in items if "_error" not in v]
         if not items:
             return [], posts["_error"]
@@ -164,7 +179,9 @@ def main():
         with open(os.path.join(d, name), "w", encoding="utf-8") as f:
             json.dump(out, f, ensure_ascii=False, indent=1)
     fb, ig = out["facebook"], out["instagram"]
-    print("FB:", fb.get("error") or f"{len(fb['posts'])} reels, followers {fb['page'].get('followers_count')}")
+    print("FB:", fb.get("error") or f"{len(fb['posts'])} reels/video, followers {fb['page'].get('followers_count')}")
+    if fb.get("videos_error"):
+        print("FB video thường lỗi:", fb["videos_error"])
     print("FB feed (carousel):", fb.get("feed_error") or f"{len(fb.get('feed_posts', []))} bài thường")
     print("IG:", ig.get("error") or f"{len(ig['posts'])} media, followers {ig['account'].get('followers_count')}")
     for p in fb.get("posts", []) + ig.get("posts", []):
