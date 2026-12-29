@@ -198,6 +198,11 @@ window.dash = {
   <ul data-draw="alerts"></ul>
 </section>
 
+<footer id="dong-bo" class="ck-card">
+  <h2>ĐỒNG BỘ GẦN NHẤT</h2>
+  <p class="muted" id="ck-sync">—</p>
+</footer>
+
 </div>
 <script>
 // Loại bài: C = carousel, S = video. Ưu tiên cột type trong history.json (theo post.json); dữ liệu cũ lấy từ mã trong tên thư mục (-c2-, -s5-); không có mã thì theo khung giờ (11:30 = C, 21:30 = S).
@@ -368,6 +373,19 @@ dash.calc('live_posts', {title: 'YouTube và TikTok trực tiếp', description:
     if (s.status !== 'ok') { const li = document.createElement('li'); li.textContent = s.status === 'error' ? 'Không tải được' : '—'; ul.append(li); return; }
     if (!s.data.length) { const li = document.createElement('li'); li.textContent = 'Không có việc tồn đọng ở lần chụp gần nhất.'; ul.append(li); return; }
     s.data.forEach((r, i) => { const li = document.createElement('li'); li.textContent = abbr(r.note); li.dataset.source = 'alerts_now'; li.dataset.field = 'note'; li.dataset.row = String(i); ul.append(li); });
+  });
+  // Ghi chú cuối trang: lần đồng bộ gần nhất của từng nền tảng (lấy từ lần chụp mới nhất, không theo tab).
+  dash.onData(() => {
+    const el = document.getElementById('ck-sync'), s = dash.data('history');
+    if (s.status !== 'ok') { el.textContent = s.status === 'error' ? 'Không tải được' : '—'; return; }
+    const d = s.data.reduce((m, r) => (r.date > m ? r.date : m), '');
+    el.replaceChildren();
+    for (const [p, name] of [['tiktok', 'TikTok'], ['youtube', 'YouTube'], ['facebook', 'Facebook'], ['instagram', 'Instagram']]) {
+      const c = s.data.find((r) => r.kind === 'channel' && r.date === d && r.platform === p) || {};
+      const line = document.createElement('div');
+      line.textContent = name + ': ' + (!c.synced_at ? 'chưa đồng bộ' : c.pending ? 'chưa đồng bộ bài mới nhất (lần gần nhất ' + dvn(c.synced_at) + ')' : dvn(c.synced_at));
+      el.append(line);
+    }
   });
   dash.draw('matrix', (tb) => {
     const s = dash.data('matrix');

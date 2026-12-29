@@ -8,7 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.a
 CHANNEL = os.environ.get("CHANNEL", "nghichamofficial")
 
 COLS = ["kind", "date", "case", "label", "platform", "published_at", "views", "reach", "likes", "comments",
-        "shares", "saves", "avg_watch_s", "watch_min", "ret3", "followers", "note", "hook", "companies", "url", "type", "skip_rate", "new_followers", "profile_views", "link_taps"]
+        "shares", "saves", "avg_watch_s", "watch_min", "ret3", "followers", "note", "hook", "companies", "url", "type", "skip_rate", "new_followers", "profile_views", "link_taps", "synced_at", "pending"]
 
 
 def row(**kw):
@@ -27,7 +27,8 @@ def main():
                            companies=c.get("companies"), note=c.get("made"), type=c.get("type")))
         for plat, ch in s.get("channels", {}).items():
             out.append(row(kind="channel", date=d, platform=plat, followers=ch.get("followers"), url=ch.get("url"),
-                           profile_views=ch.get("profile_views"), link_taps=ch.get("link_taps")))
+                           profile_views=ch.get("profile_views"), link_taps=ch.get("link_taps"),
+                           synced_at=ch.get("synced_at"), pending=ch.get("pending")))
         for p in s.get("posts", []):
             out.append(row(kind="post", date=d, case=p.get("case"), label=labels.get(p.get("case"), "Khác"),
                            platform=p["platform"], published_at=p.get("published_at"), views=p.get("views"),
