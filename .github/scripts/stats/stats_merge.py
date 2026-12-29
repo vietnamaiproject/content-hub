@@ -175,6 +175,22 @@ def buffer_rows(buf, cases):
     return rows
 
 
+def sync_status(rows, meta, yt):
+    """Lần đồng bộ gần nhất của từng nền tảng. pending = có bài đăng sau lần nền tảng trả số (Buffer đồng bộ trễ)."""
+    out = {}
+    for plat in ("facebook", "instagram"):
+        ok = not (meta.get(plat) or {}).get("error")
+        out[plat] = {"synced_at": meta.get("collected_at") if ok else None, "pending": 0}
+    for plat in BUFFER_SERVICES:
+        rs = [r for r in rows if r["platform"] == plat]
+        at = [r["metrics_at"] for r in rs if r.get("metrics_at")]
+        if plat == "youtube" and yt and yt.get("collected_at"):
+            at.append(iso_vn(yt["collected_at"]))
+        pending = sum(1 for r in rs if r.get("published_at") and (r.get("metrics_at") or "") < r["published_at"])
+        out[plat] = {"synced_at": max(at) if at else None, "pending": pending}
+    return out
+
+
 def load_youtube(path):
     if path and os.path.exists(path):
         return json.load(open(path, encoding="utf-8"))
@@ -326,6 +342,8 @@ def main():
         "cases": [{k: c[k] for k in ("case", "label", "made", "hook", "companies", "type")} for c in cases],
         "posts": rows, "alerts": alerts, "schedule": sched,
     }
+    for plat, s in sync_status(rows, meta, yt).items():
+        snap["channels"][plat].update(s)
     d = os.path.join(STATS, "daily")
     os.makedirs(d, exist_ok=True)
     path = os.path.join(d, f"{date}.json")
