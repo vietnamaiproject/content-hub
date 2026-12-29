@@ -115,6 +115,25 @@ def publish_facebook(token, folder, spec, due):
     return {"id": start["video_id"], "state": "scheduled" if schedule else "published"}
 
 
+def publish_facebook_video(token, folder, spec, due):
+    """Regular Page video, for post.json with facebook.type = "video" (the Reels API refuses videos over 90 s)."""
+    fb = spec["facebook"]
+    video = folder / spec["video"]
+    if not video.exists():
+        die(f"{folder.name}: video file {spec['video']} not found")
+    now = datetime.now(timezone.utc)
+    schedule = due > now + timedelta(minutes=11) and due < now + timedelta(days=29)
+    payload = {"file_url": spec.get("video_url") or raw_url(folder, spec["video"]),
+               "description": fb.get("caption", ""), "access_token": token}
+    if fb.get("title"):
+        payload["title"] = fb["title"]
+    if schedule:
+        payload["published"] = "false"
+        payload["scheduled_publish_time"] = str(int(due.timestamp()))
+    res = graph("POST", f"{PAGE_ID}/videos", data=payload)
+    return {"id": res["id"], "state": "scheduled" if schedule else "published"}
+
+
 def publish_instagram(token, folder, spec):
     ig = spec.get("instagram") or {}
     params = {"media_type": "REELS", "caption": ig.get("caption", ""), "access_token": token}
@@ -222,7 +241,12 @@ def main():
         for platform in todo:
             try:
                 if platform == "facebook":
-                    res = publish_facebook_album(token, folder, spec, due) if album else publish_facebook(token, folder, spec, due)
+                    if album:
+                        res = publish_facebook_album(token, folder, spec, due)
+                    elif spec["facebook"].get("type") == "video":
+                        res = publish_facebook_video(token, folder, spec, due)
+                    else:
+                        res = publish_facebook(token, folder, spec, due)
                 else:
                     res = publish_instagram_carousel(token, folder, spec) if album else publish_instagram(token, folder, spec)
             except PublishError as e:  # one failed post must not block the others or the status commit
