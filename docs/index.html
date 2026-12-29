@@ -1,10 +1,11 @@
 <!doctype html>
 <html lang="vi"><head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="hestia"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <title>Số Liệu Nhà Đất: dashboard</title>
-<link rel="icon" href="logo.png">
-<link rel="apple-touch-icon" href="logo.png">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
 <meta name="theme-color" content="#141414">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap">
 <style>
@@ -13,7 +14,7 @@
 --cds-gap-xs:4px;--cds-gap-sm:8px;--cds-gap-md:12px;--cds-gap-lg:16px;--cds-pad-sm:6px;--cds-pad-md:12px;--cds-pad-lg:16px;
 --cds-font-size-title:32px;--cds-font-size-heading:16px;--cds-font-size-body:14px;--cds-font-size-caption:12px;--cds-font-weight-medium:600;
 --cds-radius:10px}
-body{margin:0;padding:16px;background:var(--color-bg);color:var(--color-fg)}
+body{margin:0;padding:calc(16px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));background:var(--color-bg);color:var(--color-fg)}
 .ck{max-width:980px;margin:0 auto}
 .ck-head{display:flex;gap:16px;align-items:center;border-bottom:6px solid #C00000;padding-bottom:16px}
 .ck-head img{width:72px;height:72px;border-radius:16px;flex:none}
@@ -392,5 +393,7 @@ document.querySelectorAll('[data-era]').forEach((b) => b.addEventListener('click
   dash.setEra(b.dataset.era);
 }));
 dash.load();
+// App ngoài màn hình iPhone không có nút tải lại: mở lại app thì lấy số mới.
+document.addEventListener('visibilitychange', () => { if (!document.hidden) dash.load(); });
 </script>
 </body></html>
