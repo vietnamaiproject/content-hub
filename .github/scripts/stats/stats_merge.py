@@ -235,6 +235,13 @@ def adopt_orphans(rows, cases):
         r["case"] = c["case"]
         if c in auto:  # thẻ is_carousel chỉ có ở FB/IG; carousel lên YT/TT dưới dạng short video
             c["type"] = "C" if r.get("is_carousel") else c["type"] or "S"
+    for c in auto:  # video FB hẹn giờ trả created_time là lúc tạo lịch: lấy giờ đăng của nền tảng khác
+        rs = [r for r in rows if r["case"] == c["case"] and r["published_at"]]
+        others = [r["published_at"] for r in rs if r["platform"] != "facebook"]
+        for r in rs:
+            if others and r["platform"] == "facebook" and r["published_at"] < min(others) and not near(r["published_at"], min(others), 5):
+                r["published_at"] = min(others)
+                c["publish_at"], c["made"] = min(others), min(others)[:10]
     return auto
 
 
