@@ -1,13 +1,13 @@
 {
  "date": "2026-12-29",
- "collected_at": "2026-12-29T21:26+07:00",
- "meta_collected_at": "2026-12-29T21:26:08+07:00",
+ "collected_at": "2026-12-29T23:43+07:00",
+ "meta_collected_at": "2026-12-29T23:43:18+07:00",
  "channels": {
   "facebook": {
    "followers": 2,
    "url": "https://www.facebook.com/profile.php?id=1512567828603978",
    "profile_views": 0,
-   "synced_at": "2026-12-29T21:26:08+07:00",
+   "synced_at": "2026-12-29T23:43:18+07:00",
    "pending": 0
   },
   "instagram": {
@@ -15,19 +15,19 @@
    "profile_views": 0,
    "link_taps": 0,
    "url": "https://www.instagram.com/solieunhadat/",
-   "synced_at": "2026-12-29T21:26:08+07:00",
+   "synced_at": "2026-12-29T23:43:18+07:00",
    "pending": 0
   },
   "youtube": {
    "followers": 3,
    "url": "https://www.youtube.com/channel/UCxIhWAG5qyda1Kr8OzqBBsQ/videos",
-   "synced_at": "2026-12-29T21:26+07:00",
+   "synced_at": "2026-12-29T23:43+07:00",
    "pending": 0
   },
   "tiktok": {
    "followers": 14,
    "url": "https://www.tiktok.com/@solieunhadat",
-   "synced_at": "2026-12-29T21:26+07:00",
+   "synced_at": "2026-12-29T23:43+07:00",
    "pending": 0
   }
  },
@@ -118,6 +118,14 @@
    "made": "2026-12-29",
    "hook": "Báo cáo có 5 ý chính: 1. Hà Nội và TP.HCM là hai đầu tàu, đóng góp 35,5% kinh tế cả nước. 2. Khi thị trường đi xuống, đô thị lớn giữ giá trị",
    "companies": "Báo cáo có 5 ý chính: 1. Hà Nội và TP.HCM là hai đầu tàu, đóng góp 35,5% kinh tế cả nước. 2. Khi thị trường đi xuống, đô thị lớn giữ giá trị",
+   "type": "S"
+  },
+  {
+   "case": "2026-12-29-auto-6b33ccc404cc28d3dd6e0a15",
+   "label": "Bài chưa có tiêu đề",
+   "made": "2026-12-29",
+   "hook": "",
+   "companies": "",
    "type": "S"
   }
  ],
@@ -262,7 +270,7 @@
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2026-12-29T21:26+07:00",
+   "metrics_at": "2026-12-29T23:43+07:00",
    "metrics_note": "số trực tiếp từ YouTube"
   },
   {
@@ -315,7 +323,7 @@
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2026-12-29T21:26+07:00",
+   "metrics_at": "2026-12-29T23:43+07:00",
    "metrics_note": "số trực tiếp từ YouTube"
   },
   {
@@ -386,7 +394,7 @@
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2026-12-29T21:26+07:00",
+   "metrics_at": "2026-12-29T23:43+07:00",
    "metrics_note": "số trực tiếp từ YouTube"
   },
   {
@@ -440,7 +448,7 @@
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2026-12-29T21:26+07:00",
+   "metrics_at": "2026-12-29T23:43+07:00",
    "metrics_note": "số trực tiếp từ YouTube"
   },
   {
@@ -512,7 +520,7 @@
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2026-12-29T21:26+07:00",
+   "metrics_at": "2026-12-29T23:43+07:00",
    "metrics_note": "số trực tiếp từ YouTube"
   },
   {
@@ -583,7 +591,7 @@
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2026-12-29T21:26+07:00",
+   "metrics_at": "2026-12-29T23:43+07:00",
    "metrics_note": "số trực tiếp từ YouTube"
   },
   {
@@ -654,7 +662,7 @@
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2026-12-29T21:26+07:00",
+   "metrics_at": "2026-12-29T23:43+07:00",
    "metrics_note": "số trực tiếp từ YouTube"
   },
   {
@@ -699,16 +707,16 @@
    "post_id": "1924216085557844",
    "published_at": "2026-12-29T11:31+07:00",
    "url": "https://www.facebook.com/reel/1924216085557844/",
-   "views": 180,
+   "views": 212,
    "reach": null,
    "likes": 2,
    "comments": 0,
    "shares": 0,
    "saves": null,
    "new_followers": 0,
-   "ret3": 0,
-   "avg_watch_s": 1.815,
-   "watch_min": 5.022366666666667,
+   "ret3": 0.069,
+   "avg_watch_s": 2.115,
+   "watch_min": 6.94675,
    "metrics_note": null
   },
   {
@@ -735,7 +743,7 @@
    "post_id": "6b3328bc2e0f5d2fa04e85de",
    "published_at": "2026-12-29T11:31+07:00",
    "url": "https://www.tiktok.com/@solieunhadat/video/7724578585503206676?utm_campaign=tt4d_open_api&utm_source=sbawk33ql4kg35ikao",
-   "views": 253,
+   "views": 254,
    "reach": 0,
    "likes": 25,
    "comments": 1,
@@ -744,7 +752,7 @@
    "ret3": null,
    "avg_watch_s": 0,
    "watch_min": 0,
-   "metrics_at": "2026-12-29T21:26+07:00",
+   "metrics_at": "2026-12-29T23:43+07:00",
    "metrics_note": "số trực tiếp từ TikTok"
   },
   {
@@ -753,7 +761,7 @@
    "post_id": "6b33bcbc4c226062dab5ee4c",
    "published_at": "2026-12-29T20:58+07:00",
    "url": "https://www.youtube.com/shorts/3cDVdMe0NfA",
-   "views": 2,
+   "views": 0,
    "reach": null,
    "likes": 0,
    "comments": 0,
@@ -762,7 +770,25 @@
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2026-12-29T21:26+07:00",
+   "metrics_at": "2026-12-29T20:59+07:00",
+   "metrics_note": null
+  },
+  {
+   "platform": "youtube",
+   "case": "2026-12-29-auto-6b33ccc404cc28d3dd6e0a15",
+   "post_id": "6b33ccc404cc28d3dd6e0a15",
+   "published_at": "2026-12-29T22:04+07:00",
+   "url": "https://www.youtube.com/shorts/Ytnem70GDtw",
+   "views": 3,
+   "reach": null,
+   "likes": 1,
+   "comments": 0,
+   "shares": null,
+   "saves": null,
+   "ret3": null,
+   "avg_watch_s": null,
+   "watch_min": null,
+   "metrics_at": "2026-12-29T23:43+07:00",
    "metrics_note": "số trực tiếp từ YouTube"
   },
   {
@@ -771,7 +797,7 @@
    "post_id": "7724716016843885844",
    "published_at": "2026-12-29T20:23+07:00",
    "url": "https://www.tiktok.com/@solieunhadat/video/7724716016843885844?utm_campaign=tt4d_open_api&utm_source=sbawk33ql4kg35ikao",
-   "views": 19,
+   "views": 62,
    "reach": null,
    "likes": 0,
    "comments": 0,
@@ -780,7 +806,7 @@
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2026-12-29T21:26+07:00",
+   "metrics_at": "2026-12-29T23:43+07:00",
    "metrics_note": "số trực tiếp từ TikTok"
   }
  ],
@@ -791,12 +817,6 @@
   {
    "case": null,
    "platform": "tiktok",
-   "due": "2026-12-30T11:30+07:00",
-   "via": "Buffer"
-  },
-  {
-   "case": null,
-   "platform": "youtube",
    "due": "2026-12-30T11:30+07:00",
    "via": "Buffer"
   }

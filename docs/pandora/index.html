@@ -394,7 +394,7 @@ function result(r){
   if(r.status==='plan'){planCard(r);return;}
   $('q').value='';clearInterval(UT);var said=TEXT;DONE[said]=Date.now();
   function undoBtn(b,fn,args,after){
-    var left=5;b.className='undo';b.textContent='Undo (5)';
+    var left=3;b.className='undo';b.textContent='Undo (3)';
     UT=setInterval(function(){left--;if(left>0)b.textContent='Undo ('+left+')';else{clearInterval(UT);after(b);}},1000);
     b.onclick=function(){clearInterval(UT);b.disabled=true;b.textContent='undoing…';call(fn,args,function(){delete DONE[said];out.innerHTML='<div class="s" style="margin-top:12px">undone</div>';reload();},function(m){b.disabled=false;after(b);alert(m);});};
   }

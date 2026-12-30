@@ -1,5 +1,5 @@
 {
- "collected_at": "2026-12-29T21:26:08+07:00",
+ "collected_at": "2026-12-30T20:54:42+07:00",
  "token_scopes": [
   "read_insights",
   "pages_show_list",
@@ -20,6 +20,70 @@
   },
   "posts": [
    {
+    "id": "1542453127745299",
+    "kind": "reel",
+    "created_time": "2026-12-29T15:10:04+0000",
+    "caption": "TÓM TẮT BÁO CÁO THỊ TRƯỜNG BĐS Q4/2026 (P.2)\n\nGiá nhà đã giảm 13% từ đầu năm, vậy đã đến lúc mua chưa? 5 ý chính:\n\n1. Giá giảm chậm lại, còn giao dịch thì rất yếu\n2. Người mua đang chờ ba thứ: lãi suấ",
+    "url": "https://www.facebook.com/reel/1542453127745299/",
+    "length_s": 178.6,
+    "insights": {
+     "post_video_likes_by_reaction_type": {},
+     "post_video_avg_time_watched": 3364,
+     "post_video_social_actions": {},
+     "post_video_view_time": 635876,
+     "blue_reels_play_count": 190,
+     "fb_reels_total_plays": 196,
+     "fb_reels_replay_count": 6,
+     "post_video_retention_graph": {
+      "0": 1,
+      "1": 0.6552,
+      "2": 0.3103,
+      "3": 0.3103,
+      "4": 0.2759,
+      "5": 0.1724,
+      "6": 0.1379,
+      "7": 0.1379,
+      "8": 0.1034,
+      "9": 0.1034,
+      "10": 0.069,
+      "11": 0.069,
+      "12": 0.069,
+      "13": 0.069,
+      "14": 0.069,
+      "15": 0.069,
+      "16": 0.069,
+      "17": 0.069,
+      "18": 0.0345,
+      "19": 0.0345,
+      "20": 0.0345,
+      "21": 0.0345,
+      "22": 0.0345,
+      "23": 0.0345,
+      "24": 0.0345,
+      "25": 0.0345,
+      "26": 0.0345,
+      "27": 0.0345,
+      "28": 0.0345,
+      "29": 0.0345,
+      "30": 0.0345,
+      "31": 0.0345,
+      "32": 0.0345,
+      "33": 0.0345,
+      "34": 0.0345,
+      "35": 0.0345,
+      "36": 0.0345,
+      "37": 0.0345,
+      "38": 0.0345,
+      "39": 0.0345,
+      "40": 0.0345
+     },
+     "post_video_followers": 0
+    },
+    "insights_error": null,
+    "likes": 0,
+    "comments": 0
+   },
+   {
     "id": "1924216085557844",
     "kind": "reel",
     "created_time": "2026-12-29T03:21:41+0000",
@@ -30,18 +94,18 @@
      "post_video_likes_by_reaction_type": {
       "REACTION_LIKE": 2
      },
-     "post_video_avg_time_watched": 1815,
+     "post_video_avg_time_watched": 2097,
      "post_video_social_actions": {},
-     "post_video_view_time": 301342,
-     "blue_reels_play_count": 169,
-     "fb_reels_total_plays": 180,
-     "fb_reels_replay_count": 11,
+     "post_video_view_time": 425691,
+     "blue_reels_play_count": 203,
+     "fb_reels_total_plays": 217,
+     "fb_reels_replay_count": 14,
      "post_video_retention_graph": {
       "0": 1,
-      "1": 0.1304,
-      "2": 0,
-      "3": 0,
-      "4": 0,
+      "1": 0.2,
+      "2": 0.1,
+      "3": 0.0667,
+      "4": 0.0667,
       "5": 0,
       "6": 0,
       "7": 0,
@@ -358,10 +422,30 @@
   "account": {
    "id": "17841411439927116",
    "followers_count": 2,
-   "media_count": 4,
+   "media_count": 5,
    "username": "solieunhadat"
   },
   "posts": [
+   {
+    "id": "18394299766300696",
+    "created_time": "2026-12-30T04:32:19+0000",
+    "type": "REELS",
+    "caption": "TÓM TẮT BÁO CÁO THỊ TRƯỜNG BĐS Q4/2026 (P.2)\n\nGiá nhà đã giảm 13% từ đầu năm, vậy đã đến lúc mua chưa? 5 ý chính:\n\n1. Giá giảm chậm lại, còn giao dịch thì rất yếu\n2. Người mua đang chờ ba thứ: lãi suấ",
+    "url": "https://www.instagram.com/reel/DhjzJO0ISRx/",
+    "likes": 0,
+    "comments": 0,
+    "insights": {
+     "views": 2,
+     "reach": 1,
+     "saved": 0,
+     "shares": 0,
+     "total_interactions": 0,
+     "ig_reels_avg_watch_time": 6202,
+     "ig_reels_video_view_total_time": 6202,
+     "reels_skip_rate": 100
+    },
+    "insights_error": null
+   },
    {
     "id": "17871673431675758",
     "created_time": "2026-12-29T04:31:50+0000",
@@ -371,14 +455,14 @@
     "likes": 1,
     "comments": 0,
     "insights": {
-     "views": 2,
+     "views": 3,
      "reach": 1,
      "saved": 0,
      "shares": 0,
      "total_interactions": 1,
-     "ig_reels_avg_watch_time": 4748,
-     "ig_reels_video_view_total_time": 14244,
-     "reels_skip_rate": 100
+     "ig_reels_avg_watch_time": 5346,
+     "ig_reels_video_view_total_time": 26730,
+     "reels_skip_rate": 50
     },
     "insights_error": null
    },
@@ -431,7 +515,7 @@
     "likes": 0,
     "comments": 0,
     "insights": {
-     "views": 3,
+     "views": 5,
      "reach": 2,
      "saved": 0,
      "shares": 0,
@@ -495,7 +579,7 @@
    }
   ],
   "daily": {
-   "profile_views": 0,
+   "profile_views": 2,
    "profile_links_taps": 0
   }
  }
