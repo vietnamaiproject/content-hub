@@ -1,5 +1,5 @@
 {
- "collected_at": "2026-12-30T08:55:14+07:00",
+ "collected_at": "2026-12-30T12:48:26+07:00",
  "token_scopes": [
   "read_insights",
   "pages_show_list",
@@ -20,6 +20,28 @@
   },
   "posts": [
    {
+    "id": "1542453127745299",
+    "kind": "reel",
+    "created_time": "2026-12-29T15:10:04+0000",
+    "caption": "TÓM TẮT BÁO CÁO THỊ TRƯỜNG BĐS Q4/2026 (P.2)\n\nGiá nhà đã giảm 13% từ đầu năm, vậy đã đến lúc mua chưa? 5 ý chính:\n\n1. Giá giảm chậm lại, còn giao dịch thì rất yếu\n2. Người mua đang chờ ba thứ: lãi suấ",
+    "url": "https://www.facebook.com/reel/1542453127745299/",
+    "length_s": 178.6,
+    "insights": {
+     "post_video_likes_by_reaction_type": {},
+     "post_video_avg_time_watched": 0,
+     "post_video_social_actions": {},
+     "post_video_view_time": 0,
+     "blue_reels_play_count": 0,
+     "fb_reels_total_plays": 0,
+     "fb_reels_replay_count": 0,
+     "post_video_retention_graph": {},
+     "post_video_followers": 0
+    },
+    "insights_error": null,
+    "likes": 0,
+    "comments": 0
+   },
+   {
     "id": "1924216085557844",
     "kind": "reel",
     "created_time": "2026-12-29T03:21:41+0000",
@@ -30,18 +52,18 @@
      "post_video_likes_by_reaction_type": {
       "REACTION_LIKE": 2
      },
-     "post_video_avg_time_watched": 2093,
+     "post_video_avg_time_watched": 2103,
      "post_video_social_actions": {},
-     "post_video_view_time": 420753,
-     "blue_reels_play_count": 201,
-     "fb_reels_total_plays": 215,
+     "post_video_view_time": 424846,
+     "blue_reels_play_count": 202,
+     "fb_reels_total_plays": 216,
      "fb_reels_replay_count": 14,
      "post_video_retention_graph": {
       "0": 1,
-      "1": 0.2069,
-      "2": 0.1034,
-      "3": 0.069,
-      "4": 0.069,
+      "1": 0.2,
+      "2": 0.1,
+      "3": 0.0667,
+      "4": 0.0667,
       "5": 0,
       "6": 0,
       "7": 0,
@@ -358,10 +380,30 @@
   "account": {
    "id": "17841411439927116",
    "followers_count": 2,
-   "media_count": 4,
+   "media_count": 5,
    "username": "solieunhadat"
   },
   "posts": [
+   {
+    "id": "18394299766300696",
+    "created_time": "2026-12-30T04:32:19+0000",
+    "type": "REELS",
+    "caption": "TÓM TẮT BÁO CÁO THỊ TRƯỜNG BĐS Q4/2026 (P.2)\n\nGiá nhà đã giảm 13% từ đầu năm, vậy đã đến lúc mua chưa? 5 ý chính:\n\n1. Giá giảm chậm lại, còn giao dịch thì rất yếu\n2. Người mua đang chờ ba thứ: lãi suấ",
+    "url": "https://www.instagram.com/reel/DhjzJO0ISRx/",
+    "likes": 0,
+    "comments": 0,
+    "insights": {
+     "views": 0,
+     "reach": 0,
+     "saved": 0,
+     "shares": 0,
+     "total_interactions": 0,
+     "ig_reels_avg_watch_time": 0,
+     "ig_reels_video_view_total_time": 0,
+     "reels_skip_rate": 0
+    },
+    "insights_error": null
+   },
    {
     "id": "17871673431675758",
     "created_time": "2026-12-29T04:31:50+0000",
