@@ -884,6 +884,41 @@
   },
   {
    "node": {
+    "id": "6b33ccc404cc28d3dd6e0a15",
+    "status": "sent",
+    "channelService": "youtube",
+    "sentAt": "2026-12-29T15:04:57.000Z",
+    "dueAt": "2026-12-29T15:04:57.000Z",
+    "text": "",
+    "externalLink": "https://www.youtube.com/shorts/Ytnem70GDtw",
+    "metricsUpdatedAt": "2026-12-29T15:07:48.025Z",
+    "assets": [
+     {
+      "source": "https://www.youtube.com/shorts/Ytnem70GDtw"
+     }
+    ],
+    "metrics": [
+     {
+      "type": "reactions",
+      "value": 0
+     },
+     {
+      "type": "comments",
+      "value": 0
+     },
+     {
+      "type": "engagementRate",
+      "value": 0
+     },
+     {
+      "type": "views",
+      "value": 0
+     }
+    ]
+   }
+  },
+  {
+   "node": {
     "id": "6b33cdabf825697b2249d2f1",
     "status": "scheduled",
     "channelService": "tiktok",
@@ -928,41 +963,6 @@
      },
      {
       "type": "averageTimeWatched",
-      "value": 0
-     }
-    ]
-   }
-  },
-  {
-   "node": {
-    "id": "6b33ccc404cc28d3dd6e0a15",
-    "status": "sent",
-    "channelService": "youtube",
-    "sentAt": "2026-12-29T15:04:57.000Z",
-    "dueAt": "2026-12-29T15:04:57.000Z",
-    "text": "",
-    "externalLink": "https://www.youtube.com/shorts/Ytnem70GDtw",
-    "metricsUpdatedAt": "2026-12-29T15:07:48.025Z",
-    "assets": [
-     {
-      "source": "https://www.youtube.com/shorts/Ytnem70GDtw"
-     }
-    ],
-    "metrics": [
-     {
-      "type": "reactions",
-      "value": 0
-     },
-     {
-      "type": "comments",
-      "value": 0
-     },
-     {
-      "type": "engagementRate",
-      "value": 0
-     },
-     {
-      "type": "views",
       "value": 0
      }
     ]
