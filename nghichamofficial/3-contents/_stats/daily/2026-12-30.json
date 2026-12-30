@@ -1,13 +1,13 @@
 {
  "date": "2026-12-30",
- "collected_at": "2026-12-30T20:54+07:00",
- "meta_collected_at": "2026-12-30T20:54:42+07:00",
+ "collected_at": "2026-12-30T23:41+07:00",
+ "meta_collected_at": "2026-12-30T23:40:57+07:00",
  "channels": {
   "facebook": {
    "followers": 2,
    "url": "https://www.facebook.com/profile.php?id=1512567828603978",
    "profile_views": 0,
-   "synced_at": "2026-12-30T20:54:42+07:00",
+   "synced_at": "2026-12-30T23:40:57+07:00",
    "pending": 0
   },
   "instagram": {
@@ -15,19 +15,19 @@
    "profile_views": 2,
    "link_taps": 0,
    "url": "https://www.instagram.com/solieunhadat/",
-   "synced_at": "2026-12-30T20:54:42+07:00",
+   "synced_at": "2026-12-30T23:40:57+07:00",
    "pending": 0
   },
   "youtube": {
    "followers": 3,
    "url": "https://www.youtube.com/channel/UCxIhWAG5qyda1Kr8OzqBBsQ/videos",
-   "synced_at": "2026-12-30T20:54+07:00",
+   "synced_at": "2026-12-30T23:41+07:00",
    "pending": 0
   },
   "tiktok": {
    "followers": 14,
    "url": "https://www.tiktok.com/@solieunhadat",
-   "synced_at": "2026-12-30T20:54+07:00",
+   "synced_at": "2026-12-30T23:41+07:00",
    "pending": 0
   }
  },
@@ -134,6 +134,14 @@
    "made": "2026-12-30",
    "hook": "TÓM TẮT BÁO CÁO THỊ TRƯỜNG BĐS Q4/2026 (P.2)",
    "companies": "TÓM TẮT BÁO CÁO THỊ TRƯỜNG BĐS Q4/2026 (P.2)",
+   "type": "S"
+  },
+  {
+   "case": "2026-12-30-auto-6b35178416ca9b18174caab1",
+   "label": "Giá nhà đã giảm 13% từ đầu năm, vậy đã đến lúc mua chưa? 5 ý chính:",
+   "made": "2026-12-30",
+   "hook": "Giá nhà đã giảm 13% từ đầu năm, vậy đã đến lúc mua chưa? 5 ý chính:",
+   "companies": "Giá nhà đã giảm 13% từ đầu năm, vậy đã đến lúc mua chưa? 5 ý chính:",
    "type": "S"
   }
  ],
@@ -278,8 +286,8 @@
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2026-12-30T20:54+07:00",
-   "metrics_note": "số trực tiếp từ YouTube"
+   "metrics_at": "2026-12-30T16:28+07:00",
+   "metrics_note": null
   },
   {
    "platform": "facebook",
@@ -331,8 +339,8 @@
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2026-12-30T20:54+07:00",
-   "metrics_note": "số trực tiếp từ YouTube"
+   "metrics_at": "2026-12-30T16:28+07:00",
+   "metrics_note": null
   },
   {
    "platform": "facebook",
@@ -402,8 +410,8 @@
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2026-12-30T20:54+07:00",
-   "metrics_note": "số trực tiếp từ YouTube"
+   "metrics_at": "2026-12-30T16:28+07:00",
+   "metrics_note": null
   },
   {
    "platform": "facebook",
@@ -456,8 +464,8 @@
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2026-12-30T20:54+07:00",
-   "metrics_note": "số trực tiếp từ YouTube"
+   "metrics_at": "2026-12-30T16:28+07:00",
+   "metrics_note": null
   },
   {
    "platform": "facebook",
@@ -528,7 +536,7 @@
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2026-12-30T20:54+07:00",
+   "metrics_at": "2026-12-30T23:41+07:00",
    "metrics_note": "số trực tiếp từ YouTube"
   },
   {
@@ -599,8 +607,8 @@
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2026-12-30T20:54+07:00",
-   "metrics_note": "số trực tiếp từ YouTube"
+   "metrics_at": "2026-12-30T16:28+07:00",
+   "metrics_note": null
   },
   {
    "platform": "facebook",
@@ -670,8 +678,8 @@
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2026-12-30T20:54+07:00",
-   "metrics_note": "số trực tiếp từ YouTube"
+   "metrics_at": "2026-12-30T16:28+07:00",
+   "metrics_note": null
   },
   {
    "platform": "facebook",
@@ -760,7 +768,7 @@
    "ret3": null,
    "avg_watch_s": 2.76,
    "watch_min": 16.73,
-   "metrics_at": "2026-12-30T20:54+07:00",
+   "metrics_at": "2026-12-30T23:41+07:00",
    "metrics_note": "số trực tiếp từ TikTok"
   },
   {
@@ -787,7 +795,7 @@
    "post_id": "1542453127745299",
    "published_at": "2026-12-29T22:10+07:00",
    "url": "https://www.facebook.com/reel/1542453127745299/",
-   "views": 196,
+   "views": 197,
    "reach": null,
    "likes": 0,
    "comments": 0,
@@ -795,8 +803,8 @@
    "saves": null,
    "new_followers": 0,
    "ret3": 0.3103,
-   "avg_watch_s": 3.364,
-   "watch_min": 10.597933333333334,
+   "avg_watch_s": 3.338,
+   "watch_min": 10.628466666666666,
    "metrics_note": null
   },
   {
@@ -805,7 +813,7 @@
    "post_id": "6b33ccc404cc28d3dd6e0a15",
    "published_at": "2026-12-29T22:04+07:00",
    "url": "https://www.youtube.com/shorts/Ytnem70GDtw",
-   "views": 17,
+   "views": 18,
    "reach": null,
    "likes": 2,
    "comments": 0,
@@ -814,7 +822,7 @@
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2026-12-30T20:54+07:00",
+   "metrics_at": "2026-12-30T23:41+07:00",
    "metrics_note": "số trực tiếp từ YouTube"
   },
   {
@@ -823,7 +831,7 @@
    "post_id": "7724716016843885844",
    "published_at": "2026-12-29T20:23+07:00",
    "url": "https://www.tiktok.com/@solieunhadat/video/7724716016843885844?utm_campaign=tt4d_open_api&utm_source=sbawk33ql4kg35ikao",
-   "views": 182,
+   "views": 183,
    "reach": null,
    "likes": 1,
    "comments": 0,
@@ -832,7 +840,7 @@
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2026-12-30T20:54+07:00",
+   "metrics_at": "2026-12-30T23:41+07:00",
    "metrics_note": "số trực tiếp từ TikTok"
   },
   {
@@ -859,21 +867,46 @@
    "post_id": "6b33cdabf825697b2249d2f1",
    "published_at": "2026-12-30T11:32+07:00",
    "url": "https://www.tiktok.com/@solieunhadat/video/7724949783340780852?utm_campaign=tt4d_open_api&utm_source=sbawk33ql4kg35ikao",
-   "views": 187,
+   "views": 197,
    "reach": 0,
-   "likes": 3,
+   "likes": 4,
    "comments": 0,
    "shares": 0,
    "saves": null,
    "ret3": null,
    "avg_watch_s": 0,
    "watch_min": 0,
-   "metrics_at": "2026-12-30T20:54+07:00",
+   "metrics_at": "2026-12-30T23:41+07:00",
    "metrics_note": "số trực tiếp từ TikTok"
+  },
+  {
+   "platform": "youtube",
+   "case": "2026-12-30-auto-6b35178416ca9b18174caab1",
+   "post_id": "6b35178416ca9b18174caab1",
+   "published_at": "2026-12-30T21:37+07:00",
+   "url": "https://www.youtube.com/shorts/nnzHMgt_dYc",
+   "views": 7,
+   "reach": null,
+   "likes": 0,
+   "comments": 0,
+   "shares": null,
+   "saves": null,
+   "ret3": null,
+   "avg_watch_s": null,
+   "watch_min": null,
+   "metrics_at": "2026-12-30T23:41+07:00",
+   "metrics_note": "số trực tiếp từ YouTube"
   }
  ],
  "alerts": [
   "Chưa đọc được số của carousel trên Facebook: Meta chưa cấp quyền đọc bài ảnh của trang cho app. Video và Reels không bị ảnh hưởng."
  ],
- "schedule": []
+ "schedule": [
+  {
+   "case": null,
+   "platform": "tiktok",
+   "due": "2026-12-31T11:30+07:00",
+   "via": "Buffer"
+  }
+ ]
 }
