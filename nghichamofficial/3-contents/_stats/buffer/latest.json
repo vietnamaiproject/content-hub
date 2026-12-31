@@ -1005,13 +1005,48 @@
   },
   {
    "node": {
+    "id": "6b35dc3e15f35204dbfccdac",
+    "status": "sent",
+    "channelService": "youtube",
+    "sentAt": "2026-12-31T04:37:18.000Z",
+    "dueAt": "2026-12-31T04:37:18.000Z",
+    "text": "63% người được hỏi thấy đây là lúc thuận lợi để săn giá tốt, vậy họ còn chờ gì? 5 ý chính:\n\n1. Hơn một nửa vẫn lạc quan, nhưng Hà Nội và TP.HCM đi ngược chiều\n2. Số đông nghĩ đây là lúc thuận lợi để bắt đáy\n3. Nhu cầu có thật, nhưng còn chờ tiền, chờ pháp lý và chờ giá\n4. Dự định mua và thực tế mua còn cách nhau khá xa\n5. Lãi suất là điều kiện lớn nhất để xuống tiền\n\nNguồn: Batdongsan.com.vn\n\n#batdongsan #solieunhadat",
+    "externalLink": "https://www.youtube.com/shorts/K8-5GhhTens",
+    "metricsUpdatedAt": "2026-12-31T04:38:22.832Z",
+    "assets": [
+     {
+      "source": "https://www.youtube.com/shorts/K8-5GhhTens"
+     }
+    ],
+    "metrics": [
+     {
+      "type": "reactions",
+      "value": 0
+     },
+     {
+      "type": "comments",
+      "value": 0
+     },
+     {
+      "type": "engagementRate",
+      "value": 0
+     },
+     {
+      "type": "views",
+      "value": 0
+     }
+    ]
+   }
+  },
+  {
+   "node": {
     "id": "6b35196a0ddb17bb3ee7a7c8",
-    "status": "scheduled",
+    "status": "sent",
     "channelService": "tiktok",
-    "sentAt": null,
+    "sentAt": "2026-12-31T04:32:11.542Z",
     "dueAt": "2026-12-31T04:30:00.000Z",
     "text": "TÓM TẮT BÁO CÁO THỊ TRƯỜNG BĐS Q4/2026 (P.3)\n\n63% người được hỏi thấy đây là lúc thuận lợi để săn giá tốt, vậy họ còn chờ gì? 5 ý chính:\n\n1. Hơn một nửa vẫn lạc quan, nhưng Hà Nội và TP.HCM đi ngược chiều\n2. Số đông nghĩ đây là lúc thuận lợi để bắt đáy\n3. Nhu cầu có thật, nhưng còn chờ tiền, chờ pháp lý và chờ giá\n4. Dự định mua và thực tế mua còn cách nhau khá xa\n5. Lãi suất là điều kiện lớn nhất để xuống tiền\n\nNguồn: Batdongsan.com.vn\n\n#batdongsan #solieunhadat",
-    "externalLink": null,
+    "externalLink": "https://tiktok.com/@solieunhadat/video/7725320846683770132",
     "metricsUpdatedAt": "2026-12-30T14:47:06.445Z",
     "assets": [
      {

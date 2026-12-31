@@ -1,5 +1,5 @@
 {
- "collected_at": "2026-12-31T08:53:39+07:00",
+ "collected_at": "2026-12-31T12:48:15+07:00",
  "token_scopes": [
   "read_insights",
   "pages_show_list",
@@ -19,6 +19,70 @@
    "fan_count": 2
   },
   "posts": [
+   {
+    "id": "1082137811563406",
+    "kind": "reel",
+    "created_time": "2026-12-30T14:47:25+0000",
+    "caption": "TÓM TẮT BÁO CÁO THỊ TRƯỜNG BĐS Q4/2026 (P.3)\n\n63% người được hỏi thấy đây là lúc thuận lợi để săn giá tốt, vậy họ còn chờ gì? 5 ý chính:\n\n1. Hơn một nửa vẫn lạc quan, nhưng Hà Nội và TP.HCM đi ngược c",
+    "url": "https://www.facebook.com/reel/1082137811563406/",
+    "length_s": 178.5,
+    "insights": {
+     "post_video_likes_by_reaction_type": {},
+     "post_video_avg_time_watched": 178467,
+     "post_video_social_actions": {},
+     "post_video_view_time": 178467,
+     "blue_reels_play_count": 1,
+     "fb_reels_total_plays": 1,
+     "fb_reels_replay_count": 0,
+     "post_video_retention_graph": {
+      "0": 1,
+      "1": 1,
+      "2": 1,
+      "3": 1,
+      "4": 1,
+      "5": 1,
+      "6": 1,
+      "7": 1,
+      "8": 1,
+      "9": 1,
+      "10": 1,
+      "11": 1,
+      "12": 1,
+      "13": 1,
+      "14": 1,
+      "15": 1,
+      "16": 1,
+      "17": 1,
+      "18": 1,
+      "19": 1,
+      "20": 1,
+      "21": 1,
+      "22": 1,
+      "23": 1,
+      "24": 1,
+      "25": 1,
+      "26": 1,
+      "27": 1,
+      "28": 1,
+      "29": 1,
+      "30": 1,
+      "31": 1,
+      "32": 1,
+      "33": 1,
+      "34": 1,
+      "35": 1,
+      "36": 1,
+      "37": 1,
+      "38": 1,
+      "39": 1,
+      "40": 1
+     },
+     "post_video_followers": 0
+    },
+    "insights_error": null,
+    "likes": 0,
+    "comments": 0
+   },
    {
     "id": "1542453127745299",
     "kind": "reel",
@@ -94,11 +158,11 @@
      "post_video_likes_by_reaction_type": {
       "REACTION_LIKE": 2
      },
-     "post_video_avg_time_watched": 2097,
+     "post_video_avg_time_watched": 2088,
      "post_video_social_actions": {},
-     "post_video_view_time": 425691,
-     "blue_reels_play_count": 203,
-     "fb_reels_total_plays": 217,
+     "post_video_view_time": 425983,
+     "blue_reels_play_count": 204,
+     "fb_reels_total_plays": 218,
      "fb_reels_replay_count": 14,
      "post_video_retention_graph": {
       "0": 1,
@@ -422,10 +486,30 @@
   "account": {
    "id": "17841411439927116",
    "followers_count": 2,
-   "media_count": 5,
+   "media_count": 6,
    "username": "solieunhadat"
   },
   "posts": [
+   {
+    "id": "18501255322109514",
+    "created_time": "2026-12-31T04:32:21+0000",
+    "type": "REELS",
+    "caption": "TÓM TẮT BÁO CÁO THỊ TRƯỜNG BĐS Q4/2026 (P.3)\n\n63% người được hỏi thấy đây là lúc thuận lợi để săn giá tốt, vậy họ còn chờ gì? 5 ý chính:\n\n1. Hơn một nửa vẫn lạc quan, nhưng Hà Nội và TP.HCM đi ngược c",
+    "url": "https://www.instagram.com/reel/DhmX4_dAzFw/",
+    "likes": 0,
+    "comments": 0,
+    "insights": {
+     "views": 5,
+     "reach": 1,
+     "saved": 0,
+     "shares": 0,
+     "total_interactions": 0,
+     "ig_reels_avg_watch_time": 10501,
+     "ig_reels_video_view_total_time": 10501,
+     "reels_skip_rate": 0
+    },
+    "insights_error": null
+   },
    {
     "id": "18394299766300696",
     "created_time": "2026-12-30T04:32:19+0000",
