@@ -1,5 +1,5 @@
 {
- "collected_at": "2027-01-01T15:47:43+07:00",
+ "collected_at": "2027-01-01T20:52:23+07:00",
  "token_scopes": [
   "read_insights",
   "pages_show_list",
@@ -486,7 +486,7 @@
   "account": {
    "id": "17841411439927116",
    "followers_count": 2,
-   "media_count": 6,
+   "media_count": 3,
    "username": "solieunhadat"
   },
   "posts": [
@@ -587,57 +587,6 @@
      "ig_reels_avg_watch_time": 892,
      "ig_reels_video_view_total_time": 96361,
      "reels_skip_rate": 99.1
-    },
-    "insights_error": null
-   },
-   {
-    "id": "18115613882233628",
-    "created_time": "2026-12-11T05:13:10+0000",
-    "type": "FEED",
-    "caption": "\"Tuần sau mình sẽ tập\" nghe thì ổn, nhưng nó chưa nói rõ khi nào, ở đâu. Đôi khi, chỉ cần viết lại kế hoạch cụ thể hơn một chút.\nBạn lướt xem công thức một câu nhé 👉\n\nLưu bài lại để điền kế hoạch tuần",
-    "url": "https://www.instagram.com/p/Dgy825MJeUi/",
-    "likes": 0,
-    "comments": 0,
-    "insights": {
-     "views": 5,
-     "reach": 2,
-     "saved": 0,
-     "shares": 0,
-     "total_interactions": 0
-    },
-    "insights_error": null
-   },
-   {
-    "id": "18114328232182107",
-    "created_time": "2026-12-10T13:02:28+0000",
-    "type": "FEED",
-    "caption": "Muốn bớt cầm điện thoại trong phòng ngủ? Đôi khi, thay đổi vị trí vài món đồ đã là một khởi đầu tốt.\nBạn lướt xem 6 gợi ý nhỏ để sắp xếp lại không gian nhé 👉\n\nLưu bài lại để tối nay thử một cái. Còn b",
-    "url": "https://www.instagram.com/p/DgxNt5jIIJu/",
-    "likes": 0,
-    "comments": 0,
-    "insights": {
-     "views": 1,
-     "reach": 1,
-     "saved": 0,
-     "shares": 0,
-     "total_interactions": 0
-    },
-    "insights_error": null
-   },
-   {
-    "id": "18076518935780850",
-    "created_time": "2026-12-09T04:34:58+0000",
-    "type": "FEED",
-    "caption": "Lỡ quên một ngày chưa phải là thất bại. Điều đáng lo là bỏ luôn những ngày sau đó.\nLần tới lỡ nhịp, bạn lướt xem 4 cách sau nhé 👉\n\nLưu bài lại để dùng khi cần. Còn bạn, lần gần nhất bạn quên là thói q",
-    "url": "https://www.instagram.com/p/Dgtu4EwmnGG/",
-    "likes": 0,
-    "comments": 0,
-    "insights": {
-     "views": 6,
-     "reach": 2,
-     "saved": 0,
-     "shares": 0,
-     "total_interactions": 0
     },
     "insights_error": null
    },
