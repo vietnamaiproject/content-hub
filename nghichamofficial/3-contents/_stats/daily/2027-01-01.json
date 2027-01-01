@@ -1,13 +1,13 @@
 {
  "date": "2027-01-01",
- "collected_at": "2027-01-01T20:52+07:00",
- "meta_collected_at": "2027-01-01T20:52:23+07:00",
+ "collected_at": "2027-01-01T23:41+07:00",
+ "meta_collected_at": "2027-01-01T23:41:00+07:00",
  "channels": {
   "facebook": {
    "followers": 2,
    "url": "https://www.facebook.com/profile.php?id=1512567828603978",
    "profile_views": 0,
-   "synced_at": "2027-01-01T20:52:23+07:00",
+   "synced_at": "2027-01-01T23:41:00+07:00",
    "pending": 0
   },
   "instagram": {
@@ -15,19 +15,19 @@
    "profile_views": 0,
    "link_taps": 0,
    "url": "https://www.instagram.com/solieunhadat/",
-   "synced_at": "2027-01-01T20:52:23+07:00",
+   "synced_at": "2027-01-01T23:41:00+07:00",
    "pending": 0
   },
   "youtube": {
    "followers": 3,
    "url": "https://www.youtube.com/channel/UCxIhWAG5qyda1Kr8OzqBBsQ/videos",
-   "synced_at": "2027-01-01T20:52+07:00",
+   "synced_at": "2027-01-01T23:41+07:00",
    "pending": 0
   },
   "tiktok": {
    "followers": 13,
    "url": "https://www.tiktok.com/@solieunhadat",
-   "synced_at": "2027-01-01T20:52+07:00",
+   "synced_at": "2027-01-01T23:41+07:00",
    "pending": 0
   }
  },
@@ -508,7 +508,7 @@
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2027-01-01T20:52+07:00",
+   "metrics_at": "2027-01-01T23:41+07:00",
    "metrics_note": "số trực tiếp từ YouTube"
   },
   {
@@ -722,7 +722,7 @@
    "ret3": null,
    "avg_watch_s": 2.78,
    "watch_min": 17.32,
-   "metrics_at": "2027-01-01T20:52+07:00",
+   "metrics_at": "2027-01-01T23:41+07:00",
    "metrics_note": "số trực tiếp từ TikTok"
   },
   {
@@ -776,7 +776,7 @@
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2027-01-01T20:52+07:00",
+   "metrics_at": "2027-01-01T23:41+07:00",
    "metrics_note": "số trực tiếp từ YouTube"
   },
   {
@@ -794,7 +794,7 @@
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2027-01-01T20:52+07:00",
+   "metrics_at": "2027-01-01T23:41+07:00",
    "metrics_note": "số trực tiếp từ TikTok"
   },
   {
@@ -830,7 +830,7 @@
    "ret3": null,
    "avg_watch_s": 3.71,
    "watch_min": 22.08,
-   "metrics_at": "2027-01-01T20:52+07:00",
+   "metrics_at": "2027-01-01T23:41+07:00",
    "metrics_note": "số trực tiếp từ TikTok"
   },
   {
@@ -866,7 +866,7 @@
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2027-01-01T20:52+07:00",
+   "metrics_at": "2027-01-01T23:41+07:00",
    "metrics_note": "số trực tiếp từ YouTube"
   },
   {
@@ -902,7 +902,7 @@
    "ret3": null,
    "avg_watch_s": 3.11,
    "watch_min": 13.38,
-   "metrics_at": "2027-01-01T20:52+07:00",
+   "metrics_at": "2027-01-01T23:41+07:00",
    "metrics_note": "số trực tiếp từ TikTok"
   },
   {
@@ -920,7 +920,7 @@
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2027-01-01T20:52+07:00",
+   "metrics_at": "2027-01-01T23:41+07:00",
    "metrics_note": "số trực tiếp từ YouTube"
   }
  ],
