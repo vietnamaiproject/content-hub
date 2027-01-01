@@ -152,11 +152,25 @@ function renderCards(){
   $('cards').innerHTML=t?'<div class="c"><h2>Which card to use</h2><table class="cards"><thead><tr><th>Card</th><th>Use for</th><th>Cashback</th><th>Max/month</th></tr></thead><tbody>'+t+'</tbody></table>'+note+'</div>':'';
 }
 function draw(){var y=window.scrollY;renderDash();renderAssets();renderUpcoming();renderCards();window.scrollTo(0,y);}
+// trả góp đến hạn trong tháng này được tính vào chi tiêu ngay từ đầu tháng.
+// máy chủ chỉ tính khi đến ngày và để kỳ chưa đến hạn trong upcoming, nên cộng ở đây không bị trùng.
+// gọi một lần cho mỗi bản dữ liệu mới, sau khi đã lưu bản gốc vào máy
+function fold(d){
+  var now=11+d.dash.month,m=d.today.slice(0,7);d.planned={};
+  (d.upcoming||[]).forEach(function(p){
+    if(p.next.slice(0,7)!==m||p.next<=d.today||(p.type&&p.type!=='expense'))return;
+    var k=p.category+'|'+(p.subcategory||''),v=Math.abs(p.amount);
+    if(!d.dash.expense[k])d.dash.expense[k]=d.dash.months.map(function(){return 0;});
+    d.dash.expense[k][now]+=v;d.planned[k]=(d.planned[k]||0)+v;
+  });
+  return d;
+}
+function plannedSum(f){return Object.keys(D.planned||{}).reduce(function(a,k){return !f||hit(f,k)?a+D.planned[k]:a;},0);}
 function accept(d){
   SEQ++;if(D&&D.today!==d.today)PM=IM=null;
   D=d;LAST=Date.now();status('');
   try{localStorage.setItem(DATA,JSON.stringify({v:2,d:d}));}catch(e){}
-  prices();draw();
+  fold(d);prices();draw();
 }
 var TRY=0,RT=0,UPAT=0;
 // có bản app mới thì tự tải lại; bỏ qua khi đang nhập dở để không mất chữ
@@ -180,6 +194,7 @@ function reload(quiet){
     if(D&&D.today!==d.today)PM=IM=null;
     D=d;LAST=Date.now();TRY=0;status('');
     try{localStorage.setItem(DATA,JSON.stringify({v:2,d:d}));}catch(e){}
+    fold(d);
     if(busy)renderDash();else draw();
   },function(m){
     if(n!==SEQ)return;
@@ -285,7 +300,7 @@ function trend(title,type,map,pick){
     var v=series(map,f),prev=v.slice(0,12),cur=v.slice(12),sum=function(l){return l.reduce(function(a,x){return a+x;},0);};
     var bn=Math.max.apply(null,v.map(Math.abs))>=1e9,unit=bn?'VND billion':'VND million',y=D.dash.year;
     var head=type==='asset'?'<div class="big">'+short(cur[D.dash.month-1],bn)+'</div><div class="s">'+unit+' · '+(f.c.length?'current value':'assets minus debt')+'</div>'
-      :'<div class="two"><div><div class="s">this month · '+MON[D.dash.month-1]+'</div><div class="big">'+short(cur[D.dash.month-1],bn)+'</div></div><div><div class="s">'+y+' to date</div><div class="big">'+short(sum(cur),bn)+'</div></div></div><div class="s">'+unit+' · full '+(y-1)+': '+short(sum(prev),bn)+'</div>'+same(sum(cur),bn);
+      :'<div class="two"><div><div class="s">this month · '+MON[D.dash.month-1]+'</div><div class="big">'+short(cur[D.dash.month-1],bn)+'</div></div><div><div class="s">'+y+' to date</div><div class="big">'+short(sum(cur),bn)+'</div></div></div><div class="s">'+unit+' · full '+(y-1)+': '+short(sum(prev),bn)+'</div>'+(type==='expense'&&plannedSum(f)?'<div class="s" style="margin-top:2px">this month includes '+short(plannedSum(f),false)+' million installments not yet due</div>':'')+same(sum(cur)-(type==='expense'?plannedSum(f):0),bn);
     body.innerHTML=head+(v.some(function(x){return x;})?chart(cur,prev,bn,pick,type==='expense'&&!f.s.length?budgetLine(f.c):null):'<div class="s" style="margin-top:8px">no data yet</div>');
     if(pick)body.querySelectorAll('.hit').forEach(function(r){r.onclick=r.onmouseenter=function(){var m=+r.dataset.m;if(m===pick.m)return;pick.m=m;draw();pick.go();};});
   }
@@ -335,7 +350,7 @@ function budgetCard(){
     var a=names.reduce(function(t,c){return t+(sum[c]||0);},0),b=budgetOf('',ym),days=new Date(Date.UTC(+ym.slice(0,4),+ym.slice(5),0)).getUTCDate(),pace=cur?Math.round(d.day/days*100):0,rest=days-d.day;
     box.innerHTML='<div class="r" style="align-items:center"><h2 style="margin:0">Budget vs actual</h2><span style="white-space:nowrap;margin:-8px -8px -8px 0"><button class="link bp" aria-label="previous month" style="padding:8px 12px;font-size:20px;color:'+(i>lo?'#F3F2EE':'#55555A')+'"'+(i>lo?'':' disabled')+'>‹</button>'+MON[+ym.slice(5)-1]+' '+ym.slice(0,4)+'<button class="link bn" aria-label="next month" style="padding:8px 12px;font-size:20px;color:'+(cur?'#55555A':'#F3F2EE')+'"'+(cur?' disabled':'')+'>›</button></span></div>'+
       '<div class="r" style="margin-top:8px"><div><span class="big">'+m1(a)+'</span> <span class="s" style="font-size:15px">/ '+b1(b)+'</span></div><div style="text-align:right"><b>'+gap(a,b)+'</b>'+(cur?'<div class="s">'+(rest?rest+(rest>1?' days':' day')+' to go':'last day')+'</div>':'')+'</div></div>'+bar(a,b,12,pace)+
-      '<div class="r s" style="margin-top:8px"><span>VND million · '+(b?Math.round(a/b*100)+'% used':'no budget')+'</span>'+(cur?'<span><i style="display:inline-block;width:2px;height:11px;background:#9A9A9E;margin-right:6px;vertical-align:-1px"></i>today: '+pace+'% of month</span>':'')+'</div><div style="border-top:1px solid #2E2E31;margin-top:14px"></div>'+
+      '<div class="r s" style="margin-top:8px"><span>VND million · '+(b?Math.round(a/b*100)+'% used':'no budget')+'</span>'+(cur?'<span><i style="display:inline-block;width:2px;height:11px;background:#9A9A9E;margin-right:6px;vertical-align:-1px"></i>today: '+pace+'% of month</span>':'')+'</div>'+(cur&&plannedSum()?'<div class="s" style="margin-top:4px">includes '+m1(plannedSum())+' installments not yet due</div>':'')+'<div style="border-top:1px solid #2E2E31;margin-top:14px"></div>'+
       names.map(function(c){var x=sum[c]||0,y=B[c]||0;return '<div style="margin-top:15px"><div class="r"><span>'+esc(c)+'</span><span><b>'+m1(x)+'</b> <span class="s">/ '+b1(y)+'</span></span></div>'+bar(x,y,8)+'<div class="s" style="margin-top:5px;text-align:right">'+gap(x,y)+'</div></div>';}).join('');
     box.querySelector('.bp').onclick=function(){BM=i-1;draw();};box.querySelector('.bn').onclick=function(){BM=i+1>=now?null:i+1;draw();};
   }
@@ -524,7 +539,7 @@ $('cf').onsubmit=function(e){
 };
 try{CONN=parseConn(localStorage.getItem(KEY_NAME));}catch(e){}
 if(CONN){
-  try{var c=JSON.parse(localStorage.getItem(DATA));if(c&&c.v===2){D=c.d;draw();}}catch(e){D=null;}
+  try{var c=JSON.parse(localStorage.getItem(DATA));if(c&&c.v===2){D=fold(c.d);draw();}}catch(e){D=null;}
   reload(!!D);update();
 }else setup();
 </script></body></html>
