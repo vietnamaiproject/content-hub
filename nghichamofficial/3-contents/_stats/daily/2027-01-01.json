@@ -1,13 +1,13 @@
 {
  "date": "2027-01-01",
- "collected_at": "2027-01-01T12:52+07:00",
- "meta_collected_at": "2027-01-01T12:52:20+07:00",
+ "collected_at": "2027-01-01T15:47+07:00",
+ "meta_collected_at": "2027-01-01T15:47:43+07:00",
  "channels": {
   "facebook": {
    "followers": 2,
    "url": "https://www.facebook.com/profile.php?id=1512567828603978",
-   "profile_views": 4,
-   "synced_at": "2027-01-01T12:52:20+07:00",
+   "profile_views": 0,
+   "synced_at": "2027-01-01T15:47:43+07:00",
    "pending": 0
   },
   "instagram": {
@@ -15,19 +15,19 @@
    "profile_views": 0,
    "link_taps": 0,
    "url": "https://www.instagram.com/solieunhadat/",
-   "synced_at": "2027-01-01T12:52:20+07:00",
+   "synced_at": "2027-01-01T15:47:43+07:00",
    "pending": 0
   },
   "youtube": {
    "followers": 3,
    "url": "https://www.youtube.com/channel/UCxIhWAG5qyda1Kr8OzqBBsQ/videos",
-   "synced_at": "2027-01-01T12:52+07:00",
+   "synced_at": "2027-01-01T15:47+07:00",
    "pending": 0
   },
   "tiktok": {
    "followers": 13,
    "url": "https://www.tiktok.com/@solieunhadat",
-   "synced_at": "2027-01-01T12:52+07:00",
+   "synced_at": "2027-01-01T15:47+07:00",
    "pending": 0
   }
  },
@@ -544,7 +544,7 @@
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2027-01-01T12:52+07:00",
+   "metrics_at": "2027-01-01T15:47+07:00",
    "metrics_note": "số trực tiếp từ YouTube"
   },
   {
@@ -776,7 +776,7 @@
    "ret3": null,
    "avg_watch_s": 2.78,
    "watch_min": 17.32,
-   "metrics_at": "2027-01-01T12:52+07:00",
+   "metrics_at": "2027-01-01T15:47+07:00",
    "metrics_note": "số trực tiếp từ TikTok"
   },
   {
@@ -830,7 +830,7 @@
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2027-01-01T12:52+07:00",
+   "metrics_at": "2027-01-01T15:47+07:00",
    "metrics_note": "số trực tiếp từ YouTube"
   },
   {
@@ -848,7 +848,7 @@
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2027-01-01T12:52+07:00",
+   "metrics_at": "2027-01-01T15:47+07:00",
    "metrics_note": "số trực tiếp từ TikTok"
   },
   {
@@ -884,7 +884,7 @@
    "ret3": null,
    "avg_watch_s": 3.71,
    "watch_min": 22.08,
-   "metrics_at": "2027-01-01T12:52+07:00",
+   "metrics_at": "2027-01-01T15:47+07:00",
    "metrics_note": "số trực tiếp từ TikTok"
   },
   {
@@ -913,14 +913,14 @@
    "url": "https://www.youtube.com/shorts/nnzHMgt_dYc",
    "views": 19,
    "reach": null,
-   "likes": 1,
+   "likes": 2,
    "comments": 0,
    "shares": null,
    "saves": null,
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2027-01-01T12:52+07:00",
+   "metrics_at": "2027-01-01T15:47+07:00",
    "metrics_note": "số trực tiếp từ YouTube"
   },
   {
@@ -956,7 +956,7 @@
    "ret3": null,
    "avg_watch_s": 3.11,
    "watch_min": 13.38,
-   "metrics_at": "2027-01-01T12:52+07:00",
+   "metrics_at": "2027-01-01T15:47+07:00",
    "metrics_note": "số trực tiếp từ TikTok"
   },
   {
@@ -965,16 +965,16 @@
    "post_id": "6b35dc3e15f35204dbfccdac",
    "published_at": "2026-12-31T11:37+07:00",
    "url": "https://www.youtube.com/shorts/K8-5GhhTens",
-   "views": 12,
+   "views": 14,
    "reach": null,
-   "likes": 0,
+   "likes": 1,
    "comments": 0,
    "shares": null,
    "saves": null,
    "ret3": null,
    "avg_watch_s": null,
    "watch_min": null,
-   "metrics_at": "2027-01-01T12:52+07:00",
+   "metrics_at": "2027-01-01T15:47+07:00",
    "metrics_note": "số trực tiếp từ YouTube"
   }
  ],
